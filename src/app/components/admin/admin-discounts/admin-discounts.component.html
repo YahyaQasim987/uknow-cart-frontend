@@ -1,0 +1,488 @@
+<div class="space-y-6">
+  
+  <!-- Header Card -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
+        <span>⚡</span>
+        <span>Storewide & Product Discount Engine</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+        Discount Engine
+      </h2>
+      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+        Configure instant percentage or fixed price reductions for individual items, categories, or storewide catalog.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span class="px-3.5 py-2 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 text-xs font-black border border-amber-300 dark:border-amber-800">
+        {{ discountedProducts().length }} Items Currently On Sale
+      </span>
+    </div>
+  </div>
+
+  <!-- Success / Feedback Alert Banner -->
+  @if (successBannerMessage(); as msg) {
+    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 flex items-center justify-between text-xs font-bold shadow-xs animate-in fade-in">
+      <div class="flex items-center gap-2.5">
+        <span class="text-base">🎉</span>
+        <span>{{ msg }}</span>
+      </div>
+      <button 
+        type="button" 
+        (click)="successBannerMessage.set(null)"
+        class="text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 dark:hover:text-white cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+  }
+
+  <!-- Main Discount Setup Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- Left Column: Configure Discount Form -->
+    <div class="lg:col-span-7 bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-5">
+      
+      <!-- Target Mode Selection: Single Product vs All vs Category -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          Step 1: Choose Where to Apply Discount
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            (click)="targetMode.set('single')"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            [class.bg-amber-500]="targetMode() === 'single'"
+            [class.text-stone-950]="targetMode() === 'single'"
+            [class.shadow-xs]="targetMode() === 'single'"
+            [class.bg-stone-100]="targetMode() !== 'single'"
+            [class.dark:bg-stone-800]="targetMode() !== 'single'"
+            [class.text-stone-700]="targetMode() !== 'single'"
+            [class.dark:text-stone-300]="targetMode() !== 'single'"
+          >
+            <span>🎯</span>
+            <span>Single Product</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="targetMode.set('all')"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            [class.bg-amber-500]="targetMode() === 'all'"
+            [class.text-stone-950]="targetMode() === 'all'"
+            [class.shadow-xs]="targetMode() === 'all'"
+            [class.bg-stone-100]="targetMode() !== 'all'"
+            [class.dark:bg-stone-800]="targetMode() !== 'all'"
+            [class.text-stone-700]="targetMode() !== 'all'"
+            [class.dark:text-stone-300]="targetMode() !== 'all'"
+          >
+            <span>🌐</span>
+            <span>All Products</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="targetMode.set('category')"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            [class.bg-amber-500]="targetMode() === 'category'"
+            [class.text-stone-950]="targetMode() === 'category'"
+            [class.shadow-xs]="targetMode() === 'category'"
+            [class.bg-stone-100]="targetMode() !== 'category'"
+            [class.dark:bg-stone-800]="targetMode() !== 'category'"
+            [class.text-stone-700]="targetMode() !== 'category'"
+            [class.dark:text-stone-300]="targetMode() !== 'category'"
+          >
+            <span>🏷️</span>
+            <span>By Category</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- If Target Mode is SINGLE PRODUCT: Direct Dropdown + Search -->
+      @if (targetMode() === 'single') {
+        <div class="space-y-3">
+          <label for="product-discount-dropdown" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            Step 2: Select Existing Product
+          </label>
+
+          <!-- Direct Dropdown Selector -->
+          <div>
+            <select
+              id="product-discount-dropdown"
+              [ngModel]="selectedProduct()?.id"
+              (ngModelChange)="onSelectProductById($event)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 cursor-pointer"
+            >
+              @for (p of store.products(); track p.id) {
+                <option [value]="p.id" class="bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100">
+                  {{ p.name }} • [SKU: {{ p.sku }}] • {{ store.formatPKR(p.originalPrice || p.price) }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <!-- Quick Search Filter Input -->
+          <div class="relative">
+            <input
+              type="text"
+              [ngModel]="productSearchQuery()"
+              (ngModelChange)="productSearchQuery.set($event)"
+              placeholder="Search product by name, brand, SKU or category..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-hidden focus:border-amber-500"
+            />
+            <span class="absolute left-3 top-2.5 text-stone-400 text-xs">🔍</span>
+          </div>
+
+          <!-- Visual Product Picker Carousel / List -->
+          <div class="max-h-44 overflow-y-auto space-y-1.5 p-1 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700/80 no-scrollbar">
+            @for (p of filteredProducts(); track p.id) {
+              <button
+                type="button"
+                (click)="selectProduct(p)"
+                class="w-full p-2 rounded-xl flex items-center justify-between text-left transition-colors cursor-pointer"
+                [class.bg-amber-500/20]="selectedProduct()?.id === p.id"
+                [class.border]="selectedProduct()?.id === p.id"
+                [class.border-amber-500/50]="selectedProduct()?.id === p.id"
+                [class.hover:bg-stone-100]="selectedProduct()?.id !== p.id"
+                [class.dark:hover:bg-stone-800]="selectedProduct()?.id !== p.id"
+              >
+                <div class="flex items-center gap-2.5 min-w-0 pr-2">
+                  <img
+                    [src]="p.images[0]"
+                    [alt]="p.name"
+                    referrerpolicy="no-referrer"
+                    class="w-9 h-9 rounded-lg object-cover bg-stone-200 dark:bg-stone-700 shrink-0 border border-stone-200 dark:border-stone-700"
+                  />
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-stone-900 dark:text-stone-100 truncate">
+                      {{ p.name }}
+                    </div>
+                    <div class="text-[10px] text-stone-500 dark:text-stone-400 truncate">
+                      {{ p.brand }} • {{ p.category }} • SKU: {{ p.sku }}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-mono font-bold text-stone-900 dark:text-stone-100">
+                    {{ store.formatPKR(p.price) }}
+                  </div>
+                  @if (p.originalPrice && p.originalPrice > p.price) {
+                    <span class="text-[9px] text-amber-700 dark:text-amber-400 font-bold">
+                      On Sale
+                    </span>
+                  }
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- If Target Mode is CATEGORY: Select Category -->
+      @if (targetMode() === 'category') {
+        <div class="space-y-2">
+          <label for="category-discount-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            Step 2: Choose Department / Category
+          </label>
+          <select
+            id="category-discount-select"
+            [ngModel]="selectedCategory()"
+            (ngModelChange)="selectedCategory.set($event)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 cursor-pointer"
+          >
+            <option value="watches">⌚ Luxury Watches & Horology</option>
+            <option value="perfumes">🌸 Oud, Perfumes & Fragrances</option>
+            <option value="jewelry">💎 Fine Gold & Diamond Jewelry</option>
+            <option value="apparel">👔 Haute Couture & Apparel</option>
+            <option value="electronics">📱 Curated Electronics & Tech</option>
+          </select>
+        </div>
+      }
+
+      <!-- Step 3: Discount Type & Value Configuration -->
+      <div class="space-y-3 pt-2 border-t border-stone-100 dark:border-stone-800">
+        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          Step 3: Discount Type & Amount (Percentage or Fixed PKR)
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Discount Type Toggle -->
+          <div class="flex rounded-xl bg-stone-100 dark:bg-stone-800 p-1 border border-stone-200 dark:border-stone-700">
+            <button
+              type="button"
+              (click)="discountType.set('percentage')"
+              class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer"
+              [class.bg-white]="discountType() === 'percentage'"
+              [class.dark:bg-stone-900]="discountType() === 'percentage'"
+              [class.text-stone-900]="discountType() === 'percentage'"
+              [class.dark:text-stone-100]="discountType() === 'percentage'"
+              [class.shadow-2xs]="discountType() === 'percentage'"
+              [class.text-stone-500]="discountType() !== 'percentage'"
+              [class.dark:text-stone-400]="discountType() !== 'percentage'"
+            >
+              Percentage (%)
+            </button>
+            <button
+              type="button"
+              (click)="discountType.set('fixed')"
+              class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer"
+              [class.bg-white]="discountType() === 'fixed'"
+              [class.dark:bg-stone-900]="discountType() === 'fixed'"
+              [class.text-stone-900]="discountType() === 'fixed'"
+              [class.dark:text-stone-100]="discountType() === 'fixed'"
+              [class.shadow-2xs]="discountType() === 'fixed'"
+              [class.text-stone-500]="discountType() !== 'fixed'"
+              [class.dark:text-stone-400]="discountType() !== 'fixed'"
+            >
+              Fixed PKR
+            </button>
+          </div>
+
+          <!-- Value Input -->
+          <div class="relative">
+            <input
+              type="number"
+              min="1"
+              [ngModel]="discountValue()"
+              (ngModelChange)="discountValue.set($event)"
+              class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-mono font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500"
+              [placeholder]="discountType() === 'percentage' ? 'e.g. 20' : 'e.g. 2000'"
+            />
+            <span class="absolute right-3 top-2 text-xs font-bold text-stone-500 dark:text-stone-400">
+              {{ discountType() === 'percentage' ? '%' : 'PKR' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Discount Presets -->
+        <div class="flex items-center gap-1.5 flex-wrap pt-1">
+          <span class="text-[10px] text-stone-500 dark:text-stone-400 font-bold mr-1">Quick Presets:</span>
+          @if (discountType() === 'percentage') {
+            <button type="button" (click)="setPresetDiscount(10, 'percentage')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">10%</button>
+            <button type="button" (click)="setPresetDiscount(15, 'percentage')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">15%</button>
+            <button type="button" (click)="setPresetDiscount(20, 'percentage')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">20%</button>
+            <button type="button" (click)="setPresetDiscount(25, 'percentage')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">25%</button>
+            <button type="button" (click)="setPresetDiscount(30, 'percentage')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">30%</button>
+            <button type="button" (click)="setPresetDiscount(50, 'percentage')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">50%</button>
+          } @else {
+            <button type="button" (click)="setPresetDiscount(500, 'fixed')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">Rs. 500</button>
+            <button type="button" (click)="setPresetDiscount(1000, 'fixed')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">Rs. 1,000</button>
+            <button type="button" (click)="setPresetDiscount(2500, 'fixed')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">Rs. 2,500</button>
+            <button type="button" (click)="setPresetDiscount(5000, 'fixed')" class="px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-colors cursor-pointer text-stone-800 dark:text-stone-200">Rs. 5,000</button>
+          }
+        </div>
+      </div>
+
+      <!-- Action Button: Apply Discount -->
+      <div class="pt-3 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          (click)="applyDiscount()"
+          class="flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-black text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>⚡</span>
+          <span>Apply Discount Now</span>
+        </button>
+
+        @if (targetMode() === 'single' && selectedProduct()?.originalPrice) {
+          <button
+            type="button"
+            (click)="selectedProduct() && removeDiscount(selectedProduct()!.id)"
+            class="py-3 px-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-400 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-rose-200 dark:border-rose-900 shrink-0"
+          >
+            Remove Discount
+          </button>
+        }
+      </div>
+
+    </div>
+
+    <!-- Right Column: Live Card Preview -->
+    <div class="lg:col-span-5 space-y-4">
+      
+      <!-- Live Calculation Card -->
+      <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border-2 border-amber-500/40 dark:border-amber-500/30 shadow-md space-y-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-luxury-display uppercase tracking-widest font-black text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+            <span>✨</span>
+            <span>Live Discount Preview</span>
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-black uppercase">
+            {{ calculatedPreview().pct }}% OFF
+          </span>
+        </div>
+
+        @if (selectedProduct(); as prod) {
+          <div class="space-y-4">
+            <!-- Product Image & Identity -->
+            <div class="relative rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 aspect-video flex items-center justify-center group">
+              <img
+                [src]="prod.images[0]"
+                [alt]="prod.name"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              />
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-stone-950/80 backdrop-blur-xs text-white text-[10px] font-bold">
+                {{ prod.brand }}
+              </div>
+              <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-emerald-500 text-stone-950 text-[10px] font-black uppercase shadow-xs">
+                In Stock: {{ prod.stock }} units
+              </div>
+            </div>
+
+            <!-- Title & Metadata -->
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
+                  SKU: {{ prod.sku }}
+                </span>
+                <span class="text-[10px] font-bold uppercase text-stone-500 dark:text-stone-400">
+                  {{ prod.category }}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">
+                {{ prod.name }}
+              </h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 line-clamp-1">
+                {{ prod.subtitle || prod.description }}
+              </p>
+            </div>
+
+            <!-- Price Breakdown Calculation -->
+            <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-stone-800/90 border border-amber-300/80 dark:border-stone-700 space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-stone-600 dark:text-stone-400">
+                <span>Original Price:</span>
+                <span class="line-through font-mono font-bold text-stone-500 dark:text-stone-400 text-sm">
+                  {{ store.formatPKR(calculatedPreview().basePrice) }}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-amber-800 dark:text-amber-400 font-bold">
+                <span>Discount Cut:</span>
+                <span class="font-mono text-sm">
+                  - {{ store.formatPKR(calculatedPreview().savings) }} ({{ calculatedPreview().pct }}% OFF)
+                </span>
+              </div>
+
+              <!-- High-Visibility New Price Box -->
+              <div class="pt-2.5 border-t border-amber-200 dark:border-stone-700 flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-black text-stone-900 dark:text-stone-100 block">
+                    New Price:
+                  </span>
+                  <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">
+                    Customer Savings: {{ store.formatPKR(calculatedPreview().savings) }}
+                  </span>
+                </div>
+                <div class="text-2xl font-black font-mono text-amber-700 dark:text-amber-400">
+                  {{ store.formatPKR(calculatedPreview().newPrice) }}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        } @else {
+          <div class="py-12 text-center text-xs text-stone-400">
+            Select a product from the list to see live calculation preview.
+          </div>
+        }
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Currently Active Discounts in Store Catalog Table -->
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-2xs">
+    <div class="p-6 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+          <span>🏷️</span>
+          <span>Currently Discounted Products in Store</span>
+        </h3>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+          All catalog items currently live with reduced prices on the customer storefront
+        </p>
+      </div>
+
+      <span class="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
+        {{ discountedProducts().length }} items
+      </span>
+    </div>
+
+    @if (discountedProducts().length === 0) {
+      <div class="py-12 text-center text-xs text-stone-400 space-y-2">
+        <span class="text-3xl block">🏷️</span>
+        <p>No products are currently on special discount. Use the tool above to add discounts.</p>
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-stone-50 dark:bg-stone-950 text-stone-600 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+            <tr>
+              <th class="px-6 py-4">Item</th>
+              <th class="px-6 py-4">Original Price</th>
+              <th class="px-6 py-4">Discounted Price</th>
+              <th class="px-6 py-4">You Save</th>
+              <th class="px-6 py-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+            @for (prod of discountedProducts(); track prod.id) {
+              <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/50 transition-colors">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <img
+                      [src]="prod.images[0]"
+                      [alt]="prod.name"
+                      referrerpolicy="no-referrer"
+                      class="w-10 h-10 rounded-xl object-cover bg-stone-100 dark:bg-stone-800 shrink-0 border border-stone-200 dark:border-stone-700"
+                    />
+                    <div>
+                      <div class="font-bold text-stone-900 dark:text-stone-100">{{ prod.name }}</div>
+                      <div class="text-[10px] text-stone-500 dark:text-stone-400">{{ prod.brand }} • {{ prod.category }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 font-mono text-stone-400 line-through">
+                  {{ store.formatPKR(prod.originalPrice || prod.price) }}
+                </td>
+                <td class="px-6 py-4 font-mono font-bold text-amber-700 dark:text-amber-400 text-sm">
+                  {{ store.formatPKR(prod.price) }}
+                </td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] border border-emerald-300 dark:border-emerald-800">
+                    {{ prod.discountType === 'percentage' ? (prod.discountValue + '% OFF') : ('Save ' + store.formatPKR(prod.discountValue || 0)) }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      (click)="selectProduct(prod)"
+                      class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 font-bold text-xs cursor-pointer border border-stone-200 dark:border-stone-700"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      (click)="removeDiscount(prod.id)"
+                      class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-400 font-bold text-xs cursor-pointer border border-rose-200 dark:border-rose-900"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+</div>

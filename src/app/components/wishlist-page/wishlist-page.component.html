@@ -1,0 +1,145 @@
+<div class="min-h-[80vh] pt-6 sm:pt-10 pb-28 sm:pb-32">
+  <div class="site-container space-y-8">
+    
+    <!-- Top Bar & Breadcrumb -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+      <div>
+        <button
+          type="button"
+          (click)="store.navigateTo('store')"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900 transition-colors cursor-pointer mb-2"
+        >
+          <span>←</span>
+          <span>Back to Collections</span>
+        </button>
+        <h1 class="font-luxury-display text-2xl sm:text-3xl font-black text-stone-950 flex items-center gap-3">
+          <span>Luxury Wishlist</span>
+          <span class="text-sm sm:text-base font-normal text-stone-500 font-mono">({{ store.wishlist().length }} saved)</span>
+        </h1>
+      </div>
+
+      @if (store.wishlist().length > 0) {
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            (click)="addAllToBag()"
+            class="px-4 py-2.5 rounded-xl bg-stone-950 hover:bg-amber-600 text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+          >
+            Move All to Bag 🛍️
+          </button>
+          <button
+            type="button"
+            (click)="store.wishlist.set([])"
+            class="text-xs text-rose-700 hover:text-rose-900 font-bold underline cursor-pointer"
+          >
+            Clear Wishlist
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Empty State -->
+    @if (store.wishlist().length === 0) {
+      <div class="py-16 sm:py-24 text-center bg-white rounded-3xl border border-dashed border-stone-200 p-8 shadow-xs max-w-xl mx-auto">
+        <div class="text-5xl mb-4">❤️</div>
+        <h2 class="font-luxury-display text-xl font-bold text-stone-900">Your Wishlist is Empty</h2>
+        <p class="text-xs text-stone-500 mt-2 max-w-md mx-auto leading-relaxed">
+          Save your favorite mastercrafted perfumes, luxury timepieces, and solid gold jewelry to keep track of availability.
+        </p>
+        <button
+          type="button"
+          (click)="store.navigateTo('store')"
+          class="mt-6 px-6 py-3 rounded-2xl bg-stone-950 hover:bg-amber-600 text-white text-xs font-bold transition-all cursor-pointer shadow-md"
+        >
+          Explore Catalog
+        </button>
+      </div>
+    } @else {
+      <!-- Wishlist Grid: 2 columns on mobile, 3 on tablet, 4 on desktop, 5 on wide, 6 on 4k -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 2xl:gap-6">
+        @for (prod of store.wishlistProducts(); track prod.id) {
+          <div class="bg-white rounded-xl sm:rounded-2xl border border-stone-200 overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group">
+            
+            <!-- Image & Badges -->
+            <div class="relative aspect-4/3 overflow-hidden bg-stone-100 cursor-pointer" (click)="store.openProductPage(prod)">
+              <img 
+                [src]="prod.images[0]" 
+                [alt]="prod.name"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <button
+                type="button"
+                (click)="store.toggleWishlist(prod.id)"
+                class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 text-rose-600 hover:bg-white shadow-xs flex items-center justify-center cursor-pointer"
+                title="Remove from wishlist"
+              >
+                ❤️
+              </button>
+
+              @if (prod.luxuryTier) {
+                <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-950/80 text-amber-300 text-[8px] sm:text-[9px] font-bold uppercase backdrop-blur-xs truncate max-w-24">
+                  {{ prod.luxuryTier }}
+                </span>
+              }
+            </div>
+
+            <!-- Details -->
+            <div class="p-2.5 sm:p-4 space-y-1.5 sm:space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[9px] sm:text-[10px] uppercase font-bold text-amber-800 tracking-wider">
+                  {{ prod.brand || 'Bespoke' }}
+                </div>
+                <h3 
+                  class="font-luxury-display text-xs sm:text-sm font-bold text-stone-900 line-clamp-1 hover:text-amber-700 cursor-pointer"
+                  (click)="store.openProductPage(prod)"
+                >
+                  {{ prod.name }}
+                </h3>
+                <p class="text-[10px] sm:text-[11px] text-stone-500 line-clamp-1 mt-0.5">
+                  {{ prod.subtitle }}
+                </p>
+              </div>
+
+              <div class="pt-2 sm:pt-3 border-t border-stone-100 space-y-2 sm:space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <div class="font-mono text-xs sm:text-base font-black text-stone-950">
+                    {{ store.formatPrice(prod.price) }}
+                  </div>
+                  @if (prod.originalPrice && prod.originalPrice > prod.price) {
+                    <div class="font-mono text-[9px] sm:text-xs text-stone-400 line-through">
+                      {{ store.formatPrice(prod.originalPrice) }}
+                    </div>
+                  }
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <button
+                    type="button"
+                    (click)="moveToBag(prod)"
+                    class="flex-1 h-8 sm:h-auto py-1 sm:py-2 rounded-lg sm:rounded-xl bg-stone-950 hover:bg-amber-600 text-white text-[9px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs"
+                  >
+                    <span class="text-[11px]">🛍️</span>
+                    <span>Move to Bag</span>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="store.openProductPage(prod)"
+                    class="w-8 h-8 sm:w-auto sm:h-auto p-1.5 sm:p-2 rounded-lg sm:rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 flex items-center justify-center cursor-pointer text-xs"
+                    title="View Details"
+                  >
+                    👁️
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</div>

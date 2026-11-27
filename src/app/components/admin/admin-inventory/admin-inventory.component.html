@@ -1,0 +1,191 @@
+<div class="space-y-6">
+  
+  <!-- Header Card with Total Warehouse Units Box -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
+        <span>📦</span>
+        <span>Stock Operations & Logistics</span>
+      </div>
+      <h2 class="font-luxury-display text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100">
+        Inventory Matrix & Stock Reorder
+      </h2>
+      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+        Monitor depleted items, batch reorders, and luxury stock valuation in real-time.
+      </p>
+    </div>
+
+    <div class="text-xs text-stone-700 dark:text-stone-300 bg-stone-100 dark:bg-stone-800/90 px-4 py-3 rounded-2xl border border-stone-200 dark:border-stone-700/80 shadow-2xs shrink-0">
+      Total Units in Warehouse: <strong class="text-stone-950 dark:text-amber-400 font-mono text-base ml-1.5 font-bold">{{ totalUnits() }}</strong>
+    </div>
+  </div>
+
+  <!-- 3-Stat Summary Grid for Inventory Health (Interactive Filter Cards) -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <!-- Total Warehouse Units -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs cursor-pointer hover:border-amber-500 transition-all"
+      [class.ring-2]="stockFilter() === 'all'"
+      [class.ring-amber-500]="stockFilter() === 'all'"
+      (click)="setStockFilter('all')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Total Units (All)</span>
+        <span class="text-lg">🏬</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        {{ totalUnits() }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">Click to show all products</div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs cursor-pointer hover:border-amber-500 transition-all"
+      [class.ring-2]="stockFilter() === 'low-stock'"
+      [class.ring-amber-500]="stockFilter() === 'low-stock'"
+      (click)="setStockFilter('low-stock')"
+    >
+      <div class="flex items-center justify-between text-amber-800 dark:text-amber-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Low Stock (≤5)</span>
+        <span class="text-lg">⚠️</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-amber-800 dark:text-amber-400">
+        {{ lowStockCount() }}
+      </div>
+      <div class="text-[11px] text-amber-700 dark:text-amber-400/90 mt-1">Click to filter low stock items</div>
+    </div>
+
+    <!-- Healthy Level -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs cursor-pointer hover:border-emerald-500 transition-all"
+      [class.ring-2]="stockFilter() === 'healthy'"
+      [class.ring-emerald-500]="stockFilter() === 'healthy'"
+      (click)="setStockFilter('healthy')"
+    >
+      <div class="flex items-center justify-between text-emerald-800 dark:text-emerald-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Healthy Stock (>5)</span>
+        <span class="text-lg">✅</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-emerald-800 dark:text-emerald-400">
+        {{ healthyStockCount() }}
+      </div>
+      <div class="text-[11px] text-emerald-700 dark:text-emerald-400/90 mt-1">Click to show healthy inventory</div>
+    </div>
+  </div>
+
+  <!-- Warehouse Matrix Table Card (Dark Mode Optimized) -->
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-2xs">
+    <div class="p-6 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between flex-wrap gap-3">
+      <div>
+        <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+          <span>📋</span>
+          <span>Live Warehouse Matrix</span>
+        </h3>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Real-time SKU quantities and one-click batch replenishment</p>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        @if (stockFilter() !== 'all') {
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 border border-amber-500/30">
+            <span>Filtered: {{ stockFilter() }}</span>
+            <button type="button" (click)="setStockFilter('all')" class="hover:text-red-500 font-black cursor-pointer">✕</button>
+          </span>
+        }
+        <span class="text-xs text-stone-500 dark:text-stone-400 font-mono font-semibold">
+          Showing {{ filteredProducts().length }} of {{ inventoryItems().length }} Items
+        </span>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-600 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+          <tr>
+            <th class="px-6 py-4">Item</th>
+            <th class="px-6 py-4">Category</th>
+            <th class="px-6 py-4">Unit Price</th>
+            <th class="px-6 py-4">Current Stock</th>
+            <th class="px-6 py-4">Stock Status</th>
+            <th class="px-6 py-4 text-right">Quick Restock</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+          @for (prod of filteredProducts(); track prod.id) {
+            <tr class="hover:bg-stone-50/80 dark:hover:bg-stone-800/60 transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <img
+                    [src]="prod.product?.images?.[0] || ''"
+                    [alt]="prod.name"
+                    referrerpolicy="no-referrer"
+                    class="w-10 h-10 rounded-xl object-cover bg-stone-100 dark:bg-stone-800 shrink-0 border border-stone-200 dark:border-stone-700"
+                  />
+                  <div>
+                    <div class="font-bold text-stone-900 dark:text-stone-100">{{ prod.name }}</div>
+                    <div class="text-[10px] text-stone-500 dark:text-stone-400">{{ prod.sku }} · {{ prod.item_type }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 uppercase font-bold text-[10px] text-stone-700 dark:text-stone-300">
+                {{ prod.category_id }}
+              </td>
+              <td class="px-6 py-4 font-mono font-bold text-stone-900 dark:text-stone-100">
+                {{ store.formatPKR(prod.price) }}
+              </td>
+              <td class="px-6 py-4 font-mono font-bold text-sm text-stone-900 dark:text-stone-100">
+                {{ prod.available_stock }}
+                <div class="text-[9px] font-normal text-stone-500">of {{ prod.stock }} total · {{ prod.reserved_stock }} reserved</div>
+              </td>
+              <td class="px-6 py-4">
+                @if (prod.available_stock === 0) {
+                  <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 text-[9px] font-black uppercase tracking-wider border border-rose-300 dark:border-rose-800">
+                    Depleted / Out
+                  </span>
+                } @else if (prod.available_stock <= 5) {
+                  <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 text-[9px] font-black uppercase tracking-wider border border-amber-300 dark:border-amber-800">
+                    Low Stock Alert
+                  </span>
+                } @else {
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-[9px] font-black uppercase tracking-wider border border-emerald-300 dark:border-emerald-800">
+                    Healthy Level
+                  </span>
+                }
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center gap-1.5 justify-end">
+                  <button
+                    type="button"
+                    (click)="adjustStock(prod, -1)"
+                    [disabled]="prod.available_stock <= 0"
+                    class="w-7 h-7 rounded-lg border border-stone-300 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 disabled:opacity-40 font-bold text-xs cursor-pointer flex items-center justify-center text-stone-900 dark:text-stone-100 transition-colors"
+                    title="Decrease 1"
+                  >
+                    -
+                  </button>
+                  <button
+                    type="button"
+                    (click)="adjustStock(prod, 1)"
+                    class="w-7 h-7 rounded-lg border border-stone-300 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 font-bold text-xs cursor-pointer flex items-center justify-center text-stone-900 dark:text-stone-100 transition-colors"
+                    title="Increase 1"
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    (click)="adjustStock(prod, 10)"
+                    class="px-2.5 py-1 rounded-lg bg-stone-900 dark:bg-amber-500 hover:bg-stone-800 dark:hover:bg-amber-400 text-white dark:text-stone-950 font-black text-[10px] cursor-pointer shadow-xs transition-colors"
+                    title="Batch Add 10"
+                  >
+                    +10 Batch
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

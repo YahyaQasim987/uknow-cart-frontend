@@ -1,0 +1,821 @@
+<div class="space-y-6">
+  
+  <!-- Header Banner with Metrics Strip -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+    <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📦</span>
+          <h2 class="font-luxury-display text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100">
+            Products Catalog & Inventory
+          </h2>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 max-w-2xl">
+          Manage product catalog, filter by category & sub-category, update stock, and control homepage showcase features.
+        </p>
+      </div>
+
+      <!-- Standalone Distinct "Add Product" Action Button -->
+      <div class="shrink-0 self-start lg:self-auto">
+        <button
+          type="button"
+          (click)="openAddModal()"
+          id="admin-add-product-btn"
+          class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-stone-950 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-md"
+        >
+          <span class="text-sm">➕</span>
+          <span>Add Product</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Metrics Strip -->
+    <div class="flex items-center gap-2 flex-wrap pt-2">
+      <div class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs">
+        <span class="text-stone-500 dark:text-stone-400">Total Products:</span>
+        <strong class="font-mono ml-1 text-stone-900 dark:text-stone-100">{{ totalProductsCount() }}</strong>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-300">
+        <span>⭐ On Banner:</span>
+        <strong class="font-mono ml-1">{{ bannerCount() }}</strong>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-300">
+        <span>Low Stock (≤5):</span>
+        <strong class="font-mono ml-1">{{ lowStockCount() }}</strong>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-300">
+        <span>Page:</span>
+        <strong class="font-mono ml-1">{{ filteredProducts().length }}</strong>
+        <span class="opacity-70">/ {{ store.adminProductPage().total }}</span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- DYNAMIC CATEGORY & SUB-CATEGORY EXECUTIVE FILTER BAR     -->
+    <!-- ========================================================= -->
+    <div class="pt-4 border-t border-stone-100 dark:border-stone-800 space-y-3">
+      
+      <!-- Top Filter Row: Search + Category + Dynamic Sub-Category + Banner -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        
+        <!-- Search Input (Name, SKU, Brand, Subtitle, Sub-Category) -->
+        <div class="md:col-span-4 relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="admin-product-search"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+            placeholder="Search Product, Brand, SKU, Subtitle, Keywords..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all font-medium"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              (click)="clearSearch()"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer"
+              title="Clear search"
+            >
+              ✕
+            </button>
+          }
+        </div>
+
+        <!-- Category Dropdown -->
+        <div class="md:col-span-3 flex items-center gap-2">
+          <label for="admin-category-dropdown" class="text-xs font-bold text-stone-600 dark:text-stone-400 shrink-0 flex items-center gap-1">
+            <span>🏷️</span> Category:
+          </label>
+          <select
+            id="admin-category-dropdown"
+            [value]="selectedCategory()"
+            (change)="onCategoryChange($any($event.target).value)"
+            class="w-full px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-bold focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden cursor-pointer"
+          >
+            <option value="all">All Categories</option>
+            @for (cat of availableCategories(); track cat.id) {
+              <option [value]="cat.id">{{ cat.label }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- DYNAMIC SUB-CATEGORY DROPDOWN (Filters according to chosen Category) -->
+        <div class="md:col-span-3 flex items-center gap-2">
+          <label for="admin-subcategory-dropdown" class="text-xs font-bold text-stone-600 dark:text-stone-400 shrink-0 flex items-center gap-1">
+            <span>↳</span> Sub-Cat:
+          </label>
+          <select
+            id="admin-subcategory-dropdown"
+            [value]="selectedSubCategory()"
+            (change)="onSubCategoryChange($any($event.target).value)"
+            class="w-full px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-bold focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden cursor-pointer"
+          >
+            <option value="all">All Sub-Categories</option>
+            @for (sub of availableSubCategories(); track sub) {
+              <option [value]="sub">{{ sub }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Hero Banner Status Filter -->
+        <div class="md:col-span-2 flex items-center gap-1.5">
+          <select
+            [value]="selectedBannerFilter()"
+            (change)="selectedBannerFilter.set($any($event.target).value)"
+            class="w-full px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-bold focus:bg-white dark:focus:bg-stone-900 outline-hidden cursor-pointer"
+          >
+            <option value="all">⭐ Banner: All</option>
+            <option value="banner">⭐ On Banner Only</option>
+            <option value="catalog">Catalog Only</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Secondary Filter Row: Stock + Tier + Sort + Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-2.5">
+          
+          <!-- Brand Filter -->
+          <div class="flex items-center gap-1 text-xs">
+            <span class="text-stone-500 font-semibold">Brand:</span>
+            <select
+              [value]="selectedBrand()"
+              (change)="onBrandChange($any($event.target).value)"
+              class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium outline-hidden cursor-pointer"
+            >
+              <option value="all">All Brands</option>
+              @for (b of availableBrands(); track b) {
+                <option [value]="b">{{ b }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Stock Level -->
+          <div class="flex items-center gap-1 text-xs">
+            <span class="text-stone-500 font-semibold">Stock:</span>
+            <select
+              [value]="selectedStockFilter()"
+              (change)="selectedStockFilter.set($any($event.target).value)"
+              class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium outline-hidden cursor-pointer"
+            >
+              <option value="all">All Vault Stock</option>
+              <option value="in-stock">In Stock (>5)</option>
+              <option value="low-stock">Low Stock (≤5)</option>
+              <option value="out-of-stock">Sold Out (0)</option>
+            </select>
+          </div>
+
+          <!-- Archive Status -->
+          <div class="flex items-center gap-1 text-xs">
+            <span class="text-stone-500 font-semibold">Status:</span>
+            <select
+              [value]="selectedArchiveFilter()"
+              (change)="selectedArchiveFilter.set($any($event.target).value)"
+              class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium outline-hidden cursor-pointer"
+            >
+              <option value="active">Active Only</option>
+              <option value="archived">Archived</option>
+              <option value="all">Active + Archived</option>
+            </select>
+          </div>
+
+          <!-- Luxury Tier -->
+          <div class="flex items-center gap-1 text-xs">
+            <span class="text-stone-500 font-semibold">Tier:</span>
+            <select
+              [value]="selectedTierFilter()"
+              (change)="selectedTierFilter.set($any($event.target).value)"
+              class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium outline-hidden cursor-pointer"
+            >
+              <option value="all">All Tiers</option>
+              <option value="Ultra Luxury">💎 Ultra Luxury</option>
+              <option value="Bespoke Heritage">🏛️ Bespoke Heritage</option>
+              <option value="Luxury">✨ Luxury</option>
+              <option value="Premium Selection">⭐ Premium Selection</option>
+            </select>
+          </div>
+
+          <!-- Sort Order -->
+          <div class="flex items-center gap-1 text-xs">
+            <span class="text-stone-500 font-semibold">Sort:</span>
+            <select
+              [value]="sortBy()"
+              (change)="sortBy.set($any($event.target).value)"
+              class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium outline-hidden cursor-pointer"
+            >
+              <option value="default">Default Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Product Name: A to Z</option>
+              <option value="stock-desc">Stock: Highest First</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Filter Count & Reset Button -->
+        <div class="flex items-center gap-2">
+          @if (activeFiltersCount() > 0) {
+            <span class="text-[11px] text-amber-800 dark:text-amber-400 font-bold bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-800/60">
+              {{ activeFiltersCount() }} Active Filters
+            </span>
+            <button
+              type="button"
+              (click)="resetFilters()"
+              class="px-3 py-1.5 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-200 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
+            >
+              <span>✕</span>
+              <span>Reset All Filters</span>
+            </button>
+          }
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Active Category / Brand Context Banner from Taxonomy View -->
+    @if (selectedCategory() !== 'all' || selectedBrand() !== 'all') {
+      <div class="mt-3.5 px-4 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-bold text-amber-900 dark:text-amber-300">Filtered View:</span>
+          @if (selectedCategory() !== 'all') {
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs">
+              <span>Category: {{ selectedCategory() }}</span>
+              <button type="button" (click)="onCategoryChange('all')" class="hover:opacity-75 cursor-pointer font-black" title="Remove category filter">✕</button>
+            </span>
+          }
+          @if (selectedBrand() !== 'all') {
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs">
+              <span>Brand: {{ selectedBrand() }}</span>
+              <button type="button" (click)="onBrandChange('all')" class="hover:opacity-75 cursor-pointer font-black" title="Remove brand filter">✕</button>
+            </span>
+          }
+          <span class="text-stone-500 dark:text-stone-400 font-mono">({{ store.adminProductPage().total }} matching items)</span>
+        </div>
+        <button
+          type="button"
+          (click)="resetFilters()"
+          class="text-xs font-bold text-amber-800 dark:text-amber-400 hover:underline cursor-pointer shrink-0"
+        >
+          Reset Filter ✕
+        </button>
+      </div>
+    }
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EXECUTIVE HOMEPAGE HERO BANNER MANAGER CARD               -->
+  <!-- ========================================================= -->
+  <div class="p-6 rounded-3xl bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white border border-stone-800 shadow-xl space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-800/80 pb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-base">⭐</span>
+          <h3 class="font-luxury-display text-base font-bold text-amber-400 tracking-wide uppercase">
+            Active Homepage Hero Banner Showcase
+          </h3>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            {{ featuredBannerProducts().length }} Items Rotating
+          </span>
+        </div>
+        <p class="text-xs text-stone-400 mt-0.5">
+          These products rotate on the homepage hero banner. The system automatically pulls their <strong>Banner Image</strong>, <strong>Sub-Category</strong>, and <strong>Live Price</strong>. Clicking them sends users directly to their dedicated landing page with full images & variants.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          (click)="store.setActiveView('store')"
+          class="px-3.5 py-1.5 rounded-xl border border-stone-700 hover:border-amber-400 hover:text-amber-400 text-stone-300 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          <span>🏠</span>
+          <span>Preview Homepage Banner</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Banner Items Grid -->
+    @if (featuredBannerProducts().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+        @for (prod of featuredBannerProducts(); track prod.id) {
+          <div class="relative group rounded-2xl overflow-hidden border border-stone-800 bg-stone-900/90 flex flex-col justify-between shadow-lg hover:border-amber-500/50 transition-all">
+            
+            <!-- Banner Preview Image (16:9 wide banner) -->
+            <div class="relative aspect-video w-full overflow-hidden bg-stone-950">
+              <img
+                [src]="prod.bannerImage || prod.images[0]"
+                [alt]="prod.name"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent"></div>
+
+              <!-- Top Left: Auto-pulled Sub-Category Pill -->
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-stone-950/80 backdrop-blur-xs border border-amber-500/40 text-amber-300 font-luxury-display uppercase text-[9px] font-bold tracking-wider">
+                  {{ prod.subCategory || prod.category }}
+                </span>
+                @if (prod.bannerImage) {
+                  <span class="px-1.5 py-0.5 rounded bg-amber-500 text-stone-950 text-[8px] font-black uppercase">
+                    16:9 Banner Image
+                  </span>
+                }
+              </div>
+
+              <!-- Top Right: Unfeature / Remove toggle -->
+              <button
+                type="button"
+                (click)="toggleBanner(prod.id)"
+                class="absolute top-2.5 right-2.5 px-2 py-1 rounded-lg bg-black/70 hover:bg-rose-900/80 text-white text-[10px] font-bold cursor-pointer transition-colors border border-white/10"
+                title="Remove from banner"
+              >
+                ✕ Remove
+              </button>
+
+              <!-- Bottom Overlay: Title & Auto-pulled Price -->
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between">
+                <div>
+                  <div class="text-xs font-bold text-white line-clamp-1">{{ prod.name }}</div>
+                  <div class="text-[10px] text-stone-400 line-clamp-1">{{ prod.brand }}</div>
+                  <div class="text-[9px] font-mono text-stone-400 line-clamp-1">SKU: {{ prod.sku || 'N/A' }}</div>
+                </div>
+                <!-- Auto-pulled Price -->
+                <div class="text-right">
+                  <div class="font-mono text-sm font-bold text-amber-400">
+                    {{ store.formatPKR(prod.price) }}
+                  </div>
+                  @if (prod.originalPrice && prod.originalPrice > prod.price) {
+                    <div class="font-mono text-[9px] text-stone-400 line-through">
+                      {{ store.formatPKR(prod.originalPrice) }}
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Bottom Action Bar -->
+            <div class="p-3 bg-stone-950/60 border-t border-stone-800/80 flex items-center justify-between text-xs gap-2">
+              <!-- Test Landing Page button -->
+              <button
+                type="button"
+                (click)="viewProductLandingPage(prod)"
+                class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1"
+                title="Navigate to product landing page to test images and variants"
+              >
+                <span>🔗</span>
+                <span>Landing Page</span>
+              </button>
+
+              <!-- Quick Banner Image Upload -->
+              <label class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-300 text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1">
+                <span>🖼️</span>
+                <span>Change Image</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  (change)="onQuickBannerUpload($event, prod)"
+                  class="sr-only"
+                />
+              </label>
+
+              <!-- Edit in Modal (Tab 5) -->
+              <button
+                type="button"
+                (click)="editBanner(prod)"
+                class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1"
+                title="Configure banner typography and badges"
+              >
+                <span>⚙️</span>
+                <span>Tab 5 (Banner)</span>
+              </button>
+            </div>
+
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="p-8 text-center rounded-2xl bg-stone-900/60 border border-dashed border-stone-800 text-stone-400 space-y-3">
+        <span class="text-3xl block">⭐</span>
+        <div class="font-bold text-stone-300 text-sm">No Products Currently Featured on Hero Banner</div>
+        <p class="text-xs text-stone-500 max-w-md mx-auto">
+          Click "+ Feature on Banner" on any item below in the catalog table to instantly pull its price, subcategory, and banner image into the homepage carousel.
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN PRODUCTS CATALOG TABLE (Filtered Products)           -->
+  <!-- ========================================================= -->
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-2xs">
+    
+    <!-- Table Header Info Bar -->
+    <div class="px-6 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between text-xs bg-stone-50/50 dark:bg-stone-950/50">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-stone-900 dark:text-stone-100">Filtered Vault Catalog</span>
+        <span class="text-stone-400">•</span>
+        <span class="text-stone-500 dark:text-stone-400">
+          Showing <strong>{{ showingFrom() }}-{{ showingTo() }}</strong> of {{ store.adminProductPage().total }} items
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        @if (selectedCategory() !== 'all') {
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 font-bold text-[10px] flex items-center gap-1">
+            <span>🏷️ Category: {{ selectedCategory() }}</span>
+            <button type="button" (click)="onCategoryChange('all')" class="hover:text-red-500 font-bold cursor-pointer ml-1" title="Clear category filter">✕</button>
+          </span>
+        }
+        @if (selectedBrand() !== 'all') {
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-950 dark:text-amber-300 font-bold text-[10px] flex items-center gap-1 border border-amber-500/30">
+            <span>👑 Brand: {{ selectedBrand() }}</span>
+            <button type="button" (click)="onBrandChange('all')" class="hover:text-red-500 font-bold cursor-pointer ml-1" title="Clear brand filter">✕</button>
+          </span>
+        }
+        @if (selectedCategory() !== 'all' || selectedBrand() !== 'all') {
+          <button
+            type="button"
+            (click)="resetFilters()"
+            class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-[10px] font-black uppercase tracking-wider cursor-pointer shadow-2xs transition-colors"
+          >
+            Show All Products
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+          <tr>
+            <th class="px-6 py-4">Item Details & Media</th>
+            <th class="px-6 py-4">Category & Sub-Category</th>
+            <th class="px-6 py-4">Price & Profit</th>
+            <th class="px-6 py-4">Homepage Hero Banner</th>
+            <th class="px-6 py-4">Delivery & Advance</th>
+            <th class="px-6 py-4">Stock & Variants</th>
+            <th class="px-6 py-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100 dark:divide-stone-800/60">
+          @for (prod of filteredProducts(); track prod.id) {
+            <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/40 transition-colors">
+              
+              <!-- Item Details & Media -->
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="relative w-14 h-14 rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0">
+                    <img [src]="prod.images[0]" [alt]="prod.name" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                    @if (prod.videoUrl) {
+                      <span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/80 text-[8px] font-bold text-amber-300">
+                        🎬 Video
+                      </span>
+                    }
+                  </div>
+                  <div>
+                    <div class="font-bold text-stone-900 dark:text-stone-100 text-sm line-clamp-1">{{ prod.name }}</div>
+                    @if (prod.archivedAt) {
+                      <span class="inline-block px-1.5 py-0.5 rounded bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-300 text-[9px] font-black uppercase tracking-wide">
+                        Archived
+                      </span>
+                    }
+                    <div class="text-[11px] text-amber-800 dark:text-amber-400 font-semibold">{{ prod.brand }}</div>
+                    <div class="text-[10px] font-mono text-stone-500 dark:text-stone-400 line-clamp-1">SKU: {{ prod.sku || 'N/A' }}</div>
+                    <div class="text-[10px] text-stone-400 line-clamp-1 mt-0.5">{{ prod.subtitle }}</div>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Category & Sub-Category -->
+              <td class="px-6 py-4">
+                <div class="space-y-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 font-bold text-stone-700 dark:text-stone-300 text-[10px] uppercase block w-max">
+                    {{ prod.category }}
+                  </span>
+                  @if (prod.subCategory) {
+                    <span class="text-[10px] text-amber-700 dark:text-amber-400 font-bold block">
+                      ↳ {{ prod.subCategory }}
+                    </span>
+                  }
+                  <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-bold text-[9px] block w-max">
+                    {{ prod.luxuryTier || 'Ultra Luxury' }}
+                  </span>
+                </div>
+              </td>
+
+              <!-- Price & Profit -->
+              <td class="px-6 py-4">
+                <div class="font-mono font-bold text-stone-950 dark:text-stone-100 text-xs">
+                  {{ store.formatPKR(prod.price) }}
+                </div>
+                @if (prod.originalPrice && prod.originalPrice > prod.price) {
+                  <div class="text-[10px] text-stone-400 line-through font-mono">
+                    {{ store.formatPKR(prod.originalPrice) }}
+                  </div>
+                }
+                @if (prod.costPrice) {
+                  <div class="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono font-semibold">
+                    Profit: +{{ store.formatPKR(prod.price - prod.costPrice) }}
+                  </div>
+                }
+              </td>
+
+              <!-- Homepage Hero Banner Toggle & Preview Column -->
+              <td class="px-6 py-4">
+                <div class="space-y-1.5">
+                  @if (prod.showOnBanner) {
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        (click)="toggleBanner(prod.id)"
+                        class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 hover:bg-amber-600 text-stone-950 flex items-center gap-1 cursor-pointer transition-all shadow-xs"
+                        title="Click to remove from homepage hero banner"
+                      >
+                        <span>⭐</span>
+                        <span>On Banner</span>
+                      </button>
+                      <button
+                        type="button"
+                        (click)="editBanner(prod)"
+                        class="p-1 rounded-lg hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 text-[10px] font-bold cursor-pointer"
+                        title="Edit Banner Image & Typography (Tab 5)"
+                      >
+                        🎨
+                      </button>
+                    </div>
+                    <div class="text-[9px] text-stone-500 dark:text-stone-400 space-y-0.5">
+                      <div>Auto-pull: <strong class="text-amber-700 dark:text-amber-400">{{ prod.subCategory || prod.category }}</strong></div>
+                      <div>Price: <strong class="font-mono">{{ store.formatPKR(prod.price) }}</strong></div>
+                      @if (prod.bannerImage) {
+                        <div class="text-emerald-600 dark:text-emerald-400 font-bold">✓ Wide 16:9 Image Set</div>
+                      }
+                    </div>
+                  } @else {
+                    <button
+                      type="button"
+                      (click)="toggleBanner(prod.id)"
+                      class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-stone-800 hover:bg-amber-100 hover:text-amber-900 text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-700 flex items-center gap-1 cursor-pointer transition-all"
+                      title="Showcase this product on homepage hero banner"
+                    >
+                      <span>+ Feature on Banner</span>
+                    </button>
+                  }
+
+                  <!-- Main Homepage Showcase Toggle -->
+                  <div class="pt-1 border-t border-stone-100 dark:border-stone-800/60 mt-1">
+                    <button
+                      type="button"
+                      (click)="store.toggleProductShowOnHome(prod.id)"
+                      class="px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors border"
+                      [class.bg-emerald-50]="prod.showOnHome"
+                      [class.text-emerald-800]="prod.showOnHome"
+                      [class.border-emerald-300]="prod.showOnHome"
+                      [class.dark:bg-emerald-950/40]="prod.showOnHome"
+                      [class.dark:text-emerald-300]="prod.showOnHome"
+                      [class.bg-stone-100]="!prod.showOnHome"
+                      [class.text-stone-500]="!prod.showOnHome"
+                      [class.border-stone-200]="!prod.showOnHome"
+                      [class.dark:bg-stone-800]="!prod.showOnHome"
+                      title="Toggle visibility on Main Homepage storefront"
+                    >
+                      <span>🏠</span>
+                      <span>{{ prod.showOnHome ? 'On Main Page' : 'Shop Only' }}</span>
+                    </button>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Delivery, Expiry & Advance Policy -->
+              <td class="px-6 py-4">
+                <div class="space-y-1.5 text-[11px]">
+                  <!-- Auto-Expiry Status Pill (User Request) -->
+                  @let expStatus = store.getProductExpiryStatus(prod);
+                  @if (expStatus.isExpired) {
+                    <div class="space-y-1">
+                      <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white font-extrabold text-[9px] uppercase tracking-wider block w-max shadow-2xs">
+                        ⏰ EXPIRED (Removed from Store)
+                      </span>
+                      <div class="flex items-center gap-1">
+                        <button
+                          type="button"
+                          (click)="store.renewProductExpiry(prod.id, 15)"
+                          class="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500 hover:bg-amber-600 text-stone-950 cursor-pointer shadow-2xs"
+                          title="Renew product for 15 more days"
+                        >
+                          +15 Days
+                        </button>
+                        <button
+                          type="button"
+                          (click)="store.removeProductExpiry(prod.id)"
+                          class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-300 cursor-pointer"
+                          title="Make evergreen without expiration"
+                        >
+                          Evergreen
+                        </button>
+                      </div>
+                    </div>
+                  } @else if (prod.expiresAt) {
+                    <div class="space-y-0.5">
+                      <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 font-bold text-[9px] block w-max border border-amber-300 dark:border-amber-800">
+                        ⏳ Auto-Removes: {{ expStatus.label }}
+                      </span>
+                      <button
+                        type="button"
+                        (click)="store.renewProductExpiry(prod.id, 15)"
+                        class="text-[9px] text-amber-800 dark:text-amber-400 hover:underline cursor-pointer block"
+                        title="Extend 15 more days"
+                      >
+                        + Extend 15 Days
+                      </button>
+                    </div>
+                  } @else {
+                    <span class="px-1.5 py-0.2 rounded text-[9px] font-semibold text-stone-400 dark:text-stone-500 block">
+                      ✓ Evergreen (Indefinite)
+                    </span>
+                  }
+
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 font-bold text-[10px] block w-max">
+                    100% COD
+                  </span>
+                  <span class="text-stone-500 dark:text-stone-400 text-[10px] block font-mono font-medium">
+                    ⚡ {{ prod.deliveryDays || 3 }} Days Courier
+                  </span>
+                </div>
+              </td>
+
+              <!-- Stock & Variants -->
+              <td class="px-6 py-4">
+                <div class="space-y-1">
+                  <span 
+                    class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase inline-block"
+                    [class.bg-emerald-100]="prod.stock > 5"
+                    [class.text-emerald-800]="prod.stock > 5"
+                    [class.bg-rose-100]="prod.stock <= 5"
+                    [class.text-rose-800]="prod.stock <= 5"
+                  >
+                    {{ prod.stock }} in vault
+                  </span>
+                  @if (prod.variants && prod.variants.length > 0) {
+                    <span class="text-[10px] text-stone-500 dark:text-stone-400 block font-medium">
+                      🔀 {{ prod.variants.length }} Variants ({{ prod.variantsMode }})
+                    </span>
+                  }
+                </div>
+              </td>
+
+              <!-- Actions -->
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <!-- View Landing Page with Variants & Images -->
+                  <button
+                    type="button"
+                    (click)="viewProductLandingPage(prod)"
+                    class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold cursor-pointer"
+                    title="View Product Landing Page (images & variants)"
+                  >
+                    👁️
+                  </button>
+
+                  <!-- Edit Full Item (Tabbed Modal) -->
+                  <button
+                    type="button"
+                    (click)="openProductModal(prod, 'identity')"
+                    class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold cursor-pointer"
+                    title="Edit Item in 5-Tab Suite"
+                  >
+                    ✏️
+                  </button>
+
+                  @if (prod.archivedAt) {
+                    <!-- Restore archived product -->
+                    <button
+                      type="button"
+                      (click)="restoreProduct(prod)"
+                      class="p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold cursor-pointer"
+                      title="Restore to active catalog"
+                    >
+                      ↩️
+                    </button>
+                    <button
+                      type="button"
+                      (click)="purgeProduct(prod)"
+                      class="p-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-700 font-bold cursor-pointer"
+                      title="Permanent delete (explicit confirmation)"
+                    >
+                      🗑️
+                    </button>
+                  } @else {
+                    <!-- Archive (reversible) -->
+                    <button
+                      type="button"
+                      (click)="deleteProduct(prod)"
+                      class="p-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/60 text-rose-600 font-bold cursor-pointer"
+                      title="Archive Item"
+                    >
+                      🗑️
+                    </button>
+                  }
+                </div>
+              </td>
+
+            </tr>
+          } @empty {
+            @if (store.adminProductsLoading()) {
+              @for (row of [1,2,3,4,5]; track row) {
+                <tr class="animate-pulse">
+                  <td colspan="7" class="px-6 py-4">
+                    <div class="h-12 rounded-xl bg-stone-100 dark:bg-stone-800"></div>
+                  </td>
+                </tr>
+              }
+            } @else {
+            <tr>
+              <td colspan="7" class="px-6 py-12 text-center text-stone-400 space-y-3">
+                <span class="text-3xl block">🔍</span>
+                <div class="font-bold text-stone-700 dark:text-stone-300 text-sm">
+                  No Products Found Matching Filters
+                </div>
+                <p class="text-xs text-stone-500 max-w-sm mx-auto">
+                  Try clearing your search query or choosing a different category/sub-category.
+                </p>
+                <div class="flex items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    (click)="resetFilters()"
+                    class="px-4 py-2 rounded-xl bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold text-xs transition-colors cursor-pointer"
+                  >
+                    Reset All Filters
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openAddModal()"
+                    class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
+                  >
+                    <span>➕</span>
+                    <span>Add New Product</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Server-side pagination: only the current 20 rows are downloaded. -->
+    <div class="px-6 py-4 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs bg-stone-50/50 dark:bg-stone-950/50">
+      <span class="text-stone-500 dark:text-stone-400">
+        Page <strong class="text-stone-900 dark:text-stone-100">{{ store.adminProductPage().page }}</strong>
+        of <strong class="text-stone-900 dark:text-stone-100">{{ totalPages() }}</strong>
+      </span>
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          (click)="previousPage()"
+          [disabled]="store.adminProductPage().page <= 1 || store.adminProductsLoading()"
+          class="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          ← Prev
+        </button>
+        @for (page of pageNumbers(); track page) {
+          <button
+            type="button"
+            (click)="goToPage(page)"
+            [disabled]="store.adminProductsLoading()"
+            class="w-8 h-8 rounded-lg font-mono font-bold transition-colors cursor-pointer disabled:opacity-40"
+            [class.bg-amber-500]="page === store.adminProductPage().page"
+            [class.text-stone-950]="page === store.adminProductPage().page"
+            [class.bg-white]="page !== store.adminProductPage().page"
+            [class.dark:bg-stone-800]="page !== store.adminProductPage().page"
+            [class.text-stone-600]="page !== store.adminProductPage().page"
+            [class.dark:text-stone-300]="page !== store.adminProductPage().page"
+            [class.border]="page !== store.adminProductPage().page"
+            [class.border-stone-200]="page !== store.adminProductPage().page"
+            [class.dark:border-stone-700]="page !== store.adminProductPage().page"
+          >
+            {{ page }}
+          </button>
+        }
+        <button
+          type="button"
+          (click)="nextPage()"
+          [disabled]="store.adminProductPage().page >= totalPages() || store.adminProductsLoading()"
+          class="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

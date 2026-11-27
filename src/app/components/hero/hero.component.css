@@ -1,0 +1,4 @@
+/* Hero styles */
+:host {
+  display: block;
+}

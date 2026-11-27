@@ -1,0 +1,16 @@
+/* Admin sidebar styles */
+:host {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  :host {
+    position: sticky;
+    top: 0;
+    height: 100vh;   /* fallback */
+    height: 100dvh;
+    align-self: flex-start; /* zaroori: warna flex stretch sticky ko tod deta hai */
+    flex-shrink: 0;
+    z-index: 30;
+  }
+}

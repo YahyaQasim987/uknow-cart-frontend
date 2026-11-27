@@ -1,0 +1,4 @@
+/* Cart drawer styles */
+:host {
+  display: contents;
+}

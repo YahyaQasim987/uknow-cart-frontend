@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Facebook Sign-In</title>
+</head>
+<body>
+  <p style="font-family:sans-serif;text-align:center;padding-top:3rem;">Completing sign-in…</p>
+  <script>
+    // This page is opened as a popup by the app's Facebook OAuth flow.
+    // It reads the access_token (or error) from the URL hash/query,
+    // relays it back to the opener via postMessage, then closes itself.
+    (function () {
+      var hash = window.location.hash || '';
+      var search = window.location.search || '';
+
+      // Parse #access_token=... (implicit / token flow)
+      var hashParams = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
+      // Parse ?error=... (error from Facebook)
+      var searchParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+
+      var accessToken = hashParams.get('access_token') || searchParams.get('access_token');
+      var error = hashParams.get('error_description') || searchParams.get('error_description')
+                || hashParams.get('error') || searchParams.get('error');
+
+      var message;
+      if (accessToken) {
+        message = { type: 'fb-oauth-callback', accessToken: accessToken };
+      } else {
+        message = { type: 'fb-oauth-callback', error: error ? decodeURIComponent(error.replace(/\+/g, ' ')) : 'Facebook did not return an access token.' };
+      }
+
+      if (window.opener && !window.opener.closed) {
+        window.opener.postMessage(message, window.location.origin);
+      }
+
+      // Auto-close after a short delay so the user sees the "Completing…" message
+      setTimeout(function () { window.close(); }, 500);
+    })();
+  </script>
+</body>
+</html>

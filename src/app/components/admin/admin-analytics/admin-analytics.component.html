@@ -1,0 +1,516 @@
+<div class="space-y-6">
+  
+  <!-- Top Title & Controls Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-400/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
+        <span>📊</span>
+        <span>Recharts Business Intelligence Suite</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+        Sales Trends & City Fraud Analytics
+      </h2>
+      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+        Real-time monthly revenue trajectories, category performance, and Pakistan city-wise delivery risk monitoring.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        (click)="activeMetricTab.set('all')"
+        [class.bg-amber-500]="activeMetricTab() === 'all'"
+        [class.text-stone-950]="activeMetricTab() === 'all'"
+        [class.bg-stone-100]="activeMetricTab() !== 'all'"
+        [class.dark:bg-stone-800]="activeMetricTab() !== 'all'"
+        [class.text-stone-700]="activeMetricTab() !== 'all'"
+        [class.dark:text-stone-300]="activeMetricTab() !== 'all'"
+        class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+      >
+        All Metrics
+      </button>
+      <button
+        type="button"
+        (click)="activeMetricTab.set('trends')"
+        [class.bg-amber-500]="activeMetricTab() === 'trends'"
+        [class.text-stone-950]="activeMetricTab() === 'trends'"
+        [class.bg-stone-100]="activeMetricTab() !== 'trends'"
+        [class.dark:bg-stone-800]="activeMetricTab() !== 'trends'"
+        [class.text-stone-700]="activeMetricTab() !== 'trends'"
+        [class.dark:text-stone-300]="activeMetricTab() !== 'trends'"
+        class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+      >
+        Monthly Trends
+      </button>
+      <button
+        type="button"
+        (click)="activeMetricTab.set('cities')"
+        [class.bg-amber-500]="activeMetricTab() === 'cities'"
+        [class.text-stone-950]="activeMetricTab() === 'cities'"
+        [class.bg-stone-100]="activeMetricTab() !== 'cities'"
+        [class.dark:bg-stone-800]="activeMetricTab() !== 'cities'"
+        [class.text-stone-700]="activeMetricTab() !== 'cities'"
+        [class.dark:text-stone-300]="activeMetricTab() !== 'cities'"
+        class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+      >
+        City Fraud Radar 🛡️
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Metrics Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Delivered Revenue</span>
+        <span>📈</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        {{ store.formatPKR(deliveredRevenue()) }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 font-semibold mt-1">
+        Revenue is recognized only after delivery
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Top Revenue Category</span>
+        <span>⌚</span>
+      </div>
+      <div class="text-2xl font-black font-luxury-display text-stone-900 dark:text-stone-100">
+        {{ topRevenueCategory()?.category || 'No delivered sales' }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
+        {{ topRevenueCategory() ? store.formatPKR(topRevenueCategory()?.sales || 0) : 'Awaiting delivered orders' }}
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Highest Order Volume City</span>
+        <span>🏙️</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        {{ topDeliveredCity()?.city || 'No delivered orders' }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
+        {{ topDeliveredCity()?.deliveredOrders || 0 }} delivered orders
+      </div>
+    </div>
+
+    <div class="bg-amber-500/10 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-700/50 p-5 rounded-3xl shadow-2xs">
+      <div class="flex items-center justify-between text-amber-900 dark:text-amber-300 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Active Blacklisted Cities</span>
+        <span>🚫</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-amber-950 dark:text-amber-200">
+        {{ store.blacklistedCities().length }} Restricted
+      </div>
+      <div class="text-[11px] text-amber-900/80 dark:text-amber-300/80 font-medium mt-1">
+        Instant checkout alert active
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 1: Monthly Sales Trends (Recharts AreaChart) -->
+  @if (activeMetricTab() === 'all' || activeMetricTab() === 'trends') {
+    <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-800 pb-4">
+        <div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+            <span>Monthly Sales & Revenue Trajectory</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold">Recharts Area Engine</span>
+          </h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            Tracking monthly gross sales volume (PKR) and estimated net profit margin across 12 billing periods.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 text-xs font-medium text-stone-600 dark:text-stone-400">
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+            <span>Gross Sales (PKR)</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+            <span>Net Profit (PKR)</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Native Angular Area Chart -->
+      <div class="w-full pt-2">
+        <app-admin-area-chart [data]="monthlySalesPoints()"></app-admin-area-chart>
+      </div>
+    </div>
+  }
+
+  <!-- SECTION 2: Category Performance Metrics (Native Angular BarChart) -->
+  @if (activeMetricTab() === 'all' || activeMetricTab() === 'trends') {
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Category Bar Chart -->
+      <div class="lg:col-span-8 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+        <div class="border-b border-stone-100 dark:border-stone-800 pb-4">
+          <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+            <span>Category-Wise Performance Metrics</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 font-mono font-bold">Category Orders</span>
+          </h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            Comparative breakdown of revenue generated and physical units dispatched per luxury tier collection.
+          </p>
+        </div>
+
+        <!-- Category Bar Chart Container -->
+        <div class="w-full pt-2">
+          <app-admin-bar-chart [data]="categoryBarItems()" [suffix]="' Orders'"></app-admin-bar-chart>
+        </div>
+      </div>
+
+      <!-- Category Performance Highlights Card -->
+      <div class="lg:col-span-4 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+        <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100">Category Share & Margins</h4>
+        
+        <div class="space-y-3">
+          @for (cat of store.categoryPerformanceData(); track cat.category) {
+            <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-100 dark:border-stone-700/60 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-stone-900 dark:text-stone-100">{{ cat.category }}</span>
+                <span class="font-bold font-mono text-emerald-600 dark:text-emerald-400">{{ cat.growth }}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
+                <span>{{ store.formatPKR(cat.sales) }}</span>
+                <span>{{ cat.units }} units sold</span>
+              </div>
+              <!-- Mini Progress Bar -->
+              <div class="w-full h-1.5 bg-stone-200 dark:bg-stone-700 rounded-full overflow-hidden">
+                <div
+                  class="h-full bg-amber-500 rounded-full"
+                  [style.width.%]="(cat.sales / 400000) * 100"
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  }
+
+  <!-- SECTION 3: City Analytics & Fraud Blacklist Center (User explicit requirement) -->
+  @if (activeMetricTab() === 'all' || activeMetricTab() === 'cities') {
+    <div class="space-y-6">
+      
+      <!-- City Orders vs Fraud Rate Recharts Bar Chart -->
+      <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 dark:border-stone-800 pb-4">
+          <div>
+            <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+              <span>City-Wise Order Volume vs. Fraud / Cancellation Rate</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono font-bold">Fraud Detection AI Radar</span>
+            </h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400">
+              Identifies top ordering cities alongside corresponding delivery completion and return rates.
+            </p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-medium text-stone-600 dark:text-stone-400">
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
+              <span>Total Orders</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+              <span>Fraud / Cancelled</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Native Angular City Bar Chart Container -->
+        <div class="w-full pt-2">
+          <app-admin-bar-chart [data]="cityBarItems()" [suffix]="' Orders'"></app-admin-bar-chart>
+        </div>
+      </div>
+
+      <!-- City Fraud Performance Matrix & Blacklist Action Table -->
+      <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-5">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+              <span>Pakistan City Risk & Blacklist Control Table</span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-mono">
+                {{ store.cityStats().length }} Cities Analyzed
+              </span>
+            </h4>
+            <p class="text-xs text-stone-500 dark:text-stone-400">
+              Easily review city risk ratings and toggle blacklist status with one click.
+            </p>
+          </div>
+
+          <!-- Quick Search Filter for Cities -->
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              [(ngModel)]="citySearchTerm"
+              placeholder="Search city (e.g. Lahore, Gujranwala)..."
+              class="px-3.5 py-2 text-xs rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 focus:bg-white dark:focus:bg-stone-900 outline-hidden w-60"
+            />
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-stone-100 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[10px]">
+                <th class="py-3 px-3">City Name</th>
+                <th class="py-3 px-3">Total Orders</th>
+                <th class="py-3 px-3">Delivered</th>
+                <th class="py-3 px-3">Cancelled / Fraud</th>
+                <th class="py-3 px-3">Fraud Rate</th>
+                <th class="py-3 px-3">Risk Assessment</th>
+                <th class="py-3 px-3">Blacklist Status</th>
+                <th class="py-3 px-3 text-right">Admin Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+              @for (city of filteredCityStats(); track city.city) {
+                <tr class="hover:bg-stone-50/50 dark:hover:bg-stone-800/40 transition-colors">
+                  
+                  <!-- City Name -->
+                  <td class="py-3.5 px-3">
+                    <div class="font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                      <span>📍</span>
+                      <span>{{ city.city }}</span>
+                    </div>
+                    <div class="text-[10px] text-stone-400 font-mono">
+                      {{ store.formatPKR(city.totalRevenue) }} volume
+                    </div>
+                  </td>
+
+                  <!-- Total Orders -->
+                  <td class="py-3.5 px-3 font-mono font-bold text-stone-900 dark:text-stone-100">
+                    {{ city.totalOrders }}
+                  </td>
+
+                  <!-- Delivered -->
+                  <td class="py-3.5 px-3 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                    {{ city.deliveredOrders }}
+                  </td>
+
+                  <!-- Cancelled / Fraud -->
+                  <td class="py-3.5 px-3 font-mono text-rose-600 dark:text-rose-400 font-semibold">
+                    {{ city.fraudOrders }}
+                  </td>
+
+                  <!-- Fraud Rate -->
+                  <td class="py-3.5 px-3 font-mono">
+                    <span 
+                      class="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                      [class.bg-emerald-500/10]="city.fraudRate < 12"
+                      [class.text-emerald-600]="city.fraudRate < 12"
+                      [class.dark:text-emerald-400]="city.fraudRate < 12"
+                      [class.bg-amber-500/10]="city.fraudRate >= 12 && city.fraudRate < 25"
+                      [class.text-amber-800]="city.fraudRate >= 12 && city.fraudRate < 25"
+                      [class.dark:text-amber-400]="city.fraudRate >= 12 && city.fraudRate < 25"
+                      [class.bg-rose-500/10]="city.fraudRate >= 25"
+                      [class.text-rose-600]="city.fraudRate >= 25"
+                      [class.dark:text-rose-400]="city.fraudRate >= 25"
+                    >
+                      {{ city.fraudRate }}%
+                    </span>
+                  </td>
+
+                  <!-- Risk Status Badge -->
+                  <td class="py-3.5 px-3">
+                    @if (city.riskLevel === 'high') {
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-400 font-bold text-[10px]">
+                        <span>⚠️</span> High Risk
+                      </span>
+                    } @else if (city.riskLevel === 'medium') {
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-400 font-bold text-[10px]">
+                        <span>⚠️</span> Moderate Risk
+                      </span>
+                    } @else {
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold text-[10px]">
+                        <span>✓</span> Safe Delivery Zone
+                      </span>
+                    }
+                  </td>
+
+                  <!-- Blacklist Status -->
+                  <td class="py-3.5 px-3">
+                    @if (city.isBlacklisted) {
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-900 text-white font-black text-[10px] uppercase tracking-wider shadow-xs">
+                        <span>🚫</span> Blacklisted
+                      </span>
+                    } @else {
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 text-[10px] font-medium">
+                        Allowed
+                      </span>
+                    }
+                  </td>
+
+                  <!-- Action Button -->
+                  <td class="py-3.5 px-3 text-right">
+                    @if (city.isBlacklisted) {
+                      <button
+                        type="button"
+                        (click)="store.unblacklistCity(city.city)"
+                        class="px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                      >
+                        Unblacklist ✅
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        (click)="store.blacklistCity(city.city, 'Excessive delivery cancellations and doorstep COD refusal')"
+                        class="px-3 py-1.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                      >
+                        Blacklist City 🚫
+                      </button>
+                    }
+                  </td>
+
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Custom City Blacklist Management & Live Simulation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Manual Add to Blacklist Form -->
+        <div class="lg:col-span-6 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+          <div class="flex items-center gap-2 border-b border-stone-100 dark:border-stone-800 pb-3">
+            <span class="text-xl">🚫</span>
+            <div>
+              <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100">Manually Blacklist a City / Sector</h4>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                Enter any custom Pakistani city, town, or industrial zone to restrict orders.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                City Name *
+              </label>
+              <input
+                type="text"
+                [(ngModel)]="manualCityName"
+                placeholder="e.g. Gujranwala, Faisalabad, Dera Ghazi Khan..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 outline-hidden"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                Reason for Blacklist
+              </label>
+              <input
+                type="text"
+                [(ngModel)]="manualReason"
+                placeholder="e.g. Repeated fake COD orders, courier refused delivery..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 outline-hidden"
+              />
+            </div>
+
+            <button
+              type="button"
+              (click)="addCustomBlacklist()"
+              [disabled]="!manualCityName.trim()"
+              class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
+            >
+              Add City to Blacklist 🚫
+            </button>
+          </div>
+
+          <!-- Currently Blacklisted Cities Badges -->
+          <div class="pt-3 border-t border-stone-100 dark:border-stone-800 space-y-2">
+            <div class="text-xs font-bold text-stone-700 dark:text-stone-300">
+              Currently Blacklisted Cities ({{ store.blacklistedCities().length }}):
+            </div>
+            <div class="flex flex-wrap gap-2">
+              @for (b of store.blacklistedCities(); track b.city) {
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/60 text-xs text-rose-800 dark:text-rose-300">
+                  <div>
+                    <div class="font-bold flex items-center gap-1">
+                      <span>🚫</span>
+                      <span>{{ b.city }}</span>
+                    </div>
+                    <div class="text-[9px] text-rose-600 dark:text-rose-400 leading-tight max-w-[200px] truncate">
+                      {{ b.reason }}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    (click)="store.unblacklistCity(b.city)"
+                    class="p-1 hover:bg-rose-200 dark:hover:bg-rose-900 rounded-lg text-rose-700 dark:text-rose-300 cursor-pointer"
+                    title="Remove from Blacklist"
+                  >
+                    ✕
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Customer Notification Simulation Preview -->
+        <div class="lg:col-span-6 bg-stone-900 text-white p-6 rounded-3xl shadow-xl space-y-4 relative overflow-hidden border border-stone-800">
+          <div class="flex items-center gap-2 border-b border-stone-800 pb-3">
+            <span class="text-xl">🔔</span>
+            <div>
+              <h4 class="text-sm font-bold text-amber-400">Live Customer Checkout Alert Simulation</h4>
+              <p class="text-[11px] text-stone-400">
+                Preview of the security notification displayed when a customer enters a high-risk delivery destination:
+              </p>
+            </div>
+          </div>
+
+          <!-- Mock Alert Banner -->
+          <div class="p-4 rounded-2xl bg-rose-950/90 border border-rose-600/80 text-rose-200 space-y-2 animate-in fade-in">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl mt-0.5">⚠️</span>
+              <div>
+                <div class="text-xs font-black uppercase tracking-wider text-rose-300">
+                  Security Alert: High-Risk Delivery Zone
+                </div>
+                <div class="text-xs text-white font-medium mt-1 leading-relaxed">
+                  "The selected delivery destination is marked as a high-risk zone under logistics audit. Cash on delivery requires phone verification or advance deposit prior to courier dispatch."
+                </div>
+                <div class="text-[10px] text-rose-400 mt-2 font-mono">
+                  Triggered instantly via StoreService.isCityBlacklisted()
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation Box -->
+          <div class="p-4 rounded-2xl bg-stone-800/80 border border-stone-700/60 text-xs text-stone-300 space-y-2">
+            <div class="font-bold text-amber-300 flex items-center gap-1.5">
+              <span>⚡</span>
+              <span>How This Protects Your U-KNOW CART Store:</span>
+            </div>
+            <ul class="list-disc list-inside space-y-1 text-[11px] text-stone-400 leading-relaxed">
+              <li><strong>Prevents Fake COD Deliveries:</strong> Dispatches to fraudulent addresses are intercepted before courier handover.</li>
+              <li><strong>Custom City Freedom:</strong> Customers can freely type their custom city name in checkout, while our real-time regex scanner verifies blacklist status dynamically.</li>
+              <li><strong>Instant Admin Notifications:</strong> Store owner and customer are notified immediately.</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  }
+
+</div>

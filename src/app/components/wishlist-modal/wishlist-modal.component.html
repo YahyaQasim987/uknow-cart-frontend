@@ -1,0 +1,135 @@
+@if (store.isWishlistOpen()) {
+  <div class="fixed inset-0 z-60 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs transition-opacity"
+      (click)="store.isWishlistOpen.set(false)"
+    ></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+      <div class="w-screen max-w-md bg-white dark:bg-stone-900 shadow-2xl flex flex-col justify-between border-l border-stone-200 dark:border-stone-800 animate-in slide-in-from-right duration-300">
+        
+        <!-- Header -->
+        <div class="p-4 sm:p-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between bg-stone-50 dark:bg-stone-950/60">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">❤️</span>
+            <div>
+              <h2 class="font-luxury-display text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 leading-none">
+                Saved Favorites ({{ store.wishlist().length }})
+              </h2>
+              <span class="text-[11px] text-stone-500 dark:text-stone-400 font-medium">Your Private Luxury Wishlist</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            (click)="store.isWishlistOpen.set(false)"
+            class="w-8 h-8 rounded-full bg-white dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 flex items-center justify-center font-bold text-sm cursor-pointer shadow-2xs border border-stone-200 dark:border-stone-700"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Wishlist List -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+          @if (store.wishlistProducts().length === 0) {
+            <div class="py-20 text-center space-y-3">
+              <span class="text-4xl block">🤍</span>
+              <p class="text-sm font-bold text-stone-800 dark:text-stone-200">Your wishlist is currently empty</p>
+              <p class="text-xs text-stone-500 dark:text-stone-400 max-w-xs mx-auto">
+                Click the heart icon on any masterpiece in the catalog to save it to your curated favorites.
+              </p>
+              <button
+                type="button"
+                (click)="store.isWishlistOpen.set(false)"
+                class="mt-2 px-5 py-2.5 rounded-full bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-bold cursor-pointer hover:bg-stone-800 dark:hover:bg-white"
+              >
+                Browse Collections
+              </button>
+            </div>
+          } @else {
+            @for (prod of store.wishlistProducts(); track prod.id) {
+              <div class="flex gap-3 p-3 sm:p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700/80 hover:border-amber-400 transition-all shadow-2xs">
+                <!-- Thumbnail -->
+                <img
+                  [src]="prod.images[0]"
+                  [alt]="prod.name"
+                  loading="lazy"
+                  decoding="async"
+                  (click)="viewProduct(prod)"
+                  class="w-16 h-16 sm:w-18 sm:h-18 rounded-xl object-cover bg-stone-200 dark:bg-stone-700 shrink-0 border border-stone-100 dark:border-stone-700 cursor-pointer"
+                />
+
+                <!-- Details -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-1">
+                      <h4 
+                        (click)="viewProduct(prod)"
+                        class="text-xs font-bold text-stone-900 dark:text-stone-100 line-clamp-1 cursor-pointer hover:text-amber-700 dark:hover:text-amber-400"
+                      >
+                        {{ prod.name }}
+                      </h4>
+                      <button
+                        type="button"
+                        (click)="removeFromWishlist(prod.id)"
+                        class="text-[11px] text-rose-600 dark:text-rose-400 hover:text-rose-800 font-bold cursor-pointer shrink-0 p-1"
+                        title="Remove from wishlist"
+                      >
+                        ✕
+                      </button>
+                    </div>
+
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-1 mt-0.5">
+                      {{ prod.subtitle }}
+                    </p>
+
+                    <div class="flex items-baseline gap-2 mt-1">
+                      <span class="text-xs font-mono font-black text-stone-950 dark:text-stone-100">
+                        {{ store.formatPKR(prod.price) }}
+                      </span>
+                      @if (prod.originalPrice && prod.originalPrice > prod.price) {
+                        <span class="text-[10px] text-stone-400 dark:text-stone-500 line-through font-mono">
+                          {{ store.formatPKR(prod.originalPrice) }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Actions -->
+                  <div class="flex items-center gap-2 mt-2 pt-2 border-t border-stone-200/60 dark:border-stone-700/60">
+                    <button
+                      type="button"
+                      (click)="viewProduct(prod)"
+                      class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 hover:bg-white dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 text-[11px] font-semibold cursor-pointer"
+                    >
+                      View Specs
+                    </button>
+                    <button
+                      type="button"
+                      (click)="moveToCart(prod)"
+                      class="flex-1 py-1.5 px-2.5 rounded-lg bg-stone-900 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 text-white text-[11px] font-bold cursor-pointer transition-colors flex items-center justify-center gap-1"
+                    >
+                      <span>🛍️</span>
+                      <span>Move to Bag</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+
+        <!-- Footer -->
+        <div class="p-4 sm:p-5 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/60">
+          <button
+            type="button"
+            (click)="store.isWishlistOpen.set(false)"
+            class="w-full py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-bold cursor-pointer"
+          >
+            Continue Shopping
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

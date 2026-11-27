@@ -1,0 +1,297 @@
+<div
+  [id]="'product-card-' + product.id"
+  (click)="handleOpenDetails()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  class="group relative flex flex-col h-full bg-white dark:bg-stone-900 border rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer w-full transition-all duration-300 ease-out"
+  [class.scale-[1.02]]="isHovered()"
+  [class.sm:scale-[1.03]]="isHovered()"
+  [class.z-20]="isHovered()"
+  [class.shadow-xl]="isHovered()"
+  [class.shadow-amber-900/10]="isHovered()"
+  [class.border-amber-500/80]="isHovered()"
+  [class.ring-2]="isHovered()"
+  [class.ring-amber-500/20]="isHovered()"
+  [class.-translate-y-1]="isHovered()"
+  [class.border-stone-200/90]="!isHovered()"
+  [class.dark:border-stone-800]="!isHovered()"
+  [class.shadow-xs]="!isHovered()"
+>
+  <!-- Product Image Showcase with Balanced Proportional Height (aspect-square 1:1) -->
+  <div class="relative w-full aspect-square bg-[#FBF9F5] dark:bg-stone-950 overflow-hidden">
+    
+    <!-- Primary Base Image -->
+    <img
+      [src]="product.images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'"
+      [alt]="product.name"
+      class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out"
+      [class.scale-105]="isHovered() && !isImageMode && !isVideoMode"
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Secondary Image Cross-Fade on Hover (when Image mode active) -->
+    @if (secondaryImage && isImageMode) {
+      <img
+        [src]="secondaryImage"
+        [alt]="product.name + ' alternate angle'"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out"
+        [class.opacity-100]="isHovered()"
+        [class.opacity-0]="!isHovered()"
+        [class.scale-105]="isHovered()"
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+      />
+    }
+
+    <!-- Hover Video Playback (when Video mode active) -->
+    @if (isVideoMode && activeVideoUrl) {
+      <div
+        class="absolute inset-0 w-full h-full transition-opacity duration-300 ease-out bg-stone-100 dark:bg-stone-900 overflow-hidden"
+        [class.opacity-100]="isHovered()"
+        [class.z-5]="isHovered()"
+        [class.opacity-0]="!isHovered()"
+        [class.pointer-events-none]="!isHovered()"
+      >
+        <video
+          #videoRef
+          [src]="activeVideoUrl"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          class="w-full h-full object-cover"
+        ></video>
+
+        <!-- Video preview indicator -->
+        <div class="absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white/95 dark:bg-stone-900/95 backdrop-blur-xs text-[8px] sm:text-[9px] font-luxury-display uppercase tracking-widest text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-700/80 shadow-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
+          <span>Video Preview</span>
+        </div>
+      </div>
+    }
+
+    <!-- Minimalist Luxury Badges (Top Left - Clean single priority badge) -->
+    <div class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 flex flex-col gap-1 z-10 pointer-events-none">
+      @if (isOutOfStock) {
+        <span class="px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-900/90 text-stone-100 text-[8px] sm:text-[9px] font-luxury-display uppercase tracking-wider font-semibold w-fit shadow-xs">
+          Sold Out
+        </span>
+      } @else if (discountPercent > 0) {
+        <span class="px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-700/95 backdrop-blur-md text-amber-50 text-[8px] sm:text-[9px] font-mono font-bold shadow-xs w-fit">
+          -{{ discountPercent }}%
+        </span>
+      }
+    </div>
+
+    <!-- Floating Actions (Top Right: Permanently visible on mobile/tablet < 1024px; hover-reveal on desktop >= 1024px) -->
+    <div
+      class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 flex flex-col gap-1 sm:gap-1.5 z-10"
+    >
+      <!-- 1. Wishlist Action (Always easily tappable) -->
+      <button
+        type="button"
+        (click)="toggleWishlist($event)"
+        [id]="'wishlist-btn-' + product.id"
+        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 dark:bg-stone-800/95 text-stone-700 dark:text-stone-300 hover:text-rose-600 dark:hover:text-rose-400 shadow-xs backdrop-blur-xs transition-colors flex items-center justify-center cursor-pointer border border-stone-200/60 dark:border-stone-700"
+        [title]="store.isInWishlist(product.id) ? 'Remove from Wishlist' : 'Add to Wishlist'"
+      >
+        <span class="text-xs leading-none">{{ store.isInWishlist(product.id) ? '❤️' : '🤍' }}</span>
+      </button>
+
+      <!-- 2. Share Action (PERMANENT on <1024px mobile & tablet; hover on desktop >= 1024px) -->
+      <button
+        type="button"
+        (click)="handleShare($event)"
+        [id]="'share-btn-' + product.id"
+        class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 dark:bg-stone-800/95 text-stone-700 dark:text-stone-300 hover:text-amber-700 dark:hover:text-amber-400 shadow-xs backdrop-blur-xs transition-all flex items-center justify-center cursor-pointer border border-stone-200/60 dark:border-stone-700 opacity-100 lg:opacity-0 group-hover:lg:opacity-100"
+        title="Share Product"
+      >
+        <span class="text-xs leading-none">🔗</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Card Details Content -->
+  <div class="flex flex-col p-2.5 sm:p-4 2xl:p-5 space-y-1.5 sm:space-y-2 2xl:space-y-3 flex-1 justify-between">
+    <div class="space-y-1 sm:space-y-1.5 2xl:space-y-2">
+      
+      <!-- Category & Rating -->
+      <div class="flex items-center justify-between gap-1 text-[10px] sm:text-xs 2xl:text-sm">
+        <span class="font-luxury-display uppercase tracking-wider font-bold text-amber-700 dark:text-amber-400 text-[9px] sm:text-[11px] 2xl:text-xs truncate">
+          {{ product.brand || product.category }}
+        </span>
+        <div class="flex items-center gap-0.5 text-stone-600 dark:text-stone-400 font-medium text-[9px] sm:text-[11px] 2xl:text-xs shrink-0">
+          <span class="text-amber-500 font-bold">★</span>
+          <span class="text-stone-900 dark:text-stone-100 font-bold">{{ product.rating }}</span>
+          <span class="text-stone-400 dark:text-stone-500 text-[8px] sm:text-[10px] 2xl:text-[11px]">({{ reviewCount }})</span>
+        </div>
+      </div>
+
+      <!-- Product Title in Luxury Serif with balanced 2-line clamp and equalized height -->
+      <h3 class="font-luxury-serif text-[11px] sm:text-sm lg:text-[15px] 2xl:text-base font-semibold text-stone-900 dark:text-stone-100 line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] 2xl:min-h-[2.85rem] group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors leading-tight sm:leading-snug">
+        {{ product.name }}
+      </h3>
+
+      <!-- 1-2 Line Brief Description with consistent baseline -->
+      <p class="text-[9px] sm:text-xs 2xl:text-[13px] text-stone-500 dark:text-stone-400 line-clamp-1 sm:line-clamp-2 leading-tight sm:leading-relaxed font-light min-h-[14px] sm:min-h-[16px] 2xl:min-h-[18px]">
+        {{ product.subtitle || product.description }}
+      </p>
+    </div>
+
+    <!-- Price & Quantity Controls & Add to Bag Section -->
+    <div class="pt-1.5 sm:pt-2 2xl:pt-3 border-t border-stone-100 dark:border-stone-800 space-y-1.5 sm:space-y-2 mt-auto">
+      
+      <!-- Stable Non-Colliding Price Section -->
+      <div class="space-y-0.5">
+        <!-- Primary Price Line -->
+        <div class="flex items-baseline gap-1 sm:gap-2 overflow-hidden flex-wrap sm:flex-nowrap">
+          <span class="text-xs sm:text-sm lg:text-base 2xl:text-lg font-bold font-mono text-stone-900 dark:text-stone-100 leading-tight shrink-0">
+            {{ store.formatPrice(product.price * cardQty()) }}
+          </span>
+          @if (product.originalPrice && product.originalPrice > product.price) {
+            <span class="text-[9px] sm:text-xs 2xl:text-sm text-stone-400 dark:text-stone-500 line-through font-mono truncate">
+              {{ store.formatPrice(product.originalPrice * cardQty()) }}
+            </span>
+          }
+        </div>
+
+        <!-- Secondary Sub-info Line: Unit Price or SKU + Discount Savings -->
+        <div class="flex items-center justify-between text-[8px] sm:text-[10px] font-mono leading-none min-h-[12px] sm:min-h-[14px]">
+          @if (cardQty() > 1) {
+            <span class="text-amber-700 dark:text-amber-400 font-medium truncate">
+              {{ cardQty() }} × {{ store.formatPrice(product.price) }}
+            </span>
+          } @else {
+            <span class="text-stone-400 dark:text-stone-500 truncate">
+              SKU: {{ product.sku }}
+            </span>
+          }
+
+          @if (product.originalPrice && product.originalPrice > product.price) {
+            <span class="text-[8px] sm:text-[9px] text-emerald-700 dark:text-emerald-400 font-semibold uppercase tracking-wider shrink-0 ml-1">
+              Save {{ store.formatPrice((product.originalPrice - product.price) * cardQty()) }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- Quantity Selector + Add to Bag Button Row -->
+      <div class="flex items-center gap-1 sm:gap-1.5">
+        <!-- Increment / Decrement Selector -->
+        <div class="flex items-center justify-between border border-stone-200 dark:border-stone-700 rounded-lg sm:rounded-xl bg-stone-50 dark:bg-stone-800 px-1 sm:px-1.5 py-0.5 sm:py-1 min-w-[56px] sm:min-w-[76px] shrink-0">
+          <button
+            type="button"
+            (click)="decrementQty($event)"
+            [disabled]="cardQty() <= 1 || isOutOfStock"
+            class="p-0.5 sm:p-1 rounded transition-colors"
+            [class.text-stone-300]="cardQty() <= 1 || isOutOfStock"
+            [class.dark:text-stone-600]="cardQty() <= 1 || isOutOfStock"
+            [class.cursor-not-allowed]="cardQty() <= 1 || isOutOfStock"
+            [class.text-stone-600]="cardQty() > 1 && !isOutOfStock"
+            [class.dark:text-stone-300]="cardQty() > 1 && !isOutOfStock"
+            [class.hover:text-amber-700]="cardQty() > 1 && !isOutOfStock"
+            [class.cursor-pointer]="cardQty() > 1 && !isOutOfStock"
+            title="Decrease quantity"
+          >
+            <span class="text-[10px] sm:text-xs font-bold leading-none block">-</span>
+          </button>
+          
+          <span class="px-0.5 sm:px-1 text-[10px] sm:text-xs font-mono font-bold text-stone-900 dark:text-stone-100">
+            {{ cardQty() }}
+          </span>
+
+          <button
+            type="button"
+            (click)="incrementQty($event)"
+            [disabled]="cardQty() >= product.stock || isOutOfStock"
+            class="p-0.5 sm:p-1 rounded transition-colors"
+            [class.text-stone-300]="cardQty() >= product.stock || isOutOfStock"
+            [class.dark:text-stone-600]="cardQty() >= product.stock || isOutOfStock"
+            [class.cursor-not-allowed]="cardQty() >= product.stock || isOutOfStock"
+            [class.text-stone-600]="cardQty() < product.stock && !isOutOfStock"
+            [class.dark:text-stone-300]="cardQty() < product.stock && !isOutOfStock"
+            [class.hover:text-amber-700]="cardQty() < product.stock && !isOutOfStock"
+            [class.cursor-pointer]="cardQty() < product.stock && !isOutOfStock"
+            title="Increase quantity"
+          >
+            <span class="text-[10px] sm:text-xs font-bold leading-none block">+</span>
+          </button>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <button
+          type="button"
+          (click)="handleAddToCart($event)"
+          [disabled]="isOutOfStock"
+          [id]="'add-to-cart-' + product.id"
+          class="flex-1 flex items-center justify-center gap-1 py-1.5 sm:py-2 2xl:py-2.5 px-2 sm:px-3 2xl:px-4 rounded-lg sm:rounded-xl 2xl:rounded-2xl font-luxury-display text-[9px] sm:text-xs 2xl:text-sm font-bold uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
+          [class.bg-stone-200]="isOutOfStock"
+          [class.dark:bg-stone-800]="isOutOfStock"
+          [class.text-stone-400]="isOutOfStock"
+          [class.dark:text-stone-500]="isOutOfStock"
+          [class.cursor-not-allowed]="isOutOfStock"
+          [class.bg-emerald-600]="isAdded() && !isOutOfStock"
+          [class.text-white]="!isOutOfStock"
+          [class.bg-amber-600]="!isAdded() && !isOutOfStock"
+          [class.hover:bg-amber-700]="!isAdded() && !isOutOfStock"
+          [class.shadow-xs]="!isOutOfStock"
+        >
+          @if (isAdded()) {
+            <span>✓</span>
+            <span>ADDED</span>
+          } @else if (isOutOfStock) {
+            <span>SOLD OUT</span>
+          } @else {
+            <span class="text-[11px]">🛍️</span>
+            <span>ADD</span>
+          }
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Social Share Modal Popup -->
+@if (isShareOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" (click)="isShareOpen.set(false)">
+    <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 max-w-sm w-full shadow-2xl border border-stone-200 dark:border-stone-800 space-y-4" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <h4 class="font-luxury-display text-sm font-bold text-stone-900 dark:text-stone-100">Share Product</h4>
+        <button type="button" (click)="isShareOpen.set(false)" class="text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <img [src]="product.images[0]" [alt]="product.name" class="w-14 h-14 rounded-xl object-cover border border-stone-200 dark:border-stone-700 shrink-0" />
+        <div class="min-w-0">
+          <h5 class="font-luxury-display text-xs font-bold text-stone-900 dark:text-stone-100 truncate">{{ product.name }}</h5>
+          <p class="font-mono text-xs text-amber-700 dark:text-amber-400 font-bold mt-0.5">{{ store.formatPrice(product.price) }}</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <button
+          type="button"
+          (click)="shareOnWhatsApp($event)"
+          class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-xs"
+        >
+          <span>💬</span>
+          <span>Share via WhatsApp</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="copyProductLink($event)"
+          class="w-full py-2.5 px-4 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
+        >
+          <span>{{ copiedLink() ? '✓' : '📋' }}</span>
+          <span>{{ copiedLink() ? 'Link Copied to Clipboard' : 'Copy Direct Product Link' }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}
+

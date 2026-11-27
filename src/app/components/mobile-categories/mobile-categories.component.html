@@ -1,0 +1,246 @@
+<div class="min-h-screen bg-[#FAF9F6] dark:bg-stone-950 flex flex-col font-luxury-body">
+  
+  <!-- Mobile Header Strip (Sticky Top) -->
+  <header class="sticky top-0 h-14 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800 px-3.5 flex items-center justify-between gap-3 shadow-2xs z-30">
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        (click)="goBack()"
+        class="p-1.5 rounded-full text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+        aria-label="Back"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+      </button>
+      <h1 class="font-luxury-display text-sm sm:text-base font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+        All Categories
+      </h1>
+    </div>
+
+    <!-- Search shortcut -->
+    <button
+      type="button"
+      (click)="store.openSearchPage()"
+      class="p-1.5 rounded-full text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+      title="Search"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Split Screen: Left Category Rail & Right Sub-Categories Grid -->
+  <div class="flex-1 flex items-start">
+    
+    <!-- LEFT VERTICAL RAIL (Sticky to screen below header - stays pinned when scrolling page; scrolls internally if list is long) -->
+    <nav class="sticky top-14 self-start h-[calc(100dvh-3.5rem)] w-24 sm:w-28 md:w-32 pt-2 bg-stone-100/95 dark:bg-stone-900/95 border-r border-stone-200/80 dark:border-stone-800 z-20 overflow-y-auto overscroll-contain touch-pan-y no-scrollbar pb-24 shrink-0 divide-y divide-stone-200/50 dark:divide-stone-800/40 select-none">
+      
+      <!-- Just for You / All option -->
+      <button
+        type="button"
+        (click)="selectRailCategory('all')"
+        class="w-full py-3 px-1.5 text-center flex flex-col items-center gap-1 text-[10px] sm:text-[11px] font-luxury-display transition-colors relative cursor-pointer"
+        [class.bg-white]="selectedCatId() === 'all'"
+        [class.dark:bg-stone-950]="selectedCatId() === 'all'"
+        [class.text-amber-800]="selectedCatId() === 'all'"
+        [class.dark:text-amber-400]="selectedCatId() === 'all'"
+        [class.font-bold]="selectedCatId() === 'all'"
+        [class.text-stone-600]="selectedCatId() !== 'all'"
+        [class.dark:text-stone-400]="selectedCatId() !== 'all'"
+      >
+        @if (store.departmentsCatalog().length === 0) {
+          <div class="min-h-[40vh] flex flex-col items-center justify-center text-center px-5">
+            <span class="text-3xl mb-3">🗂️</span>
+            <h2 class="text-sm font-bold text-stone-800 dark:text-stone-200">No categories available yet</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+              Categories and brands will appear here when products are added.
+            </p>
+          </div>
+        } @else if (selectedCatId() === 'all') {
+          <span class="absolute left-0 top-1 bottom-1 w-1 bg-amber-600 rounded-r-md"></span>
+        }
+        <span class="text-lg">🌟</span>
+        <span class="leading-tight break-words px-1">Just for You</span>
+      </button>
+
+      <!-- Department rail items -->
+      @for (dept of store.departmentsCatalog(); track dept.id) {
+        <button
+          type="button"
+          (click)="selectRailCategory(dept.id)"
+          class="w-full py-3 px-1.5 text-center flex flex-col items-center gap-1 text-[10px] sm:text-[11px] font-luxury-display transition-colors relative cursor-pointer"
+          [class.bg-white]="selectedCatId() === dept.id"
+          [class.dark:bg-stone-950]="selectedCatId() === dept.id"
+          [class.text-amber-800]="selectedCatId() === dept.id"
+          [class.dark:text-amber-400]="selectedCatId() === dept.id"
+          [class.font-bold]="selectedCatId() === dept.id"
+          [class.text-stone-600]="selectedCatId() !== dept.id"
+          [class.dark:text-stone-400]="selectedCatId() !== dept.id"
+        >
+          @if (selectedCatId() === dept.id) {
+            <span class="absolute left-0 top-1 bottom-1 w-1 bg-amber-600 rounded-r-md"></span>
+          }
+          <span class="text-lg">{{ dept.icon }}</span>
+          <span class="leading-tight break-words px-1">{{ dept.name }}</span>
+        </button>
+      }
+    </nav>
+
+    <!-- RIGHT CONTENT AREA (Subcategories & Brands Grid - scrolls naturally with the screen) -->
+    <main class="flex-1 min-w-0 bg-white dark:bg-stone-950 p-3.5 sm:p-5 pb-32">
+      
+      @if (selectedCatId() === 'all') {
+        <!-- "Just For You" Showcase: All Departments with Subcategories -->
+        <div class="space-y-6">
+          <div class="flex items-center justify-between pb-2 border-b border-stone-200/80 dark:border-stone-800">
+            <div>
+              <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100 font-luxury-display">
+                Featured Departments
+              </h2>
+              <p class="text-[10px] text-stone-400">Tap any category to explore in the Shop</p>
+            </div>
+            <button
+              type="button"
+              (click)="chooseSubCategory('all', 'all', 'all')"
+              class="text-[11px] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider hover:underline cursor-pointer"
+            >
+              Shop All ({{ store.products().length }}) →
+            </button>
+          </div>
+
+          @for (dept of store.departmentsCatalog(); track dept.id) {
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-800 dark:text-stone-200 flex items-center gap-1.5 font-luxury-display">
+                  <span>{{ dept.icon }}</span>
+                  <span>{{ dept.name }}</span>
+                </span>
+                <button
+                  type="button"
+                  (click)="chooseSubCategory(dept.id, 'all', 'all')"
+                  class="text-[10px] text-amber-700 dark:text-amber-400 font-semibold hover:underline cursor-pointer"
+                >
+                  View All ({{ dept.count }}) →
+                </button>
+              </div>
+
+              <!-- 3-Column Visual Grid of Subcategories -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                @for (sub of dept.subCategories; track sub.name) {
+                  <button
+                    type="button"
+                    (click)="chooseSubCategory(dept.id, sub.name, 'all')"
+                    class="p-2 rounded-xl bg-stone-50 dark:bg-stone-900/80 border border-stone-200/70 dark:border-stone-800/80 hover:border-amber-400 flex flex-col items-center text-center transition-all cursor-pointer group shadow-2xs"
+                  >
+                    <img
+                      [src]="getSubcategoryImage(dept.id, sub.name)"
+                      [alt]="sub.name"
+                      class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover mb-1.5 group-hover:scale-105 transition-transform"
+                    />
+                    <span class="text-[10px] sm:text-[11px] font-medium text-stone-800 dark:text-stone-200 line-clamp-2 leading-tight">
+                      {{ sub.name }}
+                    </span>
+                    <span class="text-[9px] font-mono text-stone-400 mt-0.5">
+                      {{ sub.count }} items
+                    </span>
+                  </button>
+                }
+                @empty {
+                  <p class="col-span-full py-4 text-center text-xs text-stone-500 dark:text-stone-400">
+                    No sub-categories available for this category yet.
+                  </p>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      } @else if (selectedDepartment(); as dept) {
+        <!-- Single Department Selected: Sub-Categories & Brands -->
+        <div class="space-y-5">
+          
+          <!-- Department Header Banner -->
+          <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/20 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl shrink-0">{{ dept.icon }}</span>
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100 font-luxury-display truncate">
+                  {{ dept.name }}
+                </h2>
+                <span class="text-[10px] text-amber-800 dark:text-amber-400 font-mono font-semibold">
+                  {{ dept.count }} items available
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              (click)="chooseSubCategory(dept.id, 'all', 'all')"
+              class="px-3 py-1.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold uppercase font-luxury-display tracking-wider cursor-pointer shrink-0"
+            >
+              Shop All
+            </button>
+          </div>
+
+          <!-- Subcategories Grid (Image 2 style) -->
+          <div>
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-stone-400 font-luxury-display mb-2.5">
+              Select Sub-Category
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              @for (sub of dept.subCategories; track sub.name) {
+                <button
+                  type="button"
+                  (click)="chooseSubCategory(dept.id, sub.name, 'all')"
+                  class="p-2.5 rounded-2xl bg-stone-50/90 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 hover:border-amber-500/60 flex flex-col items-center text-center transition-all cursor-pointer group shadow-2xs"
+                >
+                  <img
+                    [src]="getSubcategoryImage(dept.id, sub.name)"
+                    [alt]="sub.name"
+                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover mb-2 group-hover:scale-105 transition-transform"
+                  />
+                  <span class="text-xs font-bold text-stone-900 dark:text-stone-100 line-clamp-2 leading-tight">
+                    {{ sub.name }}
+                  </span>
+                  <span class="text-[10px] font-mono text-stone-400 mt-0.5">
+                    {{ sub.count }} items
+                  </span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Brands within Department -->
+          @if (dept.brands && dept.brands.length > 0) {
+            <div class="pt-3 border-t border-stone-200/80 dark:border-stone-800">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-stone-400 font-luxury-display mb-2">
+                Brands in {{ dept.name }}
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
+                @for (b of dept.brands; track b.name) {
+                  <button
+                    type="button"
+                    (click)="chooseSubCategory(dept.id, 'all', b.name)"
+                    class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-amber-500 hover:text-white dark:hover:bg-amber-600 text-stone-700 dark:text-stone-300 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
+                  >
+                    <span>✦</span>
+                    <span>{{ b.name }}</span>
+                    <span class="text-[10px] font-mono opacity-70">({{ b.count }})</span>
+                  </button>
+                }
+              </div>
+            </div>
+          } @else {
+            <p class="pt-3 border-t border-stone-200/80 dark:border-stone-800 text-xs text-stone-500 dark:text-stone-400">
+              No brands available for this category yet.
+            </p>
+          }
+
+        </div>
+      }
+
+    </main>
+
+  </div>
+</div>

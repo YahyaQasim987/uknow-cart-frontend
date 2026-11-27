@@ -1,0 +1,480 @@
+<div class="min-h-[80vh] pt-6 sm:pt-10 pb-28 sm:pb-32">
+  <div class="site-container space-y-8">
+
+    <!-- TOP BREADCRUMB / HEADING -->
+    <div class="border-b border-stone-200 dark:border-stone-800 pb-5">
+      <button
+        type="button"
+        (click)="store.navigateTo('cart')"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 transition-colors cursor-pointer mb-2"
+      >
+        <span>←</span>
+        <span>Back to Shopping Bag</span>
+      </button>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h1 class="font-luxury-display text-2xl sm:text-3xl font-black text-stone-950 dark:text-stone-100 flex items-center gap-3">
+          @if (currentStep() === 'success' || orderPlacedId()) {
+            <span>Order Confirmation</span>
+          } @else {
+            <span>Cash on Delivery Checkout</span>
+          }
+        </h1>
+        <span class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 uppercase tracking-wider border border-emerald-300 dark:border-emerald-800 self-start sm:self-auto">
+          <span>🔒</span>
+          <span>100% SBP & SECP Verified</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- STEP 1: SHIPPING & ADDRESS FORM (Default View) -->
+    <!-- ======================================================== -->
+    @if (currentStep() === 'shipping') {
+      <!-- Main Checkout Two-Column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Shipping & Payment Form -->
+        <div class="lg:col-span-7 space-y-6">
+          <form [formGroup]="checkoutForm" (ngSubmit)="onConfirmOrder()" class="space-y-6" id="checkout-form">
+            
+            <!-- Recipient Information Card -->
+            <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+              <div class="flex items-center gap-2 border-b border-stone-100 dark:border-stone-800 pb-3">
+                <span class="text-lg">📍</span>
+                <h2 class="font-luxury-display text-base font-bold text-stone-900 dark:text-stone-100">
+                  Recipient & Shipping Address in Pakistan
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="name"
+                    placeholder="e.g. Dr. Salman Khan"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                  />
+                  @if (checkoutForm.controls.name.invalid && checkoutForm.controls.name.touched) {
+                    <span class="text-[10px] text-rose-600 dark:text-rose-400 font-bold block mt-1">Please enter your recipient name.</span>
+                  }
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                    Pakistani Mobile / WhatsApp *
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="phone"
+                    placeholder="0300 1234567"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                  />
+                  @if (checkoutForm.controls.phone.invalid && checkoutForm.controls.phone.touched) {
+                    <span class="text-[10px] text-rose-600 dark:text-rose-400 font-bold block mt-1">Valid mobile number required.</span>
+                  }
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-bold text-stone-700 dark:text-stone-300">
+                      Destination City *
+                    </label>
+                    <span class="text-[10px] text-amber-700 dark:text-amber-400 font-bold">Custom City</span>
+                  </div>
+                  <input
+                    type="text"
+                    formControlName="city"
+                    list="cityOptionsList"
+                    placeholder="Type city name (e.g. Lahore, Karachi, Islamabad)..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border text-xs focus:bg-white dark:focus:bg-stone-900 focus:ring-2 outline-hidden transition-all"
+                    [class.border-rose-500]="isCityRestricted()"
+                    [class.focus:ring-rose-500/20]="isCityRestricted()"
+                    [class.focus:border-rose-600]="isCityRestricted()"
+                    [class.border-stone-200]="!isCityRestricted()"
+                    [class.dark:border-stone-700]="!isCityRestricted()"
+                    [class.bg-stone-50]="!isCityRestricted()"
+                    [class.dark:bg-stone-800]="!isCityRestricted()"
+                    [class.text-stone-900]="true"
+                    [class.dark:text-stone-100]="true"
+                    [class.focus:ring-amber-500/20]="!isCityRestricted()"
+                    [class.focus:border-amber-600]="!isCityRestricted()"
+                  />
+                  <datalist id="cityOptionsList">
+                    @for (city of pakistanCities; track city) {
+                      <option [value]="city"></option>
+                    }
+                  </datalist>
+
+                  <!-- Blacklisted City Real-time Notification Banner -->
+                  @if (isCityRestricted()) {
+                    <div class="mt-2 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800/80 text-xs text-rose-800 dark:text-rose-300 flex items-start gap-2.5 animate-in fade-in slide-in-from-top-1 shadow-xs">
+                      <span class="text-base shrink-0">⚠️</span>
+                      <div class="space-y-0.5">
+                        <div class="font-black text-[11px] uppercase tracking-wider text-rose-900 dark:text-rose-200">
+                          Notice: High-Risk / Blacklisted Delivery Zone
+                        </div>
+                        <p class="text-[11px] text-rose-700 dark:text-rose-300 leading-snug">
+                          {{ restrictedCityInfo()?.reason || 'Courier delivery to this city is restricted due to security and doorstep return risks.' }}
+                        </p>
+                        <span class="text-[10px] font-bold text-rose-900 dark:text-rose-400 block pt-0.5">
+                          🔒 Phone verification or advance deposit required prior to dispatch.
+                        </span>
+                      </div>
+                    </div>
+                  }
+
+                  <!-- Anti-Fraud Product Specific City Restriction Warning Banner -->
+                  @if (cartCityBlockedItems().length > 0) {
+                    <div class="mt-2.5 p-3.5 rounded-2xl bg-amber-500/10 border-2 border-amber-600/80 dark:border-amber-500/80 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2.5 animate-in fade-in slide-in-from-top-1 shadow-sm">
+                      <span class="text-lg shrink-0">🛡️</span>
+                      <div class="space-y-1">
+                        <div class="font-black text-[11px] uppercase tracking-wider text-amber-900 dark:text-amber-300">
+                          Security Notice: City Not Eligible for Specific Items
+                        </div>
+                        <p class="text-[11px] text-stone-700 dark:text-stone-300 leading-snug">
+                          High-value item(s) in your cart cannot be shipped to <strong class="underline">{{ checkoutForm.controls.city.value }}</strong> due to courier restrictions:
+                        </p>
+                        <div class="space-y-1 pt-1">
+                          @for (item of cartCityBlockedItems(); track item.product.id) {
+                            <div class="text-[11px] bg-white/70 dark:bg-stone-900/70 p-2 rounded-xl border border-amber-500/30">
+                              <span class="font-bold text-amber-950 dark:text-amber-200">💎 {{ item.product.name }}</span>
+                              <div class="text-[10px] text-stone-600 dark:text-stone-400 mt-0.5">
+                                Available only for: <span class="font-semibold text-emerald-800 dark:text-emerald-400">{{ item.allowedCities.join(', ') }}</span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                        <p class="text-[10px] font-bold text-rose-700 dark:text-rose-400 pt-1">
+                          ⚠️ Please select an eligible delivery city or remove restricted items to proceed.
+                        </p>
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                    Email Address (Optional)
+                  </label>
+                  <input
+                    type="email"
+                    formControlName="email"
+                    placeholder="salman@gmail.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                  />
+                </div>
+              </div>
+
+              <!-- Postal Code & Urgent Delivery Speed Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                    Postal Code (Zip Code) *
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="postalCode"
+                    placeholder="e.g. 75500"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                  />
+                  @if (checkoutForm.controls.postalCode.invalid && checkoutForm.controls.postalCode.touched) {
+                    <span class="text-[10px] text-rose-600 dark:text-rose-400 font-bold block mt-1">Please enter 4 to 6 digit postal code.</span>
+                  }
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                    Delivery Speed Option
+                  </label>
+                  <select
+                    formControlName="deliverySpeed"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-bold focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden cursor-pointer"
+                  >
+                    <option value="standard">Standard Delivery (Rs. {{ getBaseDeliveryFee() | number }} • 2-3 Days Nationwide)</option>
+                    <option value="urgent">⚡ Urgent Express (+Rs. {{ store.urgentDeliveryFee() | number }} • Total Rs. {{ getUrgentDeliveryFee() | number }})</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Urgent Delivery Notice Banner -->
+              @if (checkoutForm.controls.deliverySpeed.value === 'urgent') {
+                <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs flex items-center justify-between gap-3 animate-in fade-in">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">⚡</span>
+                    <div>
+                      <div class="font-bold text-amber-950 dark:text-amber-300">Urgent Express Delivery Selected</div>
+                      <div class="text-[11px] text-stone-600 dark:text-stone-400">Order priority pack and dispatch within 24 hours via air/express courier.</div>
+                    </div>
+                  </div>
+                  <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-xl bg-amber-500 text-stone-950 shrink-0">
+                    +Rs. {{ store.urgentDeliveryFee() | number }}
+                  </span>
+                </div>
+              }
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                  Complete Delivery Address (House/Street/Phase) *
+                </label>
+                <textarea
+                  rows="2"
+                  formControlName="address"
+                  placeholder="e.g. Bungalow 42-A, Khayaban-e-Mujahid, DHA Phase 5, Karachi"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                ></textarea>
+                @if (checkoutForm.controls.address.invalid && checkoutForm.controls.address.touched) {
+                  <span class="text-[10px] text-rose-600 dark:text-rose-400 font-bold block mt-1">Please provide complete house/street address.</span>
+                }
+              </div>
+
+            </div>
+
+            @if (requiresAdvancePayment()) {
+              <div class="p-4 rounded-2xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 text-xs text-amber-900 dark:text-amber-200 space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">💳</span>
+                  <span class="font-bold text-sm">Advance Payment Required</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 p-2.5 rounded-xl bg-white/70 dark:bg-stone-900/70 border border-amber-200 dark:border-amber-900/60">
+                  <div>Advance Due: <strong class="font-mono text-amber-800 dark:text-amber-300">{{ store.formatPKR(getAdvancePaymentDue()) }}</strong></div>
+                  <div>Remaining on COD: <strong class="font-mono text-stone-800 dark:text-stone-200">{{ store.formatPKR(getCodRemainingDue()) }}</strong></div>
+                  @if (getProductAdvanceDue() > 0) {
+                    <div>Product advance: <strong class="font-mono">{{ store.formatPKR(getProductAdvanceDue()) }}</strong></div>
+                  }
+                  @if (getDeliveryAdvanceDue() > 0) {
+                    <div>Delivery advance: <strong class="font-mono">{{ store.formatPKR(getDeliveryAdvanceDue()) }}</strong></div>
+                  }
+                </div>
+                <p class="text-[11px] leading-relaxed text-amber-900 dark:text-amber-200">
+                  Is product ke liye advance payment lazmi hai. Aap bina kisi rukawat ke abhi order place kar sakte hain. Order place hone ke baad aap <strong>My Orders</strong> page par ja kar payment receipt aur details submit karenge jiske baad admin order confirm karega.
+                </p>
+
+                <div class="space-y-2">
+                  <div class="font-bold text-xs text-amber-950 dark:text-amber-200">Seller-wise Bank Details &amp; Manual Verification</div>
+                  @for (seller of checkoutAdvanceSellers(); track seller.adminId) {
+                    <div class="p-3 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-amber-200 dark:border-amber-900/60 space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <strong class="text-xs text-stone-900 dark:text-stone-100">{{ seller.sellerName }}</strong>
+                        <span class="font-mono font-bold text-amber-800 dark:text-amber-300">{{ store.formatPKR(seller.amountDue) }}</span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                        <div>Bank: <strong>{{ seller.bankName || 'Not set by seller' }}</strong></div>
+                        <div>Account Holder: <strong>{{ seller.bankAccountTitle || 'Not set' }}</strong></div>
+                        <div>Account #: <strong class="font-mono break-all">{{ seller.bankAccountNumber || 'Not set' }}</strong></div>
+                      </div>
+                      <details class="text-[11px]" open>
+                        <summary class="cursor-pointer font-bold text-amber-800 dark:text-amber-300">Add payment proof now (or submit later from My Orders)</summary>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
+                          <label class="space-y-1">
+                            <span class="block font-bold text-stone-700 dark:text-stone-300">Payment Platform</span>
+                            <input type="text" placeholder="e.g. Meezan Bank, EasyPaisa, JazzCash"
+                              [value]="getAdvanceProofDraft(seller.adminId).paymentPlatform"
+                              (input)="updateAdvanceProofField(seller.adminId, 'paymentPlatform', $any($event.target).value)"
+                              maxlength="100"
+                              class="w-full px-2.5 py-2 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100" />
+                          </label>
+                          <label class="space-y-1">
+                            <span class="block font-bold text-stone-700 dark:text-stone-300">Account Holder / Sender Name</span>
+                            <input type="text" placeholder="Jis naam se payment bheji"
+                              [value]="getAdvanceProofDraft(seller.adminId).accountHolderName"
+                              (input)="updateAdvanceProofField(seller.adminId, 'accountHolderName', $any($event.target).value)"
+                              maxlength="150"
+                              class="w-full px-2.5 py-2 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100" />
+                          </label>
+                          <label class="space-y-1">
+                            <span class="block font-bold text-stone-700 dark:text-stone-300">Transaction ID</span>
+                            <input type="text" placeholder="Bank ref / TRX ID"
+                              [value]="getAdvanceProofDraft(seller.adminId).transactionReference"
+                              (input)="updateAdvanceProofField(seller.adminId, 'transactionReference', $any($event.target).value)"
+                              maxlength="150"
+                              class="w-full px-2.5 py-2 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-mono" />
+                          </label>
+                          <label class="space-y-1 sm:col-span-3">
+                            <span class="block font-bold text-stone-700 dark:text-stone-300">Payment Screenshot / Image</span>
+                            <div class="flex items-center gap-2">
+                              <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onCheckoutProofImageSelected(seller.adminId, $event)"
+                                class="block w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-900 cursor-pointer" />
+                              @if (getAdvanceProofDraft(seller.adminId).image) {
+                                <span class="text-emerald-600 font-bold shrink-0">✓ Selected</span>
+                              }
+                            </div>
+                          </label>
+                        </div>
+                      </details>
+                    </div>
+                  }
+                </div>
+                @if (pricingError()) {
+                  <p class="text-rose-700 dark:text-rose-300">{{ pricingError() }}</p>
+                }
+              </div>
+            } @else {
+              <div class="p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-xs text-emerald-900 dark:text-emerald-200">
+                Cash on Delivery is available. Pay the courier when your order arrives.
+              </div>
+            }
+          </form>
+        </div>
+
+        <!-- Right Column: Order Items & Breakdown Review ("items in dispatch") -->
+        <div class="lg:col-span-5 sticky top-28 space-y-4">
+          <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-sm space-y-4">
+            <h3 class="font-luxury-display text-base font-bold text-stone-950 dark:text-stone-100 border-b border-stone-100 dark:border-stone-800 pb-3 flex items-center justify-between">
+              <span>Items in Dispatch</span>
+              <span class="text-xs font-mono text-stone-400 font-bold">({{ store.selectedCartCount() }} items)</span>
+            </h3>
+
+            <div class="space-y-3 max-h-72 overflow-y-auto pr-1 no-scrollbar">
+              @for (item of store.selectedCartItems(); track item.product.id + (item.selectedVariant?.id || '')) {
+                <div class="flex items-center gap-3 text-xs border-b border-stone-100 dark:border-stone-800 pb-2">
+                  <img [src]="item.product.images[0]" [alt]="item.product.name" loading="lazy" decoding="async" class="w-12 h-12 rounded-lg object-cover bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0" />
+                  <div class="flex-1 min-w-0">
+                    <div class="font-bold text-stone-900 dark:text-stone-100 truncate">{{ item.product.name }}</div>
+                    <div class="text-[10px] text-stone-500 dark:text-stone-400 font-mono">
+                      Qty: {{ item.quantity }} × {{ store.formatPKR(item.product.price) }}
+                    </div>
+                  </div>
+                  <div class="font-mono font-bold text-stone-900 dark:text-stone-100 text-xs">
+                    {{ store.formatPKR(item.product.price * item.quantity) }}
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="space-y-2 pt-3 border-t border-stone-200 dark:border-stone-800 text-xs">
+              <div class="flex justify-between text-stone-600 dark:text-stone-400">
+                <span>Subtotal:</span>
+                <span class="font-mono font-bold text-stone-950 dark:text-stone-100">{{ store.formatPKR(store.selectedCartSubtotal()) }}</span>
+              </div>
+              <div class="flex justify-between text-stone-600 dark:text-stone-400">
+                <span>Delivery Charges:</span>
+                @if (checkoutForm.controls.deliverySpeed.value === 'urgent') {
+                  <span class="font-mono font-bold text-amber-700 dark:text-amber-400">{{ store.formatPKR(getDeliveryFee()) }} (Urgent)</span>
+                } @else {
+                  <span class="font-mono font-bold text-stone-900 dark:text-stone-100">{{ store.formatPKR(getDeliveryFee()) }}</span>
+                }
+              </div>
+              <div class="flex justify-between text-[10px] text-stone-500 dark:text-stone-500 -mt-1">
+                <span class="pl-2">{{ deliveryChargeSourceLabel() }}</span>
+                <span>Never free</span>
+              </div>
+              @if (requiresAdvancePayment()) {
+                @if (getProductAdvanceDue() > 0) {
+                  <div class="flex justify-between text-stone-600 dark:text-stone-400">
+                    <span>Product advance:</span>
+                    <span class="font-mono font-bold">{{ store.formatPKR(getProductAdvanceDue()) }}</span>
+                  </div>
+                }
+                @if (getDeliveryAdvanceDue() > 0) {
+                  <div class="flex justify-between text-emerald-700 dark:text-emerald-400">
+                    <span>Delivery advance:</span>
+                    <span class="font-mono font-bold">{{ store.formatPKR(getDeliveryAdvanceDue()) }}</span>
+                  </div>
+                }
+                <div class="flex justify-between text-amber-800 dark:text-amber-300">
+                  <span>Pay now (advance):</span>
+                  <span class="font-mono font-bold">{{ store.formatPKR(getAdvancePaymentDue()) }}</span>
+                </div>
+                <div class="flex justify-between text-stone-600 dark:text-stone-400">
+                  <span>Remaining on delivery:</span>
+                  <span class="font-mono font-bold">{{ store.formatPKR(getCodRemainingDue()) }}</span>
+                </div>
+              }
+
+              <div class="pt-2 border-t border-stone-200 dark:border-stone-800 flex justify-between items-baseline font-bold text-stone-950 dark:text-stone-100">
+                <span>Total Invoice:</span>
+                <span class="font-mono text-xl font-black text-stone-950 dark:text-stone-100">
+                  {{ store.formatPKR(getTotalPayable()) }}
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Place COD or manual advance-payment order -->
+      <button
+        type="submit"
+        form="checkout-form"
+        [disabled]="isSubmitting() || cartCityBlockedItems().length > 0"
+        class="w-full py-4 rounded-2xl bg-stone-950 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 active:scale-98 disabled:opacity-50 text-white font-bold text-sm uppercase tracking-wider transition-all cursor-pointer shadow-xl flex items-center justify-center gap-2"
+      >
+        @if (isSubmitting()) {
+          <span class="animate-spin">⏳</span>
+          <span>Preparing Order...</span>
+        } @else {
+          <span>{{ requiresAdvancePayment() ? 'Place Order (Advance Due on My Orders)' : 'Confirm Cash on Delivery Order' }}</span>
+          <span>→</span>
+        }
+      </button>
+      @if (cartCityBlockedItems().length > 0) {
+        <p class="text-center text-[11px] font-bold text-rose-600 dark:text-rose-400">
+          Order locked: Some items cannot be delivered to "{{ checkoutForm.controls.city.value }}" due to anti-fraud restrictions.
+        </p>
+      }
+    }
+
+    <!-- ======================================================== -->
+    <!-- STEP 5: COMPLETED ORDER & PAYMENT SUCCESS RECEIPT -->
+    <!-- ======================================================== -->
+    @else if (currentStep() === 'success' || orderPlacedId()) {
+      <div class="max-w-2xl mx-auto bg-white dark:bg-stone-900 p-8 sm:p-10 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xl text-center space-y-6 animate-in fade-in zoom-in-95">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 mx-auto flex items-center justify-center text-3xl font-bold shadow-inner">
+          ✓
+        </div>
+
+        <div>
+          <h2 class="font-luxury-display text-2xl font-bold text-stone-900 dark:text-stone-100">
+            Thank You! Your Order Is Confirmed
+          </h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 font-mono">
+            Order Reference: <strong class="text-stone-900 dark:text-stone-100 text-sm">#{{ orderPlacedId() }}</strong>
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-950 dark:text-amber-200 text-xs text-left space-y-2">
+          <div class="font-bold flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Priority White-Glove Dispatch</span>
+          </div>
+          @if (placedPaymentStatus() === 'awaiting_proof') {
+            <p class="leading-relaxed text-amber-900/90 dark:text-amber-300/90">
+              Aap ka order kamyabi se darj ho chuka hai! Is product ke liye advance payment lazmi hai. Meharbani farma kar neeche <strong>"Go to My Orders & Submit Payment"</strong> button par click karein aur payment screenshot/details submit karein taake admin check karke aap ka order confirm kar sake.
+            </p>
+          } @else {
+            <p class="leading-relaxed text-amber-900/90 dark:text-amber-300/90">
+              Aap ka Cash on Delivery order darj ho chuka hai. Parcel milne par courier ko payment ada karein.
+            </p>
+          }
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+          <button
+            type="button"
+            (click)="store.openOrderHistory()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer flex items-center justify-center gap-2 shadow-lg"
+          >
+            <span>Go to My Orders & Submit Payment</span>
+            <span>💳</span>
+          </button>
+          <button
+            type="button"
+            (click)="store.navigateTo('store')"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 text-xs font-bold cursor-pointer"
+          >
+            Return to Storefront
+          </button>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,730 @@
+@if (store.isFeedbackOpen()) {
+  <div class="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-5 bg-stone-950/75 backdrop-blur-md animate-in fade-in duration-200">
+    <div 
+      class="bg-[#FAF9F6] dark:bg-stone-900 w-full max-w-3xl rounded-3xl shadow-2xl border border-stone-200 dark:border-stone-800 overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between bg-white/90 dark:bg-stone-900/90 backdrop-blur-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-luxury-display text-lg font-bold text-stone-950 dark:text-stone-100 tracking-wide">
+                Client Video Reviews & Unboxings
+              </h2>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-bold uppercase tracking-wider">
+                30s Limit
+              </span>
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400">
+              Verified patron unboxings and authentic testimonials from Pakistan clientele
+            </p>
+          </div>
+        </div>
+
+        <button 
+          type="button" 
+          (click)="close()" 
+          class="w-9 h-9 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 flex items-center justify-center transition-colors cursor-pointer"
+          title="Close"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="flex border-b border-stone-200 dark:border-stone-800 bg-stone-100/70 dark:bg-stone-950/60 p-1.5 gap-2 px-5">
+        <button
+          type="button"
+          (click)="activeTab.set('watch')"
+          class="flex-1 py-2 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer"
+          [class.bg-white]="activeTab() === 'watch'"
+          [class.dark:bg-stone-800]="activeTab() === 'watch'"
+          [class.text-stone-900]="activeTab() === 'watch'"
+          [class.dark:text-stone-100]="activeTab() === 'watch'"
+          [class.shadow-xs]="activeTab() === 'watch'"
+          [class.text-stone-500]="activeTab() !== 'watch'"
+        >
+          <span>🎬 Watch Video Reviews</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-mono">
+            {{ store.videoReviews().length }}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          (click)="activeTab.set('submit')"
+          class="flex-1 py-2 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer"
+          [class.bg-amber-600]="activeTab() === 'submit'"
+          [class.text-white]="activeTab() === 'submit'"
+          [class.shadow-xs]="activeTab() === 'submit'"
+          [class.text-stone-500]="activeTab() !== 'submit'"
+        >
+          <span>📹 Post 30s Video Review</span>
+          <span class="text-[10px] bg-black/20 px-1.5 py-0.5 rounded">Verified Only</span>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1 text-stone-800 dark:text-stone-200">
+
+        <!-- ============================================== -->
+        <!-- TAB 1: WATCH VIDEO REVIEWS GALLERY -->
+        <!-- ============================================== -->
+        @if (activeTab() === 'watch') {
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-stone-950 dark:text-stone-100">
+                  Verified Patron Unboxings & Wrist Rolls
+                </h3>
+                <p class="text-xs text-stone-500 dark:text-stone-400">
+                  Click any clip below to watch in high definition
+                </p>
+              </div>
+
+              <button
+                type="button"
+                (click)="activeTab.set('submit')"
+                class="px-3.5 py-1.5 bg-stone-950 dark:bg-amber-500 hover:bg-stone-800 dark:hover:bg-amber-400 text-white dark:text-stone-950 text-xs font-bold rounded-xl cursor-pointer transition-all shadow-xs flex items-center gap-1.5"
+              >
+                <span>+ Submit Your 30s Video</span>
+              </button>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              @for (rev of store.videoReviews(); track rev.id) {
+                <div 
+                  (click)="openVideoLightbox(rev)"
+                  class="group relative bg-white dark:bg-stone-800/80 rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 hover:border-amber-500/50 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between"
+                >
+                  <!-- Video Thumbnail Area with Play Button -->
+                  <div class="relative aspect-4/3 w-full bg-stone-950 overflow-hidden">
+                    <img 
+                      [src]="rev.videoThumbnail || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'" 
+                      [alt]="rev.productName || 'Video Review'"
+                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-85 group-hover:opacity-100"
+                      referrerpolicy="no-referrer"
+                    />
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+                    <!-- Glowing Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <div class="w-12 h-12 rounded-full bg-white/90 text-stone-950 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                        <svg class="w-5 h-5 translate-x-0.5 fill-current" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Top Left: 30s Duration Tag -->
+                    <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-stone-900/85 backdrop-blur-md text-[10px] font-mono text-white flex items-center gap-1 border border-white/10">
+                      <span>⏱️ 0:{{ rev.videoDuration ? (rev.videoDuration < 10 ? '0' + rev.videoDuration : rev.videoDuration) : '25' }} / 30s Max</span>
+                    </div>
+
+                    <!-- Top Right: Verified Badge -->
+                    <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-emerald-500/90 text-white text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-xs">
+                      <span>✓ Verified Buyer</span>
+                    </div>
+
+                    <!-- Bottom Bar on Thumbnail -->
+                    <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                      <div class="text-white font-bold text-xs truncate">
+                        {{ rev.productName || 'Atelier Masterpiece' }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Details Area -->
+                  <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-xs text-stone-900 dark:text-stone-100">
+                          {{ rev.userName }}
+                        </span>
+                        <div class="flex text-amber-500 text-xs">
+                          @for (s of [1,2,3,4,5]; track s) {
+                            <span>{{ s <= rev.rating ? '★' : '☆' }}</span>
+                          }
+                        </div>
+                      </div>
+                      <div class="text-[10px] text-stone-400">
+                        {{ rev.userCity || 'Pakistan' }} • {{ rev.date }}
+                      </div>
+                    </div>
+
+                    <p class="text-[11px] text-stone-600 dark:text-stone-300 line-clamp-2 leading-relaxed">
+                      "{{ rev.comment }}"
+                    </p>
+
+                    <div class="pt-2 border-t border-stone-100 dark:border-stone-700/60 flex items-center justify-between text-[10px] text-amber-800 dark:text-amber-400 font-semibold">
+                      <span>Watch Full 30s Video</span>
+                      <span>▶</span>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- ============================================== -->
+        <!-- TAB 2: POST 30S VIDEO REVIEW (STRICT PURCHASE & 30S RULE) -->
+        <!-- ============================================== -->
+        @if (activeTab() === 'submit') {
+          <div class="space-y-6">
+
+            <!-- STEP 1: PURCHASE VERIFICATION & PRODUCT SELECTION -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+                    Product Selection (Purchased Item Only)
+                  </h3>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                  Verified Buyer Rule
+                </span>
+              </div>
+
+              <p class="text-xs text-stone-600 dark:text-stone-400">
+                Aap ko kis product ka review dena he? Select the product you purchased from the list below:
+              </p>
+
+              <!-- If user has purchased products, show pre-selected product or selection cards -->
+              @if (hasAnyPurchasedProducts()) {
+                
+                <!-- PRE-SELECTED PRODUCT DISPLAY (When opened for a specific product from Order History or Catalog) -->
+                @if (selectedProduct() && !showChangeProductSelector()) {
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-amber-500/15 border-2 border-amber-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in zoom-in-95 duration-150">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <img 
+                        [src]="selectedProduct()?.images?.[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=150&q=80'" 
+                        [alt]="selectedProduct()?.name" 
+                        class="w-14 h-14 rounded-xl object-cover border border-amber-500/40 shadow-xs shrink-0"
+                        referrerpolicy="no-referrer"
+                      />
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                            Pre-Selected Piece
+                          </span>
+                          <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-bold flex items-center gap-1 shadow-2xs">
+                            <span>✓</span> Selected from Order
+                          </span>
+                        </div>
+                        <h4 class="font-bold text-xs sm:text-sm text-stone-950 dark:text-stone-100 truncate mt-0.5">
+                          {{ selectedProduct()?.name }}
+                        </h4>
+                        <div class="text-[10px] text-stone-500 dark:text-stone-400">
+                          Rs. {{ selectedProduct()?.price | number }} • Verified Purchase
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      (click)="showChangeProductSelector.set(true)"
+                      class="px-3 py-1.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-[11px] font-bold text-stone-700 dark:text-stone-300 transition-colors cursor-pointer self-start sm:self-center shrink-0 shadow-2xs"
+                    >
+                      Change Piece ▾
+                    </button>
+                  </div>
+                } @else {
+                  <!-- FULL PRODUCT SELECTION (Dropdown + Tap Cards) -->
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <label class="block text-xs font-bold text-stone-700 dark:text-stone-300">
+                        Choose Which Purchased Item to Review:
+                      </label>
+                      @if (selectedProduct()) {
+                        <button
+                          type="button"
+                          (click)="showChangeProductSelector.set(false)"
+                          class="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                        >
+                          Keep {{ selectedProduct()?.name }} ✕
+                        </button>
+                      }
+                    </div>
+
+                    <select
+                      [value]="selectedProductId()"
+                      (change)="selectProduct($any($event.target).value)"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-xs font-semibold text-stone-900 dark:text-stone-100 outline-hidden focus:ring-2 focus:ring-amber-500/30 cursor-pointer"
+                    >
+                      <option value="">-- Choose purchased product --</option>
+                      @for (item of purchasedProducts(); track item.product.id) {
+                        <option [value]="item.product.id">
+                          {{ item.product.name }} (Order #{{ item.orderId }} - Rs. {{ item.product.price | number }})
+                        </option>
+                      }
+                    </select>
+
+                    <!-- Visual Cards Selection -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
+                      @for (item of purchasedProducts(); track item.product.id) {
+                        <button
+                          type="button"
+                          (click)="selectProduct(item.product.id)"
+                          class="p-2 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer"
+                          [class.border-amber-600]="selectedProductId() === item.product.id"
+                          [class.bg-amber-500/15]="selectedProductId() === item.product.id"
+                          [class.ring-2]="selectedProductId() === item.product.id"
+                          [class.ring-amber-500/40]="selectedProductId() === item.product.id"
+                          [class.border-stone-200]="selectedProductId() !== item.product.id"
+                          [class.dark:border-stone-700]="selectedProductId() !== item.product.id"
+                          [class.bg-white]="selectedProductId() !== item.product.id"
+                          [class.dark:bg-stone-900]="selectedProductId() !== item.product.id"
+                        >
+                          <img 
+                            [src]="item.product.images[0]" 
+                            [alt]="item.product.name" 
+                            class="w-10 h-10 rounded-lg object-cover shrink-0 border border-stone-200 dark:border-stone-700" 
+                          />
+                          <div class="min-w-0 flex-1">
+                            <div class="text-[11px] font-bold text-stone-900 dark:text-stone-100 truncate">
+                              {{ item.product.name }}
+                            </div>
+                            <div class="text-[9px] text-stone-500 dark:text-stone-400">
+                              Order #{{ item.orderId }} • Rs. {{ item.product.price | number }}
+                            </div>
+                          </div>
+                          @if (selectedProductId() === item.product.id) {
+                            <span class="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                              ✓
+                            </span>
+                          }
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              } @else {
+                <!-- NO PURCHASE FOUND RESTRICTION BANNER -->
+                <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900/60 space-y-3">
+                  <div class="flex items-start gap-3">
+                    <div class="text-xl">🔒</div>
+                    <div class="space-y-1">
+                      <h4 class="font-bold text-xs text-rose-900 dark:text-rose-200">
+                        Purchase Verification Required (Kharidari Lazmi Hai)
+                      </h4>
+                      <p class="text-xs text-rose-700 dark:text-rose-300 leading-relaxed">
+                        Aap ne abhi tak koi product purchase nahi ki. U-KNOW CART par sirf wahi clients review de sakte hain jinhon ne product khareedi ho.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Quick Lookup by Order ID / Phone -->
+                  <div class="pt-2 border-t border-rose-200 dark:border-rose-900/60 flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      [value]="manualOrderQuery()"
+                      (input)="manualOrderQuery.set($any($event.target).value)"
+                      placeholder="Enter Order # (e.g. ORD-8824) or Phone"
+                      class="flex-1 px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 outline-hidden"
+                    />
+                    <button
+                      type="button"
+                      (click)="verifyManualOrder()"
+                      class="px-3.5 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold text-xs cursor-pointer"
+                    >
+                      Verify Order
+                    </button>
+                  </div>
+
+                </div>
+              }
+            </div>
+
+            <!-- STEP 2: VIDEO CAPTURE / UPLOAD (STRICT 30-SECOND ENFORCEMENT) -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+                    Client Video Recording / Upload (Max 30s)
+                  </h3>
+                </div>
+
+                <div class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[10px] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                  <span>Strictly &le; 30 Seconds</span>
+                </div>
+              </div>
+
+              <!-- Clear warning notice to the user beforehand -->
+              <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-900/60 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5 leading-relaxed">
+                <span class="text-base shrink-0">⚠️</span>
+                <div>
+                  <strong>Important Video Rule:</strong> Video lazmi tor par <strong>30 second</strong> ya is se kam ki honi chahiye. 30 second se zyada wali video accept nahi hogi!
+                </div>
+              </div>
+
+              <!-- Mode Switcher: File Upload vs Live Camera -->
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  (click)="videoMode.set('file'); clearVideo()"
+                  class="py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center"
+                  [class.border-amber-600]="videoMode() === 'file'"
+                  [class.bg-amber-50]="videoMode() === 'file'"
+                  [class.dark:bg-amber-950/40]="videoMode() === 'file'"
+                  [class.text-amber-900]="videoMode() === 'file'"
+                  [class.dark:text-amber-300]="videoMode() === 'file'"
+                  [class.border-stone-200]="videoMode() !== 'file'"
+                  [class.dark:border-stone-700]="videoMode() !== 'file'"
+                >
+                  📁 File Upload
+                </button>
+
+                <button
+                  type="button"
+                  (click)="videoMode.set('camera'); clearVideo()"
+                  class="py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center"
+                  [class.border-amber-600]="videoMode() === 'camera'"
+                  [class.bg-amber-50]="videoMode() === 'camera'"
+                  [class.dark:bg-amber-950/40]="videoMode() === 'camera'"
+                  [class.text-amber-900]="videoMode() === 'camera'"
+                  [class.dark:text-amber-300]="videoMode() === 'camera'"
+                  [class.border-stone-200]="videoMode() !== 'camera'"
+                  [class.dark:border-stone-700]="videoMode() !== 'camera'"
+                >
+                  🔴 Live Camera (30s)
+                </button>
+
+              </div>
+
+              <!-- OPTION A: File Upload with Duration Check -->
+              @if (videoMode() === 'file') {
+                <div class="border-2 border-dashed border-stone-300 dark:border-stone-700 rounded-2xl p-6 text-center space-y-3 bg-stone-50 dark:bg-stone-900/50">
+                  <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-stone-900 dark:text-stone-100">
+                      Upload your client unboxing or wrist roll video
+                    </div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                      Formats: MP4, WebM, MOV • Strictly &le; 30 Seconds
+                    </div>
+                  </div>
+                  <input
+                    #fileInputRef
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    (change)="handleVideoFileUpload($event)"
+                    class="block w-full max-w-xs mx-auto text-xs text-stone-500 dark:text-stone-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-stone-950 file:text-white dark:file:bg-amber-500 dark:file:text-stone-950 hover:file:opacity-90 cursor-pointer"
+                  />
+                </div>
+              }
+
+              <!-- OPTION B: Live Camera Recording with 30s Countdown -->
+              @if (videoMode() === 'camera') {
+                <div class="p-4 rounded-2xl bg-stone-950 text-white space-y-4">
+                  <div class="relative aspect-video rounded-xl bg-stone-900 overflow-hidden flex items-center justify-center">
+                    <video #cameraVideoRef class="w-full h-full object-cover" autoplay playsinline muted></video>
+
+                    @if (isRecording()) {
+                      <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-rose-600 text-white font-mono text-xs font-bold flex items-center gap-2 animate-pulse">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                        <span>00:{{ recordingSecondsLeft() < 10 ? '0' + recordingSecondsLeft() : recordingSecondsLeft() }}s Left</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs text-stone-300">
+                      @if (isRecording()) {
+                        <span class="text-rose-400 font-bold">● Recording now (Auto-stops at 0s)...</span>
+                      } @else {
+                        <span>Ready to record (30s auto-limit)</span>
+                      }
+                    </div>
+
+                    <div class="flex gap-2">
+                      @if (!isRecording()) {
+                        <button
+                          type="button"
+                          (click)="startLiveCamera()"
+                          class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl cursor-pointer flex items-center gap-1.5 shadow-xs"
+                        >
+                          <span>🔴 Start 30s Recording</span>
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          (click)="stopLiveRecording()"
+                          class="px-4 py-2 bg-stone-200 text-stone-950 font-bold text-xs rounded-xl cursor-pointer"
+                        >
+                          ⏹ Stop Recording
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- ERROR DISPLAY -->
+              @if (videoError()) {
+                <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-semibold flex items-start gap-2 animate-in fade-in">
+                  <span class="text-base shrink-0">❌</span>
+                  <div class="flex-1">{{ videoError() }}</div>
+                </div>
+              }
+
+              <!-- SUCCESS / VERIFIED VIDEO PREVIEW -->
+              @if (videoPreviewUrl()) {
+                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800/60 space-y-3 animate-in zoom-in-95">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="text-emerald-600 text-base font-bold">✓</span>
+                      <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200">
+                        {{ videoSuccessMessage() || 'Video Ready for Review' }}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      (click)="clearVideo()"
+                      class="text-xs text-rose-600 dark:text-rose-400 hover:underline font-bold cursor-pointer"
+                    >
+                      Remove Video
+                    </button>
+                  </div>
+
+                  <!-- HTML5 Video Player Preview -->
+                  <div class="relative aspect-video max-w-sm rounded-xl overflow-hidden bg-black shadow-md mx-auto">
+                    <video [src]="videoPreviewUrl()" controls class="w-full h-full object-contain"></video>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- STEP 3: RATING & TESTIMONIAL REMARKS -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-800 shadow-xs space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-100">
+                  Rating & Testimonial Details
+                </h3>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 dark:bg-stone-900">
+                <span class="text-xs font-bold text-stone-700 dark:text-stone-300">Your Overall Rating:</span>
+                <div class="flex items-center gap-1.5">
+                  @for (star of [1, 2, 3, 4, 5]; track star) {
+                    <button 
+                      type="button" 
+                      (click)="setRating(star)" 
+                      class="text-xl cursor-pointer transition-transform hover:scale-125"
+                      [class.text-amber-500]="star <= reviewRating()"
+                      [class.text-stone-300]="star > reviewRating()"
+                    >
+                      ★
+                    </button>
+                  }
+                  <span class="text-xs font-bold text-amber-700 dark:text-amber-400 ml-1">
+                    ({{ reviewRating() }}/5)
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Your Full Name</label>
+                  <input
+                    type="text"
+                    [value]="authorName()"
+                    (input)="authorName.set($any($event.target).value)"
+                    placeholder="e.g. Tariq Mansoor"
+                    class="w-full px-3 py-2 rounded-xl text-xs bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 outline-hidden focus:border-amber-600"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">City / Location</label>
+                  <input
+                    type="text"
+                    [value]="authorCity()"
+                    (input)="authorCity.set($any($event.target).value)"
+                    placeholder="e.g. Lahore (Cantt), Karachi, Islamabad"
+                    class="w-full px-3 py-2 rounded-xl text-xs bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 outline-hidden focus:border-amber-600"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
+                  Describe the Unboxing, Authentic Feel & Courier Service
+                </label>
+                <textarea
+                  rows="3"
+                  [value]="reviewComment()"
+                  (input)="reviewComment.set($any($event.target).value)"
+                  placeholder="Share details on how the piece looked on arrival, the packaging, craftsmanship, and performance..."
+                  class="w-full px-3 py-2 rounded-xl text-xs bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 outline-hidden focus:border-amber-600 resize-none leading-relaxed"
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="button"
+                (click)="submitVideoReview()"
+                [disabled]="!selectedProduct() || !videoFile() || !isProductPurchased() || isSubmittingReview()"
+                class="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                [class.bg-stone-950]="selectedProduct() && videoFile() && isProductPurchased()"
+                [class.dark:bg-amber-500]="selectedProduct() && videoFile() && isProductPurchased()"
+                [class.text-white]="selectedProduct() && videoFile() && isProductPurchased()"
+                [class.dark:text-stone-950]="selectedProduct() && videoFile() && isProductPurchased()"
+                [class.hover:opacity-90]="selectedProduct() && videoFile() && isProductPurchased()"
+                [class.bg-stone-300]="!selectedProduct() || !videoFile() || !isProductPurchased() || isSubmittingReview()"
+                [class.text-stone-500]="!selectedProduct() || !videoFile() || !isProductPurchased() || isSubmittingReview()"
+                [class.cursor-not-allowed]="!selectedProduct() || !videoFile() || !isProductPurchased() || isSubmittingReview()"
+              >
+                <span>{{ isSubmittingReview() ? 'Uploading review...' : 'Submit 30s Video Review for Approval' }}</span>
+                <span>🎥</span>
+              </button>
+
+              @if (!isProductPurchased()) {
+                <p class="text-[11px] text-center text-rose-600 dark:text-rose-400 font-semibold">
+                  ⚠️ Button will activate once a verified purchased product is selected.
+                </p>
+              }
+            </div>
+
+          </div>
+        }
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/80 flex items-center justify-between text-xs">
+        <div class="text-stone-500 dark:text-stone-400 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>100% Genuine Video Testimonials with Anti-Fraud Verification</span>
+        </div>
+        <button 
+          type="button" 
+          (click)="close()" 
+          class="px-4 py-2 rounded-xl bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 text-stone-800 dark:text-stone-200 font-semibold transition-colors cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+}
+
+<!-- ======================================================= -->
+<!-- BIG SCREEN VIDEO PLAYER MODAL / LIGHTBOX -->
+<!-- ======================================================= -->
+@if (store.activeVideoReviewModal(); as activeRev) {
+  <div 
+    class="fixed inset-0 z-70 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-xl animate-in fade-in duration-200"
+    (click)="store.closeVideoPlayer()"
+  >
+    <div 
+      class="relative w-full max-w-4xl bg-stone-950 rounded-3xl overflow-hidden shadow-2xl border border-white/10 flex flex-col md:flex-row max-h-[92vh] animate-in zoom-in-95 duration-200"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Big Screen Video Player Side -->
+      <div class="flex-1 bg-black flex items-center justify-center min-h-[300px] md:min-h-[500px] relative">
+        <video 
+          [src]="activeRev.videoUrl" 
+          autoplay 
+          controls 
+          playsinline 
+          class="w-full h-full max-h-[75vh] object-contain"
+        ></video>
+
+        <!-- Duration tag -->
+        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-white font-mono text-xs border border-white/15">
+          ⏱️ 0:{{ activeRev.videoDuration ? (activeRev.videoDuration < 10 ? '0' + activeRev.videoDuration : activeRev.videoDuration) : '24' }} (Max 30s)
+        </div>
+      </div>
+
+      <!-- Review & Product Details Side -->
+      <div class="w-full md:w-80 p-6 bg-stone-900 border-t md:border-t-0 md:border-l border-stone-800 text-stone-100 flex flex-col justify-between space-y-4">
+        
+        <!-- Top bar with product name and Close Button -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+              <span>✓</span> Verified Buyer Review
+            </span>
+
+            <!-- High-visibility Close Button -->
+            <button
+              type="button"
+              (click)="store.closeVideoPlayer()"
+              class="px-2.5 py-1 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
+            >
+              <span>✕ Close Video</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-amber-400 font-mono uppercase tracking-wider">
+              Product Reviewed
+            </div>
+            <h3 class="font-luxury-display text-base font-bold text-white mt-0.5">
+              {{ activeRev.productName || 'Atelier Masterpiece' }}
+            </h3>
+          </div>
+
+          <!-- Reviewer Info -->
+          <div class="p-3.5 rounded-2xl bg-stone-800/60 border border-stone-700/60 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-white">{{ activeRev.userName }}</span>
+              <div class="flex text-amber-400 text-xs">
+                @for (s of [1,2,3,4,5]; track s) {
+                  <span>{{ s <= activeRev.rating ? '★' : '☆' }}</span>
+                }
+              </div>
+            </div>
+            <div class="text-[10px] text-stone-400">
+              {{ activeRev.userCity || 'Pakistan' }} • {{ activeRev.date }}
+            </div>
+          </div>
+
+          <!-- Full Comment -->
+          <div class="space-y-1">
+            <div class="text-[10px] uppercase font-bold tracking-wider text-stone-400">
+              Client Testimonial
+            </div>
+            <p class="text-xs text-stone-300 leading-relaxed font-light italic">
+              "{{ activeRev.comment }}"
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="pt-4 border-t border-stone-800 space-y-2">
+          <div class="text-[10px] text-stone-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Recorded & verified under 30 seconds</span>
+          </div>
+
+          <button
+            type="button"
+            (click)="store.closeVideoPlayer()"
+            class="w-full py-2.5 rounded-xl bg-white hover:bg-stone-200 text-stone-950 font-bold text-xs cursor-pointer transition-colors"
+          >
+            Done Watching
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,1020 @@
+<div class="space-y-6">
+  
+  <!-- Top Header Banner -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs relative overflow-hidden">
+    <div class="absolute right-0 top-0 w-96 h-96 bg-amber-500/10 dark:bg-amber-400/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative z-10">
+      <div class="space-y-2 max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-bold">
+          <span>🧮</span>
+          <span>U-KNOW CART • Executive Financial Intelligence</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-stone-900 dark:text-stone-100 font-luxury-display tracking-tight">
+          Expense Calculator & Business Profit Ledger
+        </h1>
+
+        <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
+          Manage operational expenses, courier fees, marketing costs, and additional business income. Real-time net business profit calculated directly from realized sales, actual product cost of goods sold (COGS), and verified transactions.
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button
+          type="button"
+          (click)="openAddModal('expense')"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer flex items-center gap-2 hover:scale-[1.02]"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>– Add Expense</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="openAddModal('income')"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer flex items-center gap-2 hover:scale-[1.02]"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>+ Add Income</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="expenseService.refreshAll()"
+          [title]="'Refresh calculation data'"
+          class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" [class.animate-spin]="expenseService.loading()" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Period Filter Bar -->
+    <div class="mt-6 pt-5 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 mr-1">Period:</span>
+        
+        <button
+          type="button"
+          (click)="setPeriod('all')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          [class.bg-stone-900]="selectedPeriod() === 'all'"
+          [class.dark:bg-amber-500]="selectedPeriod() === 'all'"
+          [class.text-white]="selectedPeriod() === 'all'"
+          [class.dark:text-stone-950]="selectedPeriod() === 'all'"
+          [class.bg-stone-100]="selectedPeriod() !== 'all'"
+          [class.dark:bg-stone-800]="selectedPeriod() !== 'all'"
+          [class.text-stone-700]="selectedPeriod() !== 'all'"
+          [class.dark:text-stone-300]="selectedPeriod() !== 'all'"
+        >
+          All Time
+        </button>
+
+        <button
+          type="button"
+          (click)="setPeriod('this_month')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          [class.bg-stone-900]="selectedPeriod() === 'this_month'"
+          [class.dark:bg-amber-500]="selectedPeriod() === 'this_month'"
+          [class.text-white]="selectedPeriod() === 'this_month'"
+          [class.dark:text-stone-950]="selectedPeriod() === 'this_month'"
+          [class.bg-stone-100]="selectedPeriod() !== 'this_month'"
+          [class.dark:bg-stone-800]="selectedPeriod() !== 'this_month'"
+          [class.text-stone-700]="selectedPeriod() !== 'this_month'"
+          [class.dark:text-stone-300]="selectedPeriod() !== 'this_month'"
+        >
+          This Month
+        </button>
+
+        <button
+          type="button"
+          (click)="setPeriod('last_month')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          [class.bg-stone-900]="selectedPeriod() === 'last_month'"
+          [class.dark:bg-amber-500]="selectedPeriod() === 'last_month'"
+          [class.text-white]="selectedPeriod() === 'last_month'"
+          [class.dark:text-stone-950]="selectedPeriod() === 'last_month'"
+          [class.bg-stone-100]="selectedPeriod() !== 'last_month'"
+          [class.dark:bg-stone-800]="selectedPeriod() !== 'last_month'"
+          [class.text-stone-700]="selectedPeriod() !== 'last_month'"
+          [class.dark:text-stone-300]="selectedPeriod() !== 'last_month'"
+        >
+          Last Month
+        </button>
+
+        <button
+          type="button"
+          (click)="setPeriod('this_year')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          [class.bg-stone-900]="selectedPeriod() === 'this_year'"
+          [class.dark:bg-amber-500]="selectedPeriod() === 'this_year'"
+          [class.text-white]="selectedPeriod() === 'this_year'"
+          [class.dark:text-stone-950]="selectedPeriod() === 'this_year'"
+          [class.bg-stone-100]="selectedPeriod() !== 'this_year'"
+          [class.dark:bg-stone-800]="selectedPeriod() !== 'this_year'"
+          [class.text-stone-700]="selectedPeriod() !== 'this_year'"
+          [class.dark:text-stone-300]="selectedPeriod() !== 'this_year'"
+        >
+          This Year
+        </button>
+
+        <button
+          type="button"
+          (click)="setPeriod('custom')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+          [class.bg-stone-900]="selectedPeriod() === 'custom'"
+          [class.dark:bg-amber-500]="selectedPeriod() === 'custom'"
+          [class.text-white]="selectedPeriod() === 'custom'"
+          [class.dark:text-stone-950]="selectedPeriod() === 'custom'"
+          [class.bg-stone-100]="selectedPeriod() !== 'custom'"
+          [class.dark:bg-stone-800]="selectedPeriod() !== 'custom'"
+          [class.text-stone-700]="selectedPeriod() !== 'custom'"
+          [class.dark:text-stone-300]="selectedPeriod() !== 'custom'"
+        >
+          Custom Date
+        </button>
+      </div>
+
+      <!-- Custom Date Pickers (shown when custom period active) -->
+      @if (selectedPeriod() === 'custom') {
+        <div class="flex items-center gap-2 bg-stone-100 dark:bg-stone-800 p-1.5 rounded-xl border border-stone-200 dark:border-stone-700 text-xs">
+          <input
+            type="date"
+            [(ngModel)]="customStartDate"
+            class="px-2 py-1 rounded bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200"
+          />
+          <span class="text-stone-400">to</span>
+          <input
+            type="date"
+            [(ngModel)]="customEndDate"
+            class="px-2 py-1 rounded bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200"
+          />
+          <button
+            type="button"
+            (click)="applyCustomDateRange()"
+            class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold rounded cursor-pointer"
+          >
+            Apply
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- A. Financial Summary Cards Grid -->
+  @let s = expenseService.summary();
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    
+    <!-- 1. Total Net Sales -->
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-amber-400/40 transition-colors">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Total Sales</span>
+        <span class="text-base">💰</span>
+      </div>
+      <div class="text-2xl lg:text-3xl font-black font-mono text-stone-900 dark:text-stone-100 truncate">
+        {{ formatPKR(s?.netSales || 0) }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-2 space-y-0.5">
+        <div class="flex justify-between">
+          <span>Gross:</span>
+          <span class="font-mono font-medium">{{ formatPKR(s?.grossSales || 0) }}</span>
+        </div>
+        <div class="flex justify-between text-rose-500 dark:text-rose-400">
+          <span>Discounts:</span>
+          <span class="font-mono">-{{ formatPKR(s?.totalDiscounts || 0) }}</span>
+        </div>
+        <div class="flex justify-between text-rose-500 dark:text-rose-400">
+          <span>Returns:</span>
+          <span class="font-mono">-{{ formatPKR(s?.totalReturns || 0) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Total Product Cost (COGS) -->
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-amber-400/40 transition-colors">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Total Product Cost</span>
+        <span class="text-base">📦</span>
+      </div>
+      <div class="text-2xl lg:text-3xl font-black font-mono text-stone-900 dark:text-stone-100 truncate">
+        {{ formatPKR(s?.totalProductCost || 0) }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-2 space-y-0.5">
+        <div class="flex justify-between">
+          <span>Delivered Orders:</span>
+          <span class="font-mono font-bold">{{ s?.deliveredOrdersCount || 0 }}</span>
+        </div>
+        <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
+          <span>Gross Profit:</span>
+          <span class="font-mono font-bold">{{ formatPKR(s?.grossProfit || 0) }}</span>
+        </div>
+        <div class="flex justify-between text-stone-400">
+          <span>Gross Margin:</span>
+          <span class="font-mono">{{ (s?.grossMarginPercent || 0) + '%' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Total Expenses -->
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-rose-400/40 transition-colors">
+      <div class="flex items-center justify-between text-rose-600 dark:text-rose-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Total Expenses</span>
+        <span class="text-base">📉</span>
+      </div>
+      <div class="text-2xl lg:text-3xl font-black font-mono text-rose-600 dark:text-rose-400 truncate">
+        – {{ formatPKR(s?.totalExpenses || 0) }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-2 space-y-0.5">
+        <div class="flex justify-between">
+          <span>Operating Kharchay:</span>
+          <span class="font-mono font-semibold">{{ s?.expenseCount || 0 }} Entries</span>
+        </div>
+        <div class="text-[10px] text-stone-400 italic">
+          Courier, packaging, ads, handling
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Additional Income -->
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-emerald-400/40 transition-colors">
+      <div class="flex items-center justify-between text-emerald-600 dark:text-emerald-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Additional Income</span>
+        <span class="text-base">📈</span>
+      </div>
+      <div class="text-2xl lg:text-3xl font-black font-mono text-emerald-600 dark:text-emerald-400 truncate">
+        + {{ formatPKR(s?.additionalIncome || 0) }}
+      </div>
+      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-2 space-y-0.5">
+        <div class="flex justify-between">
+          <span>Extra Inflow:</span>
+          <span class="font-mono font-semibold">{{ s?.incomeCount || 0 }} Entries</span>
+        </div>
+        <div class="text-[10px] text-stone-400 italic">
+          Refunds, compensations & claims
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Net Profit (Highlighted) -->
+    <div 
+      class="p-5 rounded-3xl border shadow-md relative overflow-hidden transition-all duration-300"
+      [class.bg-gradient-to-br]="true"
+      [class.from-stone-900]="(s?.netProfit || 0) >= 0"
+      [class.to-stone-950]="(s?.netProfit || 0) >= 0"
+      [class.border-emerald-500/40]="(s?.netProfit || 0) >= 0"
+      [class.text-white]="(s?.netProfit || 0) >= 0"
+      [class.from-rose-950]="(s?.netProfit || 0) < 0"
+      [class.to-stone-950]="(s?.netProfit || 0) < 0"
+      [class.border-rose-500/40]="(s?.netProfit || 0) < 0"
+    >
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">
+          Net Profit
+        </span>
+        <span class="text-base">{{ (s?.netProfit || 0) >= 0 ? '🏆' : '⚠️' }}</span>
+      </div>
+      <div 
+        class="text-2xl lg:text-3xl font-black font-mono truncate"
+        [class.text-emerald-400]="(s?.netProfit || 0) >= 0"
+        [class.text-rose-400]="(s?.netProfit || 0) < 0"
+      >
+        {{ formatPKR(s?.netProfit || 0) }}
+      </div>
+      <div class="text-[11px] text-stone-300 mt-2 space-y-0.5">
+        <div class="flex justify-between">
+          <span>Net Margin:</span>
+          <span class="font-mono font-bold" [class.text-emerald-400]="(s?.netProfit || 0) >= 0">{{ (s?.netMarginPercent || 0) + '%' }}</span>
+        </div>
+        <div class="text-[10px] text-stone-400">
+          {{ (s?.netProfit || 0) >= 0 ? 'Pure Net Profit Realized' : 'Net Business Deficit' }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Accounting Calculation Logic Formula Bar -->
+  <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/5 dark:bg-amber-400/5 border border-amber-500/20 text-stone-800 dark:text-stone-200">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-300">
+        <span class="text-sm">📐</span>
+        <span class="uppercase tracking-wider">Accounting Standard Formula:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs">
+        <span class="px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-800 font-semibold">Net Sales ({{ formatPKR(s?.netSales || 0) }})</span>
+        <span class="font-bold text-stone-400">−</span>
+        <span class="px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-800 font-semibold">COGS ({{ formatPKR(s?.totalProductCost || 0) }})</span>
+        <span class="font-bold text-stone-400">=</span>
+        <span class="px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-800 font-semibold text-emerald-600 dark:text-emerald-400">Gross Profit ({{ formatPKR(s?.grossProfit || 0) }})</span>
+        <span class="font-bold text-stone-400">−</span>
+        <span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold">Expenses ({{ formatPKR(s?.totalExpenses || 0) }})</span>
+        <span class="font-bold text-stone-400">+</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">Income ({{ formatPKR(s?.additionalIncome || 0) }})</span>
+        <span class="font-bold text-stone-400">=</span>
+        <span class="px-2 py-0.5 rounded bg-amber-500 text-stone-950 font-black">Net Profit: {{ formatPKR(s?.netProfit || 0) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- D & E. Transactions Ledger Table & Controls -->
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs overflow-hidden">
+    
+    <!-- Table Header & Filters Toolbar -->
+    <div class="p-5 sm:p-6 border-b border-stone-200 dark:border-stone-800 space-y-4">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-stone-900 dark:text-stone-100 font-luxury-display flex items-center gap-2">
+            <span>Transaction Records</span>
+            <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400">
+              {{ expenseService.totalRecords() }} total
+            </span>
+          </h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+            Detailed ledger of all operational expenditures and secondary income entries with audit trail.
+          </p>
+        </div>
+
+        <!-- Add Button (Secondary) -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="openAddModal('expense')"
+            class="px-3.5 py-2 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 hover:bg-stone-800 dark:hover:bg-amber-400 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
+          >
+            <span>+ Record Transaction</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        
+        <!-- Search by Description / Order -->
+        <div class="relative">
+          <input
+            type="text"
+            [(ngModel)]="tableSearchQuery"
+            (ngModelChange)="onTableFilterChange()"
+            placeholder="Search description, reason, order #..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50"
+          />
+          <svg class="w-4 h-4 absolute left-3 top-2.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+
+        <!-- Type Filter: All / Expense / Income -->
+        <div>
+          <select
+            [(ngModel)]="tableTypeFilter"
+            (ngModelChange)="onTableFilterChange()"
+            class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-900 dark:text-stone-100 font-medium focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+          >
+            <option value="all">All Transactions</option>
+            <option value="expense">📉 Expenses Only (Minus)</option>
+            <option value="income">📈 Additional Income Only (Add)</option>
+          </select>
+        </div>
+
+        <!-- Category Filter -->
+        <div>
+          <select
+            [(ngModel)]="tableCategoryFilter"
+            (ngModelChange)="onTableFilterChange()"
+            class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-900 dark:text-stone-100 font-medium focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+          >
+            <option value="">All Categories</option>
+            @for (cat of allCategories(); track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Reset Filters -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="tableSearchQuery.set(''); tableTypeFilter.set('all'); tableCategoryFilter.set(''); onTableFilterChange()"
+            class="w-full py-2 px-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-750 text-stone-600 dark:text-stone-300 font-semibold text-xs transition-colors cursor-pointer text-center"
+          >
+            Reset Filters
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Table Content -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-stone-200 dark:border-stone-800 bg-stone-50/75 dark:bg-stone-800/50 text-[11px] uppercase tracking-wider font-bold text-stone-500 dark:text-stone-400">
+            <th class="py-3.5 px-4 sm:px-6">Date</th>
+            <th class="py-3.5 px-3">Type</th>
+            <th class="py-3.5 px-3">Category</th>
+            <th class="py-3.5 px-4">Description / Reason</th>
+            <th class="py-3.5 px-4 text-right">Amount (PKR)</th>
+            <th class="py-3.5 px-3">Related Order</th>
+            <th class="py-3.5 px-3 text-center">Receipt</th>
+            <th class="py-3.5 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 text-xs">
+          
+          @if (expenseService.loading()) {
+            <tr>
+              <td colspan="8" class="py-12 text-center text-stone-400">
+                <div class="inline-flex items-center gap-2 font-medium">
+                  <svg class="w-5 h-5 animate-spin text-amber-500" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                  <span>Loading ledger records from database...</span>
+                </div>
+              </td>
+            </tr>
+          } @else if (expenseService.transactions().length === 0) {
+            <tr>
+              <td colspan="8" class="py-16 text-center">
+                <div class="max-w-sm mx-auto space-y-3">
+                  <div class="w-12 h-12 rounded-2xl bg-stone-100 dark:bg-stone-800 text-stone-400 dark:text-stone-500 flex items-center justify-center mx-auto text-xl">
+                    🧾
+                  </div>
+                  <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">
+                    No Financial Transactions Found
+                  </h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400">
+                    There are no saved expenses or additional income entries matching the selected criteria.
+                  </p>
+                  <button
+                    type="button"
+                    (click)="openAddModal('expense')"
+                    class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs cursor-pointer shadow-xs"
+                  >
+                    + Record First Transaction
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @else {
+            @for (item of expenseService.transactions(); track item.id) {
+              <tr class="hover:bg-stone-50 dark:hover:bg-stone-850/60 transition-colors">
+                
+                <!-- Date -->
+                <td class="py-3.5 px-4 sm:px-6 font-mono text-stone-600 dark:text-stone-400 whitespace-nowrap">
+                  {{ item.transactionDate }}
+                </td>
+
+                <!-- Type -->
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  @if (item.type === 'expense') {
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60">
+                      <span>–</span>
+                      <span>Expense</span>
+                    </span>
+                  } @else {
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60">
+                      <span>+</span>
+                      <span>Income</span>
+                    </span>
+                  }
+                </td>
+
+                <!-- Category -->
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[11px]">
+                    {{ item.category }}
+                  </span>
+                </td>
+
+                <!-- Description / Reason -->
+                <td class="py-3.5 px-4 max-w-xs sm:max-w-md">
+                  <div class="font-medium text-stone-900 dark:text-stone-100 truncate" [title]="item.description">
+                    {{ item.description }}
+                  </div>
+                  <div class="text-[10px] text-stone-400 mt-0.5">
+                    Added by: {{ item.createdByName }}
+                  </div>
+                </td>
+
+                <!-- Amount -->
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <span 
+                    class="font-mono font-bold text-sm"
+                    [class.text-rose-600]="item.type === 'expense'"
+                    [class.dark:text-rose-400]="item.type === 'expense'"
+                    [class.text-emerald-600]="item.type === 'income'"
+                    [class.dark:text-emerald-400]="item.type === 'income'"
+                  >
+                    {{ item.type === 'expense' ? '– ' : '+ ' }}{{ formatPKR(item.amount) }}
+                  </span>
+                </td>
+
+                <!-- Related Order -->
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  @if (item.orderId) {
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-semibold">
+                      <span>📦</span>
+                      <span>#{{ item.orderId }}</span>
+                    </span>
+                  } @else {
+                    <span class="text-stone-400 font-mono text-[11px]">—</span>
+                  }
+                </td>
+
+                <!-- Receipt Image / Bill -->
+                <td class="py-3.5 px-3 text-center whitespace-nowrap">
+                  @if (item.hasReceipt) {
+                    <button
+                      type="button"
+                      (click)="openReceiptModal(item)"
+                      class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-amber-950 text-stone-700 dark:text-stone-300 hover:text-amber-800 dark:hover:text-amber-300 text-[11px] font-semibold transition-colors cursor-pointer"
+                      title="View Bill / Receipt"
+                    >
+                      <span>📎</span>
+                      <span>View</span>
+                    </button>
+                  } @else {
+                    <span class="text-stone-300 dark:text-stone-600 text-[11px]">—</span>
+                  }
+                </td>
+
+                <!-- Actions: Edit & Delete -->
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5">
+                    
+                    <!-- Edit Button -->
+                    <button
+                      type="button"
+                      (click)="openEditModal(item)"
+                      class="p-1.5 rounded-lg text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+                      title="Edit Transaction"
+                    >
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+
+                    <!-- Delete Button -->
+                    <button
+                      type="button"
+                      (click)="openDeleteModal(item)"
+                      class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
+                      title="Delete Transaction"
+                    >
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                      </svg>
+                    </button>
+
+                  </div>
+                </td>
+
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Pagination Footer -->
+    @if (expenseService.totalPages() > 1) {
+      <div class="p-4 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between text-xs text-stone-500">
+        <div>
+          Showing page <strong>{{ expenseService.currentPage() }}</strong> of <strong>{{ expenseService.totalPages() }}</strong>
+        </div>
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            (click)="goToPage(expenseService.currentPage() - 1)"
+            [disabled]="expenseService.currentPage() <= 1"
+            class="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 disabled:opacity-40 cursor-pointer"
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            (click)="goToPage(expenseService.currentPage() + 1)"
+            [disabled]="expenseService.currentPage() >= expenseService.totalPages()"
+            class="px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 disabled:opacity-40 cursor-pointer"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <!-- B & C. Add / Edit Transaction Modal -->
+  @if (isFormModalOpen()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+      <div 
+        class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        (click)="$event.stopPropagation()"
+      >
+        <!-- Modal Header -->
+        <div class="p-6 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-lg font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+              {{ editingTransaction() ? 'Edit Financial Transaction' : 'Record Business Transaction' }}
+            </h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+              {{ editingTransaction() ? 'Correct mistaken amount, category, date or linked order' : 'Add operational expense or additional business income' }}
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="isFormModalOpen.set(false)"
+            class="p-2 rounded-xl text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body (Scrollable) -->
+        <div class="p-6 overflow-y-auto space-y-5 flex-1">
+          
+          <!-- Error alert -->
+          @if (formError()) {
+            <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+              <span>⚠️</span>
+              <span>{{ formError() }}</span>
+            </div>
+          }
+
+          <!-- Transaction Type Toggle -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+              1. Transaction Type
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                (click)="setFormType('expense')"
+                class="py-3 px-4 rounded-2xl border text-xs font-bold transition-all duration-200 flex flex-col items-center gap-1 cursor-pointer"
+                [class.bg-rose-50]="formType() === 'expense'"
+                [class.dark:bg-rose-950/50]="formType() === 'expense'"
+                [class.border-rose-500]="formType() === 'expense'"
+                [class.text-rose-700]="formType() === 'expense'"
+                [class.dark:text-rose-300]="formType() === 'expense'"
+                [class.shadow-xs]="formType() === 'expense'"
+                [class.border-stone-200]="formType() !== 'expense'"
+                [class.dark:border-stone-750]="formType() !== 'expense'"
+                [class.text-stone-600]="formType() !== 'expense'"
+                [class.dark:text-stone-400]="formType() !== 'expense'"
+              >
+                <div class="flex items-center gap-1.5 text-sm">
+                  <span>📉</span>
+                  <span>Expense</span>
+                </div>
+                <span class="text-[10px] font-normal text-stone-500 dark:text-stone-400">Amount Minus Karna (Kharcha)</span>
+              </button>
+
+              <button
+                type="button"
+                (click)="setFormType('income')"
+                class="py-3 px-4 rounded-2xl border text-xs font-bold transition-all duration-200 flex flex-col items-center gap-1 cursor-pointer"
+                [class.bg-emerald-50]="formType() === 'income'"
+                [class.dark:bg-emerald-950/50]="formType() === 'income'"
+                [class.border-emerald-500]="formType() === 'income'"
+                [class.text-emerald-700]="formType() === 'income'"
+                [class.dark:text-emerald-300]="formType() === 'income'"
+                [class.shadow-xs]="formType() === 'income'"
+                [class.border-stone-200]="formType() !== 'income'"
+                [class.dark:border-stone-750]="formType() !== 'income'"
+                [class.text-stone-600]="formType() !== 'income'"
+                [class.dark:text-stone-400]="formType() !== 'income'"
+              >
+                <div class="flex items-center gap-1.5 text-sm">
+                  <span>📈</span>
+                  <span>Additional Income</span>
+                </div>
+                <span class="text-[10px] font-normal text-stone-500 dark:text-stone-400">Amount Add Karna (Amdani)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Selection -->
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                2. Category
+              </label>
+              @if (isCustomCategory()) {
+                <button
+                  type="button"
+                  (click)="isCustomCategory.set(false); formCategory.set(availableCategories()[0])"
+                  class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold cursor-pointer"
+                >
+                  Back to standard list
+                </button>
+              }
+            </div>
+
+            @if (!isCustomCategory()) {
+              <select
+                [ngModel]="formCategory()"
+                (ngModelChange)="onCategorySelectChange($event)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-medium text-stone-900 dark:text-stone-100 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+              >
+                @for (cat of availableCategories(); track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+                <option value="__custom__">✏️ Custom Category (Type manually)...</option>
+              </select>
+            } @else {
+              <input
+                type="text"
+                [(ngModel)]="customCategory"
+                placeholder="Enter custom category name..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-amber-500 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50"
+              />
+            }
+          </div>
+
+          <!-- Amount (PKR) -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+              3. Amount (PKR)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-xs font-bold text-stone-400">PKR</span>
+              <input
+                type="number"
+                [(ngModel)]="formAmount"
+                min="1"
+                step="any"
+                placeholder="e.g. 3000"
+                class="w-full pl-12 pr-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm font-mono font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50"
+              />
+            </div>
+          </div>
+
+          <!-- Description / Reason -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+              4. Reason / Description
+            </label>
+            <textarea
+              [(ngModel)]="formDescription"
+              rows="3"
+              placeholder="Kis wajah se amount add ya minus ki ja rahi hai (e.g. Leopards courier shipment fees for Karachi parcel #511)..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Related Order (Optional) -->
+          <div class="relative">
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                5. Related Order (Optional)
+              </label>
+              @if (formOrderId()) {
+                <button
+                  type="button"
+                  (click)="clearSelectedOrder()"
+                  class="text-[11px] text-rose-500 font-semibold cursor-pointer"
+                >
+                  Clear order link
+                </button>
+              }
+            </div>
+
+            <div class="relative">
+              <input
+                type="text"
+                [ngModel]="orderSearchQuery()"
+                (ngModelChange)="onOrderSearchInput($event)"
+                placeholder="Type order ID (e.g. AUK-) or customer name to link..."
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-mono text-stone-900 dark:text-stone-100 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50"
+              />
+              <span class="absolute left-3 top-2.5 text-stone-400">📦</span>
+              
+              @if (searchingOrders()) {
+                <span class="absolute right-3 top-2.5">
+                  <svg class="w-4 h-4 animate-spin text-amber-500" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                </span>
+              }
+            </div>
+
+            <!-- Autocomplete Dropdown -->
+            @if (showOrderDropdown() && orderSearchResults().length > 0) {
+              <div class="absolute left-0 right-0 top-full mt-1 bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-2xl shadow-xl z-30 max-h-48 overflow-y-auto divide-y divide-stone-100 dark:divide-stone-700">
+                @for (ord of orderSearchResults(); track ord.id) {
+                  <button
+                    type="button"
+                    (click)="selectOrder(ord)"
+                    class="w-full text-left p-3 hover:bg-stone-50 dark:hover:bg-stone-750 transition-colors flex items-center justify-between text-xs cursor-pointer"
+                  >
+                    <div>
+                      <div class="font-mono font-bold text-stone-900 dark:text-stone-100">
+                        #{{ ord.id }}
+                      </div>
+                      <div class="text-[11px] text-stone-500 dark:text-stone-400">
+                        {{ ord.customerName }} • {{ ord.date }}
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-mono font-bold text-amber-600 dark:text-amber-400">
+                        {{ formatPKR(ord.total) }}
+                      </div>
+                      <div class="text-[10px] uppercase font-semibold text-stone-400">
+                        {{ ord.orderStatus }}
+                      </div>
+                    </div>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Transaction Date -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+              6. Transaction Date
+            </label>
+            <input
+              type="date"
+              [(ngModel)]="formTransactionDate"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-mono text-stone-900 dark:text-stone-100 focus:outline-hidden focus:ring-2 focus:ring-amber-500/50"
+            />
+          </div>
+
+          <!-- Receipt / Bill Image (Optional) -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+              7. Receipt / Bill Image (Optional)
+            </label>
+
+            @if (formReceiptPreview()) {
+              <div class="p-3 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <img
+                    [src]="formReceiptPreview()"
+                    alt="Receipt preview"
+                    class="w-14 h-14 object-cover rounded-xl border border-stone-300 dark:border-stone-600"
+                  />
+                  <div>
+                    <span class="text-xs font-bold text-stone-800 dark:text-stone-200 block">Receipt attached</span>
+                    <span class="text-[10px] text-stone-400">Saved in server private storage</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  (click)="removeReceipt()"
+                  class="px-2.5 py-1.5 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold text-xs hover:bg-rose-200 transition-colors cursor-pointer"
+                >
+                  Remove
+                </button>
+              </div>
+            } @else {
+              <label class="border-2 border-dashed border-stone-300 dark:border-stone-700 hover:border-amber-500 dark:hover:border-amber-400 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-stone-50 dark:bg-stone-850">
+                <span class="text-2xl">📷</span>
+                <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Click to upload bill / receipt</span>
+                <span class="text-[10px] text-stone-400">PNG, JPG, WEBP or PDF up to 10 MB</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  (change)="onReceiptFileSelected($event)"
+                  class="hidden"
+                />
+              </label>
+            }
+          </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="p-6 border-t border-stone-200 dark:border-stone-800 flex items-center justify-end gap-3 shrink-0 bg-stone-50 dark:bg-stone-900/50">
+          <button
+            type="button"
+            (click)="isFormModalOpen.set(false)"
+            class="px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold text-xs cursor-pointer hover:bg-stone-100 transition-colors"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            (click)="submitForm()"
+            [disabled]="expenseService.saving()"
+            class="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white transition-all cursor-pointer shadow-xs disabled:opacity-50"
+            [class.bg-rose-600]="formType() === 'expense'"
+            [class.hover:bg-rose-700]="formType() === 'expense'"
+            [class.bg-emerald-600]="formType() === 'income'"
+            [class.hover:bg-emerald-700]="formType() === 'income'"
+          >
+            @if (expenseService.saving()) {
+              <span>Saving...</span>
+            } @else {
+              <span>{{ editingTransaction() ? 'Update Transaction' : (formType() === 'expense' ? 'Record Expense' : 'Record Income') }}</span>
+            }
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+  <!-- Delete Confirmation Dialog -->
+  @if (isDeleteModalOpen() && transactionToDelete()) {
+    @let del = transactionToDelete()!;
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+      <div 
+        class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl w-full max-w-md p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">
+          🗑️
+        </div>
+
+        <div>
+          <h3 class="text-lg font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+            Delete {{ del.type === 'expense' ? 'Expense' : 'Income' }} Record?
+          </h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 leading-relaxed">
+            Are you sure you want to delete this <strong>{{ del.category }}</strong> entry of <strong>{{ formatPKR(del.amount) }}</strong>?
+          </p>
+          <div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-300">
+            ℹ️ Financial Integrity: The record will be excluded from all profit calculations immediately. An audit timestamp is maintained in database history.
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            (click)="isDeleteModalOpen.set(false)"
+            class="px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-bold text-xs cursor-pointer"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            (click)="confirmDelete()"
+            [disabled]="expenseService.saving()"
+            class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider cursor-pointer shadow-xs disabled:opacity-50"
+          >
+            {{ expenseService.saving() ? 'Deleting...' : 'Confirm Delete' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Receipt Full View Lightbox Modal -->
+  @if (isReceiptModalOpen() && receiptModalUrl()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" (click)="closeReceiptModal()">
+      <div 
+        class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="p-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+          <h4 class="text-xs font-bold text-stone-900 dark:text-stone-100 truncate">
+            {{ receiptModalTitle() }}
+          </h4>
+          <button
+            type="button"
+            (click)="closeReceiptModal()"
+            class="p-1.5 rounded-lg text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-4 flex-1 overflow-auto flex items-center justify-center bg-stone-950">
+          <img
+            [src]="receiptModalUrl()"
+            alt="Receipt full size"
+            class="max-w-full max-h-[75vh] object-contain rounded-xl shadow-lg"
+          />
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

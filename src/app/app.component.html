@@ -1,0 +1,131 @@
+<div class="min-h-screen flex flex-col bg-[#FAF9F6] dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-luxury-body selection:bg-amber-400 selection:text-stone-950 transition-colors duration-200">
+  
+
+  <!-- STOREFRONT VIEW -->
+  @if (!isAdminRoute()) {
+    <app-header></app-header>
+    
+    <main class="flex-1 pb-safe-bottom-nav xl:pb-safe-none">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Store Footer (Hidden on /categories route and admin panel) -->
+    @if (!isCategoriesRoute()) {
+      <footer class="bg-stone-950 text-stone-400 pt-12 pb-safe-bottom-nav xl:pb-footer border-t border-stone-800 text-xs">
+      <div class="site-container grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-stone-900 to-stone-950 text-white flex items-center justify-center border border-amber-500/40 shadow-xs ring-1 ring-amber-400/20 shrink-0">
+              <span class="font-luxury-display font-black text-xs tracking-widest bg-gradient-to-b from-amber-200 via-amber-300 to-amber-500 bg-clip-text text-transparent">UK</span>
+            </div>
+            <div class="font-luxury-display font-bold text-white text-sm tracking-[0.16em] uppercase">
+              {{ settings.settings().storeName }}
+            </div>
+          </div>
+          <p class="text-stone-400 leading-relaxed text-xs">
+            {{ settings.settings().storeTagline }}
+          </p>
+          <div class="text-[11px] text-stone-500 flex items-start gap-1.5 pt-1">
+            <span>📍</span>
+            <span>{{ settings.settings().storeAddress }}</span>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">Nationwide Dispatch</div>
+          <p>Express tracked delivery via {{ settings.settings().primaryCourier | uppercase }} & courier partners across all cities in Pakistan.</p>
+          <div class="text-[11px] text-amber-400 mt-2 font-mono font-medium">
+            Standard Delivery: Rs. {{ settings.settings().standardShippingFee }} Nationwide
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">Operational Hours</div>
+          <p class="text-xs text-stone-300">{{ settings.settings().businessHours }}</p>
+          <p class="text-[11px] text-stone-500 mt-1.5">{{ settings.settings().holidayNotice }}</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">Direct Support Desk</div>
+          <div class="text-stone-300 font-mono text-xs flex items-center gap-1.5 flex-wrap">
+            <span class="text-emerald-400">💬 WhatsApp:</span>
+            <a [href]="'https://wa.me/' + settings.settings().whatsappNumber.replace('+', '').replace(' ', '')" target="_blank" class="hover:underline text-amber-400 font-bold">
+              {{ settings.settings().whatsappNumber }}
+            </a>
+          </div>
+          <div class="text-stone-300 font-mono text-xs flex items-center gap-1.5 flex-wrap">
+            <span>📞 Primary:</span>
+            <a [href]="'tel:' + settings.settings().supportPhone" class="hover:underline">
+              {{ settings.settings().supportPhone }}
+            </a>
+          </div>
+          @if (settings.settings().alternatePhone) {
+            <div class="text-stone-300 font-mono text-xs flex items-center gap-1.5 flex-wrap">
+              <span>📞 Secondary:</span>
+              <a [href]="'tel:' + settings.settings().alternatePhone" class="hover:underline">
+                {{ settings.settings().alternatePhone }}
+              </a>
+              <span class="text-[9px] text-stone-400">(Voice Call)</span>
+            </div>
+          }
+          <div class="text-[11px] text-stone-300 pt-1">
+            <span class="text-stone-500">Email:</span>
+            <a [href]="'mailto:' + settings.settings().supportEmail" class="hover:underline text-stone-300 ml-1 font-mono">
+              {{ settings.settings().supportEmail }}
+            </a>
+          </div>
+          @if (settings.settings().complaintsEmail) {
+            <div class="text-[11px] text-stone-300">
+              <span class="text-stone-500">Corporate:</span>
+              <a [href]="'mailto:' + settings.settings().complaintsEmail" class="hover:underline text-stone-300 ml-1 font-mono">
+                {{ settings.settings().complaintsEmail }}
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="site-container pt-8 mt-8 border-t border-stone-800/80 text-center text-stone-500 text-[11px]">
+        © 2026 {{ settings.settings().storeName }}. All rights reserved.
+      </div>
+    </footer>
+    }
+  } @else {
+    <!-- Fullscreen Admin Suite via Router -->
+    <router-outlet></router-outlet>
+  }
+
+  <!-- Global Modals & Drawers -->
+  @if (store.isCartOpen()) {
+    <app-cart-drawer></app-cart-drawer>
+  }
+  @if (store.isCheckoutOpen()) {
+    <app-checkout-modal></app-checkout-modal>
+  }
+  @if (store.isWishlistOpen()) {
+    <app-wishlist-modal></app-wishlist-modal>
+  }
+  @if (store.isAuthModalOpen()) {
+    <app-auth-modal></app-auth-modal>
+  }
+  @if (store.isFeedbackOpen()) {
+    <app-client-reviews-modal></app-client-reviews-modal>
+  }
+  @if (store.isVoiceModalOpen()) {
+    <app-voice-search-modal></app-voice-search-modal>
+  }
+
+
+  <!-- Toast Notifications Container -->
+  <div class="fixed top-24 right-6 z-70 flex flex-col gap-2 max-w-sm pointer-events-none">
+    @for (item of store.toastNotifications(); track item.id) {
+      <div class="bg-stone-900/95 text-white backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-white/10 pointer-events-auto animate-in slide-in-from-top-2">
+        <div class="text-xs font-bold text-amber-400">{{ item.title }}</div>
+        <div class="text-[11px] text-stone-300 mt-0.5">{{ item.message }}</div>
+      </div>
+    }
+  </div>
+
+</div>
+
+<!-- MOBILE & TABLET BOTTOM NAVIGATION BAR (Permanently mounted directly at root, fixed to viewport) -->
+@if (!isAdminRoute()) {
+  <app-bottom-nav></app-bottom-nav>
+}
+

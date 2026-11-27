@@ -1,0 +1,8 @@
+/* Custom scrollbar and styling for Expense Calculator */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

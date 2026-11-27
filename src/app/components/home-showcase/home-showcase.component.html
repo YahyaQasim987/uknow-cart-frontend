@@ -1,0 +1,95 @@
+<section class="site-container py-8 sm:py-12 2xl:py-16 relative">
+  <!-- Section Title -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 2xl:mb-10 pb-4 border-b border-stone-200/80 dark:border-stone-800">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span class="text-[10px] 2xl:text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block">
+          Featured Highlights • Main Showcase
+        </span>
+      </div>
+      <h2 class="font-luxury-display text-2xl sm:text-3xl 2xl:text-4xl min-[1800px]:text-5xl font-black text-stone-900 dark:text-stone-100 flex items-center gap-2">
+        <span>Main Boutique Highlights</span>
+      </h2>
+      <p class="text-xs 2xl:text-sm text-stone-500 dark:text-stone-400 font-light mt-1">
+        Curated selection handpicked for the main storefront. Discover the full collection with smart filters in our dedicated shop.
+      </p>
+    </div>
+
+    <!-- Link to Full Shop -->
+    <button
+      type="button"
+      (click)="goToShop()"
+      class="flex items-center gap-2 px-4 2xl:px-6 py-2.5 2xl:py-3.5 rounded-full bg-stone-950 dark:bg-stone-100 text-white dark:text-stone-950 hover:bg-stone-800 dark:hover:bg-white text-xs 2xl:text-sm font-luxury-display uppercase tracking-wider font-semibold transition-all shadow-xs cursor-pointer group self-start sm:self-auto shrink-0"
+    >
+      <span>Explore All in Shop</span>
+      <span class="group-hover:translate-x-1 transition-transform">→</span>
+    </button>
+  </div>
+
+  <!-- Curated Product Cards Grid (2-column on mobile, responsive for tablet, desktop & high-resolution displays) -->
+  @if (isHomeLoading()) {
+    @if (skeletonCards().length > 0) {
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 min-[1920px]:grid-cols-5 min-[2200px]:grid-cols-6 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5 2xl:gap-6">
+        @for (placeholder of skeletonCards(); track placeholder) {
+          <app-product-card-skeleton></app-product-card-skeleton>
+        }
+      </div>
+    } @else {
+      <div class="py-10 text-center bg-stone-50/70 dark:bg-stone-900/40 rounded-3xl border border-stone-200/60 dark:border-stone-800 animate-pulse">
+        <div class="h-3 w-48 mx-auto rounded-full bg-stone-200 dark:bg-stone-800"></div>
+      </div>
+    }
+  } @else if (store.homeProducts().length > 0) {
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 min-[1920px]:grid-cols-5 min-[2200px]:grid-cols-6 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5 2xl:gap-6">
+      @for (item of showcaseFeedItems(); track item.type === 'product' ? item.product.id : ('showcase-ad-' + item.adIndex)) {
+        @if (item.type === 'product') {
+          <app-product-card [product]="item.product"></app-product-card>
+        } @else {
+          <app-in-feed-ad-card [index]="item.adIndex"></app-in-feed-ad-card>
+        }
+      }
+    </div>
+  } @else {
+    <div class="py-16 text-center bg-stone-50 dark:bg-stone-900/40 rounded-3xl border border-stone-200/70 dark:border-stone-800 p-8 space-y-3">
+      <div class="text-3xl">✨</div>
+      <h3 class="font-luxury-display text-base font-bold text-stone-900 dark:text-stone-100">
+        No Products Configured for Main Page Yet
+      </h3>
+      <p class="text-xs text-stone-500 dark:text-stone-400 max-w-md mx-auto font-light">
+        Go to the Admin Panel &gt; Products, edit or add any product, and enable "Show on Main Page" to showcase it right here.
+      </p>
+      <button
+        type="button"
+        (click)="goToShop()"
+        class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold font-luxury-display uppercase tracking-wider transition-colors cursor-pointer"
+      >
+        <span>View Complete Shop Catalog</span>
+        <span>→</span>
+      </button>
+    </div>
+  }
+
+  <!-- Bottom Dedicated Shop Banner Banner Invitation -->
+  <div class="mt-12 2xl:mt-16 p-6 sm:p-8 2xl:p-12 min-[1800px]:p-14 rounded-3xl 2xl:rounded-[2rem] bg-gradient-to-r from-stone-900 via-stone-950 to-stone-900 text-white border border-amber-500/30 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="space-y-1.5 2xl:space-y-2.5 text-center md:text-left">
+      <span class="text-[10px] 2xl:text-xs uppercase tracking-widest text-amber-400 font-bold font-luxury-display">
+        Bespoke Catalog Experience
+      </span>
+      <h3 class="font-luxury-display text-lg sm:text-xl 2xl:text-2xl min-[1800px]:text-3xl font-bold tracking-tight text-white">
+        Looking for all products, interactive filters & comparisons?
+      </h3>
+      <p class="text-xs 2xl:text-sm text-stone-400 max-w-xl 2xl:max-w-2xl font-light">
+        Access all {{ store.shopTotal() || store.expectedShopTotal() }} luxury items with price sliders, category directories, brand filtering, and side-by-side product comparison in the Shop page.
+      </p>
+    </div>
+    <button
+      type="button"
+      (click)="goToShop()"
+      class="px-6 py-3 2xl:px-9 2xl:py-4 rounded-full bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs 2xl:text-sm font-luxury-display uppercase tracking-wider font-bold transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer shrink-0 flex items-center gap-2"
+    >
+      <span>Open Official Shop</span>
+      <span>→</span>
+    </button>
+  </div>
+</section>

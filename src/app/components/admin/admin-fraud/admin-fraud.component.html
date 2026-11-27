@@ -1,0 +1,228 @@
+<div class="space-y-6">
+  
+  <!-- Header Card -->
+  <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-bold mb-2">
+        <span>🛡️</span>
+        <span>Fraud & Fake Delivery Shield</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+        Pakistan City Fraud Radar & Courier Risk Radar
+      </h2>
+      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+        Monitor courier returns (RTO), suspicious COD booking clusters, and block checkout from fraud-prone locations.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span class="px-3.5 py-2 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 text-xs font-black border border-rose-200 dark:border-rose-900">
+        {{ store.blacklistedCities().length }} High Risk Cities Blacklisted
+      </span>
+    </div>
+  </div>
+
+  <!-- Quick Security Metrics -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Monitored Cities</span>
+        <span>🏙️</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        {{ store.cityStats().length }} Cities
+      </div>
+      <div class="text-[11px] text-stone-400 mt-1">Nationwide courier delivery nodes</div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Restricted Node (COD Off)</span>
+        <span>🚫</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-rose-600 dark:text-rose-400">
+        {{ store.blacklistedCities().length }} Nodes
+      </div>
+      <div class="text-[11px] text-rose-600 dark:text-rose-400 mt-1">Checkout is blocked for these cities</div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Average Success Rate</span>
+        <span>✅</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+        89.4%
+      </div>
+      <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">Successful courier doorstep handovers</div>
+    </div>
+  </div>
+
+  <!-- Delivery Success Rate Chart & Add Custom Blacklist City Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- Left: Delivery Success Rate Chart -->
+    <div class="lg:col-span-7 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Delivery Success by Major Cities</h3>
+          <p class="text-[11px] text-stone-400">Doorstep delivery acceptance %</p>
+        </div>
+        <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+          TCS / Leopard / Call Courier
+        </span>
+      </div>
+
+      <div class="w-full pt-2">
+        <app-admin-bar-chart [data]="cityChartData()" [suffix]="'%'"></app-admin-bar-chart>
+      </div>
+    </div>
+
+    <!-- Right: Manual Add Blacklist City Form -->
+    <div class="lg:col-span-5 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">⚠️</span>
+        <div>
+          <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Add City to Risk Blacklist</h3>
+          <p class="text-[11px] text-stone-400">Block checkout orders from this city</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-stone-700 dark:text-stone-300 mb-1">City Name *</label>
+          <input
+            type="text"
+            [(ngModel)]="manualCityName"
+            placeholder="e.g. Dera Ghazi Khan, Hub, Turbat"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-rose-500"
+          />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Risk Reason *</label>
+          <input
+            type="text"
+            [(ngModel)]="manualReason"
+            placeholder="e.g. Courier return rate > 40%, fake addresses"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-rose-500"
+          />
+        </div>
+
+        <button
+          type="button"
+          (click)="addCustomBlacklist()"
+          [disabled]="!manualCityName.trim()"
+          class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-bold transition-colors cursor-pointer shadow-xs active:scale-[0.99]"
+        >
+          Restrict City on Checkout 🚫
+        </button>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-[11px] text-amber-900 dark:text-amber-300 leading-relaxed">
+        <strong>Automatic Protection:</strong> Orders from blacklisted cities are blocked before confirmation. Checkout currently accepts Cash on Delivery only.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Comprehensive City Radar Table -->
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-2xs">
+    <div class="p-6 border-b border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+      <div>
+        <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Pakistan City Risk Index & Live Controls</h3>
+        <p class="text-xs text-stone-400">Search any city to view fake order percentage and toggle COD status</p>
+      </div>
+
+      <div class="relative w-full sm:w-64">
+        <input
+          type="text"
+          [(ngModel)]="citySearchTerm"
+          placeholder="Filter city (e.g. Karachi, Quetta)..."
+          class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 focus:outline-hidden"
+        />
+        <span class="absolute left-2.5 top-2 text-stone-400 text-xs">🔍</span>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+          <tr>
+            <th class="px-6 py-4">City</th>
+            <th class="px-6 py-4">Dispatched Orders</th>
+            <th class="px-6 py-4">Delivery Success</th>
+            <th class="px-6 py-4">Courier Returns (RTO)</th>
+            <th class="px-6 py-4">Risk Rating</th>
+            <th class="px-6 py-4 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+          @for (c of filteredCityStats(); track c.city) {
+            @let isBlocked = store.isCityBlacklisted(c.city);
+            <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/50 transition-colors">
+              <td class="px-6 py-4 font-bold text-stone-900 dark:text-stone-100">
+                <div class="flex items-center gap-2">
+                  <span>{{ isBlocked ? '🛑' : '🏙️' }}</span>
+                  <span>{{ c.city }}</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 font-mono font-bold text-stone-700 dark:text-stone-300">
+                {{ c.totalOrders }}
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-bold" [class.text-emerald-600]="c.successRate >= 85" [class.text-rose-600]="c.successRate < 85">
+                    {{ c.successRate }}%
+                  </span>
+                  <div class="w-16 h-1.5 rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
+                    <div 
+                      class="h-full rounded-full transition-all"
+                      [class.bg-emerald-500]="c.successRate >= 85"
+                      [class.bg-rose-500]="c.successRate < 85"
+                      [style.width.%]="c.successRate"
+                    ></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 font-mono font-semibold text-rose-600 dark:text-rose-400">
+                {{ c.returnRate }}%
+              </td>
+              <td class="px-6 py-4">
+                @if (isBlocked) {
+                  <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 text-[9px] font-black uppercase">
+                    Blacklisted ⛔
+                  </span>
+                } @else if (c.riskLevel === 'high') {
+                  <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-black uppercase">
+                    High Risk
+                  </span>
+                } @else {
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[9px] font-black uppercase">
+                    Safe City
+                  </span>
+                }
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button
+                  type="button"
+                  (click)="isBlocked ? store.unblacklistCity(c.city) : store.blacklistCity(c.city, 'Flagged by admin from Fraud Radar')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                  [class.bg-emerald-100]="isBlocked"
+                  [class.text-emerald-800]="isBlocked"
+                  [class.hover:bg-emerald-200]="isBlocked"
+                  [class.bg-rose-100]="!isBlocked"
+                  [class.text-rose-800]="!isBlocked"
+                  [class.hover:bg-rose-200]="!isBlocked"
+                >
+                  {{ isBlocked ? 'Unblock COD' : 'Blacklist City' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

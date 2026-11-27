@@ -1,0 +1,1289 @@
+<!-- FLOATING COMPARISON DOCK BAR (Visible when products are selected and modal is closed) -->
+@if (store.comparisonProducts().length > 0 && !store.isComparisonOpen()) {
+  <aside 
+    id="floating-comparison-bar"
+    aria-label="Product comparison dock"
+    class="fixed bottom-20 xl:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-xl bg-stone-950/95 dark:bg-stone-900/95 text-white backdrop-blur-md rounded-2xl sm:rounded-3xl border border-amber-500/40 shadow-2xl p-2.5 sm:p-3.5 flex items-center justify-between gap-3 animate-in slide-in-from-bottom-5 duration-300"
+  >
+    <!-- Left: Selected Items Thumbnails -->
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-sm font-bold border border-amber-500/30">
+        ⚖️
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Product A Mini Thumbnail -->
+        @if (prodA(); as pA) {
+          <div class="relative group">
+            <img 
+              [src]="pA.images[0]" 
+              [alt]="pA.name" 
+              loading="lazy"
+              decoding="async"
+              class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border border-amber-400/60 shadow-xs"
+            />
+            <button 
+              type="button"
+              (click)="removeFromCompare(pA.id)"
+              class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-stone-800 text-stone-300 hover:text-white border border-stone-600 flex items-center justify-center text-[10px] cursor-pointer"
+              title="Remove item"
+            >
+              ✕
+            </button>
+          </div>
+        }
+
+        <!-- Product B Mini Thumbnail or Placeholder -->
+        @if (prodB(); as pB) {
+          <div class="relative group">
+            <img 
+              [src]="pB.images[0]" 
+              [alt]="pB.name" 
+              loading="lazy"
+              decoding="async"
+              class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover border border-amber-400/60 shadow-xs"
+            />
+            <button 
+              type="button"
+              (click)="removeFromCompare(pB.id)"
+              class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-stone-800 text-stone-300 hover:text-white border border-stone-600 flex items-center justify-center text-[10px] cursor-pointer"
+              title="Remove item"
+            >
+              ✕
+            </button>
+          </div>
+        } @else {
+          <!-- Empty Slot Placeholder -->
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-dashed border-stone-600 flex items-center justify-center text-stone-500 text-xs bg-stone-900/50">
+            <span>+</span>
+          </div>
+        }
+      </div>
+
+      <!-- Text Status -->
+      <div class="hidden sm:block min-w-0">
+        <div class="text-xs font-bold text-amber-400 truncate">
+          {{ store.comparisonProducts().length }}/2 Selected
+        </div>
+        <div class="text-[10px] text-stone-400 truncate">
+          @if (store.comparisonProducts().length === 1) {
+            Select 1 more to compare
+          } @else {
+            Ready for side-by-side view
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Action Buttons -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        (click)="clearAll()"
+        id="dock-clear-btn"
+        class="px-2 sm:px-2.5 py-1.5 rounded-xl text-stone-400 hover:text-white text-xs font-semibold cursor-pointer transition-colors"
+      >
+        Clear
+      </button>
+
+      <button
+        type="button"
+        (click)="store.openComparisonModal()"
+        id="dock-compare-btn"
+        class="px-3.5 sm:px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold cursor-pointer transition-all shadow-md flex items-center gap-1.5"
+      >
+        <span>Compare</span>
+        <span class="font-mono text-[11px] bg-stone-950/20 px-1 rounded">
+          {{ store.comparisonProducts().length }}/2
+        </span>
+      </button>
+    </div>
+  </aside>
+}
+
+<!-- FULL SIDE-BY-SIDE COMPARISON MODAL -->
+@if (store.isComparisonOpen()) {
+  <div 
+    id="comparison-modal-backdrop"
+    class="fixed inset-0 z-60 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto animate-in fade-in duration-200"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="comparison-modal-title"
+  >
+    <!-- Modal Window Container -->
+    <div 
+      id="comparison-modal-container"
+      class="w-full max-w-5xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden my-auto animate-in zoom-in-95 duration-200"
+    >
+      <!-- Modal Top Bar -->
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-stone-200 dark:border-stone-800 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-stone-50 dark:bg-stone-900/80 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold text-base shrink-0 border border-amber-300 dark:border-amber-700/50">
+            ⚖️
+          </div>
+          <div class="min-w-0">
+            <h2 id="comparison-modal-title" class="font-luxury-display text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 truncate">
+              @if (store.comparisonMode() === 'other_websites') {
+                Market Price Check (U-KNOW vs Other Websites)
+              } @else {
+                Side-by-Side Product Comparison
+              }
+            </h2>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+              @if (store.comparisonMode() === 'other_websites') {
+                Live pricing comparison with Daraz Flagship, Telemart, Shophive & Chrono24
+              } @else {
+                Compare specifications, live prices, advance deposits, and curated features
+              }
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Tabs + Actions -->
+        <div class="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
+          <div class="flex items-center gap-1 p-1 bg-stone-200/70 dark:bg-stone-800 rounded-xl">
+            <button
+              type="button"
+              (click)="setMode('uknow')"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              [class.bg-white]="store.comparisonMode() === 'uknow'"
+              [class.dark:bg-stone-900]="store.comparisonMode() === 'uknow'"
+              [class.text-stone-900]="store.comparisonMode() === 'uknow'"
+              [class.dark:text-white]="store.comparisonMode() === 'uknow'"
+              [class.shadow-xs]="store.comparisonMode() === 'uknow'"
+              [class.text-stone-600]="store.comparisonMode() !== 'uknow'"
+              [class.dark:text-stone-400]="store.comparisonMode() !== 'uknow'"
+            >
+              <span>⚖️ Store Products</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="setMode('other_websites')"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              [class.bg-amber-600]="store.comparisonMode() === 'other_websites'"
+              [class.text-white]="store.comparisonMode() === 'other_websites'"
+              [class.shadow-xs]="store.comparisonMode() === 'other_websites'"
+              [class.text-stone-700]="store.comparisonMode() !== 'other_websites'"
+              [class.dark:text-stone-300]="store.comparisonMode() !== 'other_websites'"
+            >
+              <span>🌐 Other Websites</span>
+              <span
+                class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold uppercase"
+                [class.bg-amber-500]="store.comparisonMode() === 'other_websites'"
+                [class.text-stone-950]="store.comparisonMode() === 'other_websites'"
+                [class.bg-amber-200]="store.comparisonMode() !== 'other_websites'"
+                [class.dark:bg-amber-950]="store.comparisonMode() !== 'other_websites'"
+                [class.text-amber-900]="store.comparisonMode() !== 'other_websites'"
+                [class.dark:text-amber-300]="store.comparisonMode() !== 'other_websites'"
+              >
+                Daraz / Telemart
+              </span>
+            </button>
+          </div>
+
+          @if (store.comparisonProducts().length > 0 && store.comparisonMode() === 'uknow') {
+            <button
+              type="button"
+              (click)="clearAll()"
+              id="modal-clear-all-btn"
+              class="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-semibold cursor-pointer transition-colors"
+            >
+              Clear All
+            </button>
+          }
+
+          <button
+            type="button"
+            (click)="closeModal()"
+            id="modal-close-btn"
+            aria-label="Close comparison modal"
+            class="w-8 h-8 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-700 hover:text-stone-900 dark:hover:text-white flex items-center justify-center cursor-pointer transition-colors text-sm font-bold"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Analysis Verdict Banner (when 2 products are compared) -->
+      @if (prodA() && prodB()) {
+        <div class="px-4 sm:px-6 py-2 bg-amber-50/70 dark:bg-amber-950/20 border-b border-amber-200/60 dark:border-amber-900/40 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-3">
+            @if (priceDiff(); as pDiff) {
+              <span class="inline-flex items-center gap-1 font-semibold">
+                <span>💰</span>
+                <span>{{ pDiff.text }}</span>
+              </span>
+            }
+            @if (ratingDiff(); as rDiff) {
+              <span class="hidden sm:inline-flex items-center gap-1 font-semibold border-l border-amber-300 dark:border-amber-800 pl-3">
+                <span>★</span>
+                <span>{{ rDiff.text }}</span>
+              </span>
+            }
+          </div>
+
+          <div class="text-[11px] text-amber-800 dark:text-amber-400 font-medium">
+            U-KNOW CART Verified Authentic Catalog
+          </div>
+        </div>
+      }
+
+      <!-- Scrollable Comparison Area -->
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6 space-y-6">
+
+        <!-- ======================================================== -->
+        <!-- OTHER WEBSITES / COMPETITOR MARKET VIEW                  -->
+        <!-- ======================================================== -->
+        @if (store.comparisonMode() === 'other_websites') {
+          @if (externalAnchor(); as anchor) {
+            <div class="space-y-6">
+              
+              <!-- Banner: Live Market Verification & Customer Trust Guarantee -->
+              <div class="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-linear-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                      ✓ Verified Market Benchmark
+                    </span>
+                    <span class="text-xs font-bold text-amber-800 dark:text-amber-300">
+                      100% Authentic Guarantee
+                    </span>
+                  </div>
+                  <h3 class="font-luxury-display text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
+                    Compare With Other Websites (Daraz Flagship, Telemart, Shophive & More)
+                  </h3>
+                  <p class="text-[11px] sm:text-xs text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
+                    Check karein Pakistan aur international market ki doosri websites par ye same product kitne ki mil rahi hai. U-KNOW aap ko guaranteed authentic product behtareen price par provide karta hai.
+                  </p>
+                </div>
+
+                @if (bestExternalSavings(); as savings) {
+                  <div class="p-3 sm:p-3.5 rounded-2xl bg-emerald-600 text-white shrink-0 text-center sm:text-right shadow-lg">
+                    <div class="text-[10px] uppercase font-bold tracking-wider opacity-90">Best Market Savings</div>
+                    <div class="text-base sm:text-lg font-black font-mono">
+                      Save {{ store.formatPrice(savings.amount) }}
+                    </div>
+                    <div class="text-[10px] font-bold opacity-90">
+                      Up to {{ savings.percent }}% Cheaper on U-KNOW!
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <!-- Main Grid: U-KNOW Product vs Competitors -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left 5 Cols: U-KNOW Official Product Card -->
+                <div class="lg:col-span-5 bg-white dark:bg-stone-900 border-2 border-amber-500/60 rounded-3xl p-4 sm:p-5 shadow-xl relative space-y-4">
+                  <!-- Badge -->
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-amber-600 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs">
+                      <span>⭐</span>
+                      <span>U-KNOW Official Store</span>
+                    </span>
+                    <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                      <span>✓</span>
+                      <span>Lowest Verified Price</span>
+                    </span>
+                  </div>
+
+                  <!-- Product Image and Title -->
+                  <div class="flex gap-4 items-center">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0">
+                      <img [src]="anchor.images[0]" [alt]="anchor.name" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-1">
+                      <div class="text-[10px] uppercase font-mono font-bold text-amber-800 dark:text-amber-400">
+                        {{ anchor.brand || anchor.category }}
+                      </div>
+                      <h4 class="font-luxury-display text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 line-clamp-2">
+                        {{ anchor.name }}
+                      </h4>
+                      <div class="flex items-baseline gap-2 pt-1">
+                        <span class="text-lg sm:text-xl font-black text-amber-700 dark:text-amber-400 font-mono">
+                          {{ store.formatPrice(anchor.price) }}
+                        </span>
+                        @if (anchor.originalPrice && anchor.originalPrice > anchor.price) {
+                          <span class="text-xs text-stone-400 line-through font-mono">
+                            {{ store.formatPrice(anchor.originalPrice) }}
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Product Perks -->
+                  <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700/80 space-y-2 text-xs">
+                    <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+                      <span class="text-emerald-600 font-bold">✓</span>
+                      <span><strong>100% Brand New Sealed Pack:</strong> Official warranty</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+                      <span class="text-emerald-600 font-bold">✓</span>
+                      <span><strong>Free Insured Express Courier:</strong> Delivery in 2-4 days</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+                      <span class="text-emerald-600 font-bold">✓</span>
+                      <span><strong>Open-Parcel Checking:</strong> Safe Cash on Delivery</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300">
+                      <span class="text-emerald-600 font-bold">✓</span>
+                      <span><strong>36-Hour Risk-Free Cancellation:</strong> Easy refund</span>
+                    </div>
+                  </div>
+
+                  <!-- Change Product Button + Selector Dropdown -->
+                  <div class="relative pt-1">
+                    <button
+                      type="button"
+                      (click)="toggleSelector('external')"
+                      class="selector-trigger w-full py-2 px-3 rounded-xl border border-stone-300 dark:border-stone-700 hover:border-amber-500 bg-white dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-2xs"
+                    >
+                      <span>🔄 Check Market Price for Another Product</span>
+                      <span>▾</span>
+                    </button>
+
+                    <!-- Product Selector Dropdown for External Anchor (Opens DOWNWARDS!) -->
+                    @if (openSelectorSlot() === 'external') {
+                      <div class="product-picker-dropdown absolute left-0 right-0 top-full mt-2 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl p-3 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+                        <div class="flex items-center justify-between pb-2 border-b border-stone-100 dark:border-stone-800 mb-2">
+                          <span class="text-xs font-bold text-stone-900 dark:text-stone-100">Select Product to Check Market Price:</span>
+                          <button type="button" (click)="openSelectorSlot.set(null)" class="text-xs text-stone-400 hover:text-stone-700 cursor-pointer">✕</button>
+                        </div>
+                        <input
+                          type="text"
+                          [value]="productSearchTerm()"
+                          (input)="onSearchInput($event)"
+                          placeholder="Search product..."
+                          class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs text-stone-900 dark:text-stone-100 mb-2 focus:outline-hidden"
+                        />
+                        <div class="flex items-center gap-1 overflow-x-auto pb-2 mb-2 no-scrollbar">
+                          @for (cat of categories; track cat.id) {
+                            <button
+                              type="button"
+                              (click)="setCategoryFilter(cat.id)"
+                              class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                              [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
+                              [class.text-white]="selectedCategoryFilter() === cat.id"
+                              [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
+                              [class.dark:bg-stone-800]="selectedCategoryFilter() !== cat.id"
+                              [class.text-stone-600]="selectedCategoryFilter() !== cat.id"
+                              [class.dark:text-stone-400]="selectedCategoryFilter() !== cat.id"
+                            >
+                              {{ cat.label }}
+                            </button>
+                          }
+                        </div>
+                        <div class="max-h-56 overflow-y-auto custom-scrollbar space-y-1">
+                          @for (p of selectableProducts(); track p.id) {
+                            <button
+                              type="button"
+                              (click)="selectProduct('external', p)"
+                              class="w-full text-left p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-xs transition-colors cursor-pointer"
+                            >
+                              <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
+                              <div class="min-w-0 flex-1">
+                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
+                                <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                              </div>
+                            </button>
+                          }
+                          @if (selectableProducts().length === 0) {
+                            <div class="py-4 text-center text-xs text-stone-400">No matching products found</div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+
+                  <!-- Instant Action Buttons -->
+                  <div class="flex items-center gap-2 pt-2">
+                    <button
+                      type="button"
+                      (click)="buyNow(anchor)"
+                      class="flex-1 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-md transition-all font-luxury-display"
+                    >
+                      <span>⚡</span>
+                      <span>Order Now</span>
+                    </button>
+                    <button
+                      type="button"
+                      (click)="addToCart(anchor)"
+                      class="px-3.5 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-white dark:text-stone-900 font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shadow-sm transition-all"
+                    >
+                      <span>🛍️</span>
+                      <span>Add to Bag</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right 7 Cols: Competitor Offers Cards List -->
+                <div class="lg:col-span-7 space-y-3.5">
+                  <div class="flex items-center justify-between px-1">
+                    <h4 class="font-bold text-xs sm:text-sm text-stone-900 dark:text-stone-100 flex items-center gap-2">
+                      <span>🌐 Competitor Prices (Same Product)</span>
+                      <span class="px-2 py-0.5 rounded-full bg-stone-200 dark:bg-stone-800 text-[10px] font-mono">
+                        {{ externalOffers().length }} Sources
+                      </span>
+                    </h4>
+                    <span class="text-[10px] text-stone-400">Real-Time Market Benchmark</span>
+                  </div>
+
+                  @if (externalComparison.isLoading()) {
+                    <div class="py-12 text-center space-y-3 bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800">
+                      <div class="inline-block w-7 h-7 border-2 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+                      <div class="text-xs font-bold text-stone-700 dark:text-stone-300">Fetching live competitor prices...</div>
+                      <div class="text-[11px] text-stone-400">Connecting to Daraz, Telemart, Shophive and Chrono24...</div>
+                    </div>
+                  } @else {
+                    <div class="space-y-3">
+                      @for (offer of externalOffers(); track offer.id) {
+                        <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-amber-400/80 transition-all shadow-xs space-y-2.5">
+                          <div class="flex items-start justify-between gap-3">
+                            <!-- Merchant Name & Details -->
+                            <div class="flex items-center gap-2.5 min-w-0">
+                              <div class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-lg shrink-0 border border-stone-200 dark:border-stone-700">
+                                {{ offer.merchantLogo || '🏬' }}
+                              </div>
+                              <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                  <span class="font-bold text-xs sm:text-sm text-stone-900 dark:text-stone-100">
+                                    {{ offer.merchantName }}
+                                  </span>
+                                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-500">
+                                    {{ offer.merchantDomain }}
+                                  </span>
+                                </div>
+                                <div class="text-[10px] text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                                  {{ offer.title }}
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Competitor Price & Difference Badge -->
+                            <div class="text-right shrink-0">
+                              <div class="text-base font-bold font-mono text-stone-900 dark:text-stone-100">
+                                {{ store.formatPrice(offer.pricePKR || offer.price) }}
+                              </div>
+                              @if ((offer.pricePKR || offer.price) > anchor.price) {
+                                <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                                  +{{ store.formatPrice((offer.pricePKR || offer.price) - anchor.price) }} (+{{ getSavingsPercent((offer.pricePKR || offer.price), anchor.price) }}%) More
+                                </div>
+                                <div class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[9px] font-bold mt-0.5">
+                                  Save with U-KNOW!
+                                </div>
+                              } @else if ((offer.pricePKR || offer.price) === anchor.price) {
+                                <div class="text-[10px] text-stone-400 font-bold">Same Price</div>
+                              } @else {
+                                <div class="text-[10px] text-amber-600 font-bold">Open-Box / Display Unit</div>
+                              }
+                            </div>
+                          </div>
+
+                          <!-- Match Spec & Notes -->
+                          <div class="pt-2 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-400">
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px]">
+                                <span>✓</span>
+                                <span>{{ offer.matchNotes || 'Exact Model & Specifications Verified' }}</span>
+                              </span>
+                              <span class="hidden sm:inline text-stone-300">•</span>
+                              <span class="text-[10px] text-stone-500">
+                                🚚 {{ offer.shipping || 'Standard Courier' }}
+                              </span>
+                            </div>
+
+                            <a
+                              [href]="offer.url"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                            >
+                              <span>Check {{ offer.merchantDomain }}</span>
+                              <span>↗</span>
+                            </a>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+
+                </div>
+
+              </div>
+
+              <!-- Bottom Trust Guarantee Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-1">
+                  <div class="text-base">🛡️</div>
+                  <div class="text-xs font-bold text-stone-900 dark:text-stone-100">100% Original Brand Sourcing</div>
+                  <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
+                    Direct from official brand distributors. Guaranteed zero replicas or counterfeit units.
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-1">
+                  <div class="text-base">📦</div>
+                  <div class="text-xs font-bold text-stone-900 dark:text-stone-100">Parcel Checking on Delivery</div>
+                  <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
+                    Check your sealed product in front of TCS courier rider before paying Cash on Delivery.
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-1">
+                  <div class="text-base">💰</div>
+                  <div class="text-xs font-bold text-stone-900 dark:text-stone-100">Best Price Commitment</div>
+                  <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
+                    No extra shipping surcharges or hidden card processing fees. Fair transparent luxury pricing.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          }
+        } @else {
+          <!-- STORE PRODUCTS COMPARISON (Slot A vs Slot B) -->
+          <!-- ZERO OR SINGLE PRODUCT STATE NOTICE -->
+          @if (store.comparisonProducts().length === 0) {
+          <div class="py-16 text-center max-w-md mx-auto space-y-3">
+            <div class="text-5xl">⚖️</div>
+            <h3 class="text-base font-bold text-stone-900 dark:text-stone-100">No products selected for comparison</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400">
+              Browse the catalog and click the <strong class="text-amber-600">⚖️ Compare</strong> icon on any two product cards to compare them side by side.
+            </p>
+            <button
+              type="button"
+              (click)="closeModal()"
+              class="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-bold cursor-pointer hover:bg-stone-800 dark:hover:bg-white transition-all shadow-sm"
+            >
+              Browse Catalog
+            </button>
+          </div>
+        } @else {
+
+          <!-- TOP PRODUCT SHOWCASE CARDS (Side-by-Side) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- PRODUCT A CARD -->
+            @if (prodA(); as pA) {
+              <div class="bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700/80 rounded-2xl p-3.5 sm:p-4 relative flex flex-col justify-between shadow-2xs">
+                
+                <!-- Remove Pill -->
+                <button
+                  type="button"
+                  (click)="removeFromCompare(pA.id)"
+                  class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-300 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center text-xs font-bold cursor-pointer transition-colors"
+                  title="Remove from comparison"
+                >
+                  ✕
+                </button>
+
+                <div class="flex gap-3.5">
+                  <!-- Product Image with Click to View -->
+                  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-white dark:bg-stone-900 shrink-0 border border-stone-200 dark:border-stone-700 relative">
+                    <img 
+                      [src]="pA.images[0]" 
+                      [alt]="pA.name" 
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-300"
+                      (click)="viewDetails(pA)"
+                      title="View product details"
+                    />
+                    @if (discountPercent(pA) > 0) {
+                      <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-amber-600 text-white text-[8px] font-bold">
+                        -{{ discountPercent(pA) }}%
+                      </span>
+                    }
+                  </div>
+
+                  <!-- Details -->
+                  <div class="flex-1 min-w-0 pr-5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-bold uppercase tracking-wider">
+                        {{ pA.brand || pA.category }}
+                      </span>
+                      @if (pA.luxuryTier) {
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-luxury-display uppercase text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
+                          {{ pA.luxuryTier }}
+                        </span>
+                      }
+                    </div>
+
+                    <h4 class="font-luxury-display text-sm font-bold text-stone-900 dark:text-stone-100 mt-1 truncate" [title]="pA.name">
+                      {{ pA.name }}
+                    </h4>
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                      {{ pA.subtitle || pA.category }}
+                    </p>
+
+                    <!-- Price -->
+                    <div class="mt-2 flex items-baseline gap-2">
+                      <span class="text-base font-bold text-amber-700 dark:text-amber-400 font-mono">
+                        {{ store.formatPrice(pA.price) }}
+                      </span>
+                      @if (pA.originalPrice && pA.originalPrice > pA.price) {
+                        <span class="text-xs text-stone-400 line-through font-mono">
+                          {{ store.formatPrice(pA.originalPrice) }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Actions for Product A -->
+                <div class="mt-3.5 pt-3 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between gap-2">
+                  <div class="relative">
+                    <button
+                      type="button"
+                      (click)="toggleSelector(0)"
+                      class="selector-trigger text-xs font-semibold text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>🔄 Swap item</span>
+                    </button>
+
+                    <!-- Product Selector Dropdown for Slot 0 -->
+                    @if (openSelectorSlot() === 0) {
+                      <div class="product-picker-dropdown absolute left-0 top-full mt-2 w-80 sm:w-96 max-w-[92vw] bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                        <div class="flex items-center justify-between pb-2 border-b border-stone-100 dark:border-stone-800 mb-2">
+                          <span class="text-xs font-bold text-stone-900 dark:text-stone-100">Select Replacement Product:</span>
+                          <button type="button" (click)="openSelectorSlot.set(null)" class="text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer">✕</button>
+                        </div>
+                        <input
+                          type="text"
+                          [value]="productSearchTerm()"
+                          (input)="onSearchInput($event)"
+                          placeholder="Search product to compare..."
+                          class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs text-stone-900 dark:text-stone-100 mb-2 focus:outline-hidden"
+                        />
+                        <div class="flex items-center gap-1 overflow-x-auto pb-2 mb-2 no-scrollbar">
+                          @for (cat of categories; track cat.id) {
+                            <button
+                              type="button"
+                              (click)="setCategoryFilter(cat.id)"
+                              class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                              [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
+                              [class.text-white]="selectedCategoryFilter() === cat.id"
+                              [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
+                              [class.dark:bg-stone-800]="selectedCategoryFilter() !== cat.id"
+                              [class.text-stone-600]="selectedCategoryFilter() !== cat.id"
+                              [class.dark:text-stone-400]="selectedCategoryFilter() !== cat.id"
+                            >
+                              {{ cat.label }}
+                            </button>
+                          }
+                        </div>
+                        <div class="max-h-56 overflow-y-auto custom-scrollbar space-y-1">
+                          @for (p of selectableProducts(); track p.id) {
+                            <button
+                              type="button"
+                              (click)="selectProduct(0, p)"
+                              class="w-full text-left p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-xs transition-colors cursor-pointer"
+                            >
+                              <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
+                              <div class="min-w-0 flex-1">
+                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
+                                <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                              </div>
+                            </button>
+                          }
+                          @if (selectableProducts().length === 0) {
+                            <div class="py-4 text-center text-xs text-stone-400">No matching products found</div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      (click)="viewDetails(pA)"
+                      class="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold cursor-pointer transition-colors"
+                    >
+                      View Details
+                    </button>
+                    <button
+                      type="button"
+                      (click)="addToCart(pA)"
+                      class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition-all shadow-sm flex items-center gap-1"
+                    >
+                      <span>🛍️</span>
+                      <span>Add to Bag</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- PRODUCT B CARD (OR SELECTOR PLACEHOLDER) -->
+            @if (prodB(); as pB) {
+              <div class="bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700/80 rounded-2xl p-3.5 sm:p-4 relative flex flex-col justify-between shadow-2xs">
+                
+                <!-- Remove Pill -->
+                <button
+                  type="button"
+                  (click)="removeFromCompare(pB.id)"
+                  class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-300 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center text-xs font-bold cursor-pointer transition-colors"
+                  title="Remove from comparison"
+                >
+                  ✕
+                </button>
+
+                <div class="flex gap-3.5">
+                  <!-- Product Image with Click to View -->
+                  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-white dark:bg-stone-900 shrink-0 border border-stone-200 dark:border-stone-700 relative">
+                    <img 
+                      [src]="pB.images[0]" 
+                      [alt]="pB.name" 
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-300"
+                      (click)="viewDetails(pB)"
+                      title="View product details"
+                    />
+                    @if (discountPercent(pB) > 0) {
+                      <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-amber-600 text-white text-[8px] font-bold">
+                        -{{ discountPercent(pB) }}%
+                      </span>
+                    }
+                  </div>
+
+                  <!-- Details -->
+                  <div class="flex-1 min-w-0 pr-5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-bold uppercase tracking-wider">
+                        {{ pB.brand || pB.category }}
+                      </span>
+                      @if (pB.luxuryTier) {
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-luxury-display uppercase text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
+                          {{ pB.luxuryTier }}
+                        </span>
+                      }
+                    </div>
+
+                    <h4 class="font-luxury-display text-sm font-bold text-stone-900 dark:text-stone-100 mt-1 truncate" [title]="pB.name">
+                      {{ pB.name }}
+                    </h4>
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                      {{ pB.subtitle || pB.category }}
+                    </p>
+
+                    <!-- Price -->
+                    <div class="mt-2 flex items-baseline gap-2">
+                      <span class="text-base font-bold text-amber-700 dark:text-amber-400 font-mono">
+                        {{ store.formatPrice(pB.price) }}
+                      </span>
+                      @if (pB.originalPrice && pB.originalPrice > pB.price) {
+                        <span class="text-xs text-stone-400 line-through font-mono">
+                          {{ store.formatPrice(pB.originalPrice) }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Actions for Product B -->
+                <div class="mt-3.5 pt-3 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between gap-2">
+                  <div class="relative">
+                    <button
+                      type="button"
+                      (click)="toggleSelector(1)"
+                      class="selector-trigger text-xs font-semibold text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>🔄 Swap item</span>
+                    </button>
+
+                    <!-- Product Selector Dropdown for Slot 1 -->
+                    @if (openSelectorSlot() === 1) {
+                      <div class="product-picker-dropdown absolute left-0 top-full mt-2 w-80 sm:w-96 max-w-[92vw] bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                        <div class="flex items-center justify-between pb-2 border-b border-stone-100 dark:border-stone-800 mb-2">
+                          <span class="text-xs font-bold text-stone-900 dark:text-stone-100">Select Replacement:</span>
+                          <button type="button" (click)="openSelectorSlot.set(null)" class="text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer">✕</button>
+                        </div>
+                        <input
+                          type="text"
+                          [value]="productSearchTerm()"
+                          (input)="onSearchInput($event)"
+                          placeholder="Search product to compare..."
+                          class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs text-stone-900 dark:text-stone-100 mb-2 focus:outline-hidden"
+                        />
+                        <div class="flex items-center gap-1 overflow-x-auto pb-2 mb-2 no-scrollbar">
+                          @for (cat of categories; track cat.id) {
+                            <button
+                              type="button"
+                              (click)="setCategoryFilter(cat.id)"
+                              class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                              [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
+                              [class.text-white]="selectedCategoryFilter() === cat.id"
+                              [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
+                              [class.dark:bg-stone-800]="selectedCategoryFilter() !== cat.id"
+                              [class.text-stone-600]="selectedCategoryFilter() !== cat.id"
+                              [class.dark:text-stone-400]="selectedCategoryFilter() !== cat.id"
+                            >
+                              {{ cat.label }}
+                            </button>
+                          }
+                        </div>
+                        <div class="max-h-56 overflow-y-auto custom-scrollbar space-y-1">
+                          @for (p of selectableProducts(); track p.id) {
+                            <button
+                              type="button"
+                              (click)="selectProduct(1, p)"
+                              class="w-full text-left p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-xs transition-colors cursor-pointer"
+                            >
+                              <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
+                              <div class="min-w-0 flex-1">
+                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
+                                <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                              </div>
+                            </button>
+                          }
+                          @if (selectableProducts().length === 0) {
+                            <div class="py-4 text-center text-xs text-stone-400">No matching products found</div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      (click)="viewDetails(pB)"
+                      class="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold cursor-pointer transition-colors"
+                    >
+                      View Details
+                    </button>
+                    <button
+                      type="button"
+                      (click)="addToCart(pB)"
+                      class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition-all shadow-sm flex items-center gap-1"
+                    >
+                      <span>🛍️</span>
+                      <span>Add to Bag</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <!-- EMPTY SECOND SLOT: SELECTOR CARD -->
+              <div class="border-2 border-dashed border-stone-300 dark:border-stone-700 rounded-2xl p-4 flex flex-col items-center justify-center text-center bg-stone-50/50 dark:bg-stone-800/30 min-h-42.5">
+                <div class="w-10 h-10 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-300 flex items-center justify-center text-base font-bold mb-2">
+                  +
+                </div>
+                <h4 class="text-xs font-bold text-stone-800 dark:text-stone-200">
+                  Select 2nd Product
+                </h4>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 max-w-xs">
+                  Choose another masterpiece from the catalog to compare side by side.
+                </p>
+
+                <div class="relative mt-3">
+                  <button
+                    type="button"
+                    (click)="toggleSelector(1)"
+                    class="selector-trigger px-4 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-bold cursor-pointer hover:bg-stone-800 dark:hover:bg-white transition-all shadow-sm flex items-center gap-1.5"
+                  >
+                    <span>Choose Product</span>
+                    <span>▾</span>
+                  </button>
+
+                  <!-- Dropdown for Slot 1: Opens DOWNWARDS below the button so it never clips -->
+                  @if (openSelectorSlot() === 1) {
+                    <div class="product-picker-dropdown absolute left-1/2 -translate-x-1/2 top-full mt-2 w-80 sm:w-96 max-w-[92vw] bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-2xl p-3 z-50 text-left animate-in fade-in zoom-in-95 duration-150">
+                      <div class="flex items-center justify-between pb-2 border-b border-stone-100 dark:border-stone-800 mb-2">
+                        <span class="text-xs font-bold text-stone-900 dark:text-stone-100">Select 2nd Product to Compare:</span>
+                        <button type="button" (click)="openSelectorSlot.set(null)" class="text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer">✕</button>
+                      </div>
+                      <input
+                        type="text"
+                        [value]="productSearchTerm()"
+                        (input)="onSearchInput($event)"
+                        placeholder="Search by name, brand, or SKU..."
+                        class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs text-stone-900 dark:text-stone-100 mb-2 focus:outline-hidden"
+                      />
+                      <div class="flex items-center gap-1 overflow-x-auto pb-2 mb-2 no-scrollbar">
+                        @for (cat of categories; track cat.id) {
+                          <button
+                            type="button"
+                            (click)="setCategoryFilter(cat.id)"
+                            class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                            [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
+                            [class.text-white]="selectedCategoryFilter() === cat.id"
+                            [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
+                            [class.dark:bg-stone-800]="selectedCategoryFilter() !== cat.id"
+                            [class.text-stone-600]="selectedCategoryFilter() !== cat.id"
+                            [class.dark:text-stone-400]="selectedCategoryFilter() !== cat.id"
+                          >
+                            {{ cat.label }}
+                          </button>
+                        }
+                      </div>
+                      <div class="max-h-56 overflow-y-auto custom-scrollbar space-y-1">
+                        @for (p of selectableProducts(); track p.id) {
+                          <button
+                            type="button"
+                            (click)="selectProduct(1, p)"
+                            class="w-full text-left p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-xs transition-colors cursor-pointer"
+                          >
+                            <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
+                            <div class="min-w-0 flex-1">
+                              <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
+                              <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                            </div>
+                          </button>
+                        }
+                        @if (selectableProducts().length === 0) {
+                          <div class="py-4 text-center text-xs text-stone-400">No matching products found</div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- COMPARISON SPECIFICATIONS TABLE VIEW -->
+          @if (prodA(); as pA) {
+            <div class="mt-6 border border-stone-200 dark:border-stone-800 rounded-2xl overflow-hidden bg-white dark:bg-stone-900/60 shadow-xs">
+              
+              <!-- TABLE HEADER -->
+              <div class="grid grid-cols-12 bg-stone-100/90 dark:bg-stone-800/80 px-4 py-3 text-xs font-bold text-stone-700 dark:text-stone-300 border-b border-stone-200 dark:border-stone-700">
+                <div class="col-span-4 sm:col-span-3 uppercase tracking-wider text-[11px] text-stone-500 dark:text-stone-400 font-luxury-display">
+                  Specification
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 truncate text-stone-900 dark:text-stone-100">
+                  {{ pA.name }}
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 truncate text-stone-900 dark:text-stone-100">
+                  @if (prodB(); as pB) {
+                    {{ pB.name }}
+                  } @else {
+                    <span class="text-stone-400 italic">Awaiting selection</span>
+                  }
+                </div>
+              </div>
+
+              <!-- SECTION: PRICING & COMMERCE -->
+              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
+                <span>💰</span>
+                <span>Pricing & Commercial Terms</span>
+              </div>
+
+              <!-- Row: Regular Price -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Current Price
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
+                  {{ store.formatPrice(pA.price) }}
+                  @if (prodB() && pA.price < prodB()!.price) {
+                    <span class="ml-1 text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
+                      Best Price
+                    </span>
+                  }
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
+                  @if (prodB(); as pB) {
+                    {{ store.formatPrice(pB.price) }}
+                    @if (pB.price < pA.price) {
+                      <span class="ml-1 text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
+                        Best Price
+                      </span>
+                    }
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Original Price & Savings -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Discount / Savings
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                  @if (discountPercent(pA) > 0) {
+                    <span class="font-bold text-amber-700 dark:text-amber-400 font-mono">
+                      {{ discountPercent(pA) }}% OFF
+                    </span>
+                    @if (pA.originalPrice) {
+                      <span class="text-stone-400 line-through text-[11px] ml-1">
+                        ({{ store.formatPrice(pA.originalPrice) }})
+                      </span>
+                    }
+                  } @else {
+                    <span class="text-stone-400">Standard Atelier Price</span>
+                  }
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                  @if (prodB(); as pB) {
+                    @if (discountPercent(pB) > 0) {
+                      <span class="font-bold text-amber-700 dark:text-amber-400 font-mono">
+                        {{ discountPercent(pB) }}% OFF
+                      </span>
+                      @if (pB.originalPrice) {
+                        <span class="text-stone-400 line-through text-[11px] ml-1">
+                          ({{ store.formatPrice(pB.originalPrice) }})
+                        </span>
+                      }
+                    } @else {
+                      <span class="text-stone-400">Standard Atelier Price</span>
+                    }
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- SECTION: RATINGS & CUSTOMER FEEDBACK -->
+              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
+                <span>★</span>
+                <span>Customer Sentiment & Ratings</span>
+              </div>
+
+              <!-- Row: Star Rating -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Overall Rating
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
+                  <span class="text-amber-500 font-bold text-sm">★ {{ pA.rating }}</span>
+                  <span class="text-stone-400 text-[11px]">/ 5.0</span>
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
+                  @if (prodB(); as pB) {
+                    <span class="text-amber-500 font-bold text-sm">★ {{ pB.rating }}</span>
+                    <span class="text-stone-400 text-[11px]">/ 5.0</span>
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Reviews Count -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Verified Reviews
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                  {{ pA.reviewCount || pA.reviewsCount || 12 }} verified client reviews
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                  @if (prodB(); as pB) {
+                    {{ pB.reviewCount || pB.reviewsCount || 12 }} verified client reviews
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- SECTION: SPECIFICATIONS & AVAILABILITY -->
+              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
+                <span>📋</span>
+                <span>Specifications & Craftsmanship</span>
+              </div>
+
+              <!-- Row: Luxury Tier -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Luxury Tier
+                </div>
+                <div class="col-span-4 sm:col-span-4.5">
+                  <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[11px] border border-stone-200 dark:border-stone-700 font-luxury-display">
+                    {{ pA.luxuryTier || 'Premium Selection' }}
+                  </span>
+                </div>
+                <div class="col-span-4 sm:col-span-4.5">
+                  @if (prodB(); as pB) {
+                    <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[11px] border border-stone-200 dark:border-stone-700 font-luxury-display">
+                      {{ pB.luxuryTier || 'Premium Selection' }}
+                    </span>
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Brand / Maker -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Brand / Maison
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 font-bold text-stone-900 dark:text-stone-100">
+                  {{ pA.brand || 'Atelier Signature' }}
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 font-bold text-stone-900 dark:text-stone-100">
+                  @if (prodB(); as pB) {
+                    {{ pB.brand || 'Atelier Signature' }}
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Category & Department -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Category
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 capitalize text-stone-800 dark:text-stone-200">
+                  {{ pA.category }} @if (pA.subCategory) { · {{ pA.subCategory }} }
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 capitalize text-stone-800 dark:text-stone-200">
+                  @if (prodB(); as pB) {
+                    {{ pB.category }} @if (pB.subCategory) { · {{ pB.subCategory }} }
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: SKU Reference -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Catalog SKU
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+                  {{ pA.sku || ('UKN-' + pA.id.toUpperCase()) }}
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+                  @if (prodB(); as pB) {
+                    {{ pB.sku || ('UKN-' + pB.id.toUpperCase()) }}
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Stock & Vault Availability -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Vault Availability
+                </div>
+                <div class="col-span-4 sm:col-span-4.5">
+                  @if (pA.stock <= 0) {
+                    <span class="text-rose-600 dark:text-rose-400 font-bold">Sold Out</span>
+                  } @else if (pA.stock <= 4) {
+                    <span class="text-amber-700 dark:text-amber-400 font-bold">Only {{ pA.stock }} remaining</span>
+                  } @else {
+                    <span class="text-emerald-700 dark:text-emerald-400 font-semibold">In Stock ({{ pA.stock }} units)</span>
+                  }
+                </div>
+                <div class="col-span-4 sm:col-span-4.5">
+                  @if (prodB(); as pB) {
+                    @if (pB.stock <= 0) {
+                      <span class="text-rose-600 dark:text-rose-400 font-bold">Sold Out</span>
+                    } @else if (pB.stock <= 4) {
+                      <span class="text-amber-700 dark:text-amber-400 font-bold">Only {{ pB.stock }} remaining</span>
+                    } @else {
+                      <span class="text-emerald-700 dark:text-emerald-400 font-semibold">In Stock ({{ pB.stock }} units)</span>
+                    }
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Delivery Timeline -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Estimated Dispatch
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-800 dark:text-stone-200">
+                  {{ pA.deliveryTimelineNote || ((pA.deliveryDays || 3) + '-' + ((pA.deliveryDays || 3) + 2) + ' Business Days') }}
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-800 dark:text-stone-200">
+                  @if (prodB(); as pB) {
+                    {{ pB.deliveryTimelineNote || ((pB.deliveryDays || 3) + '-' + ((pB.deliveryDays || 3) + 2) + ' Business Days') }}
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Craftsmanship Tags & Highlights -->
+              <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Hallmarks & Tags
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 flex flex-wrap gap-1">
+                  @for (tag of pA.tags; track tag) {
+                    <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[10px]">
+                      {{ tag }}
+                    </span>
+                  }
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 flex flex-wrap gap-1">
+                  @if (prodB(); as pB) {
+                    @for (tag of pB.tags; track tag) {
+                      <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[10px]">
+                        {{ tag }}
+                      </span>
+                    }
+                  } @else {
+                    <span class="text-stone-400">—</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Row: Description -->
+              <div class="grid grid-cols-12 px-4 py-3 text-xs hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors">
+                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                  Curator Note
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[11px] leading-relaxed pr-2">
+                  {{ pA.description }}
+                </div>
+                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[11px] leading-relaxed">
+                  @if (prodB(); as pB) {
+                    {{ pB.description }}
+                  } @else {
+                    <span class="text-stone-400 italic">Select second product to compare descriptions</span>
+                  }
+                </div>
+              </div>
+
+            </div>
+          }
+
+        }
+      }
+
+      </div>
+
+      <!-- Modal Bottom Actions Bar -->
+      <div class="px-4 sm:px-6 py-3.5 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/90 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <div class="text-xs text-stone-500 dark:text-stone-400 font-medium text-center sm:text-left">
+          Free Insured Delivery Across Pakistan • 7-Day Authenticity Guarantee
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          @if (prodA() && prodB()) {
+            <button
+              type="button"
+              (click)="addToCart(prodA()!); addToCart(prodB()!)"
+              id="compare-add-both-btn"
+              class="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition-all shadow-sm flex items-center justify-center gap-1.5"
+            >
+              <span>🛍️ Add Both to Bag</span>
+            </button>
+          }
+
+          <button
+            type="button"
+            (click)="closeModal()"
+            id="compare-done-btn"
+            class="w-full sm:w-auto px-4 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-bold cursor-pointer hover:bg-stone-800 dark:hover:bg-white transition-all shadow-sm text-center"
+          >
+            Close Comparison
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+}

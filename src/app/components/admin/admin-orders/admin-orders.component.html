@@ -1,0 +1,1452 @@
+<div class="space-y-6">
+  
+  <!-- Header Card with High-Level Metrics -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+    <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📦</span>
+          <h2 class="font-luxury-display text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100">
+            Orders Management
+          </h2>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+          Fulfill bookings, filter by packaging/dispatch stage, process customer cancellations, and manage delivered history records.
+        </p>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs">
+          <span class="text-stone-500 dark:text-stone-400">Total:</span>
+          <strong class="font-mono ml-1 text-stone-900 dark:text-stone-100">{{ allCount() }}</strong>
+        </div>
+        <div
+          (click)="setStatusFilter('advance_pending')"
+          class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-300 cursor-pointer hover:bg-amber-100 transition-colors"
+          title="Orders waiting for advance payment verification"
+        >
+          <span>💳 Advance Due:</span>
+          <strong class="font-mono ml-1">{{ advancePendingCount() }}</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-300">
+          <span>Packing:</span>
+          <strong class="font-mono ml-1">{{ processingCount() }}</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-xs text-purple-900 dark:text-purple-300">
+          <span>Shipped:</span>
+          <strong class="font-mono ml-1">{{ shippedCount() }}</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-300">
+          <span>Delivered (History):</span>
+          <strong class="font-mono ml-1">{{ deliveredCount() }}</strong>
+        </div>
+
+        <!-- Admin Urgent Delivery Fee Quick Config Tool -->
+        <div class="px-3 py-1.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/60 border border-amber-500/30 flex items-center gap-1.5 text-xs text-amber-950 dark:text-amber-300">
+          <span class="font-bold">⚡ Urgent Fee:</span>
+          <span class="font-mono font-bold text-amber-800 dark:text-amber-400">Rs.</span>
+          <input
+            type="number"
+            min="0"
+            step="50"
+            [value]="store.urgentDeliveryFee()"
+            (change)="onUrgentFeeChange($event)"
+            title="Admin sets the extra surcharge for urgent express delivery orders"
+            class="w-16 px-1.5 py-0.5 rounded-md border border-amber-300 dark:border-amber-700 bg-white dark:bg-stone-900 font-mono font-bold text-xs text-stone-900 dark:text-stone-100 outline-hidden"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Search, City & Status Filter Bar -->
+    <div class="pt-4 border-t border-stone-100 dark:border-stone-800 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      
+      <!-- Search Input (Works across ALL tabs and views) -->
+      <div class="md:col-span-5 relative">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="admin-order-search"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          placeholder="Search Customer, Phone, City, Order #, TRK..."
+          class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+        />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            (click)="clearSearch()"
+            class="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer"
+            title="Clear search"
+          >
+            ✕
+          </button>
+        }
+      </div>
+
+      <!-- City Filter Dropdown -->
+      <div class="md:col-span-3 flex items-center gap-2">
+        <label for="admin-city-dropdown" class="text-xs font-bold text-stone-600 dark:text-stone-400 shrink-0 flex items-center gap-1">
+          <span>🏙️</span> City:
+        </label>
+        <select
+          id="admin-city-dropdown"
+          [value]="selectedCityFilter()"
+          (change)="onCityDropdownChange($event)"
+          class="w-full px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-bold focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden cursor-pointer"
+        >
+          <option value="all">All Cities</option>
+          @for (c of availableCities(); track c) {
+            <option [value]="c">{{ c }} ({{ getCityOrderCount(c) }})</option>
+          }
+        </select>
+      </div>
+
+      <!-- Top Status Dropdown Filter (Order Placed, Packing/Processing, Shipped, Delivered/History, Cancelled) -->
+      <div class="md:col-span-4 flex items-center gap-2">
+        <label for="admin-status-dropdown" class="text-xs font-bold text-stone-600 dark:text-stone-400 shrink-0">
+          Status:
+        </label>
+        <select
+          id="admin-status-dropdown"
+          [value]="selectedStatusFilter()"
+          (change)="onFilterDropdownChange($event)"
+          class="w-full px-3 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs font-bold focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden cursor-pointer"
+        >
+          <option value="all">All Orders [{{ allCount() }}]</option>
+          <option value="advance_pending">💳 Advance Payment Orders [{{ advancePendingCount() }}]</option>
+          <option value="pending">Awaiting Dispatch (Placed & Processing) [{{ pendingCount() }}]</option>
+          <option value="placed">Order Placed [{{ placedCount() }}]</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="processing">Order Packing / Processing [{{ processingCount() }}]</option>
+          <option value="courier_assigned">Courier Assigned [{{ courierAssignedCount() }}]</option>
+          <option value="shipped">Shipped to Courier [{{ shippedCount() }}]</option>
+          <option value="delivered">Delivered / Order History [{{ deliveredCount() }}]</option>
+          <option value="cancelled">Cancelled Orders [{{ cancelledCount() }}]</option>
+          <option value="returned">Returned Orders [{{ returnedCount() }}]</option>
+          <option value="expired">Expired Advance Orders [{{ expiredCount() }}]</option>
+          <option value="payment_review">Payment Review / Hold [{{ paymentReviewCount() }}]</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Quick City Filter Chips Strip -->
+    <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-stone-100/70 dark:border-stone-800/60">
+      <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400 mr-1 flex items-center gap-1">
+        <span>📍</span> Quick City:
+      </span>
+
+      <!-- All Cities Chip -->
+      <button
+        type="button"
+        (click)="setCityFilter('all')"
+        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border"
+        [class.bg-amber-600]="selectedCityFilter() === 'all'"
+        [class.text-white]="selectedCityFilter() === 'all'"
+        [class.border-amber-600]="selectedCityFilter() === 'all'"
+        [class.bg-stone-100]="selectedCityFilter() !== 'all'"
+        [class.dark:bg-stone-800]="selectedCityFilter() !== 'all'"
+        [class.text-stone-700]="selectedCityFilter() !== 'all'"
+        [class.dark:text-stone-300]="selectedCityFilter() !== 'all'"
+        [class.border-stone-200]="selectedCityFilter() !== 'all'"
+        [class.dark:border-stone-700]="selectedCityFilter() !== 'all'"
+      >
+        All Cities
+      </button>
+
+      <!-- Karachi Chip -->
+      <button
+        type="button"
+        (click)="setCityFilter('Karachi')"
+        id="filter-city-karachi"
+        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border flex items-center gap-1"
+        [class.bg-amber-600]="selectedCityFilter().toLowerCase() === 'karachi'"
+        [class.text-white]="selectedCityFilter().toLowerCase() === 'karachi'"
+        [class.border-amber-600]="selectedCityFilter().toLowerCase() === 'karachi'"
+        [class.bg-stone-100]="selectedCityFilter().toLowerCase() !== 'karachi'"
+        [class.dark:bg-stone-800]="selectedCityFilter().toLowerCase() !== 'karachi'"
+        [class.text-stone-700]="selectedCityFilter().toLowerCase() !== 'karachi'"
+        [class.dark:text-stone-300]="selectedCityFilter().toLowerCase() !== 'karachi'"
+        [class.border-stone-200]="selectedCityFilter().toLowerCase() !== 'karachi'"
+        [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'karachi'"
+      >
+        <span>Karachi</span>
+        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Karachi') }})</span>
+      </button>
+
+      <!-- Lahore Chip -->
+      <button
+        type="button"
+        (click)="setCityFilter('Lahore')"
+        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border flex items-center gap-1"
+        [class.bg-amber-600]="selectedCityFilter().toLowerCase() === 'lahore'"
+        [class.text-white]="selectedCityFilter().toLowerCase() === 'lahore'"
+        [class.border-amber-600]="selectedCityFilter().toLowerCase() === 'lahore'"
+        [class.bg-stone-100]="selectedCityFilter().toLowerCase() !== 'lahore'"
+        [class.dark:bg-stone-800]="selectedCityFilter().toLowerCase() !== 'lahore'"
+        [class.text-stone-700]="selectedCityFilter().toLowerCase() !== 'lahore'"
+        [class.dark:text-stone-300]="selectedCityFilter().toLowerCase() !== 'lahore'"
+        [class.border-stone-200]="selectedCityFilter().toLowerCase() !== 'lahore'"
+        [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'lahore'"
+      >
+        <span>Lahore</span>
+        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Lahore') }})</span>
+      </button>
+
+      <!-- Islamabad Chip -->
+      <button
+        type="button"
+        (click)="setCityFilter('Islamabad')"
+        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border flex items-center gap-1"
+        [class.bg-amber-600]="selectedCityFilter().toLowerCase() === 'islamabad'"
+        [class.text-white]="selectedCityFilter().toLowerCase() === 'islamabad'"
+        [class.border-amber-600]="selectedCityFilter().toLowerCase() === 'islamabad'"
+        [class.bg-stone-100]="selectedCityFilter().toLowerCase() !== 'islamabad'"
+        [class.dark:bg-stone-800]="selectedCityFilter().toLowerCase() !== 'islamabad'"
+        [class.text-stone-700]="selectedCityFilter().toLowerCase() !== 'islamabad'"
+        [class.dark:text-stone-300]="selectedCityFilter().toLowerCase() !== 'islamabad'"
+        [class.border-stone-200]="selectedCityFilter().toLowerCase() !== 'islamabad'"
+        [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'islamabad'"
+      >
+        <span>Islamabad</span>
+        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Islamabad') }})</span>
+      </button>
+
+      <!-- Rawalpindi Chip -->
+      <button
+        type="button"
+        (click)="setCityFilter('Rawalpindi')"
+        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border flex items-center gap-1"
+        [class.bg-amber-600]="selectedCityFilter().toLowerCase() === 'rawalpindi'"
+        [class.text-white]="selectedCityFilter().toLowerCase() === 'rawalpindi'"
+        [class.border-amber-600]="selectedCityFilter().toLowerCase() === 'rawalpindi'"
+        [class.bg-stone-100]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
+        [class.dark:bg-stone-800]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
+        [class.text-stone-700]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
+        [class.dark:text-stone-300]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
+        [class.border-stone-200]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
+        [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
+      >
+        <span>Rawalpindi</span>
+        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Rawalpindi') }})</span>
+      </button>
+
+      <!-- Faisalabad Chip -->
+      <button
+        type="button"
+        (click)="setCityFilter('Faisalabad')"
+        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border flex items-center gap-1"
+        [class.bg-amber-600]="selectedCityFilter().toLowerCase() === 'faisalabad'"
+        [class.text-white]="selectedCityFilter().toLowerCase() === 'faisalabad'"
+        [class.border-amber-600]="selectedCityFilter().toLowerCase() === 'faisalabad'"
+        [class.bg-stone-100]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
+        [class.dark:bg-stone-800]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
+        [class.text-stone-700]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
+        [class.dark:text-stone-300]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
+        [class.border-stone-200]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
+        [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
+      >
+        <span>Faisalabad</span>
+        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Faisalabad') }})</span>
+      </button>
+
+      @if (selectedCityFilter() !== 'all') {
+        <button
+          type="button"
+          (click)="setCityFilter('all')"
+          class="ml-auto text-[11px] text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer flex items-center gap-1"
+        >
+          <span>✕ Reset City</span>
+        </button>
+      }
+    </div>
+
+    <!-- Category / Quick Filter Buttons Row (Explicit "All" and "Packing/Processing" Buttons) -->
+    <div class="flex items-center gap-2 flex-wrap pt-2">
+      
+      <!-- ALL Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('all')"
+        id="filter-btn-all"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-stone-950]="selectedStatusFilter() === 'all'"
+        [class.dark:bg-amber-600]="selectedStatusFilter() === 'all'"
+        [class.text-white]="selectedStatusFilter() === 'all'"
+        [class.border-stone-950]="selectedStatusFilter() === 'all'"
+        [class.dark:border-amber-600]="selectedStatusFilter() === 'all'"
+        [class.bg-stone-100]="selectedStatusFilter() !== 'all'"
+        [class.dark:bg-stone-800]="selectedStatusFilter() !== 'all'"
+        [class.text-stone-700]="selectedStatusFilter() !== 'all'"
+        [class.dark:text-stone-300]="selectedStatusFilter() !== 'all'"
+        [class.border-stone-200]="selectedStatusFilter() !== 'all'"
+        [class.dark:border-stone-700]="selectedStatusFilter() !== 'all'"
+      >
+        <span>📑 All Orders</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'all'"
+          [class.bg-stone-200]="selectedStatusFilter() !== 'all'"
+          [class.dark:bg-stone-700]="selectedStatusFilter() !== 'all'"
+        >
+          {{ allCount() }}
+        </span>
+      </button>
+
+      <!-- Advance Payment Orders Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('advance_pending')"
+        id="filter-btn-advance-pending"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-amber-600]="selectedStatusFilter() === 'advance_pending'"
+        [class.text-white]="selectedStatusFilter() === 'advance_pending'"
+        [class.border-amber-600]="selectedStatusFilter() === 'advance_pending'"
+        [class.bg-amber-50]="selectedStatusFilter() !== 'advance_pending'"
+        [class.dark:bg-amber-950/40]="selectedStatusFilter() !== 'advance_pending'"
+        [class.text-amber-900]="selectedStatusFilter() !== 'advance_pending'"
+        [class.dark:text-amber-300]="selectedStatusFilter() !== 'advance_pending'"
+        [class.border-amber-300]="selectedStatusFilter() !== 'advance_pending'"
+        [class.dark:border-amber-800]="selectedStatusFilter() !== 'advance_pending'"
+      >
+        <span>💳 Advance Orders</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'advance_pending'"
+          [class.bg-amber-200]="selectedStatusFilter() !== 'advance_pending'"
+          [class.dark:bg-amber-900]="selectedStatusFilter() !== 'advance_pending'"
+        >
+          {{ advancePendingCount() }}
+        </span>
+      </button>
+
+      <!-- Packing / Processing Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('processing')"
+        id="filter-btn-processing"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-blue-600]="selectedStatusFilter() === 'processing'"
+        [class.text-white]="selectedStatusFilter() === 'processing'"
+        [class.border-blue-600]="selectedStatusFilter() === 'processing'"
+        [class.bg-blue-50]="selectedStatusFilter() !== 'processing'"
+        [class.dark:bg-blue-950/40]="selectedStatusFilter() !== 'processing'"
+        [class.text-blue-800]="selectedStatusFilter() !== 'processing'"
+        [class.dark:text-blue-300]="selectedStatusFilter() !== 'processing'"
+        [class.border-blue-200]="selectedStatusFilter() !== 'processing'"
+        [class.dark:border-blue-800]="selectedStatusFilter() !== 'processing'"
+      >
+        <span>📦 Packing / Processing</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'processing'"
+          [class.bg-blue-200]="selectedStatusFilter() !== 'processing'"
+          [class.dark:bg-blue-900]="selectedStatusFilter() !== 'processing'"
+        >
+          {{ processingCount() }}
+        </span>
+      </button>
+
+      <!-- Order Placed Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('placed')"
+        id="filter-btn-placed"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-amber-600]="selectedStatusFilter() === 'placed'"
+        [class.text-white]="selectedStatusFilter() === 'placed'"
+        [class.border-amber-600]="selectedStatusFilter() === 'placed'"
+        [class.bg-amber-50]="selectedStatusFilter() !== 'placed'"
+        [class.dark:bg-amber-950/40]="selectedStatusFilter() !== 'placed'"
+        [class.text-amber-800]="selectedStatusFilter() !== 'placed'"
+        [class.dark:text-amber-300]="selectedStatusFilter() !== 'placed'"
+        [class.border-amber-200]="selectedStatusFilter() !== 'placed'"
+        [class.dark:border-amber-800]="selectedStatusFilter() !== 'placed'"
+      >
+        <span>⚡ Order Placed</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'placed'"
+          [class.bg-amber-200]="selectedStatusFilter() !== 'placed'"
+          [class.dark:bg-amber-900]="selectedStatusFilter() !== 'placed'"
+        >
+          {{ placedCount() }}
+        </span>
+      </button>
+
+      <!-- Shipped to Courier Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('shipped')"
+        id="filter-btn-shipped"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-purple-600]="selectedStatusFilter() === 'shipped'"
+        [class.text-white]="selectedStatusFilter() === 'shipped'"
+        [class.border-purple-600]="selectedStatusFilter() === 'shipped'"
+        [class.bg-purple-50]="selectedStatusFilter() !== 'shipped'"
+        [class.dark:bg-purple-950/40]="selectedStatusFilter() !== 'shipped'"
+        [class.text-purple-800]="selectedStatusFilter() !== 'shipped'"
+        [class.dark:text-purple-300]="selectedStatusFilter() !== 'shipped'"
+        [class.border-purple-200]="selectedStatusFilter() !== 'shipped'"
+        [class.dark:border-purple-800]="selectedStatusFilter() !== 'shipped'"
+      >
+        <span>🚚 Shipped to Courier</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'shipped'"
+          [class.bg-purple-200]="selectedStatusFilter() !== 'shipped'"
+          [class.dark:bg-purple-900]="selectedStatusFilter() !== 'shipped'"
+        >
+          {{ shippedCount() }}
+        </span>
+      </button>
+
+      <!-- Delivered / History Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('delivered')"
+        id="filter-btn-delivered-history"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-emerald-700]="selectedStatusFilter() === 'delivered'"
+        [class.text-white]="selectedStatusFilter() === 'delivered'"
+        [class.border-emerald-700]="selectedStatusFilter() === 'delivered'"
+        [class.bg-emerald-50]="selectedStatusFilter() !== 'delivered'"
+        [class.dark:bg-emerald-950/40]="selectedStatusFilter() !== 'delivered'"
+        [class.text-emerald-800]="selectedStatusFilter() !== 'delivered'"
+        [class.dark:text-emerald-300]="selectedStatusFilter() !== 'delivered'"
+        [class.border-emerald-200]="selectedStatusFilter() !== 'delivered'"
+        [class.dark:border-emerald-800]="selectedStatusFilter() !== 'delivered'"
+      >
+        <span>🏛️ Delivered (Order History)</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'delivered'"
+          [class.bg-emerald-200]="selectedStatusFilter() !== 'delivered'"
+          [class.dark:bg-emerald-900]="selectedStatusFilter() !== 'delivered'"
+        >
+          {{ deliveredCount() }}
+        </span>
+      </button>
+
+      <!-- Cancelled Button -->
+      <button
+        type="button"
+        (click)="setStatusFilter('cancelled')"
+        id="filter-btn-cancelled"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+        [class.bg-rose-700]="selectedStatusFilter() === 'cancelled'"
+        [class.text-white]="selectedStatusFilter() === 'cancelled'"
+        [class.border-rose-700]="selectedStatusFilter() === 'cancelled'"
+        [class.bg-rose-50]="selectedStatusFilter() !== 'cancelled'"
+        [class.dark:bg-rose-950/40]="selectedStatusFilter() !== 'cancelled'"
+        [class.text-rose-800]="selectedStatusFilter() !== 'cancelled'"
+        [class.dark:text-rose-300]="selectedStatusFilter() !== 'cancelled'"
+        [class.border-rose-200]="selectedStatusFilter() !== 'cancelled'"
+        [class.dark:border-rose-800]="selectedStatusFilter() !== 'cancelled'"
+      >
+        <span>✕ Cancelled</span>
+        <span 
+          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          [class.bg-white/20]="selectedStatusFilter() === 'cancelled'"
+          [class.bg-rose-200]="selectedStatusFilter() !== 'cancelled'"
+          [class.dark:bg-rose-900]="selectedStatusFilter() !== 'cancelled'"
+        >
+          {{ cancelledCount() }}
+        </span>
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Search Results Bar info -->
+  <div class="flex items-center justify-between text-xs px-2 text-stone-500 dark:text-stone-400">
+    <div>
+      Showing <strong class="text-stone-900 dark:text-stone-100">{{ filteredOrders().length }}</strong> of {{ store.adminOrderPage().total }}
+      @if (store.adminOrdersLoading()) {
+        <span class="inline-flex items-center gap-1.5 ml-2 text-amber-700 dark:text-amber-400 font-bold">
+          <span class="w-3 h-3 rounded-full border-2 border-amber-500 border-t-transparent animate-spin"></span>
+          Loading orders…
+        </span>
+      }
+      @if (selectedStatusFilter() === 'advance_pending') {
+        <span>advance payment orders awaiting verification</span>
+      } @else if (selectedStatusFilter() === 'delivered') {
+        <span>archived history orders</span>
+      } @else if (selectedStatusFilter() === 'processing') {
+        <span>packing/processing orders</span>
+      } @else if (selectedStatusFilter() !== 'all') {
+        <span>{{ selectedStatusFilter() }} orders</span>
+      } @else {
+        <span>total orders</span>
+      }
+      @if (searchQuery()) {
+        <span> matching query <span class="font-bold text-amber-700 dark:text-amber-400">"{{ searchQuery() }}"</span></span>
+      }
+    </div>
+
+    @if (searchQuery() || selectedStatusFilter() !== 'all') {
+      <button
+        type="button"
+        (click)="clearSearch(); setStatusFilter('all')"
+        class="text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    }
+  </div>
+
+  <!-- Orders List -->
+  <div class="space-y-4">
+    @for (order of filteredOrders(); track order.id) {
+      <div 
+        class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-2xs space-y-4 transition-all"
+        [class.ring-2]="order.orderStatus === 'processing' || store.adminSelectedOrderId() === order.id"
+        [class.ring-blue-500/20]="order.orderStatus === 'processing' && store.adminSelectedOrderId() !== order.id"
+        [class.ring-amber-500]="store.adminSelectedOrderId() === order.id"
+        [class.bg-amber-500/5]="store.adminSelectedOrderId() === order.id"
+      >
+        
+        <!-- Order Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100 dark:border-stone-800">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-black font-mono text-stone-950 dark:text-stone-100">#{{ order.id }}</span>
+              
+              @if (store.adminSelectedOrderId() === order.id) {
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-black text-[10px] uppercase tracking-wider flex items-center gap-1 shadow-xs animate-pulse">
+                  <span>🎯</span>
+                  <span>Target Order (Dashboard Managed)</span>
+                </span>
+              }
+
+              <!-- Status Pill Badge -->
+              <span 
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border uppercase tracking-wider flex items-center gap-1"
+                [class]="getStatusBadgeClass(order.orderStatus)"
+              >
+                @if (order.orderStatus === 'delivered') {
+                  <span>✓</span>
+                } @else if (order.orderStatus === 'processing') {
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                }
+                <span>{{ order.orderStatus }}</span>
+              </span>
+
+              <!-- Delivered / History Indicator -->
+              @if (order.orderStatus === 'delivered') {
+                <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-[10px] font-mono text-emerald-800 dark:text-emerald-400 font-bold border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                  <span>🏛️ Archived in History</span>
+                  @if (order.deliveredAt) {
+                    <span>• {{ order.deliveredAt | date:'shortDate' }}</span>
+                  }
+                </span>
+              }
+
+              @if (order.courierPartner) {
+                <div class="flex items-center gap-1 text-[11px] font-mono bg-stone-50 dark:bg-stone-800 px-2 py-0.5 rounded-lg border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400">
+                  <span>🚚 Dispatch:</span>
+                  <strong class="text-stone-900 dark:text-stone-200 font-bold">{{ order.courierPartner }}</strong>
+                </div>
+              }
+
+            </div>
+
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+              Booked on: {{ order.createdAt | date:'medium' }}
+            </div>
+          </div>
+
+          <!-- Order Status Dropdown (Placed, Packing/Processing, Shipped, Delivered, Cancelled) -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 w-full sm:w-auto pt-2 sm:pt-0">
+            <label [for]="'status-' + order.id" class="w-full sm:w-auto text-xs text-stone-500 dark:text-stone-400 font-medium shrink-0">
+              Update Status:
+            </label>
+            <select
+              [id]="'status-' + order.id"
+              [value]="order.orderStatus"
+              [disabled]="isTerminalStatus(order)"
+              (change)="onStatusChange(order.id, $event)"
+              class="min-w-0 flex-1 sm:flex-none sm:w-auto px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs font-bold text-stone-900 dark:text-stone-100 outline-hidden cursor-pointer focus:ring-2 focus:ring-amber-500/20 max-w-full disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              @for (option of statusOptionsFor(order); track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+            <button
+              type="button"
+              (click)="deleteOrder(order)"
+              class="shrink-0 w-8 h-8 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-100 dark:hover:bg-rose-900 transition-colors"
+              [attr.aria-label]="'Permanently delete order ' + order.id"
+              title="Permanently delete order and restore stock"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <!-- Prominently Highlighted Ordered Products when Managed from Dashboard -->
+        @if (store.adminSelectedOrderId() === order.id) {
+          <div class="p-4 rounded-2xl bg-amber-500/10 border-2 border-amber-500/60 dark:border-amber-500/80 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-base">🎯</span>
+                <span class="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider">
+                  Targeted Order from Store Operations Dashboard
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold">
+                  {{ order.items.length }} {{ order.items.length === 1 ? 'Product' : 'Products' }}
+                </span>
+              </div>
+              <button
+                type="button"
+                (click)="store.adminSelectedOrderId.set(null)"
+                class="text-[11px] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
+              >
+                Clear Focus ✕
+              </button>
+            </div>
+
+            <!-- Prominent Ordered Products Showcase -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              @for (it of order.items; track it.product.id) {
+                <div class="p-3 rounded-xl bg-white dark:bg-stone-900 border border-amber-300/60 dark:border-amber-700/60 flex items-center gap-3 shadow-xs">
+                  <img
+                    [src]="it.product.images[0]"
+                    class="w-14 h-14 rounded-xl object-cover bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0"
+                    [alt]="it.product.name"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="font-bold text-xs text-stone-900 dark:text-stone-100 truncate">
+                      {{ it.product.name }}
+                    </div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400 font-mono">
+                      Qty: {{ it.quantity }} • {{ store.formatPKR(it.product.price * it.quantity) }}
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button
+                        type="button"
+                        (click)="viewProductInStore(it.product)"
+                        class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-[10px] font-bold cursor-pointer flex items-center gap-1"
+                      >
+                        <span>🛍️</span> View Storefront
+                      </button>
+                      <button
+                        type="button"
+                        (click)="editProductInCatalog(it.product)"
+                        class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-[10px] font-bold cursor-pointer flex items-center gap-1"
+                      >
+                        <span>✏️</span> Edit Product
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Order Detail Grid (Customer vs Items) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-xs">
+          
+          <!-- Left: Customer Information & Delivery Address -->
+          <div class="space-y-2 bg-stone-50 dark:bg-stone-800/60 p-3.5 sm:p-4 rounded-2xl border border-stone-200/80 dark:border-stone-700/80 overflow-hidden">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-400 dark:text-stone-500 flex items-center justify-between pb-1 border-b border-stone-200/50 dark:border-stone-700/50">
+              <span>Customer & Destination</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono text-[10px] font-bold uppercase">{{ order.paymentMethod }}</span>
+            </div>
+            
+            <div class="text-sm font-bold text-stone-900 dark:text-stone-100 truncate">{{ order.customer.name }}</div>
+            
+            @if (order.customerDetailsLocked) {
+              <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-xs">
+                Customer delivery details are locked until payment proof is submitted.
+              </div>
+            } @else {
+              <div class="text-stone-600 dark:text-stone-400 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span>📞</span>
+                  <strong class="font-mono text-stone-900 dark:text-stone-200 truncate">{{ order.customer.phone }}</strong>
+                </div>
+                <a
+                  [href]="'tel:' + order.customer.phone"
+                  class="px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold text-[10px] transition-colors"
+                >
+                  Call Customer
+                </a>
+              </div>
+            }
+
+            @if (!order.customerDetailsLocked) {
+            <div class="text-stone-600 dark:text-stone-400 flex items-center gap-1.5 flex-wrap">
+              <span>📍 City:</span>
+              <span class="px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 font-bold text-[11px]">{{ order.customer.city }}</span>
+              @if (order.customer.postalCode) {
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-stone-200/70 dark:bg-stone-700 text-stone-600 dark:text-stone-300">
+                  Zip: {{ order.customer.postalCode }}
+                </span>
+              }
+            </div>
+
+            @if (order.deliverySpeed === 'urgent') {
+              <div class="py-1 px-2.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-300 font-bold text-[10px] flex items-center justify-between">
+                <span>⚡ Urgent Delivery (24H Priority)</span>
+                <span class="font-mono">+Rs. {{ order.urgentDeliveryFee || store.urgentDeliveryFee() }}</span>
+              </div>
+            }
+
+            <div class="text-stone-500 dark:text-stone-400 pt-1 text-[11px] break-words leading-relaxed border-t border-stone-200/50 dark:border-stone-700/50">
+              <span class="font-medium text-stone-600 dark:text-stone-400">🏠 Delivery Address:</span>
+              <div class="text-stone-800 dark:text-stone-200 mt-0.5 pl-1">{{ order.customer.address }}</div>
+            </div>
+            }
+
+            @if (order.notes) {
+              <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-[11px] border border-rose-200 dark:border-rose-900 break-words">
+                <strong>Note:</strong> {{ order.notes }}
+              </div>
+            }
+          </div>
+
+          <!-- Right: Purchased Items -->
+          <div class="space-y-2 overflow-hidden">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-400 dark:text-stone-500 flex items-center justify-between pb-1 border-b border-stone-200/50 dark:border-stone-700/50">
+              <span>Ordered Items ({{ order.items.length }})</span>
+              <span class="font-mono text-stone-600 dark:text-stone-400">Item Total</span>
+            </div>
+            
+            <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              @for (it of order.items; track it.product.id) {
+                <div class="p-2 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-100 dark:border-stone-800 space-y-2">
+                  <div class="flex items-center justify-between gap-2 overflow-hidden">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                      <img 
+                        [src]="it.product.images[0]" 
+                        loading="lazy"
+                        decoding="async"
+                        class="w-10 h-10 rounded-lg object-cover bg-stone-200 dark:bg-stone-700 shrink-0 border border-stone-200 dark:border-stone-700" 
+                        [alt]="it.product.name"
+                      />
+                      <div class="min-w-0 flex-1">
+                        <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">
+                          {{ it.product.name }}
+                        </div>
+                        <div class="text-[10px] text-stone-500 dark:text-stone-400 font-mono truncate">
+                          SKU: {{ it.product.sku }} • Qty: {{ it.quantity }}
+                        </div>
+                      </div>
+                    </div>
+                    <span class="font-mono font-bold text-stone-900 dark:text-stone-100 shrink-0 text-xs text-right whitespace-nowrap pl-1">
+                      {{ store.formatPKR(it.product.price * it.quantity) }}
+                    </span>
+                  </div>
+
+                  <!-- Direct Product View / Edit Actions for this ordered product -->
+                  <div class="flex items-center gap-1.5 pt-1.5 border-t border-stone-200/50 dark:border-stone-700/50">
+                    <button
+                      type="button"
+                      (click)="viewProductInStore(it.product)"
+                      class="px-2 py-1 rounded-lg bg-stone-200/70 hover:bg-stone-300 dark:bg-stone-700 dark:hover:bg-stone-600 text-stone-800 dark:text-stone-200 text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                      title="Open product on customer storefront"
+                    >
+                      <span>🛍️</span>
+                      <span>View in Store</span>
+                    </button>
+                    <button
+                      type="button"
+                      (click)="editProductInCatalog(it.product)"
+                      class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1 border border-amber-500/30 shadow-2xs"
+                      title="Edit this product in admin catalog"
+                    >
+                      <span>✏️</span>
+                      <span>Edit Product</span>
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Real-Time Courier Handover & Tracking Action Strip -->
+        <div class="p-3.5 rounded-2xl bg-stone-100/90 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700/80 space-y-3 text-xs">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🚚</span>
+              <span class="font-bold text-stone-800 dark:text-stone-200">Courier Dispatch & Tracking:</span>
+            </div>
+            <span class="text-[11px] text-stone-500 dark:text-stone-400">Select preset or type custom courier</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+            <!-- Preset Courier Dropdown -->
+            <div class="sm:col-span-1 lg:col-span-4">
+              <select
+                [value]="order.courierPartner || 'TCS Express Courier'"
+                (change)="onCourierPartnerChange(order.id, $event)"
+                class="w-full px-2.5 py-2 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold text-xs outline-hidden cursor-pointer"
+              >
+                @for (c of commonCouriers; track c) {
+                  <option [value]="c">{{ c }}</option>
+                }
+                <option value="custom">✎ Custom / Other Courier</option>
+              </select>
+            </div>
+
+            <!-- Custom Courier Text Input (Allows editing or typing any custom courier) -->
+            <div class="sm:col-span-1 lg:col-span-4">
+              <input
+                type="text"
+                [value]="order.courierPartner || ''"
+                (input)="onCustomCourierInput(order.id, $event)"
+                placeholder="Courier Name (e.g. Trax / TCS)"
+                class="w-full px-2.5 py-2 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold text-xs outline-hidden"
+              />
+            </div>
+
+            <!-- Tracking Number -->
+            <div class="sm:col-span-2 lg:col-span-4">
+              <input
+                type="text"
+                [value]="order.trackingNumber"
+                (change)="onTrackingNumberChange(order.id, $event)"
+                placeholder="Tracking ID (e.g. TRK-9812)"
+                class="w-full px-2.5 py-2 rounded-xl border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs outline-hidden"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end pt-1">
+            <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                (click)="markAsHandedOverToCourier(order)"
+                [disabled]="order.orderStatus === 'shipped'"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 disabled:opacity-50 text-white font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+                title="Clicking this instantly updates customer purchase history in real-time"
+              >
+                <span>🚚</span>
+                <span>{{ order.orderStatus === 'shipped' ? 'Handed Over to Courier ✓' : 'Hand Over to Courier' }}</span>
+              </button>
+              @if (order.courierPartner?.toLowerCase()?.includes('postex')) {
+                <button
+                  type="button"
+                  (click)="preparePostExShipment(order)"
+                  class="w-full sm:w-auto px-4 py-2 rounded-xl border border-blue-300 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-300 font-bold text-xs hover:bg-blue-100 dark:hover:bg-blue-900/50"
+                  title="Prepare a draft only; no shipment is booked"
+                >
+                  Prepare PostEx Draft
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        @if (courierProviders().length > 0) {
+          <div class="mt-3 p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-3 text-xs">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-base">📦</span>
+                <span class="font-bold text-stone-800 dark:text-stone-200">Courier API Booking</span>
+              </div>
+              <span class="text-[11px] text-stone-500 dark:text-stone-400">Books the parcel with the courier and stores its tracking number automatically</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+              <div class="lg:col-span-4">
+                <select
+                  [value]="selectedCourierKey(order)"
+                  (change)="onCourierProviderSelect(order.id, $event)"
+                  class="w-full px-2.5 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold text-xs outline-hidden cursor-pointer"
+                >
+                  @for (provider of courierProviders(); track provider.providerKey) {
+                    <option [value]="provider.providerKey">{{ provider.displayName }}{{ provider.isDefault ? ' (default)' : '' }}</option>
+                  }
+                </select>
+              </div>
+              <div class="lg:col-span-8 flex flex-wrap gap-2 lg:justify-end">
+                <button
+                  type="button"
+                  (click)="bookWithCourier(order)"
+                  [disabled]="!!courierActionFor(order.id)"
+                  class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-bold text-xs cursor-pointer"
+                >
+                  {{ courierActionFor(order.id) === 'booking' ? 'Booking with courier…' : (order.trackingNumber ? 'Re-book / Update Shipment' : 'Book Shipment') }}
+                </button>
+                @if (order.trackingNumber) {
+                  <button
+                    type="button"
+                    (click)="refreshCourierTracking(order)"
+                    [disabled]="!!courierActionFor(order.id)"
+                    class="px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-stone-900 text-amber-900 dark:text-amber-300 font-bold text-xs disabled:opacity-50 cursor-pointer"
+                  >
+                    {{ courierActionFor(order.id) === 'tracking' ? 'Refreshing…' : '↻ Refresh Tracking' }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openCourierLabel(order)"
+                    [disabled]="!!courierActionFor(order.id)"
+                    class="px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 font-bold text-xs disabled:opacity-50 cursor-pointer"
+                  >
+                    🏷 Label
+                  </button>
+                  <button
+                    type="button"
+                    (click)="cancelCourierBooking(order)"
+                    [disabled]="!!courierActionFor(order.id)"
+                    class="px-3 py-2 rounded-xl border border-rose-300 dark:border-rose-900 bg-white dark:bg-stone-900 text-rose-700 dark:text-rose-300 font-bold text-xs disabled:opacity-50 cursor-pointer"
+                  >
+                    ✕ Cancel Booking
+                  </button>
+                }
+              </div>
+            </div>
+
+            @if (order.trackingNumber) {
+              <div class="text-[11px] font-mono text-stone-600 dark:text-stone-300">
+                Tracking: <strong>{{ order.trackingNumber }}</strong> · {{ order.courierPartner || 'courier' }}
+              </div>
+            }
+
+            @if (courierTracking()[order.id]; as tracking) {
+              <div class="space-y-1 pt-1 border-t border-amber-200/70 dark:border-amber-900/60">
+                <div class="font-bold text-stone-800 dark:text-stone-200">
+                  {{ tracking.statusLabel || tracking.status }} · <span class="font-mono font-normal text-[11px]">{{ tracking.trackingNumber }}</span>
+                </div>
+                @if (tracking.events?.length) {
+                  @for (event of tracking.events.slice(0, 5); track $index) {
+                    <div class="text-[11px] text-stone-600 dark:text-stone-300">
+                      <span class="font-mono text-stone-400">{{ event.timestamp }}</span>
+                      <span class="font-semibold"> {{ event.rawStatus || event.status }}</span>
+                      @if (event.location) {
+                        <span> · {{ event.location }}</span>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+            }
+          </div>
+        }
+
+        @if (postExDrafts()[order.id]; as postExDraft) {
+          <div class="mt-3 p-3 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/30">
+            <div class="text-xs font-bold text-blue-900 dark:text-blue-300">PostEx shipment draft — not booked</div>
+            <pre class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words text-[10px] text-stone-700 dark:text-stone-300">{{ postExDraft | json }}</pre>
+            <p class="mt-2 text-[10px] text-blue-800 dark:text-blue-300">Booking, carrier tracking, and carrier label retrieval stay disabled until official API documentation and server-side credentials are configured.</p>
+          </div>
+        }
+
+        @if (order.courierStatusNote) {
+          <div class="px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-900 dark:text-purple-300 text-xs flex items-center justify-between">
+            <div class="flex items-center gap-1.5 font-medium">
+              <span>📡 Client Broadcast:</span>
+              <span class="font-bold">"{{ order.courierStatusNote }}"</span>
+            </div>
+            <span class="font-mono text-[10px] text-stone-400">Live on Customer Portal</span>
+          </div>
+        }
+
+        @if (order.paymentReview) {
+          <section class="mt-4 p-4 rounded-2xl border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 space-y-3">
+            <div class="font-bold text-rose-900 dark:text-rose-200">Payment review hold</div>
+            <p class="text-xs text-rose-800 dark:text-rose-300">
+              Fulfillment is blocked. Current payment status: <strong>{{ order.paymentStatus || 'pending' }}</strong>. Verify the customer payment records before changing this status.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select [value]="order.paymentStatus || 'pending'" (change)="onPaymentStatusChange(order, $event)" class="px-3 py-2 rounded-lg border border-rose-200 dark:border-rose-800 bg-white dark:bg-stone-900 text-xs">
+                <option value="pending">Pending</option>
+                <option value="partially_paid">Partially paid</option>
+                <option value="paid">Paid</option>
+                <option value="failed">Failed</option>
+                <option value="refunded">Refunded</option>
+                <option value="reversed">Reversed</option>
+                <option value="disputed">Disputed</option>
+              </select>
+              @if (['paid', 'partially_paid'].includes(order.paymentStatus || '')) {
+                <button type="button" (click)="releasePaymentReview(order)" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                  Release Hold After Review
+                </button>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Footer Row: Financial Breakdown & WhatsApp Actions -->
+        <div class="pt-4 border-t border-stone-100 dark:border-stone-800 flex flex-col xl:flex-row justify-between xl:items-center gap-4">
+          <div class="min-w-0 flex-1 text-xs space-y-0.5">
+            <div class="text-stone-500 dark:text-stone-400">
+              Total Order Value: <strong class="text-stone-900 dark:text-stone-100 font-mono text-sm">{{ store.formatPKR(order.total) }}</strong>
+            </div>
+            
+            @if (order.advancePaymentDue) {
+              <div class="text-amber-800 dark:text-amber-400 font-medium text-[11px]">
+                Advance Collected: <strong>{{ store.formatPKR(order.advancePaymentDue) }}</strong> • COD Due: <strong>{{ store.formatPKR(order.codRemainingDue || 0) }}</strong>
+              </div>
+            } @else {
+              <div class="text-stone-500 dark:text-stone-400 text-[10px]">
+                Full Cash on Delivery (COD) on Arrival: <strong class="font-mono">{{ store.formatPKR(order.total) }}</strong>
+              </div>
+            }
+          </div>
+
+          <!-- Action Buttons: Clean, balanced, and responsive on mobile and tablet -->
+          <div class="grid grid-cols-2 xl:flex xl:flex-wrap xl:items-center xl:justify-end gap-2.5 w-full xl:w-auto xl:shrink-0">
+
+            <button
+              type="button"
+              (click)="printProductSlips(order)"
+              class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              title="Print one branded packing slip for each product, or save as PDF"
+            >
+              <span>🖨️</span>
+              <span class="whitespace-nowrap">Product Slips / PDF</span>
+            </button>
+            
+            <!-- WhatsApp Status Update Alert Link -->
+            @if (hasCustomerWhatsApp(order)) {
+              <a
+                [href]="getWhatsAppStatusLink(order)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full xl:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-center"
+                title="Send status and order details to the customer on WhatsApp"
+              >
+                <span>💬</span>
+                <span class="whitespace-nowrap">WhatsApp Update</span>
+              </a>
+            } @else {
+              <span class="w-full xl:w-auto px-4 py-2.5 rounded-xl bg-stone-200 dark:bg-stone-800 text-stone-500 dark:text-stone-400 text-xs font-bold flex items-center justify-center gap-1.5 text-center" title="No valid customer phone number is available">
+                <span>💬</span>
+                <span class="whitespace-nowrap">WhatsApp Unavailable</span>
+              </span>
+            }
+
+            <!-- Full Breakdown WhatsApp Alert -->
+            @if (hasCustomerWhatsApp(order)) {
+              <a
+                [href]="getWhatsAppFullOrderLink(order)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                title="Send full invoice order breakdown on WhatsApp"
+              >
+                <span>📋</span>
+                <span class="whitespace-nowrap">Full Invoice</span>
+              </a>
+            } @else {
+              <span class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 text-xs font-bold flex items-center justify-center gap-1.5 text-center" title="No valid customer phone number is available">
+                <span>📋</span>
+                <span class="whitespace-nowrap">Invoice Unavailable</span>
+              </span>
+            }
+
+            <!-- Share the WhatsApp update together with product image(s) -->
+            @if (hasCustomerWhatsApp(order)) {
+              <button
+                type="button"
+                (click)="shareOrderWithImages(order)"
+                [disabled]="imageShareBusy()[order.id]"
+                class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-900 dark:text-emerald-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-center disabled:opacity-60 disabled:cursor-wait"
+                title="Share the WhatsApp update together with product images. Uses the device share sheet when supported, otherwise downloads the images and opens wa.me with the text."
+              >
+                <span>🖼️</span>
+                <span class="whitespace-nowrap">{{ imageShareBusy()[order.id] ? 'Preparing…' : 'Share + Images' }}</span>
+              </button>
+            }
+
+            @if (hasCustomerWhatsApp(order) && paymentProofForShare(order)) {
+              <label class="w-full xl:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-[11px] font-bold cursor-pointer select-none" title="Attach the customer's private payment proof screenshot (loaded through the authenticated API only)">
+                <input
+                  type="checkbox"
+                  class="accent-amber-600 cursor-pointer"
+                  [checked]="includeProofForShare(order)"
+                  (change)="toggleProofForShare(order, $event)"
+                />
+                <span class="whitespace-nowrap">Attach payment proof</span>
+              </label>
+            }
+
+          </div>
+
+          @if (imageShareNote()[order.id]) {
+            <div class="w-full md:w-auto md:max-w-xs mt-2 md:mt-0 md:ml-2 px-3 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-[11px] leading-snug text-stone-700 dark:text-stone-300">
+              {{ imageShareNote()[order.id] }}
+            </div>
+          }
+        </div>
+
+        <!-- ADVANCE PAYMENT / PROOF DROPDOWN (KEPT AT THE BOTTOM OF THE ORDER CARD) -->
+        @if (isUnconfirmedAdvance(order) || isConfirmedAdvance(order)) {
+          <details class="mt-4 rounded-2xl border-2 border-amber-400 dark:border-amber-700 bg-amber-50/80 dark:bg-amber-950/30 overflow-hidden" (toggle)="onAdvanceDetailsToggle($event, order)">
+            <summary class="cursor-pointer list-none px-4 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
+              <span class="flex min-w-0 items-center gap-2">
+                <span class="text-lg">💳</span>
+                <span class="text-sm font-bold text-amber-950 dark:text-amber-200">Advance Payment / Payment Proof</span>
+              </span>
+              <span class="flex shrink-0 items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold font-mono text-[10px] uppercase">
+                  {{ isConfirmedAdvance(order) ? 'PAID' : 'DUE' }}: {{ store.formatPKR(advanceDueForAdmin(order)) }}
+                </span>
+                <span class="text-[10px] text-amber-800 dark:text-amber-300">▼</span>
+              </span>
+            </summary>
+            <div class="px-4 pb-4 space-y-3">
+          <!-- Advance Payment Card: Unconfirmed Advance Payment (Awaiting Verification) -->
+          @if (isUnconfirmedAdvance(order)) {
+            <section class="mt-4 p-4 rounded-2xl border-2 border-amber-400 dark:border-amber-700 bg-amber-50/80 dark:bg-amber-950/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">💳</span>
+                  <h3 class="text-sm font-bold text-amber-950 dark:text-amber-200">
+                    Advance Payment Awaiting Confirmation
+                  </h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold font-mono text-[10px] uppercase">
+                  Your Due: {{ store.formatPKR(advanceDueForAdmin(order)) }}
+                </span>
+              </div>
+
+              @if (order.adminAdvancePayment; as myAdvance) {
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 p-3 rounded-xl bg-amber-100/60 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-[11px]">
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Bank Name</span>
+                    <strong class="text-stone-900 dark:text-stone-100">{{ myAdvance.bankName || 'Not set in your profile' }}</strong>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Account Holder</span>
+                    <strong class="text-stone-900 dark:text-stone-100">{{ myAdvance.bankAccountTitle || 'Not set in your profile' }}</strong>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Account Number</span>
+                    <strong class="font-mono text-stone-900 dark:text-stone-100 break-all">{{ myAdvance.bankAccountNumber || 'Not set in your profile' }}</strong>
+                  </div>
+                </div>
+              }
+
+              <!-- Advance Payment Verification Details (Transaction ID, Bande Ka Naam, Bank Name) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-amber-200 dark:border-amber-900/60 text-xs">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Transaction ID:</span>
+                  <strong class="font-mono text-stone-900 dark:text-stone-100 text-[11px] break-all">
+                    {{ order.adminAdvancePayment?.transactionReference || order.paymentProof?.transactionReference || order.transactionReference || 'Not entered by customer' }}
+                  </strong>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bande Ka Naam (Sender):</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                    {{ order.adminAdvancePayment?.accountHolderName || order.paymentProof?.accountHolderName || order.accountHolderName || order.customer.name }}
+                  </strong>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bank Name / Platform:</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                    {{ order.adminAdvancePayment?.paymentPlatform || order.paymentProof?.paymentPlatform || order.paymentPlatform || 'Bank Transfer' }}
+                  </strong>
+                </div>
+              </div>
+
+              @if (order.adminAdvancePayment || order.paymentProof; as proof) {
+                @if (proof.rejectionReason) {
+                  <div class="text-rose-700 dark:text-rose-300 text-xs font-semibold">
+                    Previous Rejection Reason: {{ proof.rejectionReason }}
+                  </div>
+                }
+                @if (order.adminAdvancePayment?.hasImage || order.paymentProof?.hasImage) {
+                  @if (!proofImageUrls()[order.id]) {
+                    <button type="button" (click)="togglePaymentProofImage(order)" [disabled]="proofImageLoading()[order.id]" class="px-3 py-1.5 rounded-lg border border-amber-400 dark:border-amber-700 bg-white dark:bg-stone-900 text-xs font-bold text-amber-900 dark:text-amber-200 cursor-pointer disabled:opacity-50">
+                      {{ proofImageLoading()[order.id] ? 'Loading proof…' : '📷 View Customer Payment Screenshot' }}
+                    </button>
+                  } @else {
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold text-stone-500 dark:text-stone-400">Customer Proof Screenshot:</span>
+                        <button type="button" (click)="togglePaymentProofImage(order)" class="text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer">Hide</button>
+                      </div>
+                      <button type="button" (click)="openProofZoom(proofImageUrls()[order.id])" class="relative block group cursor-zoom-in" title="Click to zoom">
+                        <img [src]="proofImageUrls()[order.id]" alt="Customer payment proof" class="max-h-72 rounded-xl border border-stone-200 dark:border-stone-700 bg-white object-contain" />
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[10px] font-bold">🔍 Click to zoom</span>
+                      </button>
+                    </div>
+                  }
+                }
+              }
+
+              <!-- Confirmation Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-amber-200/60 dark:border-amber-900/60">
+                <button
+                  type="button"
+                  (click)="openConfirmModal(order)"
+                  class="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
+                >
+                  <span>✓</span>
+                  <span>Manually Confirm Advance Payment</span>
+                </button>
+                @if ((order.adminAdvancePayment?.status || order.paymentProof?.status) === 'verification_pending') {
+                  <button
+                    type="button"
+                    (click)="reviewPaymentProof(order, 'rejected')"
+                    class="w-full sm:w-auto justify-center px-3.5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition-all cursor-pointer"
+                  >
+                    Reject Proof
+                  </button>
+                }
+              </div>
+            </section>
+          }
+
+          <!-- Advance Payment Card: Confirmed Advance Payment (Shown in All Orders) -->
+          @if (isConfirmedAdvance(order)) {
+            <section class="mt-4 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold text-base">✅</span>
+                  <h3 class="text-sm font-bold text-emerald-950 dark:text-emerald-200">
+                    Advance Payment Confirmed
+                  </h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-mono text-[10px] font-bold">
+                  PAID: {{ store.formatPKR(advanceDueForAdmin(order)) }}
+                </span>
+              </div>
+
+              <!-- Transaction Details Strip -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-emerald-200 dark:border-emerald-900/60 text-xs">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Transaction ID:</span>
+                  <strong class="font-mono text-stone-900 dark:text-stone-100 text-[11px] break-all">
+                    {{ order.adminAdvancePayment?.transactionReference || order.paymentProof?.transactionReference || order.transactionReference || 'Verified' }}
+                  </strong>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bande Ka Naam:</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                    {{ order.adminAdvancePayment?.accountHolderName || order.paymentProof?.accountHolderName || order.accountHolderName || order.customer.name }}
+                  </strong>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bank Name:</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                    {{ order.adminAdvancePayment?.paymentPlatform || order.paymentProof?.paymentPlatform || order.paymentPlatform || 'Bank Transfer' }}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-600 dark:text-stone-400 pt-0.5">
+                <span>Remaining COD on Delivery: <strong class="font-mono text-stone-900 dark:text-stone-100">{{ store.formatPKR(order.codRemainingDue || 0) }}</strong></span>
+                @if (order.adminAdvancePayment?.hasImage || order.paymentProof?.hasImage) {
+                  <button
+                    type="button"
+                    (click)="togglePaymentProofImage(order)"
+                    class="text-emerald-700 dark:text-emerald-400 hover:underline font-bold cursor-pointer"
+                  >
+                    {{ proofImageUrls()[order.id] ? 'Hide Receipt' : 'View Payment Receipt' }}
+                  </button>
+                }
+              </div>
+
+              @if (proofImageUrls()[order.id]; as receiptUrl) {
+                <button type="button" (click)="openProofZoom(receiptUrl)" class="relative block group cursor-zoom-in" title="Click to zoom">
+                  <img [src]="receiptUrl" alt="Customer payment proof" class="max-h-72 rounded-xl border border-stone-200 dark:border-stone-700 bg-white object-contain" />
+                  <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[10px] font-bold">🔍 Click to zoom</span>
+                </button>
+              }
+            </section>
+          }
+            </div>
+          </details>
+        }
+
+      </div>
+    } @empty {
+      @if (store.adminOrdersLoading()) {
+        <!-- One skeleton per order card while this page is loading. -->
+        @for (row of [1,2,3]; track row) {
+          <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 p-5 sm:p-6 space-y-4 animate-pulse">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-stone-100 dark:border-stone-800">
+              <div class="h-4 w-40 rounded-full bg-stone-200 dark:bg-stone-700"></div>
+              <div class="h-6 w-24 rounded-full bg-stone-100 dark:bg-stone-800"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="h-12 rounded-xl bg-stone-100 dark:bg-stone-800"></div>
+              <div class="h-12 rounded-xl bg-stone-100 dark:bg-stone-800"></div>
+              <div class="h-12 rounded-xl bg-stone-100 dark:bg-stone-800"></div>
+            </div>
+            <div class="h-10 w-2/3 rounded-xl bg-stone-100 dark:bg-stone-800"></div>
+          </div>
+        }
+      }
+      @if (!store.adminOrdersLoading()) {
+      <!-- Empty Search / Filter State -->
+      <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 p-12 text-center space-y-4">
+        <div class="text-4xl">🔍</div>
+        <div>
+          <h3 class="font-luxury-display text-base font-bold text-stone-900 dark:text-stone-100">
+            No Orders Match Your Query
+          </h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 max-w-md mx-auto">
+            @if (searchQuery()) {
+              No results found matching "{{ searchQuery() }}" in the current status view. Try clearing the search or switching the category dropdown.
+            } @else {
+              No orders found under "{{ selectedStatusFilter() }}" category at this time.
+            }
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="clearSearch(); setStatusFilter('all')"
+          class="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition-all shadow-xs"
+        >
+          View All Orders
+        </button>
+      </div>
+      }
+    }
+    @if (!store.adminOrdersLoading() && store.adminOrderPage().pages > 1) {
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button type="button" (click)="changePage(-1)" [disabled]="adminPage() <= 1" class="px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-xs font-bold disabled:opacity-40">Previous</button>
+        <span class="text-xs text-stone-600 dark:text-stone-300">Page {{ adminPage() }} of {{ store.adminOrderPage().pages }}</span>
+        <button type="button" (click)="changePage(1)" [disabled]="adminPage() >= store.adminOrderPage().pages" class="px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-xs font-bold disabled:opacity-40">Next</button>
+      </div>
+    }
+  </div>
+
+  <!-- Modal for Manual Advance Payment Confirmation -->
+  @if (activeConfirmModal(); as order) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+      <div class="bg-white dark:bg-stone-900 w-full max-w-lg rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xl p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200">
+        <div class="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-stone-800">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">💳</span>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-stone-900 dark:text-stone-100">
+                Confirm Advance Payment
+              </h3>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                Order #{{ order.id }} • Amount: Rs. {{ store.formatPKR(order.advancePaymentDue) }}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            (click)="closeConfirmModal()"
+            class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-500 flex items-center justify-center font-bold text-xs cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed bg-amber-50 dark:bg-amber-950/40 p-3 rounded-xl border border-amber-200 dark:border-amber-900/60">
+          Customer ki advance payment check karne ke baad ye details darj karein. Confirm karne par ye order <strong>Advance Orders</strong> se nikal kar <strong>All Orders</strong> mein shift ho jayega.
+        </p>
+
+        <div class="space-y-3.5 text-xs">
+          <!-- Bank Name -->
+          <div class="space-y-1">
+            <label class="block font-bold text-stone-700 dark:text-stone-300">
+              Bank Name / Platform <span class="text-rose-600">*</span>
+            </label>
+            <select
+              [value]="confirmBankName()"
+              (change)="confirmBankName.set($any($event.target).value)"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-bold outline-hidden"
+            >
+              @for (b of popularBanks; track b) {
+                <option [value]="b">{{ b }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Bande Ka Naam (Sender Name) -->
+          <div class="space-y-1">
+            <label class="block font-bold text-stone-700 dark:text-stone-300">
+              Bande Ka Naam (Account Holder / Sender) <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              [value]="confirmAccountHolder()"
+              (input)="confirmAccountHolder.set($any($event.target).value)"
+              placeholder="e.g. Muhammad Ali"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-bold outline-hidden"
+            />
+          </div>
+
+          <!-- Transaction ID -->
+          <div class="space-y-1">
+            <label class="block font-bold text-stone-700 dark:text-stone-300">
+              Transaction ID / Reference <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              [value]="confirmTransactionId()"
+              (input)="confirmTransactionId.set($any($event.target).value)"
+              placeholder="e.g. TRX-9823482 or TID-77123"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-mono font-bold outline-hidden"
+            />
+          </div>
+
+          <!-- Advance Amount -->
+          <div class="space-y-1">
+            <label class="block font-bold text-stone-700 dark:text-stone-300">
+              Advance Amount Received (PKR)
+            </label>
+            <input
+              type="number"
+              [value]="confirmAmount()"
+              (input)="confirmAmount.set(+$any($event.target).value)"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-mono font-bold outline-hidden"
+            />
+          </div>
+
+          <!-- Optional Note -->
+          <div class="space-y-1">
+            <label class="block font-bold text-stone-700 dark:text-stone-300">
+              Admin Note (Optional)
+            </label>
+            <input
+              type="text"
+              [value]="confirmNote()"
+              (input)="confirmNote.set($any($event.target).value)"
+              placeholder="e.g. Verified from bank statement"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 outline-hidden"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-stone-100 dark:border-stone-800">
+          <button
+            type="button"
+            (click)="closeConfirmModal()"
+            class="px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-bold cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            (click)="submitConfirmAdvancePayment()"
+            [disabled]="isSubmittingConfirm()"
+            class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+          >
+            <span>{{ isSubmittingConfirm() ? 'Confirming…' : '✓ Confirm & Move to All Orders' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (zoomedProofImage(); as proofUrl) {
+    <div class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" (click)="closeProofZoom()">
+      <button type="button" (click)="closeProofZoom()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold cursor-pointer">✕</button>
+      <img [src]="proofUrl" alt="Payment proof enlarged" class="max-h-[90vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl" (click)="$event.stopPropagation()" />
+    </div>
+  }
+
+</div>

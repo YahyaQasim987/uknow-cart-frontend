@@ -1,0 +1,88 @@
+<div class="relative w-full select-none" (mouseleave)="hoveredIndex.set(null)">
+  <svg 
+    class="w-full overflow-visible" 
+    [attr.viewBox]="'0 0 ' + width + ' ' + height" 
+    preserveAspectRatio="none"
+    [style.height.px]="height"
+  >
+    <!-- Horizontal Grid Lines -->
+    @for (grid of gridLines(); track grid.y) {
+      <line 
+        [attr.x1]="paddingLeft" 
+        [attr.y1]="grid.y" 
+        [attr.x2]="width - paddingRight" 
+        [attr.y2]="grid.y" 
+        stroke="currentColor" 
+        class="text-stone-200 dark:text-stone-800/80" 
+        stroke-width="1" 
+        stroke-dasharray="3 3"
+      />
+      <text 
+        [attr.x]="paddingLeft - 8" 
+        [attr.y]="grid.y + 4" 
+        text-anchor="end" 
+        class="text-[10px] font-mono fill-stone-400 dark:fill-stone-500 select-none"
+      >
+        {{ formatY(grid.value) }}
+      </text>
+    }
+
+    <!-- Bars -->
+    @for (bar of computedBars(); track bar.label; let i = $index) {
+      <!-- Bar rectangle -->
+      <rect 
+        [attr.x]="bar.x" 
+        [attr.y]="bar.y" 
+        [attr.width]="bar.width" 
+        [attr.height]="bar.height" 
+        [attr.fill]="hoveredIndex() === i ? (bar.color || defaultColor()) : (bar.color || defaultColor())"
+        [class.opacity-100]="hoveredIndex() === i"
+        [class.opacity-85]="hoveredIndex() !== i && hoveredIndex() !== null"
+        rx="5"
+        class="transition-all duration-200 cursor-pointer"
+        (mouseenter)="hoveredIndex.set(i)"
+      />
+
+      <!-- Value on top of bar on hover -->
+      @if (hoveredIndex() === i) {
+        <text 
+          [attr.x]="bar.x + bar.width / 2" 
+          [attr.y]="bar.y - 6" 
+          text-anchor="middle" 
+          class="text-[10px] font-mono font-black fill-stone-900 dark:fill-white"
+        >
+          {{ prefix() }}{{ formatTooltipValue(bar.value) }}{{ suffix() }}
+        </text>
+      }
+
+      <!-- X Axis Label -->
+      <text 
+        [attr.x]="bar.x + bar.width / 2" 
+        [attr.y]="height - 6" 
+        text-anchor="middle" 
+        class="text-[10px] font-mono fill-stone-500 dark:fill-stone-400 select-none"
+        [class.font-bold]="hoveredIndex() === i"
+        [class.fill-stone-900]="hoveredIndex() === i"
+        [class.dark:fill-stone-100]="hoveredIndex() === i"
+      >
+        {{ bar.label }}
+      </text>
+    }
+  </svg>
+
+  <!-- Tooltip Floating Card -->
+  @if (hoveredBar(); as b) {
+    <div 
+      class="absolute z-20 pointer-events-none -translate-x-1/2 -top-2 bg-stone-900/95 dark:bg-stone-950/95 text-white px-3 py-2 rounded-2xl shadow-xl border border-stone-700/80 backdrop-blur-md text-xs whitespace-nowrap transition-all duration-150"
+      [style.left.px]="b.x + b.width / 2"
+    >
+      <div class="font-bold text-stone-300 text-[10px] tracking-wide">{{ b.label }}</div>
+      <div class="flex items-center gap-1.5 font-mono font-black text-amber-400 text-xs">
+        <span>{{ prefix() }}{{ formatTooltipValue(b.value) }}{{ suffix() }}</span>
+      </div>
+      @if (b.sublabel) {
+        <div class="text-[9px] text-stone-400 mt-0.5">{{ b.sublabel }}</div>
+      }
+    </div>
+  }
+</div>

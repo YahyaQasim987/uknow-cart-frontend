@@ -1,0 +1,278 @@
+@if (store.selectedProduct(); as product) {
+  <div class="fixed inset-0 z-50 overflow-y-auto bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white dark:bg-stone-900 w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between p-5 sm:p-6 border-b border-stone-100 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest">{{ product.brand }}</span>
+            <span class="px-2 py-0.5 rounded-full bg-stone-900 dark:bg-stone-800 text-amber-300 text-[10px] font-bold border border-amber-500/20">
+              {{ product.luxuryTier || 'Ultra Luxury' }}
+            </span>
+            @if (product.showOnBanner) {
+              <span class="px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold flex items-center gap-1 shadow-2xs">
+                <span>⭐</span>
+                <span>Featured on Banner</span>
+              </span>
+            }
+          </div>
+          <h2 class="font-luxury-display text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100 mt-1">
+            {{ product.name }}
+          </h2>
+        </div>
+        <button
+          type="button"
+          (click)="store.selectedProduct.set(null)"
+          class="w-10 h-10 rounded-full bg-white dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 font-bold flex items-center justify-center cursor-pointer transition-colors shadow-2xs border border-stone-200 dark:border-stone-700"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Content -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Left: Gallery & Video View -->
+        <div class="space-y-4">
+          <!-- Main Display: Video or Image -->
+          <div class="aspect-4/3 rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 dark:border-stone-800 relative group">
+            @if (showVideo() && product.videoUrl) {
+              <video
+                [src]="product.videoUrl"
+                autoplay
+                controls
+                loop
+                playsinline
+                class="w-full h-full object-cover"
+              ></video>
+            } @else {
+              <img
+                [src]="galleryImages()[activeImageIndex()] || product.images[0]"
+                [alt]="product.name"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+            }
+
+            <!-- Switch to Video Button if available -->
+            @if (product.videoUrl) {
+              <button
+                type="button"
+                (click)="showVideo.set(!showVideo())"
+                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-stone-950/80 hover:bg-amber-600 text-white text-[11px] font-bold backdrop-blur-xs flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+              >
+                <span>{{ showVideo() ? '📷 View Photos' : '🎬 Watch Video' }}</span>
+              </button>
+            }
+          </div>
+
+          <!-- Thumbnail Strip -->
+          @if (galleryImages().length > 1 || product.videoUrl) {
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              @for (img of galleryImages(); track $index; let idx = $index) {
+                <button
+                  type="button"
+                  (click)="showVideo.set(false); activeImageIndex.set(idx)"
+                  class="w-16 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0"
+                  [class.border-amber-600]="!showVideo() && activeImageIndex() === idx"
+                  [class.border-transparent]="showVideo() || activeImageIndex() !== idx"
+                >
+                  <img [src]="img" [alt]="'Photo ' + idx" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </button>
+              }
+
+              @if (product.videoUrl) {
+                <button
+                  type="button"
+                  (click)="showVideo.set(true)"
+                  class="w-16 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 bg-stone-900 text-white flex flex-col items-center justify-center"
+                  [class.border-amber-600]="showVideo()"
+                  [class.border-transparent]="!showVideo()"
+                >
+                  <span class="text-lg">🎬</span>
+                  <span class="text-[9px] font-bold">Video</span>
+                </button>
+              }
+            </div>
+          }
+
+          <!-- Delivery & Advance Policy Card -->
+          <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                <span>🚚</span>
+                <span>Fast Nationwide Delivery</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-[10px] font-black border border-emerald-300 dark:border-emerald-800">
+                ⚡ {{ product.deliveryDays || 3 }} Days Courier
+              </span>
+            </div>
+
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-[11px]">
+              <span class="text-emerald-800 dark:text-emerald-400 font-semibold block">
+                ✓ 100% Cash on Delivery (COD) supported nationwide.
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Specifications, Variants & Action -->
+        <div class="flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            
+            <!-- Price Display -->
+            <div>
+              <span class="text-xs text-stone-400 dark:text-stone-500 uppercase tracking-wider font-bold">Price in PKR</span>
+              <div class="flex items-baseline gap-3 mt-1 flex-wrap">
+                <span class="text-3xl font-black font-mono text-stone-950 dark:text-stone-100">
+                  {{ store.formatPKR(getCurrentPrice(product) * quantity()) }}
+                </span>
+                @if (quantity() > 1) {
+                  <span class="text-xs font-mono font-medium text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-800 px-2 py-0.5 rounded-md">
+                    ({{ store.formatPKR(getCurrentPrice(product)) }} × {{ quantity() }})
+                  </span>
+                }
+                @if (product.originalPrice && product.originalPrice > product.price) {
+                  <span class="text-sm text-stone-400 dark:text-stone-500 line-through font-mono">
+                    {{ store.formatPKR(product.originalPrice * quantity()) }}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold font-mono border border-rose-300 dark:border-rose-800">
+                    {{ product.discountType === 'percentage' ? ('-' + product.discountValue + '%') : ('-' + store.formatPKR(product.discountValue || 0)) }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- Subtitle -->
+            <p class="text-xs font-semibold text-amber-900 dark:text-amber-300 bg-amber-50/70 dark:bg-amber-950/40 p-2.5 rounded-xl border border-amber-200/50 dark:border-amber-800/50">
+              {{ product.subtitle }}
+            </p>
+
+            <!-- Description -->
+            <div>
+              <span class="text-xs text-stone-400 dark:text-stone-500 uppercase tracking-wider font-bold">Description</span>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed mt-1">
+                {{ product.description }}
+              </p>
+            </div>
+
+            <!-- Variants Selector (If Available) -->
+            @if (product.variants && product.variants.length > 0) {
+              <div class="space-y-2 pt-2 border-t border-stone-100 dark:border-stone-800">
+                <label class="font-bold text-stone-800 dark:text-stone-200 text-xs block">
+                  Select Edition / Variant ({{ product.variants.length }} options):
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  @for (variant of product.variants; track variant.id) {
+                    <button
+                      type="button"
+                      (click)="selectVariant(variant)"
+                      class="p-2.5 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between"
+                      [class.border-amber-600]="selectedVariant()?.id === variant.id"
+                      [class.bg-amber-50/80]="selectedVariant()?.id === variant.id"
+                      [class.dark:bg-amber-950/50]="selectedVariant()?.id === variant.id"
+                      [class.border-stone-200]="selectedVariant()?.id !== variant.id"
+                      [class.dark:border-stone-700]="selectedVariant()?.id !== variant.id"
+                      [class.bg-white]="selectedVariant()?.id !== variant.id"
+                      [class.dark:bg-stone-800]="selectedVariant()?.id !== variant.id"
+                    >
+                      <div class="font-bold text-stone-900 dark:text-stone-100 text-xs">{{ variant.name || variant.color }}</div>
+                      @if (variant.size) {
+                        <div class="text-[10px] text-stone-500 dark:text-stone-400">{{ variant.size }}</div>
+                      }
+                      <div class="font-mono font-bold text-amber-900 dark:text-amber-300 text-xs mt-1">
+                        {{ store.formatPKR(variant.price) }}
+                      </div>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- Specs Grid -->
+            <div class="grid grid-cols-2 gap-3 text-xs pt-2">
+              <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700">
+                <span class="text-stone-400 dark:text-stone-500 block text-[10px] uppercase font-bold">Category</span>
+                <span class="font-bold text-stone-900 dark:text-stone-100 uppercase">{{ product.category }} • {{ product.subCategory }}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700">
+                <span class="text-stone-400 dark:text-stone-500 block text-[10px] uppercase font-bold">Availability</span>
+                <span class="font-bold" [class.text-emerald-700]="product.stock > 0" [class.dark:text-emerald-400]="product.stock > 0" [class.text-rose-700]="product.stock <= 0" [class.dark:text-rose-400]="product.stock <= 0">
+                  {{ product.stock > 0 ? (product.stock + ' Units in Vault') : 'Sold Out' }}
+                </span>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 col-span-2">
+                <span class="text-stone-400 dark:text-stone-500 block text-[10px] uppercase font-bold">SKU</span>
+                <span class="font-mono font-bold text-stone-900 dark:text-stone-100 break-all">
+                  {{ (selectedVariant()?.sku || product.sku) || 'N/A' }}
+                </span>
+              </div>
+            </div>
+
+            @if (product.cityRestrictionMode === 'restricted' && product.allowedCities && product.allowedCities.length > 0) {
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+                <div class="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300 text-[11px]">
+                  <span>🛡️ Anti-Fraud City Restriction:</span>
+                  <span class="px-1.5 py-0.2 rounded bg-amber-200 dark:bg-amber-900 text-[9px] uppercase font-bold text-amber-900 dark:text-amber-100">Verified Cities</span>
+                </div>
+                <p class="text-[10px] text-stone-600 dark:text-stone-400 mt-1">
+                  Deliverable only to: <strong class="text-stone-900 dark:text-stone-100">{{ product.allowedCities.join(', ') }}</strong>.
+                </p>
+              </div>
+            }
+
+            <!-- Quantity Picker -->
+            <div class="flex items-center gap-3 pt-2">
+              <span class="text-xs font-bold text-stone-700 dark:text-stone-300">Quantity:</span>
+              <div class="flex items-center border border-stone-200 dark:border-stone-700 rounded-xl bg-stone-50 dark:bg-stone-800">
+                <button
+                  type="button"
+                  (click)="decreaseQty()"
+                  class="px-3.5 py-1 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 font-bold cursor-pointer text-sm"
+                >
+                  -
+                </button>
+                <span class="px-3.5 py-1 font-mono font-bold text-xs text-stone-900 dark:text-stone-100">{{ quantity() }}</span>
+                <button
+                  type="button"
+                  (click)="increaseQty(product.stock)"
+                  class="px-3.5 py-1 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 font-bold cursor-pointer text-sm"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2.5 pt-4 border-t border-stone-100 dark:border-stone-800">
+            <button
+              type="button"
+              (click)="addToBagAndClose(product)"
+              [disabled]="product.stock <= 0"
+              class="w-full py-3.5 rounded-2xl bg-stone-950 dark:bg-amber-600 hover:bg-stone-800 dark:hover:bg-amber-500 disabled:bg-stone-300 dark:disabled:bg-stone-800 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md"
+            >
+              <span>🛍️</span>
+              <span>Add to Shopping Bag ({{ store.formatPKR(getCurrentPrice(product) * quantity()) }})</span>
+            </button>
+
+            <a
+              [href]="getWhatsAppProductInquiryUrl(product)"
+              target="_blank"
+              class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+            >
+              <span>💬</span>
+              <span>Ask Concierge on WhatsApp</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+}

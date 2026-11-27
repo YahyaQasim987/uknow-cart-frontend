@@ -1,0 +1,143 @@
+<div class="space-y-6">
+  
+  <div class="p-8 rounded-3xl bg-stone-900 text-white shadow-xl relative overflow-hidden border border-stone-800">
+    <div class="absolute right-0 top-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-2xl space-y-3 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
+        <span>⚖️</span>
+        <span>Government of Pakistan • FBR Income Tax Ordinance</span>
+      </div>
+
+      <h2 class="font-luxury-display text-3xl sm:text-4xl font-black">
+        Tax Calculator
+      </h2>
+
+      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        Direct tax calculation for your business. Under FBR tax rules, the first <strong>Rs. 600,000 (PKR 600K)</strong> is completely <strong>Tax Free (0% Tax)</strong>.
+      </p>
+    </div>
+
+    <div class="mt-8 p-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-amber-300 font-bold block">
+          Store Annual FBR Tax Payable
+        </span>
+        <div class="text-4xl sm:text-5xl font-black font-mono text-white mt-1">
+          {{ taxService.formatPKR(currentTax.taxPayablePKR) }}
+        </div>
+        <span class="text-xs text-stone-300 mt-1 block">
+          Applicable Bracket: <strong>{{ currentTax.slabName }}</strong>
+        </span>
+      </div>
+
+      <div class="px-5 py-3 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs">
+        {{ currentTax.isExempt ? '✅ 100% Tax Free Exemption' : '⚠️ FBR Tax Slab Active' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">
+          FBR 6 Lakh (Rs. 600,000) Exemption Threshold Meter
+        </h3>
+        <p class="text-xs text-stone-500 dark:text-stone-400">Track how close you are to crossing the tax-free limit</p>
+      </div>
+      <span class="text-xs font-mono font-bold text-amber-800 dark:text-amber-400 shrink-0">
+        {{ getExemptionPercent() + '% Consumed' }}
+      </span>
+    </div>
+
+    <div class="w-full h-4 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden p-0.5 border border-stone-200 dark:border-stone-700">
+      <div 
+        class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 rounded-full transition-all duration-700"
+        [style.width.%]="getExemptionPercent()"
+      ></div>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-400">
+      <span>Rs. 0 (Zero Tax Start)</span>
+      <span class="font-bold text-stone-800 dark:text-stone-200">Rs. 600,000 (Exemption Limit)</span>
+      <span>Above 6 Lac (Taxable)</span>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-xs text-stone-700 dark:text-stone-300">
+      📌 <strong>Formula & Rule:</strong> {{ currentTax.calculationBreakdown }}
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">
+          Interactive Tax Simulator
+        </h3>
+        <p class="text-xs text-stone-500 dark:text-stone-400">Enter any annual profit amount to calculate estimated FBR tax liability</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+      <div class="sm:col-span-6">
+        <label class="text-[11px] font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider block mb-1">
+          Annual Amount (Rs.)
+        </label>
+        <input
+          type="number"
+          step="50000"
+          [(ngModel)]="customAmount"
+          (ngModelChange)="onCustomAmountChange()"
+          placeholder="e.g. 1500000"
+          class="w-full px-4 py-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm font-mono font-bold text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+        />
+      </div>
+
+      <div class="sm:col-span-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-amber-950 dark:text-amber-100 space-y-1">
+        <div class="text-xs text-amber-800 dark:text-amber-300 font-bold uppercase tracking-wider">Calculated Tax Result:</div>
+        <div class="text-2xl font-black font-mono text-stone-950 dark:text-stone-100">
+          Tax: {{ taxService.formatPKR(simulatedResult.taxPayablePKR) }}
+        </div>
+        <div class="text-[11px] text-amber-900 dark:text-amber-200 font-medium">
+          {{ simulatedResult.calculationBreakdown }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-2xs">
+    <div class="p-6 border-b border-stone-200 dark:border-stone-800">
+      <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Official FBR Pakistan Tax Slabs (Federal Budget)</h3>
+      <p class="text-xs text-stone-500 dark:text-stone-400">Applicable tax percentages for individuals and business individuals</p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs text-stone-900 dark:text-stone-200">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px]">
+          <tr>
+            <th class="px-6 py-3.5">Slab</th>
+            <th class="px-6 py-3.5">Income Bracket</th>
+            <th class="px-6 py-3.5">Tax Rate</th>
+            <th class="px-6 py-3.5">Calculation Description</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+          @for (slab of taxService.slabs(); track slab.id) {
+            <tr [ngClass]="currentTax.slabNumber === slab.id ? 'bg-amber-50/70 dark:bg-amber-950/40 font-bold' : ''">
+              <td class="px-6 py-3.5">
+                <span class="font-mono">#{{ slab.id }}</span>
+                @if (currentTax.slabNumber === slab.id) {
+                  <span class="ml-2 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-black">ACTIVE</span>
+                }
+              </td>
+              <td class="px-6 py-3.5">{{ slab.slabLabel }}</td>
+              <td class="px-6 py-3.5 font-mono">{{ slab.ratePercentage }}%</td>
+              <td class="px-6 py-3.5 text-stone-600 dark:text-stone-400">{{ slab.description }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

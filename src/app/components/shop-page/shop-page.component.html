@@ -1,0 +1,79 @@
+<div class="min-h-screen pb-28 sm:pb-32">
+  <!-- Shop Page Top Banner & Breadcrumb -->
+  <div class="bg-[#F8F6F0] dark:bg-stone-900/60 border-b border-stone-200/80 dark:border-stone-800 py-6 sm:py-8">
+    <div class="site-container">
+      
+      <!-- Breadcrumb Navigation -->
+      <nav class="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 mb-3 font-luxury-display uppercase tracking-wider">
+        <button
+          type="button"
+          (click)="goToHome()"
+          class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors cursor-pointer"
+        >
+          Home
+        </button>
+        <span class="text-stone-400">/</span>
+        <span class="text-stone-900 dark:text-stone-100 font-bold">Catalog</span>
+        @if (store.selectedCategory() !== 'all') {
+          <span class="text-stone-400">/</span>
+          <span class="text-amber-700 dark:text-amber-400 font-bold capitalize">{{ store.selectedCategory() }}</span>
+        }
+        @if (store.selectedSubCategory() !== 'all') {
+          <span class="text-stone-400">/</span>
+          <span class="text-stone-700 dark:text-stone-300 font-medium">{{ store.selectedSubCategory() }}</span>
+        }
+      </nav>
+
+      <!-- Shop Title & Category/Subcategory Descriptions -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block mb-1">
+            @if (store.selectedCategory() !== 'all') {
+              Department: {{ store.selectedCategory() | uppercase }}
+              @if (store.selectedSubCategory() !== 'all') {
+                • {{ store.selectedSubCategory() }}
+              }
+            } @else {
+              Complete Store Catalog & Filters
+            }
+          </span>
+          <h1 class="font-luxury-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+            @if (store.selectedCategory() !== 'all') {
+              {{ store.selectedCategory() | titlecase }} Collection
+            } @else {
+              U-KNOW CART Shop
+            }
+          </h1>
+          <div class="mt-1 max-w-2xl space-y-1">
+            @if (store.selectedCategory() !== 'all') {
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal leading-relaxed">
+                {{ store.getCategoryDescription(store.selectedCategory()) }}
+              </p>
+              @if (store.selectedSubCategory() !== 'all') {
+                <p class="text-xs text-amber-800 dark:text-amber-400 font-medium">
+                  ✦ {{ store.getSubCategoryDescription(store.selectedSubCategory()) }}
+                </p>
+              }
+            } @else {
+              <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-light">
+                Browse the available catalog and filter by its brands, sub-categories, luxury tiers, and prices.
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs font-mono bg-white dark:bg-stone-800 px-3.5 py-2 rounded-2xl border border-stone-200/80 dark:border-stone-700 shadow-2xs self-start sm:self-auto shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-bold text-stone-800 dark:text-stone-200">{{ store.filteredProducts().length }} Products</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Category Bar for Quick Category Navigation -->
+  <app-category-bar></app-category-bar>
+
+  <!-- Complete Product Grid with Sidebar and Sorting -->
+  <app-product-grid></app-product-grid>
+</div>

@@ -1,0 +1,467 @@
+<!-- CURVED ANIMATED NOTCH BOTTOM NAVIGATION BAR (Matches Reference Style without White Div Behind Button) -->
+<nav 
+  class="animated-curved-nav fixed bottom-0 left-0 right-0 z-50 w-full xl:hidden select-none pb-[env(safe-area-inset-bottom)] pointer-events-none"
+  aria-label="Mobile Navigation"
+>
+  <!-- Main Bar Container (h-[68px], Clean White in Light Mode, Luxury Stone-900 in Dark Mode) -->
+  <div class="relative w-full h-[68px] bg-white dark:bg-stone-900 border-t border-stone-200/90 dark:border-stone-800 shadow-[0_-10px_35px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_35px_rgba(0,0,0,0.45)] flex items-center justify-around pointer-events-auto">
+    
+    <!-- DYNAMIC MOVING NOTCH & FLOATING ORANGE ROUND BUTTON -->
+    <!-- Slides horizontally to the clicked button with spring-smooth ease -->
+    <div 
+      class="absolute top-0 left-0 w-1/5 h-full pointer-events-none transition-transform duration-350 ease-[cubic-bezier(0.34,1.56,0.64,1)] z-10 flex flex-col items-center justify-between"
+      [style.transform]="'translateX(' + (activeIndex() * 100) + '%)'"
+    >
+      <!-- 1. Deep & Wide Scooped Notch Contour Line (NO white background div!) -->
+      <div class="absolute -top-[1px] left-1/2 -translate-x-1/2 w-[86px] h-[36px] pointer-events-none">
+        <svg viewBox="0 0 86 36" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+          <!-- Smooth curved contour lip matching the navbar's top border with NO white fill -->
+          <path d="M 0,0 C 18,0 22,34 43,34 C 64,34 68,0 86,0" fill="none" class="stroke-stone-200/90 dark:stroke-stone-800" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- 2. Popped-Out Orange Round Button (Aadhe se kam bahir, NO white ring/div behind it) -->
+      <button
+        type="button"
+        (click)="onActiveClick()"
+        class="absolute -top-[12px] left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-400 text-stone-950 font-bold shadow-lg shadow-amber-500/35 border border-amber-300/60 dark:border-amber-400/40 flex items-center justify-center pointer-events-auto cursor-pointer active:scale-95 transition-transform"
+        [title]="activeIndex() === 0 ? 'Home' : (activeIndex() === 1 ? 'Categories' : (activeIndex() === 2 ? 'Shop' : (activeIndex() === 3 ? 'Cart' : 'Account')))"
+        aria-label="Active Tab Button"
+      >
+        <!-- Store's Original Active Icons (Rendered in dark stone-950 on vibrant orange) -->
+        @switch (activeIndex()) {
+          @case (0) {
+            <!-- 1. Home Icon -->
+            <svg class="w-6 h-6 text-stone-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          }
+          @case (1) {
+            <!-- 2. Categories Icon -->
+            <svg class="w-6 h-6 text-stone-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            </svg>
+          }
+          @case (2) {
+            <!-- 3. Shop Icon -->
+            <svg class="w-6 h-6 text-stone-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          }
+          @case (3) {
+            <!-- 4. Cart Icon (With live badge) -->
+            <div class="relative">
+              <svg class="w-6 h-6 text-stone-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+              </svg>
+              @if (store.cartCount() > 0) {
+                <span class="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-stone-950 text-amber-400 text-[9px] font-black flex items-center justify-center shadow-xs">
+                  {{ store.cartCount() }}
+                </span>
+              }
+            </div>
+          }
+          @case (4) {
+            <!-- 5. Account Icon -->
+            <svg class="w-6 h-6 text-stone-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          }
+        }
+      </button>
+
+      <!-- Active Label sitting cleanly below the scoop -->
+      <div class="w-full text-center pb-2 pt-8">
+        <span class="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider block truncate px-1">
+          @switch (activeIndex()) {
+            @case (0) { Home }
+            @case (1) { Categories }
+            @case (2) { Shop }
+            @case (3) { Cart }
+            @case (4) { Account }
+          }
+        </span>
+      </div>
+    </div>
+
+    <!-- 5 BASE STORE TABS (Evenly spaced across the white bar) -->
+    
+    <!-- TAB 0: HOME -->
+    <button
+      type="button"
+      (click)="goToHome()"
+      id="mobile-nav-tab-0"
+      class="w-1/5 h-full flex flex-col items-center justify-center cursor-pointer transition-all z-20 py-1"
+      aria-label="Home"
+    >
+      <div 
+        class="flex flex-col items-center justify-center transition-all duration-200"
+        [class.opacity-0]="activeIndex() === 0"
+        [class.scale-50]="activeIndex() === 0"
+        [class.pointer-events-none]="activeIndex() === 0"
+        [class.opacity-90]="activeIndex() !== 0"
+        [class.scale-100]="activeIndex() !== 0"
+      >
+        <svg class="w-5 h-5 mb-0.5 text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[10px] text-stone-600 dark:text-stone-400 font-medium tracking-tight">Home</span>
+      </div>
+    </button>
+
+    <!-- TAB 1: CATEGORIES -->
+    <button
+      type="button"
+      (click)="goToCategories()"
+      id="mobile-nav-tab-1"
+      class="w-1/5 h-full flex flex-col items-center justify-center cursor-pointer transition-all z-20 py-1"
+      aria-label="Categories"
+    >
+      <div 
+        class="flex flex-col items-center justify-center transition-all duration-200"
+        [class.opacity-0]="activeIndex() === 1"
+        [class.scale-50]="activeIndex() === 1"
+        [class.pointer-events-none]="activeIndex() === 1"
+        [class.opacity-90]="activeIndex() !== 1"
+        [class.scale-100]="activeIndex() !== 1"
+      >
+        <svg class="w-5 h-5 mb-0.5 text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+        </svg>
+        <span class="text-[10px] text-stone-600 dark:text-stone-400 font-medium tracking-tight">Categories</span>
+      </div>
+    </button>
+
+    <!-- TAB 2: SHOP -->
+    <button
+      type="button"
+      (click)="goToShop()"
+      id="mobile-nav-tab-2"
+      class="w-1/5 h-full flex flex-col items-center justify-center cursor-pointer transition-all z-20 py-1"
+      aria-label="Shop"
+    >
+      <div 
+        class="flex flex-col items-center justify-center transition-all duration-200"
+        [class.opacity-0]="activeIndex() === 2"
+        [class.scale-50]="activeIndex() === 2"
+        [class.pointer-events-none]="activeIndex() === 2"
+        [class.opacity-90]="activeIndex() !== 2"
+        [class.scale-100]="activeIndex() !== 2"
+      >
+        <svg class="w-5 h-5 mb-0.5 text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="text-[10px] text-stone-600 dark:text-stone-400 font-medium tracking-tight">Shop</span>
+      </div>
+    </button>
+
+    <!-- TAB 3: CART -->
+    <button
+      type="button"
+      (click)="goToCart()"
+      id="mobile-nav-tab-3"
+      class="w-1/5 h-full flex flex-col items-center justify-center cursor-pointer transition-all z-20 py-1"
+      aria-label="Cart"
+    >
+      <div 
+        class="flex flex-col items-center justify-center transition-all duration-200 relative"
+        [class.opacity-0]="activeIndex() === 3"
+        [class.scale-50]="activeIndex() === 3"
+        [class.pointer-events-none]="activeIndex() === 3"
+        [class.opacity-90]="activeIndex() !== 3"
+        [class.scale-100]="activeIndex() !== 3"
+      >
+        <div class="relative">
+          <svg class="w-5 h-5 mb-0.5 text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+          </svg>
+          @if (store.cartCount() > 0) {
+            <span class="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-amber-600 text-white text-[8px] font-black flex items-center justify-center shadow-xs">
+              {{ store.cartCount() }}
+            </span>
+          }
+        </div>
+        <span class="text-[10px] text-stone-600 dark:text-stone-400 font-medium tracking-tight">Cart</span>
+      </div>
+    </button>
+
+    <!-- TAB 4: ACCOUNT -->
+    <button
+      type="button"
+      (click)="toggleAccountSheet()"
+      id="mobile-nav-tab-4"
+      class="w-1/5 h-full flex flex-col items-center justify-center cursor-pointer transition-all z-20 py-1"
+      aria-label="Account"
+    >
+      <div 
+        class="flex flex-col items-center justify-center transition-all duration-200"
+        [class.opacity-0]="activeIndex() === 4"
+        [class.scale-50]="activeIndex() === 4"
+        [class.pointer-events-none]="activeIndex() === 4"
+        [class.opacity-90]="activeIndex() !== 4"
+        [class.scale-100]="activeIndex() !== 4"
+      >
+        @if (store.currentUser(); as user) {
+          @if (user.avatar) {
+            <img [src]="user.avatar" [alt]="user.name" class="w-5 h-5 rounded-full object-cover border border-amber-500/50 mb-0.5" />
+          } @else if (user.provider === 'facebook') {
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-black flex items-center justify-center border border-amber-500/50 mb-0.5">
+              <svg class="w-3 h-3 fill-stone-950" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </span>
+          } @else {
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-black flex items-center justify-center border border-amber-500/50 mb-0.5">
+              {{ (user.name || 'U').charAt(0).toUpperCase() }}
+            </span>
+          }
+        } @else {
+          <svg class="w-5 h-5 mb-0.5 text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        }
+        <span class="text-[10px] text-stone-600 dark:text-stone-400 font-medium tracking-tight">Account</span>
+      </div>
+    </button>
+
+  </div>
+</nav>
+
+<!-- ACCOUNT BOTTOM SHEET MODAL (Orders, Wishlist, Reviews, Currency, Language, Theme) -->
+@if (isAccountSheetOpen()) {
+  <!-- Backdrop -->
+  <div 
+    class="account-sheet-backdrop fixed inset-0 z-60 bg-black/60 backdrop-blur-2xs xl:hidden transition-opacity"
+    (click)="closeAccountSheet()"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Sheet Panel -->
+  <div 
+    class="account-sheet-panel fixed bottom-0 left-0 right-0 z-65 bg-white dark:bg-stone-900 rounded-t-3xl border-t border-stone-200 dark:border-stone-800 shadow-2xl p-4 sm:p-5 max-w-lg mx-auto xl:hidden animate-in slide-in-from-bottom duration-200 font-luxury-body max-h-[85vh] overflow-y-auto"
+    role="dialog"
+    aria-label="Account Menu"
+  >
+    <!-- Handle bar -->
+    <div class="w-12 h-1 bg-stone-300 dark:bg-stone-700 rounded-full mx-auto mb-3"></div>
+
+    <!-- Header: User info or Sign in prompt -->
+    <div class="pb-3 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between">
+      @if (store.currentUser(); as user) {
+        <div class="flex items-center gap-3 min-w-0">
+          @if (user.avatar) {
+            <img [src]="user.avatar" [alt]="user.name" class="w-10 h-10 rounded-full object-cover border-2 border-amber-500/50 shrink-0" />
+          } @else if (user.provider === 'facebook') {
+            <span class="w-10 h-10 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center text-sm font-black shrink-0 border-2 border-amber-500/50">
+              <svg class="w-5 h-5 fill-stone-950" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </span>
+          } @else {
+            <span class="w-10 h-10 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center text-base font-black shrink-0 border-2 border-amber-500/50">
+              {{ (user.name || 'U').charAt(0).toUpperCase() }}
+            </span>
+          }
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-stone-900 dark:text-stone-100 truncate flex items-center gap-1.5">
+              <span>{{ user.name }}</span>
+              @if (user.role === 'admin') {
+                <span class="px-1.5 py-0.2 bg-amber-500 text-stone-950 font-bold rounded text-[9px] uppercase">Admin</span>
+              }
+            </div>
+            <div class="text-[11px] text-stone-400 truncate">{{ user.email }}</div>
+          </div>
+        </div>
+      } @else {
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-lg">
+            👤
+          </div>
+          <div>
+            <div class="font-bold text-sm text-stone-900 dark:text-stone-100">Welcome to U-KNOW CART</div>
+            <div class="text-[11px] text-stone-400">Sign in for orders, rewards & wishlist</div>
+          </div>
+        </div>
+      }
+      <button 
+        type="button" 
+        (click)="closeAccountSheet()"
+        class="w-7 h-7 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-500 flex items-center justify-center text-xs font-bold cursor-pointer hover:bg-stone-200 dark:hover:bg-stone-700"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Admin Panel Shortcut Banner (If current user is Admin) -->
+    @if (store.currentUser()?.role === 'admin') {
+      <div class="mt-3 p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-amber-500/15 to-amber-600/20 border border-amber-500/40 dark:border-amber-500/30 flex items-center justify-between gap-3 shadow-xs">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center text-sm font-black shrink-0 shadow-2xs">
+            ⚡
+          </div>
+          <div class="min-w-0">
+            <div class="font-luxury-display text-xs font-bold text-stone-900 dark:text-stone-100 truncate">
+              Admin Panel Active
+            </div>
+            <div class="text-[10px] text-amber-800 dark:text-amber-400 font-medium">
+              Manage catalog, orders & city radar
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          (click)="goToAdmin()"
+          id="account-sheet-admin-btn"
+          class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-luxury-display text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer shrink-0 shadow-sm active:scale-95"
+        >
+          <span>Open Panel</span>
+          <span>→</span>
+        </button>
+      </div>
+    }
+
+    <!-- Options List: Orders, Wishlist, Feedback -->
+    <div class="py-2 space-y-1">
+      
+      <!-- Admin Suite List Item (If Admin) -->
+      @if (store.currentUser()?.role === 'admin') {
+        <button
+          type="button"
+          (click)="goToAdmin()"
+          class="w-full p-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-between text-xs text-amber-900 dark:text-amber-300 font-bold transition-colors cursor-pointer group"
+        >
+          <span class="flex items-center gap-3">
+            <span class="text-base">⚡</span>
+            <span>Admin Control Panel</span>
+          </span>
+          <span class="text-amber-600 dark:text-amber-400 group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      }
+      
+      <!-- My Orders -->
+      <button
+        type="button"
+        (click)="goToOrders()"
+        class="w-full p-2.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-between text-xs text-stone-800 dark:text-stone-200 transition-colors cursor-pointer group"
+      >
+        <span class="flex items-center gap-3">
+          <span class="text-base">📦</span>
+          <span class="font-semibold text-stone-900 dark:text-stone-100">My Orders & Purchases</span>
+        </span>
+        <span class="text-stone-400 group-hover:translate-x-1 transition-transform">→</span>
+      </button>
+
+      <!-- Wishlist -->
+      <button
+        type="button"
+        (click)="goToWishlist()"
+        class="w-full p-2.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-between text-xs text-stone-800 dark:text-stone-200 transition-colors cursor-pointer group"
+      >
+        <span class="flex items-center gap-3">
+          <span class="text-base text-rose-500">❤️</span>
+          <span class="font-semibold text-stone-900 dark:text-stone-100">My Wishlist</span>
+        </span>
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-500 font-bold">
+          {{ store.wishlist().length }}
+        </span>
+      </button>
+
+      <!-- Feedback / Client Reviews -->
+      <button
+        type="button"
+        (click)="goToFeedback()"
+        class="w-full p-2.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-between text-xs text-stone-800 dark:text-stone-200 transition-colors cursor-pointer group"
+      >
+        <span class="flex items-center gap-3">
+          <span class="text-base text-amber-500">⭐</span>
+          <span class="font-semibold text-stone-900 dark:text-stone-100">Client Reviews & Feedback</span>
+        </span>
+        <span class="text-stone-400 group-hover:translate-x-1 transition-transform">→</span>
+      </button>
+
+      <!-- Dark / Light Theme Toggle -->
+      <button
+        type="button"
+        (click)="toggleTheme()"
+        class="w-full p-2.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-between text-xs text-stone-800 dark:text-stone-200 transition-colors cursor-pointer"
+      >
+        <span class="flex items-center gap-3">
+          <span class="text-base">{{ store.theme() === 'dark' ? '☀️' : '🌙' }}</span>
+          <span class="font-semibold text-stone-900 dark:text-stone-100">
+            {{ store.theme() === 'dark' ? 'Light Theme' : 'Dark Theme' }}
+          </span>
+        </span>
+        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold">
+          {{ store.theme() === 'dark' ? 'Dark' : 'Light' }}
+        </span>
+      </button>
+    </div>
+
+    <!-- PREFERENCES: CURRENCY -->
+    <div class="py-3 border-t border-stone-100 dark:border-stone-800 space-y-3">
+      
+      <!-- Currency Selector -->
+      <div>
+        <div class="text-[10px] font-bold font-luxury-display uppercase tracking-wider text-stone-400 dark:text-stone-500 mb-1.5 flex items-center justify-between">
+          <span>Currency</span>
+          <span class="text-amber-600 dark:text-amber-400 font-mono font-bold">{{ store.currency() }}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          @for (curr of currencies; track curr.code) {
+            <button
+              type="button"
+              (click)="selectCurrency(curr.code)"
+              class="py-2 px-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+              [class.bg-amber-600]="store.currency() === curr.code"
+              [class.text-white]="store.currency() === curr.code"
+              [class.border-amber-600]="store.currency() === curr.code"
+              [class.shadow-sm]="store.currency() === curr.code"
+              [class.bg-stone-50]="store.currency() !== curr.code"
+              [class.dark:bg-stone-800]="store.currency() !== curr.code"
+              [class.text-stone-700]="store.currency() !== curr.code"
+              [class.dark:text-stone-300]="store.currency() !== curr.code"
+              [class.border-stone-200]="store.currency() !== curr.code"
+              [class.dark:border-stone-700]="store.currency() !== curr.code"
+            >
+              <span class="font-mono text-[11px] opacity-80">{{ curr.symbol }}</span>
+              <span>{{ curr.label }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sign In or Sign Out Footer -->
+    <div class="pt-3 border-t border-stone-100 dark:border-stone-800 mt-1">
+      @if (store.currentUser()) {
+        <button
+          type="button"
+          (click)="store.logout(); closeAccountSheet()"
+          class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer text-center"
+        >
+          Sign Out of Account
+        </button>
+      } @else {
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="openAuth('login')"
+            class="flex-1 py-2.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer text-center"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            (click)="openAuth('signup')"
+            class="flex-1 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 font-bold text-xs uppercase tracking-wider hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors cursor-pointer text-center"
+          >
+            Register
+          </button>
+        </div>
+      }
+    </div>
+
+  </div>
+}

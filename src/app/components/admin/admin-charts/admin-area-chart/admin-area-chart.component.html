@@ -1,0 +1,148 @@
+<div class="relative w-full select-none" (mouseleave)="hoveredIndex.set(null)">
+  <!-- SVG Chart -->
+  <svg 
+    class="w-full overflow-visible" 
+    [attr.viewBox]="'0 0 ' + width + ' ' + height" 
+    preserveAspectRatio="none"
+    [style.height.px]="height"
+  >
+    <defs>
+      <linearGradient [id]="gradientId" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" [attr.stop-color]="color()" stop-opacity="0.38" />
+        <stop offset="70%" [attr.stop-color]="color()" stop-opacity="0.10" />
+        <stop offset="100%" [attr.stop-color]="color()" stop-opacity="0.0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Horizontal Grid Lines -->
+    @for (grid of gridLines(); track grid.y) {
+      <line 
+        [attr.x1]="paddingLeft" 
+        [attr.y1]="grid.y" 
+        [attr.x2]="width - paddingRight" 
+        [attr.y2]="grid.y" 
+        stroke="currentColor" 
+        class="text-stone-200 dark:text-stone-800/80" 
+        stroke-width="1" 
+        stroke-dasharray="3 3"
+      />
+      <text 
+        [attr.x]="paddingLeft - 8" 
+        [attr.y]="grid.y + 4" 
+        text-anchor="end" 
+        class="text-[10px] font-mono fill-stone-400 dark:fill-stone-500 select-none"
+      >
+        {{ formatY(grid.value) }}
+      </text>
+    }
+
+    <!-- Filled Area -->
+    @if (areaPath()) {
+      <path 
+        [attr.d]="areaPath()" 
+        [attr.fill]="'url(#' + gradientId + ')'"
+        class="transition-all duration-300"
+      />
+    }
+
+    <!-- Line Stroke -->
+    @if (linePath()) {
+      <path 
+        [attr.d]="linePath()" 
+        fill="none" 
+        [attr.stroke]="color()" 
+        stroke-width="2.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        class="transition-all duration-300"
+      />
+    }
+
+    <!-- Secondary Line (e.g. Profit or Previous Period) -->
+    @if (secondaryLinePath()) {
+      <path 
+        [attr.d]="secondaryLinePath()" 
+        fill="none" 
+        stroke="#10b981" 
+        stroke-width="2" 
+        stroke-dasharray="4 4"
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        class="transition-all duration-300 opacity-80"
+      />
+    }
+
+    <!-- Data Points & Interactive Columns -->
+    @for (pt of computedPoints(); track pt.x; let i = $index) {
+      <!-- Hover Guideline -->
+      @if (hoveredIndex() === i) {
+        <line 
+          [attr.x1]="pt.x" 
+          [attr.y1]="paddingTop" 
+          [attr.x2]="pt.x" 
+          [attr.y2]="height - paddingBottom" 
+          [attr.stroke]="color()" 
+          stroke-width="1.5" 
+          stroke-dasharray="2 2"
+          class="opacity-70"
+        />
+      }
+
+      <!-- Outer circle point -->
+      <circle 
+        [attr.cx]="pt.x" 
+        [attr.cy]="pt.y" 
+        [attr.r]="hoveredIndex() === i ? 6 : 4" 
+        [attr.fill]="hoveredIndex() === i ? '#ffffff' : color()"
+        [attr.stroke]="color()"
+        stroke-width="2"
+        class="transition-all duration-150 cursor-pointer"
+      />
+
+      <!-- Invisible Hover Area for easy mouse interaction -->
+      <rect 
+        [attr.x]="pt.x - colWidth / 2" 
+        [attr.y]="0" 
+        [attr.width]="colWidth" 
+        [attr.height]="height" 
+        fill="transparent" 
+        class="cursor-pointer"
+        (mouseenter)="hoveredIndex.set(i)"
+      />
+
+      <!-- X Axis Labels -->
+      <text 
+        [attr.x]="pt.x" 
+        [attr.y]="height - 6" 
+        text-anchor="middle" 
+        class="text-[10px] font-mono fill-stone-500 dark:fill-stone-400 select-none"
+        [class.font-bold]="hoveredIndex() === i"
+        [class.fill-stone-900]="hoveredIndex() === i"
+        [class.dark:fill-stone-100]="hoveredIndex() === i"
+      >
+        {{ pt.label }}
+      </text>
+    }
+  </svg>
+
+  <!-- Floating Tooltip Box -->
+  @if (hoveredPoint(); as p) {
+    <div 
+      class="absolute z-20 pointer-events-none -translate-x-1/2 -top-2 bg-stone-900/95 dark:bg-stone-950/95 text-white px-3 py-2 rounded-2xl shadow-xl border border-stone-700/80 backdrop-blur-md text-xs whitespace-nowrap transition-all duration-150"
+      [style.left.px]="p.x"
+    >
+      <div class="font-bold text-stone-300 text-[10px] tracking-wide">{{ p.label }}</div>
+      <div class="flex items-center gap-1.5 font-mono font-black text-amber-400 text-xs">
+        <span>{{ prefix() }}{{ formatTooltipValue(p.value) }}{{ suffix() }}</span>
+      </div>
+      @if (p.secondaryValue !== undefined) {
+        <div class="flex items-center gap-1.5 font-mono font-semibold text-emerald-400 text-[10px] mt-0.5">
+          <span>Profit: Rs. {{ p.secondaryValue.toLocaleString() }}</span>
+        </div>
+      }
+      @if (p.hint) {
+        <div class="text-[9px] text-stone-400 mt-0.5">{{ p.hint }}</div>
+      }
+    </div>
+  }
+</div>

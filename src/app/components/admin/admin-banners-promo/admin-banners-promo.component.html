@@ -1,0 +1,1241 @@
+<div class="space-y-5 sm:space-y-6">
+  <!-- Studio Header -->
+  <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400 font-mono">
+          Visual Merchandising
+        </span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300/40">
+          Hero & Promo Studio
+        </span>
+      </div>
+      <h1 class="font-luxury-display text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100 tracking-tight">
+        Hero Banner & Secondary Promotional Cards Studio 🎨
+      </h1>
+      <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 font-light max-w-2xl">
+        Manage top Hero carousel slides, trust assurances, carousel timings, and the two promotional editorial cards directly beneath the hero banner.
+      </p>
+    </div>
+
+    <!-- Manager Sub-Tabs -->
+    <div class="flex items-center gap-1.5 p-1 rounded-xl bg-stone-100 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700/60 overflow-x-auto no-scrollbar shrink-0 w-full md:w-auto">
+      <button
+        type="button"
+        (click)="managerTab.set('promo_cards')"
+        class="flex-1 md:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+        [class.bg-white]="managerTab() === 'promo_cards'"
+        [class.dark:bg-stone-900]="managerTab() === 'promo_cards'"
+        [class.text-stone-900]="managerTab() === 'promo_cards'"
+        [class.dark:text-stone-100]="managerTab() === 'promo_cards'"
+        [class.shadow-xs]="managerTab() === 'promo_cards'"
+        [class.text-stone-600]="managerTab() !== 'promo_cards'"
+        [class.dark:text-stone-400]="managerTab() !== 'promo_cards'"
+      >
+        <span>🃏</span>
+        <span>Promo Cards ({{ store.promoCards().length }})</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="managerTab.set('hero_banners')"
+        class="flex-1 md:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+        [class.bg-white]="managerTab() === 'hero_banners'"
+        [class.dark:bg-stone-900]="managerTab() === 'hero_banners'"
+        [class.text-stone-900]="managerTab() === 'hero_banners'"
+        [class.dark:text-stone-100]="managerTab() === 'hero_banners'"
+        [class.shadow-xs]="managerTab() === 'hero_banners'"
+        [class.text-stone-600]="managerTab() !== 'hero_banners'"
+        [class.dark:text-stone-400]="managerTab() !== 'hero_banners'"
+      >
+        <span>⭐</span>
+        <span>Hero Slides ({{ store.heroBanners().length }})</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="managerTab.set('trust_indicators')"
+        class="flex-1 md:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+        [class.bg-white]="managerTab() === 'trust_indicators'"
+        [class.dark:bg-stone-900]="managerTab() === 'trust_indicators'"
+        [class.text-stone-900]="managerTab() === 'trust_indicators'"
+        [class.dark:text-stone-100]="managerTab() === 'trust_indicators'"
+        [class.shadow-xs]="managerTab() === 'trust_indicators'"
+        [class.text-stone-600]="managerTab() !== 'trust_indicators'"
+        [class.dark:text-stone-400]="managerTab() !== 'trust_indicators'"
+      >
+        <span>🛡️</span>
+        <span>Trust Badges</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="managerTab.set('carousel_settings')"
+        class="flex-1 md:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+        [class.bg-white]="managerTab() === 'carousel_settings'"
+        [class.dark:bg-stone-900]="managerTab() === 'carousel_settings'"
+        [class.text-stone-900]="managerTab() === 'carousel_settings'"
+        [class.dark:text-stone-100]="managerTab() === 'carousel_settings'"
+        [class.shadow-xs]="managerTab() === 'carousel_settings'"
+        [class.text-stone-600]="managerTab() !== 'carousel_settings'"
+        [class.dark:text-stone-400]="managerTab() !== 'carousel_settings'"
+      >
+        <span>⚙️</span>
+        <span>Controls</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 1: SECONDARY PROMOTIONAL CARDS (The 2 wide cards under hero banner)   -->
+  <!-- ========================================================================= -->
+  @if (managerTab() === 'promo_cards') {
+    <div class="space-y-5">
+      
+      <!-- Top Alert & Guidance -->
+      <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 flex items-start gap-3">
+        <span class="text-xl shrink-0">💡</span>
+        <div class="text-xs text-amber-900 dark:text-amber-200 space-y-1">
+          <p class="font-bold">Editorial Promotional Tiles (Not Product Cards):</p>
+          <p class="text-stone-600 dark:text-stone-300 font-light">
+            These two wide cards sit side-by-side directly beneath the homepage hero banner (e.g. "Eternal Bands & Royal Kundan", "The New White Linen Edition"). They feature curated imagery, luxurious typography, and direct navigation links without e-commerce pricing or cart buttons.
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions Bar -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-800 dark:text-stone-200">
+            Active Promotional Tiles ({{ store.promoCards().length }})
+          </h2>
+          <p class="text-xs text-stone-500 font-light">
+            Reorder, customize imagery, overlay opacity, and destination landing page URLs.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="store.resetPromoCards()"
+            class="px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
+            title="Restore original cards"
+          >
+            Reset Defaults ↺
+          </button>
+
+          @if (!isAddingCard() && !editingCardId()) {
+            <button
+              type="button"
+              (click)="startAddCard()"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-1.5 active:scale-98"
+            >
+              <span>+ Add Promo Card</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- EDIT / CREATE CARD FORM DRAWER -->
+      @if (isAddingCard() || editingCardId()) {
+        <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-stone-900 border-2 border-amber-500/50 shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block">
+                {{ editingCardId() ? 'Modify Promo Card' : 'Create New Secondary Promo Card' }}
+              </span>
+              <h3 class="font-luxury-display text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100">
+                Card Details & Landing Destination
+              </h3>
+            </div>
+            <button
+              type="button"
+              (click)="cancelEditCard()"
+              class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-600 dark:text-stone-300 flex items-center justify-center font-bold text-sm cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <form [formGroup]="cardForm" (ngSubmit)="saveCard()" class="space-y-5">
+            
+            <!-- Basic Identifiers -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Internal Reference Name</label>
+                <input
+                  type="text"
+                  formControlName="internalName"
+                  placeholder="e.g. Promo 1 - Kundan Band Spotlight"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 font-semibold"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Eyebrow / Tag *</label>
+                <input
+                  type="text"
+                  formControlName="tag"
+                  placeholder="e.g. Haute Joaillerie"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 font-mono uppercase"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Badge Text (Optional)</label>
+                <input
+                  type="text"
+                  formControlName="badge"
+                  placeholder="e.g. Diamond & Kundan"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                />
+              </div>
+            </div>
+
+            <!-- Title & Description -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Main Heading / Title *</label>
+                <input
+                  type="text"
+                  formControlName="title"
+                  placeholder="e.g. Eternal Bands & Royal Kundan"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 font-luxury-serif text-base"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Description Copy</label>
+                <textarea
+                  formControlName="description"
+                  rows="2"
+                  placeholder="e.g. Marquise pavé diamonds, 18K rose gold, and 22K certified heritage craftsmanship."
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Visual Image Source: Dual Mode (File Upload OR URL) -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-stone-50 dark:bg-stone-850 border border-stone-200 dark:border-stone-800 space-y-3">
+              <label class="block text-xs font-bold text-stone-800 dark:text-stone-200 uppercase tracking-wider font-mono">
+                Card Background Visual (Desktop & Mobile) *
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Desktop Background Image</label>
+                  <div class="flex gap-2">
+                    <input
+                      type="url"
+                      formControlName="customImageUrl"
+                      placeholder="https://images.unsplash.com/..."
+                      class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500"
+                    />
+                    <label class="px-3 py-2 rounded-xl bg-stone-200 dark:bg-stone-700 hover:bg-stone-300 text-stone-800 dark:text-stone-200 text-xs font-bold cursor-pointer shrink-0">
+                      Choose File
+                      <input type="file" accept="image/*" (change)="onCardImageUpload($event)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Mobile Background Image (Optional)</label>
+                  <div class="flex gap-2">
+                    <input
+                      type="url"
+                      formControlName="mobileImageUrl"
+                      placeholder="https://... (compact mobile ratio)"
+                      class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                    />
+                    <label class="px-3 py-2 rounded-xl bg-stone-200 dark:bg-stone-700 hover:bg-stone-300 text-stone-800 dark:text-stone-200 text-xs font-bold cursor-pointer shrink-0">
+                      File
+                      <input type="file" accept="image/*" (change)="onMobileCardImageUpload($event)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Overlay Opacity Slider -->
+              <div class="pt-1">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-semibold text-stone-700 dark:text-stone-300">Background Overlay Opacity:</span>
+                  <span class="font-mono font-bold text-amber-700 dark:text-amber-400">{{ cardForm.get('overlayOpacity')?.value || 35 }}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  formControlName="overlayOpacity"
+                  class="w-full accent-amber-600 cursor-pointer"
+                />
+              </div>
+            </div>
+
+            <!-- Destination Type Selector & Landing URL -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3">
+              <label class="block text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider font-mono">
+                Click Destination Type & Landing URL *
+              </label>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <label class="flex items-center gap-2 p-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 cursor-pointer">
+                  <input type="radio" formControlName="linkType" value="category" class="text-amber-600" />
+                  <span class="text-xs font-bold">Category</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 cursor-pointer">
+                  <input type="radio" formControlName="linkType" value="shop" class="text-amber-600" />
+                  <span class="text-xs font-bold">Shop All</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 cursor-pointer">
+                  <input type="radio" formControlName="linkType" value="product" class="text-amber-600" />
+                  <span class="text-xs font-bold">Product</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 cursor-pointer">
+                  <input type="radio" formControlName="linkType" value="custom" class="text-amber-600" />
+                  <span class="text-xs font-bold">Custom URL</span>
+                </label>
+              </div>
+
+              @if (cardForm.get('linkType')?.value === 'category') {
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Target Category</label>
+                    <select
+                      formControlName="targetCategory"
+                      class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 cursor-pointer"
+                    >
+                      <option value="jewelry">Fine Jewelry</option>
+                      <option value="watches">Luxury Watches</option>
+                      <option value="fragrances">Perfumes & Oud</option>
+                      <option value="apparel">Bespoke Apparel</option>
+                      <option value="electronics">Boutique Electronics</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Subcategory (Optional)</label>
+                    <input
+                      type="text"
+                      formControlName="targetSubCategory"
+                      placeholder="e.g. Kundan, Chronographs"
+                      class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                    />
+                  </div>
+                </div>
+              }
+
+              @if (cardForm.get('linkType')?.value === 'product') {
+                <div class="pt-1">
+                  <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Link to Store Product</label>
+                  <select
+                    formControlName="targetProductId"
+                    (change)="onCardProductSelected($any($event.target).value)"
+                    class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 cursor-pointer"
+                  >
+                    <option value="">-- Choose Product --</option>
+                    @for (prod of availableProducts(); track prod.id) {
+                      <option [value]="prod.id">{{ prod.name }} ({{ store.formatPrice(prod.price) }}) - {{ prod.brand }}</option>
+                    }
+                  </select>
+                </div>
+              }
+
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Destination Landing Route / URL *</label>
+                <input
+                  type="text"
+                  formControlName="customUrl"
+                  placeholder="/category/jewelry"
+                  class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-800 dark:text-amber-300"
+                />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">CTA Action Label *</label>
+                <input
+                  type="text"
+                  formControlName="actionText"
+                  placeholder="e.g. Explore Jewellery Suite"
+                  class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs font-bold text-stone-900 dark:text-stone-100 uppercase tracking-wider"
+                />
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-end gap-3 pt-3 border-t border-stone-200 dark:border-stone-800">
+              <button
+                type="button"
+                (click)="cancelEditCard()"
+                class="px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow-md cursor-pointer"
+              >
+                {{ editingCardId() ? 'Save Changes' : 'Create Promo Card' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- Cards Grid List -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (card of store.promoCards(); track card.id; let idx = $index) {
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xs space-y-3 relative overflow-hidden flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                  #{{ idx + 1 }}
+                </span>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 truncate">
+                    {{ card.internalName || card.title }}
+                  </h4>
+                  <span class="text-[11px] font-mono text-amber-700 dark:text-amber-400 uppercase tracking-wider">
+                    {{ card.tag }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Reorder Buttons -->
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  (click)="moveCardUp(idx)"
+                  [disabled]="idx === 0"
+                  class="p-1 rounded bg-stone-100 dark:bg-stone-800 text-stone-500 hover:text-stone-900 disabled:opacity-30 cursor-pointer"
+                  title="Move Left / Up"
+                >
+                  ◀
+                </button>
+                <button
+                  type="button"
+                  (click)="moveCardDown(idx)"
+                  [disabled]="idx === store.promoCards().length - 1"
+                  class="p-1 rounded bg-stone-100 dark:bg-stone-800 text-stone-500 hover:text-stone-900 disabled:opacity-30 cursor-pointer"
+                  title="Move Right / Down"
+                >
+                  ▶
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Visual Mockup -->
+            <div class="relative h-32 sm:h-36 rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-950 p-4 flex flex-col justify-between text-white">
+              <div 
+                class="absolute inset-0 bg-cover bg-center pointer-events-none"
+                [style.backgroundImage]="'url(' + card.image + ')'"
+                [style.opacity]="(((card.overlayOpacity !== undefined ? card.overlayOpacity : 35)) / 100).toString()"
+              ></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="text-[9px] uppercase tracking-widest font-bold text-amber-400">{{ card.tag }}</span>
+                @if (card.badge) {
+                  <span class="text-[8px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">{{ card.badge }}</span>
+                }
+              </div>
+              <div class="relative z-10 space-y-0.5">
+                <h5 class="font-luxury-serif text-sm sm:text-base font-normal text-white truncate">{{ card.title }}</h5>
+                <span class="text-[10px] uppercase tracking-wider text-stone-300">{{ card.actionText || 'Explore' }} →</span>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 flex items-center justify-between pt-1">
+              <span class="truncate">Target: <strong class="font-mono text-amber-700 dark:text-amber-400">{{ card.customUrl || card.targetCategory || 'shop' }}</strong></span>
+              <span class="shrink-0 ml-2">Opacity: <strong class="font-mono">{{ card.overlayOpacity || 35 }}%</strong></span>
+            </div>
+
+            <!-- Card Control Actions -->
+            <div class="pt-2 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                (click)="toggleCardActive(card)"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer"
+                [class.bg-emerald-100]="card.active"
+                [class.text-emerald-900]="card.active"
+                [class.bg-stone-200]="!card.active"
+                [class.text-stone-700]="!card.active"
+              >
+                {{ card.active ? '● Active' : '○ Inactive' }}
+              </button>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  (click)="startEditCard(card)"
+                  class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  (click)="deleteCard(card.id)"
+                  class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                  title="Remove card"
+                >
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: HERO BANNER SLIDES (Top Carousel)                                  -->
+  <!-- ========================================================================= -->
+  @if (managerTab() === 'hero_banners') {
+    <div class="space-y-5">
+      
+      <!-- Top Actions Bar -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-800 dark:text-stone-200">
+            Hero Carousel Slides ({{ store.heroBanners().length }})
+          </h2>
+          <p class="text-xs text-stone-500 font-light">
+            Main storefront banner carousel slides with desktop/mobile background images, overlay opacity, and CTA routing.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="store.resetHeroBanners()"
+            class="px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors cursor-pointer"
+          >
+            Reset Defaults ↺
+          </button>
+
+          @if (!isAddingBanner() && !editingBannerId()) {
+            <button
+              type="button"
+              (click)="startAddBanner()"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center gap-1.5 active:scale-98"
+            >
+              <span>+ Add Hero Slide</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- EDIT / CREATE HERO BANNER DRAWER -->
+      @if (isAddingBanner() || editingBannerId()) {
+        <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-stone-900 border-2 border-amber-500/50 shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block">
+                {{ editingBannerId() ? 'Modify Hero Slide' : 'Create New Hero Carousel Slide' }}
+              </span>
+              <h3 class="font-luxury-display text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100">
+                Hero Banner Slide Configuration
+              </h3>
+            </div>
+            <button
+              type="button"
+              (click)="cancelEditBanner()"
+              class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-600 dark:text-stone-300 flex items-center justify-center font-bold text-sm cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <form [formGroup]="bannerForm" (ngSubmit)="saveBanner()" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Internal Reference Name</label>
+                <input
+                  type="text"
+                  formControlName="internalName"
+                  placeholder="e.g. Hero Slide 1 - Eternal Kundan"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 font-semibold"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Visual Theme *</label>
+                <select
+                  formControlName="theme"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 cursor-pointer"
+                >
+                  <option value="dark">Midnight Obsidian (Dark)</option>
+                  <option value="dark-gold">Royal Heritage (Dark Gold)</option>
+                  <option value="light-minimal">Atelier Resort (Light Minimal)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Eyebrow Headline *</label>
+                <input
+                  type="text"
+                  formControlName="eyebrow"
+                  placeholder="e.g. ETERNAL"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 uppercase font-mono"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Category Label</label>
+                <input
+                  type="text"
+                  formControlName="categoryLabel"
+                  placeholder="e.g. Haute Joaillerie"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                />
+              </div>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Main Heading / Title *</label>
+                <input
+                  type="text"
+                  formControlName="title"
+                  placeholder="e.g. Beauty & Elegance"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 font-luxury-serif text-base"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Subheading / Description</label>
+                <textarea
+                  formControlName="subtitle"
+                  rows="2"
+                  placeholder="e.g. Creating magical and eternal bonds of mesmerizing beauty and breathtaking elegance."
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Three Separate Responsive Banner Images (Desktop 16:9, Tablet 16:10, Mobile 4:5) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-850 border border-stone-200 dark:border-stone-800 space-y-4">
+              <div class="flex items-center justify-between border-b border-stone-200 dark:border-stone-800 pb-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-stone-900 dark:text-stone-100 uppercase tracking-wider font-mono">
+                    Device-Specific Hero Banner Imagery (3 Independent Options) *
+                  </label>
+                  <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                    Upload independent images tailored for each device. Each image container strictly matches its recommended aspect ratio.
+                  </p>
+                </div>
+                <span class="text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 px-2 py-0.5 rounded-full">
+                  Independent Uploads
+                </span>
+              </div>
+
+              <!-- 3 Column Cards for the 3 Formats -->
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+                <!-- OPTION A: Desktop Hero Banner (16:9) -->
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3 flex flex-col justify-between shadow-2xs">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                        <span>🖥️</span>
+                        <span>A. Desktop Hero Banner</span>
+                      </span>
+                      <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">
+                        16:9 Ratio
+                      </span>
+                    </div>
+                    <p class="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+                      For desktops and laptops (≥1024px). Recommended: <strong>1920 × 1080 px</strong>.
+                    </p>
+
+                    <!-- Ratio Warning Alert -->
+                    @if (desktopRatioWarning()) {
+                      <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-[10px] flex items-start gap-1.5 leading-tight">
+                        <span class="shrink-0 text-xs">⚠️</span>
+                        <span>{{ desktopRatioWarning() }}</span>
+                      </div>
+                    }
+
+                    <!-- 16:9 Live Preview Box -->
+                    <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-stone-950 border border-stone-300 dark:border-stone-700 group">
+                      <img
+                        [src]="previewDesktopImage()"
+                        alt="Desktop Preview"
+                        class="w-full h-full object-cover"
+                      />
+                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center text-white text-[10px] font-bold backdrop-blur-2xs">
+                        Desktop 16:9 Live Frame
+                      </div>
+                      <span class="absolute bottom-1 right-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/70 text-white backdrop-blur-2xs">
+                        16:9
+                      </span>
+                    </div>
+
+                    <!-- Selected filename display -->
+                    @if (desktopImageFileName()) {
+                      <div class="text-[10px] text-stone-600 dark:text-stone-400 font-mono truncate flex items-center gap-1">
+                        <span>📁</span>
+                        <span class="truncate">{{ desktopImageFileName() }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <!-- Upload and Replace Actions -->
+                  <div class="space-y-2 pt-1">
+                    <div class="flex items-center gap-2">
+                      <label class="flex-1 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-2xs">
+                        {{ uploadedDesktopImage() ? 'Replace Desktop File' : 'Upload Desktop (16:9)' }}
+                        <input type="file" accept="image/*" (change)="onDesktopBannerUpload($event)" class="hidden" />
+                      </label>
+                      @if (uploadedDesktopImage()) {
+                        <button
+                          type="button"
+                          (click)="removeDesktopBannerImage()"
+                          class="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:text-rose-600 text-xs cursor-pointer"
+                          title="Remove uploaded image"
+                        >
+                          ✕
+                        </button>
+                      }
+                    </div>
+
+                    <input
+                      type="url"
+                      formControlName="desktopImageUrl"
+                      placeholder="Or enter direct URL (https://...)"
+                      class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-2.5 py-1.5 text-[11px] text-stone-900 dark:text-stone-100 outline-hidden focus:border-amber-500"
+                    />
+                  </div>
+                </div>
+
+                <!-- OPTION B: Tablet Banner (16:10) -->
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3 flex flex-col justify-between shadow-2xs">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                        <span>📱</span>
+                        <span>B. Tablet Banner</span>
+                      </span>
+                      <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">
+                        16:10 Ratio
+                      </span>
+                    </div>
+                    <p class="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+                      For iPads and tablets (640px to 1023px). Recommended: <strong>1600 × 1000 px</strong>.
+                    </p>
+
+                    <!-- Ratio Warning Alert -->
+                    @if (tabletRatioWarning()) {
+                      <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-[10px] flex items-start gap-1.5 leading-tight">
+                        <span class="shrink-0 text-xs">⚠️</span>
+                        <span>{{ tabletRatioWarning() }}</span>
+                      </div>
+                    }
+
+                    <!-- 16:10 Live Preview Box -->
+                    <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-stone-950 border border-stone-300 dark:border-stone-700 group">
+                      <img
+                        [src]="previewTabletImage()"
+                        alt="Tablet Preview"
+                        class="w-full h-full object-cover"
+                      />
+                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center text-white text-[10px] font-bold backdrop-blur-2xs">
+                        Tablet 16:10 Live Frame
+                      </div>
+                      <span class="absolute bottom-1 right-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/70 text-white backdrop-blur-2xs">
+                        16:10
+                      </span>
+                    </div>
+
+                    <!-- Selected filename display -->
+                    @if (tabletImageFileName()) {
+                      <div class="text-[10px] text-stone-600 dark:text-stone-400 font-mono truncate flex items-center gap-1">
+                        <span>📁</span>
+                        <span class="truncate">{{ tabletImageFileName() }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <!-- Upload and Replace Actions -->
+                  <div class="space-y-2 pt-1">
+                    <div class="flex items-center gap-2">
+                      <label class="flex-1 py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 dark:bg-stone-700 dark:hover:bg-stone-600 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-2xs">
+                        {{ uploadedTabletImage() ? 'Replace Tablet File' : 'Upload Tablet (16:10)' }}
+                        <input type="file" accept="image/*" (change)="onTabletBannerUpload($event)" class="hidden" />
+                      </label>
+                      @if (uploadedTabletImage()) {
+                        <button
+                          type="button"
+                          (click)="removeTabletBannerImage()"
+                          class="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:text-rose-600 text-xs cursor-pointer"
+                          title="Remove uploaded image"
+                        >
+                          ✕
+                        </button>
+                      }
+                    </div>
+
+                    <input
+                      type="url"
+                      formControlName="tabletImageUrl"
+                      placeholder="Or enter direct URL (https://...)"
+                      class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-2.5 py-1.5 text-[11px] text-stone-900 dark:text-stone-100 outline-hidden focus:border-amber-500"
+                    />
+                  </div>
+                </div>
+
+                <!-- OPTION C: Mobile Banner (4:5) -->
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3 flex flex-col justify-between shadow-2xs">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                        <span>📱</span>
+                        <span>C. Mobile Banner</span>
+                      </span>
+                      <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">
+                        4:5 Ratio
+                      </span>
+                    </div>
+                    <p class="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+                      For mobile phones (&lt;640px stacked cards). Recommended: <strong>1080 × 1350 px</strong>.
+                    </p>
+
+                    <!-- Ratio Warning Alert -->
+                    @if (mobileRatioWarning()) {
+                      <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-[10px] flex items-start gap-1.5 leading-tight">
+                        <span class="shrink-0 text-xs">⚠️</span>
+                        <span>{{ mobileRatioWarning() }}</span>
+                      </div>
+                    }
+
+                    <!-- 4:5 Live Preview Box -->
+                    <div class="relative w-28 mx-auto aspect-[4/5] rounded-xl overflow-hidden bg-stone-950 border border-stone-300 dark:border-stone-700 group shadow-md">
+                      <img
+                        [src]="previewMobileImage()"
+                        alt="Mobile Preview"
+                        class="w-full h-full object-cover"
+                      />
+                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center text-white text-[9px] font-bold backdrop-blur-2xs">
+                        Mobile 4:5
+                      </div>
+                      <span class="absolute bottom-1 right-1 text-[8px] font-mono px-1 py-0.2 rounded bg-black/70 text-white backdrop-blur-2xs">
+                        4:5
+                      </span>
+                    </div>
+
+                    <!-- Selected filename display -->
+                    @if (mobileImageFileName()) {
+                      <div class="text-[10px] text-stone-600 dark:text-stone-400 font-mono truncate flex items-center gap-1">
+                        <span>📁</span>
+                        <span class="truncate">{{ mobileImageFileName() }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <!-- Upload and Replace Actions -->
+                  <div class="space-y-2 pt-1">
+                    <div class="flex items-center gap-2">
+                      <label class="flex-1 py-2 px-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-2xs">
+                        {{ uploadedMobileImage() ? 'Replace Mobile File' : 'Upload Mobile (4:5)' }}
+                        <input type="file" accept="image/*" (change)="onMobileBannerUpload($event)" class="hidden" />
+                      </label>
+                      @if (uploadedMobileImage()) {
+                        <button
+                          type="button"
+                          (click)="removeMobileBannerImage()"
+                          class="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:text-rose-600 text-xs cursor-pointer"
+                          title="Remove uploaded image"
+                        >
+                          ✕
+                        </button>
+                      }
+                    </div>
+
+                    <input
+                      type="url"
+                      formControlName="mobileImageUrl"
+                      placeholder="Or enter direct URL (https://...)"
+                      class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-2.5 py-1.5 text-[11px] text-stone-900 dark:text-stone-100 outline-hidden focus:border-amber-500"
+                    />
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Overlay Opacity Slider -->
+              <div class="pt-2 border-t border-stone-200 dark:border-stone-800">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-semibold text-stone-700 dark:text-stone-300">Banner Overlay Dimmer:</span>
+                  <span class="font-mono font-bold text-amber-700 dark:text-amber-400">{{ bannerForm.get('overlayOpacity')?.value || 45 }}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  formControlName="overlayOpacity"
+                  class="w-full accent-amber-600 cursor-pointer"
+                />
+              </div>
+            </div>
+
+            <!-- Destination Routing -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3">
+              <label class="block text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider font-mono">
+                Button CTA & Destination Route *
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">CTA Button Text *</label>
+                  <input
+                    type="text"
+                    formControlName="buttonText"
+                    placeholder="e.g. View Collection"
+                    class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs font-bold text-stone-900 dark:text-stone-100"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Destination Route / URL *</label>
+                  <input
+                    type="text"
+                    formControlName="customUrl"
+                    placeholder="/category/jewelry"
+                    class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-800 dark:text-amber-300"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Corner Badge</label>
+                  <input
+                    type="text"
+                    formControlName="badge"
+                    placeholder="e.g. Haute Joaillerie"
+                    class="w-full bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-3 border-t border-stone-200 dark:border-stone-800">
+              <button
+                type="button"
+                (click)="cancelEditBanner()"
+                class="px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow-md cursor-pointer"
+              >
+                {{ editingBannerId() ? 'Save Changes' : 'Create Hero Slide' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- Slides List -->
+      <div class="space-y-3">
+        @for (banner of store.heroBanners(); track banner.id; let idx = $index) {
+          <div class="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+              <span class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                0{{ idx + 1 }}
+              </span>
+
+              <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden bg-stone-950 shrink-0 border border-stone-200 dark:border-stone-800 relative">
+                <img [src]="banner.image" [alt]="banner.title" class="w-full h-full object-cover" />
+              </div>
+
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400 font-bold">
+                    {{ banner.eyebrow }}
+                  </span>
+                  <span class="text-[10px] px-2 py-0.2 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+                    {{ banner.theme }}
+                  </span>
+                </div>
+                <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 truncate">
+                  {{ banner.title }}
+                </h4>
+                <p class="text-xs text-stone-500 dark:text-stone-400 truncate font-mono">
+                  {{ banner.customUrl || banner.targetCategory || '/shop' }} · {{ banner.buttonText }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Reorder & Actions -->
+            <div class="flex items-center justify-end gap-1.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100 dark:border-stone-800">
+              <button
+                type="button"
+                (click)="moveBannerUp(idx)"
+                [disabled]="idx === 0"
+                class="p-1.5 sm:p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 disabled:opacity-30 cursor-pointer"
+                title="Move Slide Up"
+              >
+                ▲
+              </button>
+              <button
+                type="button"
+                (click)="moveBannerDown(idx)"
+                [disabled]="idx === store.heroBanners().length - 1"
+                class="p-1.5 sm:p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 disabled:opacity-30 cursor-pointer"
+                title="Move Slide Down"
+              >
+                ▼
+              </button>
+              <button
+                type="button"
+                (click)="toggleBannerActive(banner)"
+                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
+                [class.bg-emerald-100]="banner.active"
+                [class.text-emerald-900]="banner.active"
+                [class.bg-stone-200]="!banner.active"
+                [class.text-stone-700]="!banner.active"
+              >
+                {{ banner.active ? 'Active' : 'Hidden' }}
+              </button>
+              <button
+                type="button"
+                (click)="startEditBanner(banner)"
+                class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                (click)="deleteBanner(banner.id)"
+                class="p-1.5 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                title="Remove slide"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ========================================================================= -->
+  <!-- TAB 3: TRUST INDICATORS & LUXURY ASSURANCES                               -->
+  <!-- ========================================================================= -->
+  @if (managerTab() === 'trust_indicators') {
+    <div class="space-y-5">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-800 dark:text-stone-200">
+            Storefront Trust Badges & Assurances
+          </h2>
+          <p class="text-xs text-stone-500 font-light">
+            Reassurance badges displayed along the lower bar of the hero banner on desktop, tablet, and mobile.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            (click)="store.resetTrustIndicators()"
+            class="px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-xs font-medium cursor-pointer"
+          >
+            Reset Defaults ↺
+          </button>
+          @if (!isAddingTrust() && !editingTrustId()) {
+            <button
+              type="button"
+              (click)="startAddTrust()"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm cursor-pointer"
+            >
+              + Add Trust Badge
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Trust Editor Form -->
+      @if (isAddingTrust() || editingTrustId()) {
+        <div class="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white dark:bg-stone-900 border-2 border-amber-500/50 shadow-xl space-y-4">
+          <h3 class="text-base font-bold text-stone-900 dark:text-stone-100">
+            {{ editingTrustId() ? 'Edit Trust Badge' : 'Add Trust Badge' }}
+          </h3>
+          <form [formGroup]="trustForm" (ngSubmit)="saveTrust()" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Icon Type</label>
+                <select
+                  formControlName="icon"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 cursor-pointer"
+                >
+                  <option value="shield">🛡️ Shield (Authenticity)</option>
+                  <option value="clock">⏱️ Clock (Fast Courier)</option>
+                  <option value="gem">💎 Gemstone (Conflict-Free)</option>
+                  <option value="headset">🎧 Headset (24/7 Concierge)</option>
+                  <option value="truck">🚚 Truck (Insured Delivery)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Badge Title *</label>
+                <input
+                  type="text"
+                  formControlName="title"
+                  placeholder="e.g. 100% Certified Authenticity"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 font-bold"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">Subtitle Note</label>
+                <input
+                  type="text"
+                  formControlName="subtitle"
+                  placeholder="e.g. Handcrafted by master ateliers"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100"
+                />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                (click)="cancelEditTrust()"
+                class="px-4 py-2 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer shadow-md"
+              >
+                Save Badge
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        @for (trust of store.trustIndicators(); track trust.id) {
+          <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xs space-y-2 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🛡️</span>
+                <button
+                  type="button"
+                  (click)="toggleTrustActive(trust)"
+                  class="text-[10px] px-2 py-0.5 rounded-full font-bold cursor-pointer"
+                  [class.bg-emerald-100]="trust.active"
+                  [class.text-emerald-900]="trust.active"
+                  [class.bg-stone-200]="!trust.active"
+                  [class.text-stone-600]="!trust.active"
+                >
+                  {{ trust.active ? 'Active' : 'Hidden' }}
+                </button>
+              </div>
+              <h4 class="text-xs font-bold text-stone-900 dark:text-stone-100 font-luxury-display uppercase tracking-wider">
+                {{ trust.title }}
+              </h4>
+              @if (trust.subtitle) {
+                <p class="text-[11px] text-stone-500 dark:text-stone-400 font-light">{{ trust.subtitle }}</p>
+              }
+            </div>
+
+            <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-stone-100 dark:border-stone-800">
+              <button
+                type="button"
+                (click)="startEditTrust(trust)"
+                class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-xs font-bold text-stone-700 dark:text-stone-300 cursor-pointer"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                (click)="deleteTrust(trust.id)"
+                class="p-1 rounded-lg text-stone-400 hover:text-rose-600 cursor-pointer"
+                title="Delete badge"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ========================================================================= -->
+  <!-- TAB 4: CAROUSEL CONTROLS & TIMING                                         -->
+  <!-- ========================================================================= -->
+  @if (managerTab() === 'carousel_settings') {
+    <div class="max-w-2xl bg-white dark:bg-stone-900 rounded-2xl sm:rounded-3xl border border-stone-200 dark:border-stone-800 p-4 sm:p-6 space-y-5 shadow-xs">
+      <div>
+        <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">
+          Hero Banner Carousel Controls & Slide Duration ⚙️
+        </h2>
+        <p class="text-xs text-stone-500 font-light mt-0.5">
+          Configure slide animation timings, autoplay behaviors, and storefront navigation arrows.
+        </p>
+      </div>
+
+      <form [formGroup]="carouselForm" (ngSubmit)="saveCarouselSettings()" class="space-y-4">
+        <div class="space-y-3">
+          <label class="flex items-center gap-3 p-3 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-850 cursor-pointer">
+            <input type="checkbox" formControlName="autoPlay" class="w-4 h-4 text-amber-600 rounded" />
+            <div>
+              <div class="text-xs font-bold text-stone-800 dark:text-stone-200">Autoplay Hero Carousel</div>
+              <div class="text-[11px] text-stone-500 font-light">Automatically advance slides on storefront</div>
+            </div>
+          </label>
+
+          <div class="p-3 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-850 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-stone-800 dark:text-stone-200">Slide Transition Duration:</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-400">
+                {{ (carouselForm.get('slideDuration')?.value || 6500) / 1000 }}s ({{ carouselForm.get('slideDuration')?.value || 6500 }}ms)
+              </span>
+            </div>
+            <input
+              type="range"
+              min="3000"
+              max="15000"
+              step="500"
+              formControlName="slideDuration"
+              class="w-full accent-amber-600 cursor-pointer"
+            />
+            <div class="flex justify-between text-[10px] text-stone-400 font-mono">
+              <span>3s (Fast)</span>
+              <span>6.5s (Standard)</span>
+              <span>15s (Slow)</span>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-3 p-3 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-850 cursor-pointer">
+            <input type="checkbox" formControlName="showArrows" class="w-4 h-4 text-amber-600 rounded" />
+            <div>
+              <div class="text-xs font-bold text-stone-800 dark:text-stone-200">Display Navigation Chevron Arrows</div>
+              <div class="text-[11px] text-stone-500 font-light">Allows desktop and tablet customers to manually step through slides</div>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-850 cursor-pointer">
+            <input type="checkbox" formControlName="showIndicators" class="w-4 h-4 text-amber-600 rounded" />
+            <div>
+              <div class="text-xs font-bold text-stone-800 dark:text-stone-200">Display Slide Indicators / Counter</div>
+              <div class="text-[11px] text-stone-500 font-light">Shows current index e.g. 01 / 03</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow-md cursor-pointer"
+          >
+            Save Carousel Settings
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

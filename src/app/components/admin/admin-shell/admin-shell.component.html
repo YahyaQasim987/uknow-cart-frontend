@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-stone-100 dark:bg-stone-950 text-stone-900 dark:text-stone-100 flex flex-col lg:flex-row relative w-full">
+  <!-- Admin Sidebar: sticky on desktop (lg+), drawer on mobile -->
+  <app-admin-sidebar class="shrink-0 z-30 block"></app-admin-sidebar>
+
+  <!-- Main content: page scroll belongs to window. Keep overflow visible so sticky headers behave correctly -->
+  <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+    <!-- Admin Top Header -->
+    <app-admin-header class="sticky top-0 z-20"></app-admin-header>
+
+    <!-- Active Admin Screen -->
+    <main class="flex-1 w-full max-w-[1720px] 2xl:max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 lg:py-8">
+      @switch (store.adminTab()) {
+        @case ('overview') {
+          <app-admin-overview></app-admin-overview>
+        }
+        @case ('sales') {
+          <app-admin-sales></app-admin-sales>
+        }
+        @case ('fraud') {
+          <app-admin-fraud></app-admin-fraud>
+        }
+        @case ('discounts') {
+          <app-admin-discounts></app-admin-discounts>
+        }
+        @case ('categories') {
+          <app-admin-categories></app-admin-categories>
+        }
+        @case ('analytics') {
+          <app-admin-analytics></app-admin-analytics>
+        }
+        @case ('products') {
+          <app-admin-products></app-admin-products>
+        }
+        @case ('orders') {
+          <app-admin-orders></app-admin-orders>
+        }
+        @case ('expense_calculator') {
+          <app-admin-expense-calculator></app-admin-expense-calculator>
+        }
+        @case ('reviews') {
+          <app-admin-reviews></app-admin-reviews>
+        }
+        @case ('tax') {
+          <app-admin-tax></app-admin-tax>
+        }
+        @case ('inventory') {
+          <app-admin-inventory></app-admin-inventory>
+        }
+        @case ('variants') {
+          <app-admin-variants></app-admin-variants>
+        }
+        @case ('banners_promo') {
+          <app-admin-banners-promo></app-admin-banners-promo>
+        }
+        @case ('ads_manager') {
+          <app-admin-ads-manager></app-admin-ads-manager>
+        }
+        @case ('customers') {
+          <app-admin-customers></app-admin-customers>
+        }
+        @case ('broadcast') {
+          <app-admin-broadcast></app-admin-broadcast>
+        }
+        @case ('couriers') {
+          <app-admin-couriers></app-admin-couriers>
+        }
+        @case ('settings') {
+          <app-admin-settings></app-admin-settings>
+        }
+        @case ('payment_policies') {
+          <app-admin-payment-policies></app-admin-payment-policies>
+        }
+        @case ('seo') {
+          <app-admin-seo></app-admin-seo>
+        }
+      }
+    </main>
+  </div>
+
+  <!-- Product Create/Edit Modal -->
+  @if (store.isProductModalOpen()) {
+    <app-admin-product-modal></app-admin-product-modal>
+  }
+</div>

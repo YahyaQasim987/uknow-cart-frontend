@@ -1,0 +1,5 @@
+/* Order History styling */
+:host {
+  display: block;
+  min-height: 60vh;
+}

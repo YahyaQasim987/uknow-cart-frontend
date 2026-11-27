@@ -1,0 +1,198 @@
+<div class="space-y-6">
+  
+  <!-- Header Card -->
+  <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
+        <span>📊</span>
+        <span>Sales & Commercial Intelligence</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+        Sales Analytics & Revenue Performance
+      </h2>
+      <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+        Monthly turnover trends, category performance, profit margins, and average transaction values.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="store.adminTab.set('orders')"
+      class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0 shadow-xs"
+    >
+      View All Orders ({{ store.orders().length }}) →
+    </button>
+  </div>
+
+  <!-- Key Sales KPIs Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Gross Revenue</span>
+        <span>💰</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        {{ store.formatPKR(store.storeSalesPKR()) }}
+      </div>
+      <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
+        Delivered orders only
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Delivered Product Profit</span>
+        <span>📈</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+        {{ store.formatPKR(store.storeProfitPKR()) }}
+      </div>
+      <div class="text-[11px] text-stone-400 mt-1">
+        Markup margins minus cost basis
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Avg Order Value (AOV)</span>
+        <span>💳</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        {{ store.formatPKR(averageOrderValue()) }}
+      </div>
+      <div class="text-[11px] text-stone-400 mt-1">
+        Across {{ store.deliveredOrdersCount() }} delivered orders
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Delivered Orders</span>
+        <span>🚀</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-amber-600 dark:text-amber-400">
+        {{ store.deliveredOrdersCount() }}
+      </div>
+      <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
+        Orders count as sales after delivery
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recharts Charts Grid (Monthly Trajectory & Category Breakdown) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- 1. Monthly Revenue Area Chart -->
+    <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Monthly Sales Volume Trajectory</h3>
+          <p class="text-[11px] text-stone-400">Revenue trend in PKR over time</p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono">
+          {{ monthlySalesPoints().length }} periods
+        </span>
+      </div>
+
+      <div class="w-full pt-2">
+        <app-admin-area-chart [data]="monthlySalesPoints()"></app-admin-area-chart>
+      </div>
+    </div>
+
+    <!-- 2. Category Performance Bar Chart -->
+    <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Category Order Distribution</h3>
+          <p class="text-[11px] text-stone-400">Orders fulfilled by major luxury departments</p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+          {{ categoryBarItems().length }} Departments
+        </span>
+      </div>
+
+      <div class="w-full pt-2">
+        <app-admin-bar-chart [data]="categoryBarItems()" [prefix]="''" [suffix]="' Orders'"></app-admin-bar-chart>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Detailed Top Performing Products Catalog Table -->
+  <div class="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-2xs">
+    <div class="p-6 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Top Revenue Contributing Products</h3>
+        <p class="text-xs text-stone-400">Luxury pieces generating maximum volume across Pakistan</p>
+      </div>
+      <button
+        type="button"
+        (click)="store.adminTab.set('products')"
+        class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+      >
+        View Full Products Catalog →
+      </button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+          <tr>
+            <th class="px-6 py-4">Product</th>
+            <th class="px-6 py-4">Department</th>
+            <th class="px-6 py-4">Retail Price</th>
+            <th class="px-6 py-4">Warehouse Stock</th>
+            <th class="px-6 py-4 text-right">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+          @for (prod of store.products().slice(0, 8); track prod.id) {
+            <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/50 transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <img
+                    [src]="prod.images[0]"
+                    [alt]="prod.name"
+                    referrerpolicy="no-referrer"
+                    class="w-11 h-11 rounded-xl object-cover bg-stone-100 dark:bg-stone-800 shrink-0 border border-stone-200 dark:border-stone-700"
+                  />
+                  <div>
+                    <div class="font-bold text-stone-900 dark:text-stone-100">{{ prod.name }}</div>
+                    <div class="text-[10px] text-stone-400">{{ prod.brand }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 font-bold text-stone-600 dark:text-stone-400 uppercase text-[10px]">
+                {{ prod.category }}
+              </td>
+              <td class="px-6 py-4 font-mono font-bold text-stone-900 dark:text-stone-100">
+                {{ store.formatPKR(prod.price) }}
+              </td>
+              <td class="px-6 py-4 font-mono font-semibold text-stone-700 dark:text-stone-300">
+                {{ prod.stock }} units
+              </td>
+              <td class="px-6 py-4 text-right">
+                @if (prod.stock > 5) {
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[9px] font-black uppercase">
+                    Active Stock
+                  </span>
+                } @else if (prod.stock > 0) {
+                  <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-black uppercase">
+                    Low Stock
+                  </span>
+                } @else {
+                  <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 text-[9px] font-black uppercase">
+                    Depleted
+                  </span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

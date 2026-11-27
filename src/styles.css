@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *), .dark &);
+
+@theme {
+  --font-luxury-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-luxury-display: 'Cinzel', 'Playfair Display', serif;
+  --font-luxury-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+  --color-stone-850: #201e1d;
+}
+
+.font-luxury-serif {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+.font-luxury-display {
+  font-family: 'Cinzel', 'Playfair Display', serif;
+}
+.font-luxury-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Responsive Base Typography across screen sizes:
+   Mobile (<640px): 15.5px (compact, avoids cutoffs)
+   Tablet/Desktop (640px - 1919px): standard 16px
+   High-DPI / 2K (1920px - 2559px): 16.25px
+   4K / Ultra-wide (2560px+): 17px
+*/
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 16.25px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #FAF9F6;
+  color: #1c1917;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark body {
+  background-color: #0c0a09;
+  color: #f5f5f4;
+}
+
+/* Comprehensive Dark Mode Typography & Contrast Fixes */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: #fafaf9;
+}
+
+html.dark p,
+html.dark span,
+html.dark label,
+html.dark div {
+  /* Ensure default text inheritance stays luminous in dark mode */
+}
+
+/* Fix any hardcoded dark text utilities on dark backgrounds */
+html.dark .text-stone-950:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-stone-900:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-stone-800:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-neutral-900:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-neutral-800:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-gray-900:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-gray-800:not([class*="dark:text-"]):not(.dark-preserve) {
+  color: #f5f5f4;
+}
+
+html.dark .text-stone-700:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-neutral-700:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-gray-700:not([class*="dark:text-"]):not(.dark-preserve) {
+  color: #e7e5e4;
+}
+
+html.dark .text-stone-600:not([class*="dark:text-"]):not(.dark-preserve),
+html.dark .text-stone-500:not([class*="dark:text-"]):not(.dark-preserve) {
+  color: #d6d3d1;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  color: #f5f5f4;
+  background-color: #1c1917;
+  border-color: #44403c;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #a8a29e;
+}
+
+html.dark select option {
+  background-color: #1c1917;
+  color: #f5f5f4;
+}
+
+/* Bulletproof Admin Dark Mode Surfaces & Contrast (Variant Manager & Product Modal) */
+html.dark .dark\:bg-stone-950 {
+  background-color: #0c0a09 !important;
+}
+html.dark .dark\:bg-stone-900 {
+  background-color: #1c1917 !important;
+}
+html.dark .dark\:bg-stone-850 {
+  background-color: #201e1d !important;
+}
+html.dark .dark\:bg-stone-800 {
+  background-color: #292524 !important;
+}
+html.dark .dark\:border-stone-800 {
+  border-color: #292524 !important;
+}
+html.dark .dark\:border-stone-700 {
+  border-color: #44403c !important;
+}
+html.dark .dark\:text-stone-100 {
+  color: #f5f5f4 !important;
+}
+html.dark .dark\:text-stone-200 {
+  color: #e7e5e4 !important;
+}
+html.dark .dark\:text-stone-300 {
+  color: #d6d3d1 !important;
+}
+html.dark .dark\:text-stone-400 {
+  color: #a8a29e !important;
+}
+
+/* Admin Panels Dark Mode Normalization: prevent any unthemed white background in dark mode */
+html.dark #admin-variants-manager .bg-white,
+html.dark app-admin-product-modal .bg-white,
+html.dark #admin-variants-manager .bg-stone-100,
+html.dark app-admin-product-modal .bg-stone-100,
+html.dark #admin-variants-manager .bg-stone-50,
+html.dark app-admin-product-modal .bg-stone-50 {
+  background-color: #1c1917;
+}
+
+html.dark #admin-variants-manager .border-stone-200,
+html.dark app-admin-product-modal .border-stone-200,
+html.dark #admin-variants-manager .border-stone-300,
+html.dark app-admin-product-modal .border-stone-300 {
+  border-color: #292524;
+}
+
+::selection {
+  background-color: #d4af37;
+  color: #121212;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sticky Mobile/Tablet Bottom Navigation Safe-Area Padding */
+.pb-safe-bottom-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (min-width: 1280px) {
+  .xl\:pb-safe-none {
+    padding-bottom: 0 !important;
+  }
+  .xl\:pb-footer {
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* Mobile & Tablet UX Improvements (iOS/Android Smoothness) */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, select, input {
+  touch-action: manipulation;
+}
+
+/* Prevent unwanted zoom on focus in iOS Safari */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Responsive Adaptive Container for All Screen Resolutions (Mobile 360, Tablet 768, Laptop 1280/1440, FHD 1920, 2K/4K 2560+)
+   NOTE: .header-container shares EXACTLY the same rules as .site-container,
+   so the header is always the same width as the banner / footer on every screen. */
+.site-container,
+.header-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .site-container,
+  .header-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .site-container,
+  .header-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container,
+  .header-container {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+    max-width: 1240px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-container,
+  .header-container {
+    max-width: 1360px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .site-container,
+  .header-container,
+  .max-w-7xl {
+    max-width: 1420px !important;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .site-container,
+  .header-container,
+  .max-w-7xl {
+    max-width: 1560px !important;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1680px) {
+  .site-container,
+  .header-container,
+  .max-w-7xl {
+    max-width: 1640px !important;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+  }
+}
+
+@media (min-width: 1900px) {
+  .site-container,
+  .header-container,
+  .max-w-7xl {
+    max-width: 1780px !important;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .site-container,
+  .header-container,
+  .max-w-7xl {
+    max-width: 1980px !important;
+    padding-left: 2.75rem;
+    padding-right: 2.75rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .site-container,
+  .header-container,
+  .max-w-7xl {
+    max-width: 2160px !important;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera, and Firefox / IE */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

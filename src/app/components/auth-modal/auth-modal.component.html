@@ -1,0 +1,435 @@
+@if (store.isAuthModalOpen()) {
+  <div class="fixed inset-0 z-60 overflow-y-auto overscroll-contain bg-stone-950/75 backdrop-blur-xs">
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-white dark:bg-stone-900 w-full max-w-sm sm:max-w-[430px] rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 flex flex-col my-auto max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
+        
+        <!-- Modal Header -->
+        <div class="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-stone-100 dark:border-stone-800 flex items-center justify-between shrink-0 bg-stone-50/50 dark:bg-stone-900/50">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-stone-950 text-amber-400 font-bold flex items-center justify-center text-xs sm:text-sm border border-amber-500/20 shrink-0 shadow-2xs">
+              U
+            </div>
+            <div>
+              <h2 class="font-luxury-display text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 leading-tight">
+                @switch (store.authMode()) {
+                  @case ('signup') { Create VIP Account }
+                  @case ('forgot') { Password Recovery }
+                  @case ('reset') { Set New Password }
+                  @default { Sign In to U-KNOW }
+                }
+              </h2>
+              <p class="text-[10px] sm:text-[11px] text-stone-500 dark:text-stone-400">
+                @switch (store.authMode()) {
+                  @case ('signup') { Fast registration for doorstep insured delivery }
+                  @case ('forgot') { Recover access to your VIP account & orders }
+                  @case ('reset') { Enter verification code & set a new password }
+                  @default { Access exclusive luxury vaults & priority delivery }
+                }
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            (click)="store.isAuthModalOpen.set(false)"
+            class="w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 flex items-center justify-center font-bold text-xs cursor-pointer shrink-0 transition-colors"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-3.5 sm:space-y-4 text-xs">
+
+          <!-- Global Alerts -->
+          @if (errorMessage()) {
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+              <span class="shrink-0 text-sm">⚠️</span>
+              <span class="leading-tight">{{ errorMessage() }}</span>
+            </div>
+          }
+          @if (successMessage()) {
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+              <span class="shrink-0 text-sm">✓</span>
+              <span class="leading-tight">{{ successMessage() }}</span>
+            </div>
+          }
+          @if (canResendVerification()) {
+            <button
+              type="button"
+              (click)="handleResendVerification()"
+              [disabled]="isLoading()"
+              class="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline disabled:opacity-50"
+            >
+              Resend email verification link
+            </button>
+          }
+          @if (verificationUrl()) {
+            <a
+              [href]="verificationUrl()"
+              class="block rounded-xl bg-emerald-700 px-4 py-3 text-center text-xs font-bold text-white hover:bg-emerald-800"
+            >
+              Verify email and activate account
+            </a>
+          }
+
+          <!-- SOCIAL OAUTH BUTTONS (Active on Login & Signup) -->
+          @if (store.authMode() === 'login' || store.authMode() === 'signup') {
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Google Sign In (custom button, click handled by the Google Identity Services layer on top) -->
+              <div class="relative w-full min-h-[40px]">
+                <button
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-stone-50 dark:bg-stone-800 dark:hover:bg-stone-700 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-100 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/>
+                  </svg>
+                  <span class="truncate">Google</span>
+                </button>
+                <!-- Real Google button kept on top (transparent) so the click is a genuine Google user gesture -->
+                <div #googleButtonHost class="absolute inset-0 z-10 flex items-center justify-center overflow-hidden opacity-0"></div>
+              </div>
+
+              <!-- Facebook Sign In -->
+              <button
+                type="button"
+                (click)="store.loginWithFacebook()"
+                class="w-full py-2.5 sm:py-2.5 px-3 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs active:scale-[0.98]"
+              >
+                <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span class="truncate">Facebook</span>
+              </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative flex items-center justify-center my-1.5">
+              <div class="border-t border-stone-200 dark:border-stone-800 w-full"></div>
+              <span class="bg-white dark:bg-stone-900 px-3 text-[10px] text-stone-400 font-bold uppercase tracking-wider absolute">
+                Or With Email
+              </span>
+            </div>
+          }
+
+          <!-- ============================================== -->
+          <!-- MODE 1: LOGIN FORM                             -->
+          <!-- ============================================== -->
+          @if (store.authMode() === 'login') {
+            <form [formGroup]="loginForm" (ngSubmit)="handleLogin()" class="space-y-3 sm:space-y-3.5">
+              <div>
+                <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px] sm:text-xs">Email Address</label>
+                <input
+                  type="email"
+                  formControlName="email"
+                  placeholder="name@domain.com"
+                  autocomplete="email"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Please enter a valid email address.</span>
+                }
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 text-[11px] sm:text-xs">Password</label>
+                  <button
+                    type="button"
+                    (click)="showPassword.set(!showPassword())"
+                    class="text-[10px] text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 cursor-pointer font-medium"
+                  >
+                    {{ showPassword() ? 'Hide' : 'Show' }}
+                  </button>
+                </div>
+                <input
+                  [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Password must be at least 6 characters.</span>
+                }
+              </div>
+
+              <!-- Forgot Password Link -->
+              <div class="flex justify-end">
+                <button
+                  type="button"
+                  (click)="switchTo('forgot')"
+                  class="text-[11px] text-amber-700 dark:text-amber-400 hover:underline cursor-pointer font-semibold"
+                >
+                  Forgot Password?
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                [disabled]="isLoading()"
+                class="w-full py-3 rounded-xl bg-stone-950 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md hover:shadow-lg disabled:opacity-50 active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                @if (isLoading()) {
+                  <span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <span>Verifying...</span>
+                } @else {
+                  <span>Sign In</span>
+                }
+              </button>
+            </form>
+
+            <!-- Mode Switcher -->
+            <div class="text-center pt-2 pb-0.5 text-[11px] sm:text-xs text-stone-500 dark:text-stone-400">
+              <span>New to U-KNOW CART? </span>
+              <button
+                type="button"
+                (click)="switchTo('signup')"
+                class="font-bold text-amber-800 dark:text-amber-400 hover:underline cursor-pointer"
+              >
+                Create VIP Account
+              </button>
+            </div>
+          }
+
+          <!-- ============================================== -->
+          <!-- MODE 2: SIGNUP FORM                            -->
+          <!-- ============================================== -->
+          @if (store.authMode() === 'signup') {
+            <form [formGroup]="signupForm" (ngSubmit)="handleSignup()" class="space-y-3 sm:space-y-3.5">
+              <div>
+                <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px] sm:text-xs">Your Full Name</label>
+                <input
+                  type="text"
+                  formControlName="name"
+                  placeholder="e.g. Tariq Khan"
+                  autocomplete="name"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (signupForm.controls.name.invalid && signupForm.controls.name.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Please enter your name.</span>
+                }
+              </div>
+
+              <div>
+                <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px] sm:text-xs">Email Address</label>
+                <input
+                  type="email"
+                  formControlName="email"
+                  placeholder="name@domain.com"
+                  autocomplete="email"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (signupForm.controls.email.invalid && signupForm.controls.email.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Please enter a valid email address.</span>
+                }
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px]">Phone (Optional)</label>
+                  <input
+                    type="tel"
+                    formControlName="phone"
+                    placeholder="0300 1234567"
+                    class="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                  />
+                </div>
+                <div>
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px]">City (Optional)</label>
+                  <input
+                    type="text"
+                    formControlName="city"
+                    placeholder="Karachi, Lahore..."
+                    class="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 text-[11px] sm:text-xs">Password (6+ chars)</label>
+                  <button
+                    type="button"
+                    (click)="showPassword.set(!showPassword())"
+                    class="text-[10px] text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 cursor-pointer font-medium"
+                  >
+                    {{ showPassword() ? 'Hide' : 'Show' }}
+                  </button>
+                </div>
+                <input
+                  [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (signupForm.controls.password.invalid && signupForm.controls.password.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Password must be at least 6 characters.</span>
+                }
+              </div>
+
+              <button
+                type="submit"
+                [disabled]="isLoading()"
+                class="w-full py-3 rounded-xl bg-stone-950 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md hover:shadow-lg disabled:opacity-50 active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                @if (isLoading()) {
+                  <span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <span>Creating Account...</span>
+                } @else {
+                  <span>Create VIP Account</span>
+                }
+              </button>
+            </form>
+
+            <!-- Mode Switcher -->
+            <div class="text-center pt-2 pb-0.5 text-[11px] sm:text-xs text-stone-500 dark:text-stone-400">
+              <span>Already have an account? </span>
+              <button
+                type="button"
+                (click)="switchTo('login')"
+                class="font-bold text-amber-800 dark:text-amber-400 hover:underline cursor-pointer"
+              >
+                Sign In
+              </button>
+            </div>
+          }
+
+          <!-- ============================================== -->
+          <!-- MODE 3: FORGOT PASSWORD RECOVERY               -->
+          <!-- ============================================== -->
+          @if (store.authMode() === 'forgot') {
+            <form [formGroup]="forgotForm" (ngSubmit)="handleForgot()" class="space-y-3.5">
+              <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                Enter your registered email address below. We'll generate a secure single-use recovery code to reset your account credentials safely.
+              </p>
+
+              <div>
+                <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px] sm:text-xs">Account Email</label>
+                <input
+                  type="email"
+                  formControlName="email"
+                  placeholder="name@domain.com"
+                  autocomplete="email"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (forgotForm.controls.email.invalid && forgotForm.controls.email.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Please enter a valid registered email.</span>
+                }
+              </div>
+
+              <button
+                type="submit"
+                [disabled]="isLoading()"
+                class="w-full py-3 rounded-xl bg-stone-950 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md hover:shadow-lg disabled:opacity-50 active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                @if (isLoading()) {
+                  <span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <span>Generating Code...</span>
+                } @else {
+                  <span>Send Recovery Instructions</span>
+                }
+              </button>
+
+              <div class="flex items-center justify-between pt-2 text-[11px] text-stone-500 dark:text-stone-400">
+                <button
+                  type="button"
+                  (click)="switchTo('login')"
+                  class="hover:underline text-stone-600 dark:text-stone-300 font-semibold cursor-pointer"
+                >
+                  ← Back to Sign In
+                </button>
+                <button
+                  type="button"
+                  (click)="switchTo('reset')"
+                  class="text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+                >
+                  Already have a code?
+                </button>
+              </div>
+            </form>
+          }
+
+          <!-- ============================================== -->
+          <!-- MODE 4: RESET PASSWORD WITH TOKEN              -->
+          <!-- ============================================== -->
+          @if (store.authMode() === 'reset') {
+            <form [formGroup]="resetForm" (ngSubmit)="handleReset()" class="space-y-3.5">
+              <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                Enter your reset token and your new chosen password to restore access immediately.
+              </p>
+
+              <div>
+                <label class="font-bold text-stone-700 dark:text-stone-300 block mb-1 text-[11px] sm:text-xs">Reset Verification Token</label>
+                <input
+                  type="text"
+                  formControlName="token"
+                  placeholder="Paste reset token here..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (resetForm.controls.token.invalid && resetForm.controls.token.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">Please enter a valid reset token.</span>
+                }
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 text-[11px] sm:text-xs">New Password</label>
+                  <button
+                    type="button"
+                    (click)="showPassword.set(!showPassword())"
+                    class="text-[10px] text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 cursor-pointer font-medium"
+                  >
+                    {{ showPassword() ? 'Hide' : 'Show' }}
+                  </button>
+                </div>
+                <input
+                  [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="newPassword"
+                  placeholder="Minimum 6 characters"
+                  autocomplete="new-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-xs sm:text-sm font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
+                />
+                @if (resetForm.controls.newPassword.invalid && resetForm.controls.newPassword.touched) {
+                  <span class="text-[10px] text-rose-600 font-bold block mt-1">New password must be at least 6 characters.</span>
+                }
+              </div>
+
+              <button
+                type="submit"
+                [disabled]="isLoading()"
+                class="w-full py-3 rounded-xl bg-stone-950 dark:bg-amber-600 hover:bg-amber-600 dark:hover:bg-amber-500 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md hover:shadow-lg disabled:opacity-50 active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                @if (isLoading()) {
+                  <span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <span>Updating Password...</span>
+                } @else {
+                  <span>Update Password</span>
+                }
+              </button>
+
+              <div class="text-center pt-2 text-[11px]">
+                <button
+                  type="button"
+                  (click)="switchTo('login')"
+                  class="hover:underline text-stone-600 dark:text-stone-300 font-semibold cursor-pointer"
+                >
+                  ← Back to Sign In
+                </button>
+              </div>
+            </form>
+          }
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,461 @@
+<div class="site-container pt-6 sm:pt-10 pb-28 sm:pb-32">
+
+  <!-- Breadcrumb & Back Navigation -->
+  <div class="flex items-center justify-between gap-4 pb-6 border-b border-stone-200 dark:border-stone-800">
+    <div class="flex items-center gap-2 text-xs font-luxury-display uppercase tracking-widest text-stone-500">
+      <button 
+        type="button" 
+        (click)="goToCatalog()" 
+        class="hover:text-stone-900 dark:hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Catalog</span>
+      </button>
+      <span>/</span>
+      <span class="text-amber-800 dark:text-amber-400 font-bold">Search Results</span>
+    </div>
+
+    <!-- Active Query Tag -->
+    @if (store.searchQuery()) {
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-stone-400 font-light">Query:</span>
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5">
+          "{{ store.searchQuery() }}"
+          <button type="button" (click)="clearSearch()" class="hover:text-amber-700 cursor-pointer text-sm leading-none" title="Clear">×</button>
+        </span>
+      </div>
+    }
+  </div>
+
+  <!-- Search Header & Live Input -->
+  <div class="mt-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h1 class="font-luxury-serif text-2xl sm:text-3xl text-stone-900 dark:text-stone-100 font-normal">
+        @if (directMatches().length > 0) {
+          Found {{ directMatches().length }} result{{ directMatches().length > 1 ? 's' : '' }} for "{{ store.searchQuery() }}"
+        } @else {
+          Search Luxury Catalog
+        }
+      </h1>
+      <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+        Explore precise item matches and related high-end inventory from the same collections.
+      </p>
+    </div>
+
+    <!-- Inline Filter & Sort Controls -->
+    <div class="flex items-center gap-3">
+      <label class="text-xs text-stone-500 uppercase tracking-wider font-luxury-display shrink-0">Sort By:</label>
+      <select 
+        [value]="sortBy()"
+        (change)="sortBy.set($any($event.target).value)"
+        class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl px-3 py-1.5 text-xs text-stone-700 dark:text-stone-300 focus:outline-hidden focus:border-amber-500 cursor-pointer"
+      >
+        <option value="relevance">Relevance</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- In-Page Re-Search Bar -->
+  <div class="mb-10 max-w-2xl">
+    <div class="relative flex items-center">
+      <svg class="w-4 h-4 text-stone-400 absolute left-4 pointer-events-none shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+      </svg>
+      <input
+        type="text"
+        [value]="store.searchQuery()"
+        (input)="onSearchInput($event)"
+        placeholder="Refine search by model, SKU, gemstone, brand or audio..."
+        class="w-full bg-stone-50 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 rounded-2xl pl-11 pr-28 py-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-hidden focus:border-amber-500 transition-colors shadow-2xs"
+      />
+      <div class="absolute right-3 flex items-center gap-1.5">
+        @if (store.searchQuery()) {
+          <button
+            type="button"
+            (click)="clearSearch()"
+            class="px-2 py-1 text-xs font-luxury-display uppercase text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer"
+          >
+            Clear
+          </button>
+        }
+        <button
+          type="button"
+          (click)="triggerVoiceSearch()"
+          class="p-2 rounded-xl text-stone-400 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-stone-200/50 dark:hover:bg-stone-800 transition-all cursor-pointer flex items-center gap-1 group"
+          [class.text-amber-600]="voice.isListening()"
+          [class.animate-pulse]="voice.isListening()"
+          title="Microphone Voice Search"
+        >
+          <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Search Suggestions -->
+    <div class="flex flex-wrap items-center gap-2 mt-3">
+      <span class="text-[11px] text-stone-400 font-luxury-display uppercase tracking-wider">Suggested:</span>
+      @for (term of ['Rolex', 'Titanium', 'Bangle', 'Audemars', 'Oud', 'Cashmere', 'Monitor', 'Diamond']; track term) {
+        <button
+          type="button"
+          (click)="quickSearch(term)"
+          class="text-[11px] px-2.5 py-1 rounded-full border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-800 dark:hover:text-amber-300 transition-colors cursor-pointer"
+        >
+          {{ term }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- CASE 1: MATCHES FOUND -->
+  @if (primaryMatch(); as prime) {
+
+    <!-- 1. PRIMARY SEARCH MATCH (Prominent Top Card with Full Variant Details) -->
+    <div class="mb-14">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+        <h2 class="font-luxury-display text-xs uppercase tracking-[0.2em] font-bold text-stone-900 dark:text-stone-100">
+          Primary Search Result (Direct Match)
+        </h2>
+        <span class="h-px flex-1 bg-stone-200 dark:border-stone-800"></span>
+      </div>
+
+      <!-- Highlighted Master Match Container -->
+      <div class="rounded-3xl border border-amber-500/30 bg-white dark:bg-stone-900 shadow-xl overflow-hidden p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Product Photo & Media with Active Variant switching -->
+          <div class="lg:col-span-5 relative group">
+            <div class="aspect-square sm:aspect-4/3 rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 relative cursor-pointer" (click)="openProduct(prime)">
+              <img 
+                [src]="getProductImage(prime)" 
+                [alt]="prime.name"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              
+              <!-- Badges -->
+              <div class="absolute top-4 left-4 flex flex-col gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-amber-500 text-stone-950 font-luxury-display uppercase text-[10px] tracking-widest font-bold shadow-md">
+                  Exact Match
+                </span>
+                @if (prime.badge) {
+                  <span class="px-2.5 py-0.5 rounded-full bg-stone-900/80 backdrop-blur-xs text-amber-300 text-[10px] font-semibold border border-amber-500/30">
+                    {{ prime.badge }}
+                  </span>
+                }
+              </div>
+
+              <div class="absolute bottom-4 right-4 bg-stone-900/80 backdrop-blur-xs text-white text-xs px-3 py-1 rounded-xl flex items-center gap-1.5 border border-white/10">
+                <span>⭐ {{ prime.rating || 5.0 }}</span>
+                <span class="text-stone-400">({{ prime.reviewsCount || 12 }} reviews)</span>
+              </div>
+            </div>
+
+            <!-- Thumbnail Carousel if product has multiple images -->
+            @if (prime.images && prime.images.length > 1) {
+              <div class="flex items-center gap-2 mt-3 overflow-x-auto pb-1">
+                @for (img of prime.images.slice(0, 4); track img) {
+                  <img 
+                    [src]="img" 
+                    [alt]="prime.name" 
+                    loading="lazy"
+                    decoding="async"
+                    (click)="openProduct(prime)"
+                    class="w-14 h-14 rounded-xl object-cover border border-stone-200 dark:border-stone-800 hover:border-amber-500 cursor-pointer shrink-0 transition-colors"
+                  />
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Product Details & Variant Configurations -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+            <div>
+              <!-- Category & Brand Eyebrow -->
+              <div class="flex items-center gap-2 text-xs font-luxury-display uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-1.5">
+                <span>{{ prime.category }}</span>
+                @if (prime.subCategory) {
+                  <span>•</span>
+                  <span>{{ prime.subCategory }}</span>
+                }
+                @if (prime.brand) {
+                  <span>•</span>
+                  <span class="text-stone-500 dark:text-stone-400">{{ prime.brand }}</span>
+                }
+              </div>
+
+              <!-- Product Name -->
+              <h3 
+                (click)="openProduct(prime)"
+                class="font-luxury-serif text-2xl sm:text-3xl text-stone-900 dark:text-stone-100 hover:text-amber-600 transition-colors cursor-pointer leading-snug"
+              >
+                {{ prime.name }}
+              </h3>
+
+              <!-- Subtitle / Tagline -->
+              @if (prime.subtitle) {
+                <p class="text-sm text-stone-600 dark:text-stone-400 mt-1 font-light italic">
+                  {{ prime.subtitle }}
+                </p>
+              }
+
+              <!-- Price & Discount -->
+              <div class="flex items-baseline gap-3 mt-3">
+                <span class="font-mono text-2xl sm:text-3xl font-bold text-amber-800 dark:text-amber-400">
+                  {{ store.formatPrice(getProductPrice(prime)) }}
+                </span>
+                @if (getProductOriginalPrice(prime); as orig) {
+                  @if (orig > getProductPrice(prime)) {
+                    <span class="font-mono text-base text-stone-400 line-through">
+                      {{ store.formatPrice(orig) }}
+                    </span>
+                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                      Save {{ getDiscountPercent(getProductPrice(prime), orig) }}%
+                    </span>
+                  }
+                }
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed mt-3 max-w-xl font-light">
+                {{ prime.description }}
+              </p>
+
+              <!-- SKU & Specs snippet -->
+              <div class="flex flex-wrap items-center gap-3 mt-3 text-xs text-stone-500">
+                <span class="font-mono">SKU: <strong class="text-stone-700 dark:text-stone-300">{{ getActiveVariant(prime)?.sku || prime.sku }}</strong></span>
+                <span>•</span>
+                <span>Stock: <strong class="text-emerald-600 dark:text-emerald-400">{{ getActiveVariant(prime)?.stock ?? prime.stock }} units ready</strong></span>
+                <span>•</span>
+                <span>Delivery: <strong>{{ prime.deliveryDays || 3 }} days nationwide</strong></span>
+              </div>
+            </div>
+
+            <!-- VARIANTS SECTION (Requested: Show full variant details & switchers) -->
+            @if (prime.variants && prime.variants.length > 0) {
+              <div class="pt-4 border-t border-stone-200/80 dark:border-stone-800">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-luxury-display uppercase tracking-wider font-semibold text-stone-700 dark:text-stone-300">
+                    Available Variants ({{ prime.variants.length }}):
+                  </span>
+                  @if (getActiveVariant(prime); as activeV) {
+                    <span class="text-xs font-medium text-amber-700 dark:text-amber-400">
+                      Selected: <strong>{{ activeV.name }}</strong>
+                    </span>
+                  }
+                </div>
+
+                <!-- Variant Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  @for (variant of prime.variants; track variant.id) {
+                    <div 
+                      (click)="selectVariant(prime, variant, $event)"
+                      class="p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-2.5"
+                      [class.border-amber-500]="getActiveVariant(prime)?.id === variant.id"
+                      [class.bg-amber-500/5]="getActiveVariant(prime)?.id === variant.id"
+                      [class.shadow-xs]="getActiveVariant(prime)?.id === variant.id"
+                      [class.border-stone-200]="getActiveVariant(prime)?.id !== variant.id"
+                      [class.dark:border-stone-800]="getActiveVariant(prime)?.id !== variant.id"
+                      [class.hover:border-stone-300]="getActiveVariant(prime)?.id !== variant.id"
+                    >
+                      @if (variant.image) {
+                        <img [src]="variant.image" [alt]="variant.name" class="w-10 h-10 rounded-lg object-cover border border-stone-200 dark:border-stone-700 shrink-0" />
+                      }
+                      <div class="min-w-0 flex-1">
+                        <div class="text-xs font-semibold text-stone-900 dark:text-stone-100 truncate">
+                          {{ variant.name }}
+                        </div>
+                        <div class="flex items-center justify-between gap-1 text-[11px] mt-0.5">
+                          <span class="font-mono text-amber-800 dark:text-amber-400 font-bold">
+                            {{ store.formatPrice(variant.price) }}
+                          </span>
+                          @if (variant.color) {
+                            <span class="text-[10px] text-stone-500 truncate">{{ variant.color }}</span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- CTA Actions: Order Now, Add to Cart, Full Page -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 pt-4 border-t border-stone-200/80 dark:border-stone-800">
+              <button
+                type="button"
+                (click)="orderNow(prime)"
+                id="search-prime-order-now-btn"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-luxury-display uppercase text-xs tracking-widest font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Order Now</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                (click)="addToCart(prime)"
+                id="search-prime-add-cart-btn"
+                class="w-full sm:w-auto px-5 py-3 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 font-luxury-display uppercase text-xs tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>Add to Cart</span>
+              </button>
+
+              <button
+                type="button"
+                (click)="openProduct(prime)"
+                id="search-prime-view-details-btn"
+                class="w-full sm:w-auto px-4 py-2.5 sm:py-3 text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-white font-luxury-display uppercase text-xs tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer sm:ml-auto"
+              >
+                <span>View Full Page</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SECONDARY DIRECT MATCHES (If multiple items matched user's query) -->
+    @if (secondaryDirectMatches().length > 0) {
+      <div class="mb-14">
+        <div class="flex items-center gap-2.5 mb-6">
+          <h2 class="font-luxury-display text-xs uppercase tracking-[0.2em] font-bold text-stone-900 dark:text-stone-100">
+            Other Matches for "{{ store.searchQuery() }}" ({{ secondaryDirectMatches().length }})
+          </h2>
+          <span class="h-px flex-1 bg-stone-200 dark:border-stone-800"></span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-3 sm:gap-4 md:gap-5 2xl:gap-6">
+          @for (item of secondaryFeedItems(); track item.type === 'product' ? item.product.id : ('search-ad-' + item.adIndex)) {
+            @if (item.type === 'product') {
+              <app-product-card [product]="item.product"></app-product-card>
+            } @else {
+              <app-in-feed-ad-card [index]="item.adIndex"></app-in-feed-ad-card>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <!-- 3. RELATED PRODUCTS FROM THE SAME CATEGORY (Requested: e.g. If searched handfree in electronics, show other electronics items) -->
+    @if (categoryProducts().length > 0) {
+      <div class="mb-14">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="p-1 rounded-md bg-stone-100 dark:bg-stone-800 text-amber-600">✨</span>
+            <div>
+              <h2 class="font-luxury-display text-xs uppercase tracking-[0.2em] font-bold text-stone-900 dark:text-stone-100">
+                More from {{ prime.category.toUpperCase() }} Collection
+              </h2>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                Because you searched for "{{ prime.name }}", explore other items in this department.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            (click)="store.selectedCategory.set(prime.category); goToCatalog()"
+            class="text-xs font-luxury-display uppercase tracking-wider text-amber-800 dark:text-amber-400 hover:underline cursor-pointer"
+          >
+            View All {{ prime.category }} →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-3 sm:gap-4 md:gap-5 2xl:gap-6">
+          @for (prod of categoryProducts(); track prod.id) {
+            <app-product-card [product]="prod"></app-product-card>
+          }
+        </div>
+      </div>
+    }
+
+  } @else {
+
+    <!-- CASE 2: NO DIRECT MATCHES FOUND / INITIAL SEARCH DISCOVERY -->
+    <div class="py-12 text-center max-w-lg mx-auto">
+      <div class="w-16 h-16 rounded-full bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-center justify-center mx-auto mb-4 text-2xl">
+        🔍
+      </div>
+      <h2 class="font-luxury-serif text-2xl text-stone-900 dark:text-stone-100 mb-2">
+        @if (store.searchQuery()) {
+          No Direct Matches Found
+        } @else {
+          Discover Luxury Catalog
+        }
+      </h2>
+      <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mb-6 leading-relaxed">
+        @if (store.searchQuery()) {
+          We couldn't find any products matching <strong class="text-stone-800 dark:text-stone-200">"{{ store.searchQuery() }}"</strong>. Try searching with a broader keyword or explore our flagship pieces below.
+        } @else {
+          Explore certified luxury complications, royal perfumes, pure gold, and bespoke cashmere.
+        }
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          (click)="clearSearch()"
+          class="px-5 py-2.5 rounded-xl bg-amber-500 text-stone-950 text-xs font-luxury-display uppercase tracking-widest font-bold hover:bg-amber-400 transition-colors cursor-pointer"
+        >
+          View All Products
+        </button>
+        <button
+          type="button"
+          (click)="goToCatalog()"
+          class="px-5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 text-xs font-luxury-display uppercase tracking-wider hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+        >
+          Back to Home
+        </button>
+      </div>
+    </div>
+
+    <!-- Featured Recommendations (Full-width responsive grid for mobile, tablet, and desktop) -->
+    <div class="mt-8 pt-8 border-t border-stone-200 dark:border-stone-800 w-full">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="font-luxury-display text-sm sm:text-base uppercase tracking-widest font-bold text-stone-900 dark:text-stone-100">
+            Featured Pieces You May Like
+          </h3>
+          <p class="text-[11px] text-stone-400 mt-0.5">Curated selections from U-KNOW CART catalog</p>
+        </div>
+        <button
+          type="button"
+          (click)="goToCatalog()"
+          class="text-xs font-luxury-display uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+        >
+          Explore All →
+        </button>
+      </div>
+
+      <!-- 1 col on mobile, 2 cols on tablet, 3 cols on desktop -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 w-full">
+        @for (rec of store.products().slice(0, 3); track rec.id) {
+          <div class="h-full">
+            <app-product-card [product]="rec"></app-product-card>
+          </div>
+        }
+      </div>
+    </div>
+
+  }
+
+</div>

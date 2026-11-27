@@ -1,0 +1,1049 @@
+<div class="space-y-6" id="admin-variants-manager">
+  
+  <!-- Status Banner (Success / Error) -->
+  @if (statusMessage(); as msg) {
+    <div 
+      class="p-4 rounded-2xl flex items-center justify-between gap-3 text-xs font-semibold shadow-xs transition-all animate-fadeIn"
+      [class.bg-emerald-50]="msg.type === 'success'"
+      [class.dark:bg-emerald-950/80]="msg.type === 'success'"
+      [class.text-emerald-900]="msg.type === 'success'"
+      [class.dark:text-emerald-200]="msg.type === 'success'"
+      [class.border]="true"
+      [class.border-emerald-300]="msg.type === 'success'"
+      [class.dark:border-emerald-700]="msg.type === 'success'"
+      [class.bg-rose-50]="msg.type === 'error'"
+      [class.dark:bg-rose-950/80]="msg.type === 'error'"
+      [class.text-rose-900]="msg.type === 'error'"
+      [class.dark:text-rose-200]="msg.type === 'error'"
+      [class.border-rose-300]="msg.type === 'error'"
+      [class.dark:border-rose-700]="msg.type === 'error'"
+    >
+      <div class="flex min-w-0 items-center gap-2">
+        @if (msg.type === 'success') {
+          <span class="text-base text-emerald-600 dark:text-emerald-400">✓</span>
+        } @else {
+          <span class="text-base text-rose-600 dark:text-rose-400">⚠️</span>
+        }
+        <span class="break-words">{{ msg.text }}</span>
+      </div>
+      <button 
+        type="button" 
+        (click)="statusMessage.set(null)"
+        class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1 rounded-lg cursor-pointer"
+        aria-label="Dismiss message"
+      >
+        ✕
+      </button>
+    </div>
+  }
+
+  <!-- Header Card with Metrics -->
+  <div class="p-6 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2.5">
+        <div class="p-2.5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400">
+          <span class="text-xl">🔀</span>
+        </div>
+        <div>
+          <h2 class="text-base font-luxury-display font-bold text-stone-950 dark:text-stone-100">
+            Variant & Full Edition Manager
+          </h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            Create Short Variants (quick options) or Full Standalone Editions with complete gallery, pricing & shop visibility.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <div class="px-4 py-2 rounded-2xl bg-stone-100/80 dark:bg-stone-950/80 border border-stone-200 dark:border-stone-800 text-center">
+        <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block tracking-wider">Parents with Variants</span>
+        <span class="text-sm font-mono font-black text-stone-900 dark:text-stone-100">{{ parentProductsWithVariants().length }}</span>
+      </div>
+      <div class="px-4 py-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 text-center">
+        <span class="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300 block tracking-wider">Active Variants</span>
+        <span class="text-sm font-mono font-black text-amber-800 dark:text-amber-300">{{ totalVariantsCount() }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- LEFT: Step-by-Step Creator (7 Cols) -->
+    <div class="lg:col-span-7 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6 shadow-xs space-y-6">
+      
+      <!-- STEP 1: Searchable Parent Product Selector -->
+      <div class="space-y-3 pb-5 border-b border-stone-200 dark:border-stone-800">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex min-w-0 items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+            <label class="font-bold text-sm text-stone-900 dark:text-stone-100">
+              Select Main / Parent Product <span class="text-rose-600">*</span>
+            </label>
+          </div>
+          @if (selectedParentProduct(); as p) {
+            <span class="max-w-[50%] truncate text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400" [title]="p.name">
+              ✓ Selected: {{ p.name }}
+            </span>
+          }
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <input
+            type="text"
+            [value]="productSearch()"
+            (input)="productSearch.set($any($event.target).value)"
+            placeholder="🔍 Search main product by title, SKU, brand, or category..."
+            class="w-full pl-9 pr-4 py-2.5 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-hidden focus:border-amber-600"
+          />
+          <span class="absolute left-3 top-2.5 text-stone-400 text-xs">🔍</span>
+          @if (productSearch()) {
+            <button
+              type="button"
+              (click)="productSearch.set('')"
+              class="absolute right-3 top-2.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 text-xs cursor-pointer"
+            >
+              ✕
+            </button>
+          }
+        </div>
+
+        <!-- Scrollable Searchable Dropdown List -->
+        <div class="max-h-52 overflow-y-auto space-y-1.5 p-1 rounded-xl bg-stone-100/70 dark:bg-stone-950/70 border border-stone-200 dark:border-stone-800">
+          @for (prod of searchedParentProducts(); track prod.id) {
+            <button
+              type="button"
+              (click)="selectParent(prod.id)"
+              class="w-full p-2.5 rounded-xl text-left transition-all cursor-pointer flex items-center gap-3 border"
+              [class.bg-amber-50]="selectedParentId() === prod.id"
+              [class.dark:bg-amber-950/40]="selectedParentId() === prod.id"
+              [class.border-amber-500]="selectedParentId() === prod.id"
+              [class.shadow-2xs]="selectedParentId() === prod.id"
+              [class.bg-white]="selectedParentId() !== prod.id"
+              [class.dark:bg-stone-900]="selectedParentId() !== prod.id"
+              [class.border-stone-200]="selectedParentId() !== prod.id"
+              [class.dark:border-stone-800]="selectedParentId() !== prod.id"
+              [class.hover:border-amber-400]="selectedParentId() !== prod.id"
+            >
+              <img [src]="prod.images[0]" class="w-10 h-10 rounded-lg object-cover bg-stone-100 dark:bg-stone-800 shrink-0 border border-stone-200 dark:border-stone-700" />
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-xs text-stone-900 dark:text-stone-100 truncate">
+                  {{ prod.name }}
+                </div>
+                <div class="text-[10px] text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="font-mono break-all">SKU: {{ prod.sku }}</span>
+                  <span>•</span>
+                  <span>{{ prod.category }}</span>
+                  <span>•</span>
+                  <span class="text-amber-700 dark:text-amber-400 font-bold font-mono">{{ formatPrice(prod.price) }}</span>
+                </div>
+              </div>
+              @if (prod.variants && prod.variants.length > 0) {
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                  {{ prod.variants.length }} Var
+                </span>
+              }
+              @if (selectedParentId() === prod.id) {
+                <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                  ✓
+                </span>
+              }
+            </button>
+          } @empty {
+            <div class="p-4 text-center text-xs text-stone-400">
+              No products found matching "{{ productSearch() }}".
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- STEP 2: Choose Variant Type (Short vs Full) -->
+      @if (selectedParentProduct(); as parent) {
+        <div class="space-y-3 pb-5 border-b border-stone-200 dark:border-stone-800 animate-fadeIn">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">2</span>
+            <label class="font-bold text-sm text-stone-900 dark:text-stone-100">
+              Select Variant Mode for "{{ parent.name }}"
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            
+            <!-- Short Variant Card -->
+            <button
+              type="button"
+              (click)="variantTypeChoice.set('short')"
+              class="p-4 rounded-2xl border text-left cursor-pointer transition-all space-y-1.5"
+              [class.bg-amber-50/80]="variantTypeChoice() === 'short'"
+              [class.dark:bg-amber-950/40]="variantTypeChoice() === 'short'"
+              [class.border-amber-600]="variantTypeChoice() === 'short'"
+              [class.ring-2]="variantTypeChoice() === 'short'"
+              [class.ring-amber-500/20]="variantTypeChoice() === 'short'"
+              [class.bg-white]="variantTypeChoice() !== 'short'"
+              [class.dark:bg-stone-900]="variantTypeChoice() !== 'short'"
+              [class.border-stone-200]="variantTypeChoice() !== 'short'"
+              [class.dark:border-stone-800]="variantTypeChoice() !== 'short'"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-base font-bold flex items-center gap-1.5 text-stone-900 dark:text-stone-100">
+                  <span>⚡</span>
+                  <span>Short Variant</span>
+                </span>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+                  Quick Options
+                </span>
+              </div>
+              <p class="text-[11px] text-stone-600 dark:text-stone-400 leading-relaxed">
+                For simple size, color, or material options. Uses parent product's images. Independent price, stock, SKU, barcode & delivery days.
+              </p>
+            </button>
+
+            <!-- Full Variant Card -->
+            <button
+              type="button"
+              (click)="variantTypeChoice.set('full')"
+              class="p-4 rounded-2xl border text-left cursor-pointer transition-all space-y-1.5"
+              [class.bg-amber-50/80]="variantTypeChoice() === 'full'"
+              [class.dark:bg-amber-950/40]="variantTypeChoice() === 'full'"
+              [class.border-amber-600]="variantTypeChoice() === 'full'"
+              [class.ring-2]="variantTypeChoice() === 'full'"
+              [class.ring-amber-500/20]="variantTypeChoice() === 'full'"
+              [class.bg-white]="variantTypeChoice() !== 'full'"
+              [class.dark:bg-stone-900]="variantTypeChoice() !== 'full'"
+              [class.border-stone-200]="variantTypeChoice() !== 'full'"
+              [class.dark:border-stone-800]="variantTypeChoice() !== 'full'"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-base font-bold flex items-center gap-1.5 text-stone-900 dark:text-stone-100">
+                  <span>⭐</span>
+                  <span>Full Variant Edition</span>
+                </span>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                  Standalone In Shop
+                </span>
+              </div>
+              <p class="text-[11px] text-stone-600 dark:text-stone-400 leading-relaxed">
+                A complete product edition with dedicated image gallery, MP4 showcase video, custom story, luxury tier, custom delivery days, advance deposit rules, and standalone card in shop!
+              </p>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- STEP 3: RELEVANT FORM (Short or Full) -->
+        <div class="space-y-4 animate-fadeIn">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">3</span>
+            <label class="font-bold text-sm text-stone-900 dark:text-stone-100">
+              Fill {{ variantTypeChoice() === 'short' ? 'Short Variant' : 'Full Variant Edition' }} Details
+            </label>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- FORM A: SHORT VARIANT                          -->
+          <!-- ============================================== -->
+          @if (variantTypeChoice() === 'short') {
+            <form [formGroup]="shortForm" (ngSubmit)="submitShortVariant()" class="space-y-4 text-xs">
+              
+              <!-- Row 1: Name, Option Type, Code -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3">
+                <div class="space-y-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block">
+                    Variant Name *
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="variantName"
+                    placeholder="e.g. Midnight Blue, XL Size, 100ml"
+                    class="w-full px-3 py-2 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-bold focus:outline-hidden focus:border-amber-600"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block">
+                    Option Type
+                  </label>
+                  <select
+                    formControlName="variantType"
+                    class="w-full px-3 py-2 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-600 cursor-pointer"
+                  >
+                    <option value="Color">Color / Dial</option>
+                    <option value="Size">Size / Diameter</option>
+                    <option value="Material">Material / Finish</option>
+                    <option value="Storage">Capacity / Volume</option>
+                    <option value="Edition">Special Edition</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block">
+                    Short Code / Value
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="variantCode"
+                    placeholder="e.g. BLK-01, 42MM, 100ML"
+                    class="w-full px-3 py-2 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-mono focus:outline-hidden focus:border-amber-600"
+                  />
+                </div>
+              </div>
+
+              <!-- Row 2: SKU, Barcode, Stock -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3">
+                <div class="space-y-1 sm:col-span-2 2xl:col-span-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block">
+                      Variant SKU
+                    </label>
+                    <button
+                      type="button"
+                      (click)="generateVariantSku('short')"
+                      [disabled]="generatingSku() !== null"
+                      class="px-2 py-0.5 rounded-lg border border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-200 text-[10px] font-bold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                      title="Generate the next globally unique SKU from the parent product SKU"
+                    >
+                      {{ generatingSku() === 'short' ? 'Generating…' : '⚙️ Generate' }}
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    formControlName="sku"
+                    placeholder="e.g. UK-PERF-202611-00042-BLK"
+                    class="w-full px-3 py-2 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-mono font-bold focus:outline-hidden focus:border-amber-600"
+                  />
+                  <p class="text-[10px] text-stone-500 dark:text-stone-400">Globally unique across all sellers and products. Leave blank to auto-generate.</p>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block">
+                    Barcode (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="barcode"
+                    placeholder="e.g. 896400012345"
+                    class="w-full px-3 py-2 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-mono focus:outline-hidden focus:border-amber-600"
+                  />
+                </div>
+
+                <div class="space-y-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block">
+                    Vault Stock Units *
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    formControlName="stock"
+                    class="w-full px-3 py-2 bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-mono font-bold focus:outline-hidden focus:border-amber-600"
+                  />
+                </div>
+              </div>
+
+              <!-- Row 3: Pricing & Discounts -->
+              <div class="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-950/30 border border-amber-500/30 dark:border-amber-900/50 space-y-3">
+                <div class="text-[11px] font-bold text-amber-900 dark:text-amber-300 flex items-center justify-between">
+                  <span>💰 Pricing & Discount Settings</span>
+                  <span class="font-mono text-emerald-700 dark:text-emerald-400 font-extrabold text-xs">
+                    Profit Margin: +PKR {{ ((shortForm.controls.sellingPrice.value || 0) - (shortForm.controls.costPrice.value || 0)) | number }}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 2xl:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Original Retail (PKR)</label>
+                    <input
+                      type="number"
+                      formControlName="originalPrice"
+                      (input)="onShortOriginalPriceChange()"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-semibold"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Cost Price (PKR)</label>
+                    <input
+                      type="number"
+                      formControlName="costPrice"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-semibold"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Discount Value</label>
+                    <div class="flex items-center gap-1">
+                      <select
+                        formControlName="discountType"
+                        (change)="onShortDiscountChange()"
+                        class="w-16 px-1.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs"
+                      >
+                        <option value="percentage">%</option>
+                        <option value="fixed">PKR</option>
+                      </select>
+                      <input
+                        type="number"
+                        formControlName="discountValue"
+                        (input)="onShortDiscountChange()"
+                        class="flex-1 px-2 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-amber-900 dark:text-amber-300 block mb-0.5">Selling Price (PKR) *</label>
+                    <input
+                      type="number"
+                      formControlName="sellingPrice"
+                      class="w-full px-2.5 py-1.5 rounded-lg border-2 border-amber-500 bg-white dark:bg-stone-900 font-mono text-xs font-black text-amber-900 dark:text-amber-300"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 4: Custom Delivery Days & Active Status -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-stone-800 dark:text-stone-200 text-xs">Custom Delivery Days:</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="180"
+                    formControlName="deliveryDays"
+                    class="w-16 px-2 py-1 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-bold text-center"
+                  />
+                  <span class="text-stone-500 dark:text-stone-400 text-[11px]">Days Courier Doorstep</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      formControlName="isActive"
+                      class="rounded text-amber-600 focus:ring-amber-500 cursor-pointer"
+                    />
+                    <span class="font-bold text-stone-800 dark:text-stone-200 text-xs">Variant Active</span>
+                  </label>
+
+                  <button
+                    type="submit"
+                    class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-luxury-display font-black text-xs uppercase tracking-wider cursor-pointer shadow-md transition-all"
+                  >
+                    + Save Short Variant
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          }
+
+          <!-- ============================================== -->
+          <!-- FORM B: FULL VARIANT EDITION                   -->
+          <!-- ============================================== -->
+          @if (variantTypeChoice() === 'full') {
+            <form [formGroup]="fullForm" (ngSubmit)="submitFullVariant()" class="space-y-4 text-xs">
+              
+              <!-- Section A: Product Information -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3.5">
+                <div class="font-luxury-display font-bold text-stone-950 dark:text-stone-100 text-sm flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200 dark:border-stone-800">
+                  <span class="flex items-center gap-1.5">
+                    <span>👑</span>
+                    <span>A. Edition Information & Branding</span>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                    ⭐ Standalone Product Card
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                      Edition Full Name <span class="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      formControlName="name"
+                      placeholder="e.g. Titan Chrono - 18K Yellow Gold Edition"
+                      class="w-full px-3 py-2 bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-bold focus:outline-hidden focus:border-amber-600"
+                    />
+                  </div>
+
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                      Luxury Classification Tier
+                    </label>
+                    <select
+                      formControlName="luxuryTier"
+                      class="w-full px-3 py-2 bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-600 cursor-pointer"
+                    >
+                      <option value="Masterpiece">Masterpiece Tier</option>
+                      <option value="Heritage">Heritage Edition</option>
+                      <option value="Limited Vault">Limited Vault</option>
+                      <option value="Bespoke">Bespoke Artisan</option>
+                      <option value="Premier">Premier Luxury</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3">
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">Sub Description / Tagline</label>
+                    <input
+                      type="text"
+                      formControlName="subtitle"
+                      placeholder="Visible on product card"
+                      class="w-full px-3 py-2 bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100"
+                    />
+                  </div>
+
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">Brand Name</label>
+                    <input
+                      type="text"
+                      formControlName="brand"
+                      class="w-full px-3 py-2 bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-bold"
+                    />
+                  </div>
+
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">Card Ribbon / Badge</label>
+                    <input
+                      type="text"
+                      formControlName="badge"
+                      placeholder="⭐ 18K Gold Edition"
+                      class="w-full px-3 py-2 bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100 font-semibold"
+                    />
+                  </div>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">Edition Story & Craftsmanship Description</label>
+                  <textarea
+                    rows="2"
+                    formControlName="description"
+                    placeholder="Specific movements, precious materials, dial finishing..."
+                    class="w-full px-3 py-2 bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 rounded-xl text-stone-900 dark:text-stone-100"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Section B: Pricing, Margins & Inventory -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/30 border border-amber-500/30 dark:border-amber-900/50 space-y-3.5">
+                <div class="font-luxury-display font-bold text-amber-950 dark:text-amber-300 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-500/20">
+                  <span class="flex items-center gap-1.5">
+                    <span>💰</span>
+                    <span>B. SKU, Pricing & Vault Inventory</span>
+                  </span>
+                  <span class="font-mono text-emerald-700 dark:text-emerald-400 font-extrabold text-xs">
+                    Net Profit: +PKR {{ ((fullForm.controls.sellingPrice.value || 0) - (fullForm.controls.costPrice.value || 0)) | number }}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 2xl:grid-cols-4 gap-2.5">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-0.5">
+                      <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block">SKU Barcode</label>
+                      <button
+                        type="button"
+                        (click)="generateVariantSku('full')"
+                        [disabled]="generatingSku() !== null"
+                        class="px-1.5 py-0.5 rounded-md border border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-200 text-[9px] font-bold cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                        title="Generate the next globally unique SKU from the parent product SKU"
+                      >
+                        {{ generatingSku() === 'full' ? '…' : '⚙️ Gen' }}
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      formControlName="sku"
+                      placeholder="Leave blank to auto-generate"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-bold"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Original Retail (PKR)</label>
+                    <input
+                      type="number"
+                      formControlName="originalPrice"
+                      (input)="onFullOriginalPriceChange()"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-semibold"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Wholesale Cost (PKR)</label>
+                    <input
+                      type="number"
+                      formControlName="costPrice"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-semibold"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-amber-900 dark:text-amber-300 block mb-0.5">Selling Price (PKR) *</label>
+                    <input
+                      type="number"
+                      formControlName="sellingPrice"
+                      class="w-full px-2.5 py-1.5 rounded-lg border-2 border-amber-500 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs font-black text-amber-900 dark:text-amber-300"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 2xl:grid-cols-3 gap-2.5 pt-1">
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Discount Type</label>
+                    <select
+                      formControlName="discountType"
+                      (change)="onFullDiscountChange()"
+                      class="w-full px-2 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs cursor-pointer"
+                    >
+                      <option value="percentage">% Off</option>
+                      <option value="fixed">Fixed PKR</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Discount Value</label>
+                    <input
+                      type="number"
+                      formControlName="discountValue"
+                      (input)="onFullDiscountChange()"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-0.5">Vault Stock Units *</label>
+                    <input
+                      type="number"
+                      min="0"
+                      formControlName="stock"
+                      class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono font-bold text-xs"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section C: Media Uploads (Images & Showcase Video) -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3.5">
+                <div class="font-luxury-display font-bold text-stone-950 dark:text-stone-100 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200 dark:border-stone-800">
+                  <span class="flex items-center gap-1.5">
+                    <span>🎬</span>
+                    <span>C. Dedicated Media Uploads (Photos & Video)</span>
+                  </span>
+                  <span class="text-[10px] text-stone-500 dark:text-stone-400 font-mono">{{ fullVariantImages().length }} Photos Set</span>
+                </div>
+
+                <!-- Multiple Photos Upload -->
+                <div class="space-y-2">
+                  <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                    Catalog & Landing Page Gallery Images (Choose Files):
+                  </label>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    (change)="onFullImagesSelected($event)"
+                    class="block w-full text-xs text-stone-600 dark:text-stone-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-stone-900 dark:file:bg-stone-800 file:text-white hover:file:bg-stone-800 dark:hover:file:bg-stone-700 cursor-pointer"
+                  />
+
+                  @if (fullVariantImages().length > 0) {
+                    <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1">
+                      @for (img of fullVariantImages(); track $index; let idx = $index) {
+                        <div class="relative group aspect-square rounded-xl overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700">
+                          <img [src]="img" class="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            (click)="removeFullImage(idx)"
+                            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow-md"
+                          >
+                            ✕
+                          </button>
+                          @if (idx === 0) {
+                            <span class="absolute bottom-1 left-1 px-1 rounded bg-stone-950/80 text-white text-[8px] font-bold">
+                              Main
+                            </span>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <!-- Showcase Video Upload -->
+                <div class="space-y-2 pt-2 border-t border-stone-200 dark:border-stone-800">
+                  <div class="flex items-center justify-between">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                      Showcase Video (MP4) for this Edition:
+                    </label>
+                    @if (fullVariantVideo()) {
+                      <button
+                        type="button"
+                        (click)="removeFullVideo()"
+                        class="text-rose-600 hover:underline text-[10px] font-bold cursor-pointer"
+                      >
+                        Remove Video
+                      </button>
+                    }
+                  </div>
+
+                  <div class="space-y-2">
+                    <input
+                      type="file"
+                      accept="video/*"
+                      (change)="onFullVideoSelected($event)"
+                      class="block w-full min-w-0 text-xs text-stone-600 dark:text-stone-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-stone-900 dark:file:bg-stone-800 file:text-white hover:file:bg-stone-800 dark:hover:file:bg-stone-700 cursor-pointer"
+                    />
+                    <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center">
+                      <span class="shrink-0 text-stone-400 text-xs">or direct URL:</span>
+                      <input
+                        type="text"
+                        formControlName="videoUrlDirect"
+                        placeholder="https://... (mp4 video url)"
+                        class="w-full min-w-0 flex-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-mono"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section D: Delivery, City Availability & Auto-Expiry -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-4">
+                <div class="font-luxury-display font-bold text-stone-950 dark:text-stone-100 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+                  <span class="flex items-center gap-1.5">
+                    <span>🚚</span>
+                    <span>D. Delivery & City Protection</span>
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Custom Delivery Days -->
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                      Courier Delivery Days *
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="180"
+                      formControlName="deliveryDays"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono font-bold text-xs"
+                    />
+                  </div>
+
+                  <!-- Delivery Timeline Note -->
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                      Delivery Timeline Note
+                    </label>
+                    <input
+                      type="text"
+                      formControlName="deliveryTimelineNote"
+                      placeholder="e.g. Insured white-glove dispatch"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs"
+                    />
+                  </div>
+
+                </div>
+
+                <!-- City Availability & Fraud Protection (Section 4.F) -->
+                <div class="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/40 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-1.5 font-bold text-xs text-stone-900 dark:text-stone-100">
+                      <span>🛡️</span>
+                      <span>City Availability & Fraud Protection</span>
+                    </div>
+                    <span class="text-[9px] uppercase font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-300">
+                      Pakistan Cities
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label 
+                      class="p-2.5 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5"
+                      [class.border-amber-600]="fullForm.controls.cityMode.value === 'all'"
+                      [class.bg-white]="fullForm.controls.cityMode.value === 'all'"
+                      [class.dark:bg-stone-900]="fullForm.controls.cityMode.value === 'all'"
+                      [class.border-stone-300]="fullForm.controls.cityMode.value !== 'all'"
+                      [class.dark:border-stone-800]="fullForm.controls.cityMode.value !== 'all'"
+                    >
+                      <input
+                        type="radio"
+                        value="all"
+                        formControlName="cityMode"
+                        class="mt-0.5 text-amber-600"
+                      />
+                      <div>
+                        <div class="font-bold text-xs text-stone-900 dark:text-stone-100">All Pakistan (Nationwide)</div>
+                        <div class="text-[10px] text-stone-500">Delivery permitted everywhere across Pakistan.</div>
+                      </div>
+                    </label>
+
+                    <label 
+                      class="p-2.5 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5"
+                      [class.border-amber-600]="fullForm.controls.cityMode.value === 'restricted'"
+                      [class.bg-white]="fullForm.controls.cityMode.value === 'restricted'"
+                      [class.dark:bg-stone-900]="fullForm.controls.cityMode.value === 'restricted'"
+                      [class.border-stone-300]="fullForm.controls.cityMode.value !== 'restricted'"
+                      [class.dark:border-stone-800]="fullForm.controls.cityMode.value !== 'restricted'"
+                    >
+                      <input
+                        type="radio"
+                        value="restricted"
+                        formControlName="cityMode"
+                        class="mt-0.5 text-amber-600"
+                      />
+                      <div>
+                        <div class="font-bold text-xs text-stone-900 dark:text-stone-100">Restrict to Specific Cities</div>
+                        <div class="text-[10px] text-stone-500">Only selected verified cities allowed at checkout.</div>
+                      </div>
+                    </label>
+                  </div>
+
+                  @if (fullForm.controls.cityMode.value === 'restricted') {
+                    <div class="space-y-2 pt-2 border-t border-amber-200/50 dark:border-amber-900/40">
+                      <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-bold text-stone-700 dark:text-stone-300">Click to Toggle Permitted Cities:</span>
+                        <span class="font-mono text-amber-800 dark:text-amber-400 font-bold">{{ allowedCities().length }} Selected</span>
+                      </div>
+
+                      <div class="flex flex-wrap gap-1.5">
+                        @for (city of majorPakistanCities; track city) {
+                          <button
+                            type="button"
+                            (click)="toggleAllowedCity(city)"
+                            class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border"
+                            [class.bg-amber-600]="isCityAllowed(city)"
+                            [class.text-white]="isCityAllowed(city)"
+                            [class.border-amber-600]="isCityAllowed(city)"
+                            [class.bg-white]="!isCityAllowed(city)"
+                            [class.dark:bg-stone-800]="!isCityAllowed(city)"
+                            [class.text-stone-700]="!isCityAllowed(city)"
+                            [class.dark:text-stone-300]="!isCityAllowed(city)"
+                            [class.border-stone-300]="!isCityAllowed(city)"
+                            [class.dark:border-stone-700]="!isCityAllowed(city)"
+                          >
+                            {{ isCityAllowed(city) ? '✓ ' + city : '+ ' + city }}
+                          </button>
+                        }
+                      </div>
+
+                      <div class="flex items-center gap-2 pt-1">
+                        <input
+                          type="text"
+                          formControlName="customCityInput"
+                          placeholder="Add custom city name (e.g. Abbottabad, Bahawalpur)..."
+                          class="flex-1 px-3 py-1.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs"
+                          (keydown.enter)="$event.preventDefault(); addCustomCityFromInput()"
+                        />
+                        <button
+                          type="button"
+                          (click)="addCustomCityFromInput()"
+                          class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer shadow-xs"
+                        >
+                          + Add City
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                <!-- Auto-Expiry Duration (15 days, 30 days, custom) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-stone-200 dark:border-stone-800">
+                  <div class="space-y-1">
+                    <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                      Auto-Expiry / Limited Offer Duration
+                    </label>
+                    <select
+                      formControlName="expiryOption"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold cursor-pointer"
+                    >
+                      <option value="none">No Expiration (Evergreen Edition)</option>
+                      <option value="24h">Expires in 24 Hours (Flash Vault Drop)</option>
+                      <option value="3d">Expires in 3 Days (Weekend Drop)</option>
+                      <option value="7d">Expires in 7 Days (Weekly Release)</option>
+                      <option value="15d">Expires in 15 Days (Auto-Remove from Store)</option>
+                      <option value="30d">Expires in 30 Days (Monthly Edition)</option>
+                      <option value="custom_days">Custom Number of Days</option>
+                    </select>
+                  </div>
+
+                  @if (fullForm.controls.expiryOption.value === 'custom_days') {
+                    <div class="space-y-1">
+                      <label class="font-bold text-stone-700 dark:text-stone-300 block text-[11px]">
+                        Exact Days until Auto-Removal:
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="365"
+                        formControlName="customExpiryDays"
+                        class="w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono font-bold text-xs"
+                        placeholder="15"
+                      />
+                    </div>
+                  }
+                </div>
+
+                <!-- Standalone Shop Card Toggle & Save Button -->
+                <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-stone-200 dark:border-stone-800">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      formControlName="standaloneInCatalog"
+                      class="rounded text-amber-600 focus:ring-amber-500 cursor-pointer"
+                    />
+                    <span class="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                      <span>🛍️</span>
+                      <span>Show as Standalone Product Card in Shop & Landing Page</span>
+                    </span>
+                  </label>
+
+                  <button
+                    type="submit"
+                    class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-luxury-display font-black text-xs uppercase tracking-wider cursor-pointer shadow-md transition-all shrink-0"
+                  >
+                    ⭐ Save Full Edition
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          }
+        </div>
+      } @else {
+        <!-- Prompt to select parent first -->
+        <div class="p-8 text-center rounded-2xl border-2 border-dashed border-stone-300 dark:border-stone-800 text-stone-400 space-y-2">
+          <span class="text-3xl block">🔍</span>
+          <div class="font-bold text-stone-700 dark:text-stone-300 text-sm">Select a Main Product Above</div>
+          <p class="text-xs max-w-sm mx-auto">
+            Choose any existing product from Step 1 to create its Short Variants or Full Standalone Editions.
+          </p>
+        </div>
+      }
+
+    </div>
+
+    <!-- RIGHT: Active Variants by Parent (5 Cols) -->
+    <div class="lg:col-span-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl p-6 shadow-xs space-y-5">
+      <div class="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+            <span>📋</span>
+            <span>Existing Product Variants</span>
+          </h3>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400">
+            Variants linked in database & shop catalog
+          </p>
+        </div>
+        <span class="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+          {{ totalVariantsCount() }} Total
+        </span>
+      </div>
+
+      <!-- Variants List grouped by Parent Product -->
+      <div class="space-y-4 max-h-[750px] overflow-y-auto pr-1">
+        @for (parent of parentProductsWithVariants(); track parent.id) {
+          <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 space-y-3">
+            
+            <!-- Parent Info Header -->
+            <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-stone-800">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img [src]="parent.images[0]" class="w-8 h-8 rounded-lg object-cover border border-stone-300 dark:border-stone-700 shrink-0" />
+                <div class="min-w-0">
+                  <h4 class="font-bold text-xs text-stone-900 dark:text-stone-100 truncate">
+                    {{ parent.name }}
+                  </h4>
+                  <span class="text-[10px] text-stone-500 dark:text-stone-400 font-mono">SKU: {{ parent.sku }}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                (click)="selectParent(parent.id)"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30 cursor-pointer transition-colors"
+                title="Add more variants to this product"
+              >
+                + Add Variant
+              </button>
+            </div>
+
+            <!-- Variants List for this Parent -->
+            <div class="space-y-2">
+              @for (v of parent.variants; track v.id; let vIdx = $index) {
+                <div class="p-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800/90 flex items-center justify-between gap-2 shadow-2xs">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img [src]="v.image || parent.images[0]" class="w-9 h-9 rounded-lg object-cover bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0" />
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-bold text-xs text-stone-900 dark:text-stone-100 truncate">
+                          {{ v.name }}
+                        </span>
+                        @if (v.isFullVariant) {
+                          <span class="px-1.5 py-0.2 rounded text-[8px] font-black uppercase tracking-wider bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
+                            ⭐ Full Edition
+                          </span>
+                        } @else {
+                          <span class="px-1.5 py-0.2 rounded text-[8px] font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400">
+                            ⚡ Short
+                          </span>
+                        }
+                      </div>
+
+                      <div class="text-[10px] font-mono text-stone-500 dark:text-stone-400 truncate">
+                        SKU: {{ v.sku || 'N/A' }}
+                      </div>
+
+                      <div class="text-[10px] text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-amber-700 dark:text-amber-400 font-bold">{{ formatPrice(v.price) }}</span>
+                        <span>•</span>
+                        <span>Stock: {{ v.stock }}</span>
+                        <span>•</span>
+                        <span>{{ v.deliveryDays || 3 }}d Courier</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Actions (Toggle Active & Delete) -->
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      (click)="toggleVariantActive(parent.id, v)"
+                      class="px-2 py-0.5 rounded-md text-[9px] font-bold cursor-pointer transition-colors"
+                      [class.bg-emerald-50]="v.isActive !== false"
+                      [class.text-emerald-800]="v.isActive !== false"
+                      [class.dark:bg-emerald-950/60]="v.isActive !== false"
+                      [class.dark:text-emerald-300]="v.isActive !== false"
+                      [class.bg-stone-100]="v.isActive === false"
+                      [class.text-stone-500]="v.isActive === false"
+                      [class.dark:bg-stone-800]="v.isActive === false"
+                      [class.dark:text-stone-400]="v.isActive === false"
+                      title="Toggle active status"
+                    >
+                      {{ v.isActive !== false ? 'Active' : 'Inactive' }}
+                    </button>
+
+                    <button
+                      type="button"
+                      (click)="deleteVariant(parent.id, v.id)"
+                      class="p-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 cursor-pointer text-xs"
+                      title="Delete this variant"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+
+          </div>
+        } @empty {
+          <div class="p-8 text-center text-xs text-stone-400 border border-dashed border-stone-200 dark:border-stone-800 rounded-2xl">
+            No variants created yet. Select a product on the left to start!
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+
+</div>

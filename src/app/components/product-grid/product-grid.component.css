@@ -1,0 +1,4 @@
+/* Product grid styles */
+:host {
+  display: block;
+}

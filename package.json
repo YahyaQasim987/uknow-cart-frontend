@@ -1,0 +1,42 @@
+{
+  "name": "uknow-multimart",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node -e \"process.env.PORT='';require('child_process').spawnSync(process.platform==='win32'?'npx.cmd':'npx',['ng','serve','--port','3000','--host','127.0.0.1','--ssl','--hmr=false','--allowed-hosts'],{stdio:'inherit',env:process.env})\"",
+    "build": "ng build",
+    "preview": "vite preview --port 3000 --host 0.0.0.0",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit -p tsconfig.app.json"
+  },
+  "dependencies": {
+    "@angular/build": "^22.1.8",
+    "@angular/cli": "^22.1.8",
+    "@angular/common": "^22.1.6",
+    "@angular/compiler": "^22.1.6",
+    "@angular/compiler-cli": "^22.1.6",
+    "@angular/core": "^22.1.6",
+    "@angular/forms": "^22.1.6",
+    "@angular/platform-browser": "^22.1.6",
+    "@angular/router": "^22.1.6",
+    "@google/genai": "^2.4.0",
+    "canvas-confetti": "^1.9.4",
+    "motion": "^12.23.24",
+    "postcss": "^8.5.32",
+    "rxjs": "~7.8.0",
+    "socket.io-client": "^4.8.4",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "~6.0.2",
+    "vite": "^6.2.3"
+  }
+}

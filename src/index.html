@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>U-KNOW CART — Pakistan's Multi-Vendor Online Marketplace</title>
+    <meta name="description" content="Shop every category from trusted vendors — electronics, fashion, watches, jewellery, beauty, home and more. Secure checkout and nationwide delivery across Pakistan." />
+    <meta property="og:title" content="U-KNOW CART" />
+    <meta property="og:description" content="Shop every category from trusted vendors — electronics, fashion, watches, jewellery, beauty, home and more. Secure checkout and nationwide delivery across Pakistan." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#d97706" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="U-KNOW CART" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/assets/icon-192.png" />
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      // Ensure window.fetch has both getter and setter in iframe environments to prevent "Cannot set property fetch of #<Window> which has only a getter"
+      (function() {
+        try {
+          var originalFetch = window.fetch ? window.fetch.bind(window) : null;
+          var activeFetch = originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() {
+              return activeFetch;
+            },
+            set: function(fn) {
+              activeFetch = fn;
+            }
+          });
+        } catch (e) {
+          // Fallback if property is already defined
+        }
+      })();
+
+      // Gracefully recover if a dynamic chunk or prebundled dependency hash becomes stale during Vite dev server reloads
+      window.addEventListener('vite:preloadError', function(event) {
+        console.warn('Vite preload error intercepted, refreshing app chunk...', event);
+        window.location.reload();
+      });
+      window.addEventListener('error', function(e) {
+        var msg = (e && e.message) || '';
+        if (msg.includes('Cannot set property fetch') || msg.includes('which has only a getter')) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          return true;
+        }
+        if (msg.includes('Failed to fetch dynamically imported module') || msg.includes('NG0203')) {
+          console.warn('Stale module or DI context error intercepted, reloading once...', e);
+          var reloadKey = 'uknow_err_reload_ts';
+          var last = Number(sessionStorage.getItem(reloadKey) || '0');
+          if (Date.now() - last > 3000) {
+            sessionStorage.setItem(reloadKey, String(Date.now()));
+            window.location.reload();
+          }
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

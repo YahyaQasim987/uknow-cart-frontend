@@ -1,0 +1,1191 @@
+<div class="space-y-8" id="admin-dashboard-container">
+  
+  <!-- ========================================== -->
+  <!-- 1. TOP DASHBOARD EXECUTIVE HEADER & SUITE  -->
+  <!-- ========================================== -->
+  <div class="bg-white dark:bg-stone-900 p-5 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-5">
+    
+    <!-- Top Row: Title, Live Status & Quick Action Buttons -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
+          <span>⚡</span>
+          <span>Executive Command Center</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100 font-luxury-display tracking-tight">
+          Store Operations &amp; Performance Dashboard
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 max-w-2xl leading-relaxed">
+          Live commercial intelligence, order processing lifecycle, inventory health and profit margins for U-KNOW CART nationwide.
+        </p>
+      </div>
+
+      <!-- Live Sync Info & Refresh -->
+      <div class="flex items-center gap-2.5 shrink-0 self-start lg:self-center">
+        <!-- Live Date Indicator -->
+        <div class="px-3.5 py-2 rounded-2xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700/80 text-xs text-stone-600 dark:text-stone-300 flex items-center gap-1.5 font-mono shadow-2xs">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          <span class="hidden sm:inline">{{ currentFormattedDate() }}</span>
+          <span class="sm:hidden">{{ selectedYear() }}</span>
+        </div>
+
+        <!-- Refresh Data Button -->
+        <button
+          type="button"
+          (click)="refreshDashboardData()"
+          [disabled]="isRefreshing()"
+          class="px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-95 disabled:opacity-60 text-stone-950 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs shrink-0"
+          title="Synchronize live commercial data"
+        >
+          <svg class="w-3.5 h-3.5" [class.animate-spin]="isRefreshing()" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/>
+          </svg>
+          <span>{{ isRefreshing() ? 'Syncing...' : 'Refresh Data' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Integrated Timeframe, Period Dropdown & Date Range Suite -->
+    <div class="p-3.5 sm:p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700/80 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+      
+      <!-- Left Controls: Period Dropdown, Year Dropdown & Contextual Pickers -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-wrap">
+        
+        <!-- Period Dropdown -->
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider shrink-0 flex items-center gap-1">
+            <span>⏱️</span>
+            <span>Period:</span>
+          </label>
+          <div class="relative">
+            <select
+              [value]="dateFilterMode()"
+              (change)="onDateFilterModeChange($event)"
+              class="appearance-none pl-3.5 pr-8 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-xs font-bold text-stone-900 dark:text-stone-100 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+            >
+              <option value="today">⚡ Today</option>
+              <option value="specific_month">📅 Month</option>
+              <option value="entire_year">🏛️ Year</option>
+              <option value="date_range">↔️ Date Range</option>
+              <option value="specific_date">📆 Specific Date</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year Dropdown -->
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider shrink-0 flex items-center gap-1">
+            <span>🗓️</span>
+            <span>Year:</span>
+          </label>
+          <div class="relative">
+            <select
+              [value]="selectedYear()"
+              (change)="onYearChange($event)"
+              class="appearance-none pl-3.5 pr-8 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-xs font-bold font-mono text-stone-900 dark:text-stone-100 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+            >
+              @for (yr of availableYears; track yr) {
+                <option [value]="yr">{{ yr }}</option>
+              }
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Month Picker (when Period is 'Month') -->
+        @if (dateFilterMode() === 'specific_month') {
+          <div class="flex items-center gap-2 animate-in fade-in duration-150">
+            <label class="text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider shrink-0 flex items-center gap-1">
+              <span>📅</span>
+              <span>Month:</span>
+            </label>
+            <div class="relative">
+              <select
+                [value]="selectedMonth()"
+                (change)="onMonthChange($event)"
+                class="appearance-none pl-3.5 pr-8 py-2 rounded-xl bg-white dark:bg-stone-900 border border-amber-500/50 dark:border-amber-600/50 text-xs font-bold text-stone-900 dark:text-stone-100 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-amber-500/50 cursor-pointer"
+              >
+                @for (m of monthsList; track m.index) {
+                  <option [value]="m.index">{{ m.name }}</option>
+                }
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Contextual Date Range Picker (when Period is 'Date Range') -->
+        @if (dateFilterMode() === 'date_range') {
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white dark:bg-stone-900 p-1.5 px-3 rounded-xl border border-amber-500/50 dark:border-amber-600/50 shadow-2xs animate-in fade-in duration-150">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400">From:</span>
+              <input
+                type="date"
+                [value]="startDate()"
+                (change)="onStartDateChange($event)"
+                class="bg-transparent border-0 text-xs font-mono font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden cursor-pointer"
+              />
+            </div>
+            <span class="text-stone-300 dark:text-stone-600 font-bold">→</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400">To:</span>
+              <input
+                type="date"
+                [value]="endDate()"
+                (change)="onEndDateChange($event)"
+                class="bg-transparent border-0 text-xs font-mono font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden cursor-pointer"
+              />
+            </div>
+          </div>
+        }
+
+        <!-- Contextual Calendar Date Picker (when Period is 'Specific Date') -->
+        @if (dateFilterMode() === 'specific_date') {
+          <div class="flex items-center gap-2 bg-white dark:bg-stone-900 p-1.5 px-3 rounded-xl border border-amber-500/50 dark:border-amber-600/50 shadow-2xs animate-in fade-in duration-150">
+            <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400">Date:</span>
+            <input
+              type="date"
+              [value]="selectedCalendarDate()"
+              (change)="onCalendarDateChange($event)"
+              class="bg-transparent border-0 text-xs font-mono font-bold text-stone-900 dark:text-stone-100 focus:outline-hidden cursor-pointer"
+            />
+          </div>
+        }
+
+        <!-- Quick 1-Click Preset Buttons -->
+        <div class="flex items-center gap-1 bg-stone-200/60 dark:bg-stone-900/60 p-1 rounded-xl">
+          <button
+            type="button"
+            (click)="setPeriodMode('today')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
+            [class.bg-amber-500]="dateFilterMode() === 'today'"
+            [class.text-stone-950]="dateFilterMode() === 'today'"
+            [class.text-stone-600]="dateFilterMode() !== 'today'"
+            [class.dark:text-stone-400]="dateFilterMode() !== 'today'"
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            (click)="setPeriodMode('specific_month')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
+            [class.bg-amber-500]="dateFilterMode() === 'specific_month'"
+            [class.text-stone-950]="dateFilterMode() === 'specific_month'"
+            [class.text-stone-600]="dateFilterMode() !== 'specific_month'"
+            [class.dark:text-stone-400]="dateFilterMode() !== 'specific_month'"
+          >
+            Month
+          </button>
+          <button
+            type="button"
+            (click)="setPeriodMode('entire_year')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
+            [class.bg-amber-500]="dateFilterMode() === 'entire_year'"
+            [class.text-stone-950]="dateFilterMode() === 'entire_year'"
+            [class.text-stone-600]="dateFilterMode() !== 'entire_year'"
+            [class.dark:text-stone-400]="dateFilterMode() !== 'entire_year'"
+          >
+            Year
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right Summary Badge: Real-time Stats for Active Period -->
+      <div class="flex items-center gap-2 self-start xl:self-center px-3.5 py-2 rounded-xl bg-amber-500/10 dark:bg-stone-900 border border-amber-500/30 text-xs font-bold text-amber-900 dark:text-amber-300 shrink-0">
+        <span class="flex items-center gap-1">
+          <span>📊</span>
+          <span>{{ activeDateFilterLabel() }}:</span>
+        </span>
+        <span class="font-mono text-stone-900 dark:text-stone-100 bg-amber-500/20 px-2 py-0.5 rounded-md">
+          {{ orderLifecycle().total }} Orders
+        </span>
+        <span class="text-stone-400">•</span>
+        <span class="font-mono text-emerald-600 dark:text-emerald-400">
+          {{ store.formatPKR(netSales()) }}
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. EIGHT RESPONSIVE KPI CARDS              -->
+  <!-- ========================================== -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    
+    <!-- 1. Net Sales -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-amber-500/50 transition-all cursor-pointer group"
+      (click)="store.adminTab.set('sales')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Net Sales</span>
+        <span class="text-xl p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">💰</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-28 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ store.formatPKR(netSales()) }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-stone-400">Delivered orders only</span>
+        <span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">{{ orderLifecycle().delivered }} delivered</span>
+      </div>
+    </div>
+
+    <!-- 2. Total Orders -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-blue-500/50 transition-all cursor-pointer group"
+      (click)="navigateToOrders()"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Total Orders</span>
+        <span class="text-xl p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform">📦</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-16 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ orderLifecycle().total }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-stone-400">{{ orderLifecycle().delivered }} Delivered</span>
+        <span class="text-blue-600 dark:text-blue-400 font-bold font-mono">{{ orderLifecycle().delivered }} delivered</span>
+      </div>
+    </div>
+
+    <!-- 3. Average Order Value (AOV) -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-indigo-500/50 transition-all cursor-pointer group"
+      (click)="store.adminTab.set('sales')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Avg Order Value (AOV)</span>
+        <span class="text-xl p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">💳</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-24 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ store.formatPKR(averageOrderValue()) }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-stone-400">Per cart checkout</span>
+        <span class="text-indigo-600 dark:text-indigo-400 font-bold font-mono">Premium Tier</span>
+      </div>
+    </div>
+
+    <!-- 4. Net Profit -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-emerald-500/50 transition-all cursor-pointer group"
+      (click)="store.adminTab.set('sales')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Net Profit</span>
+        <span class="text-xl p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">📈</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-24 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ store.formatPKR(netProfit()) }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ profitMarginPercent() }}% margin</span>
+        <span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">Delivered orders only</span>
+      </div>
+    </div>
+
+    <!-- 5. Customers -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-purple-500/50 transition-all cursor-pointer group"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Total Customers</span>
+        <span class="text-xl p-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">👥</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-16 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ customerStats().totalCustomers }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-stone-400">{{ customerStats().repeatCustomers }} Repeat Buyers</span>
+        <span class="text-purple-600 dark:text-purple-400 font-bold font-mono">{{ customerStats().newCustomers }} New</span>
+      </div>
+    </div>
+
+    <!-- 6. Pending Orders -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-amber-500/50 transition-all cursor-pointer group"
+      (click)="navigateToOrders('placed')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Pending Orders</span>
+        <span class="text-xl p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">⏳</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-amber-600 dark:text-amber-400">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-16 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ orderLifecycle().placed + orderLifecycle().processing }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-amber-600 dark:text-amber-400 font-semibold">Requires Dispatch</span>
+        <span class="text-amber-600 dark:text-amber-400 font-bold hover:underline">Process Now →</span>
+      </div>
+    </div>
+
+    <!-- 7. Low Stock Alerts -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-rose-500/50 transition-all cursor-pointer group"
+      (click)="store.adminTab.set('inventory')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Low Stock</span>
+        <span class="text-xl p-2 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 group-hover:scale-110 transition-transform">⚠️</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-rose-600 dark:text-rose-400">
+        @if (store.adminInventoryLoading() && store.inventoryLevels().length === 0) {
+          <span class="inline-block h-7 w-16 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ inventorySummary().lowStockCount + inventorySummary().outOfStockCount }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-rose-500">{{ inventorySummary().outOfStockCount }} Out of Stock</span>
+        <span class="text-rose-600 dark:text-rose-400 font-bold hover:underline">Restock →</span>
+      </div>
+    </div>
+
+    <!-- 8. Refunds & Returns -->
+    <div 
+      class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:border-stone-500/50 transition-all cursor-pointer group"
+      (click)="navigateToOrders('cancelled')"
+    >
+      <div class="flex items-center justify-between text-stone-500 dark:text-stone-400 mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider">Refunds / Returns</span>
+        <span class="text-xl p-2 rounded-xl bg-stone-500/10 text-stone-600 dark:text-stone-400 group-hover:scale-110 transition-transform">↩️</span>
+      </div>
+      <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
+        @if (store.adminOrdersLoading() && store.orders().length === 0) {
+          <span class="inline-block h-7 w-16 rounded-lg bg-stone-200 dark:bg-stone-700 animate-pulse"></span>
+        } @else {
+          {{ orderLifecycle().cancelled }}
+        }
+      </div>
+      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+        <span class="text-stone-400">Vol: {{ store.formatPKR(refundedAmount()) }}</span>
+        <span class="text-stone-500 dark:text-stone-400 font-bold font-mono">Cancelled</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 3. NEEDS ATTENTION CENTER                  -->
+  <!-- ========================================== -->
+  <div class="bg-gradient-to-br from-amber-500/5 via-stone-50 to-amber-500/10 dark:from-stone-900 dark:via-stone-900 dark:to-amber-950/20 p-6 sm:p-7 rounded-3xl border border-amber-300/60 dark:border-amber-700/50 shadow-2xs space-y-4">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 font-black text-sm flex items-center justify-center shrink-0">
+          ⚠️
+        </div>
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-stone-900 dark:text-stone-100 font-luxury-display">
+            Needs Attention Center
+          </h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            High priority operational alerts that require administrative intervention.
+          </p>
+        </div>
+      </div>
+
+      <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-300 text-xs font-bold">
+        {{ attentionItems().length }} Active Action Items
+      </span>
+    </div>
+
+    <!-- Action Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+      @for (item of attentionItems(); track item.id) {
+        <div class="p-4 rounded-2xl bg-white dark:bg-stone-950/80 border border-stone-200 dark:border-stone-800 flex flex-col justify-between gap-3 shadow-2xs hover:shadow-md transition-all">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-lg">{{ item.icon }}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase font-mono bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                {{ item.count }} items
+              </span>
+            </div>
+            <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">{{ item.title }}</h3>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
+              {{ item.description }}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            (click)="item.action()"
+            class="w-full mt-1 py-1.5 px-3 rounded-xl bg-stone-900 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 dark:hover:bg-amber-500 dark:hover:text-stone-950 text-white font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>{{ item.actionLabel }}</span>
+            <span>→</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 4. SALES OVERVIEW CHART                    -->
+  <!-- ========================================== -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 dark:border-stone-800 pb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-base">📊</span>
+          <h2 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100">
+            Sales & Orders Trajectory
+          </h2>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+            Live Store Data
+          </span>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+          Real-time commercial performance trends across monthly billing cycles.
+        </p>
+      </div>
+
+      <!-- Metric Toggle & Full Report Button -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center p-1 rounded-xl bg-stone-100 dark:bg-stone-800 text-xs font-bold">
+          <button
+            type="button"
+            (click)="activeChartMetric.set('revenue')"
+            class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            [class.bg-white]="activeChartMetric() === 'revenue'"
+            [class.dark:bg-stone-900]="activeChartMetric() === 'revenue'"
+            [class.shadow-2xs]="activeChartMetric() === 'revenue'"
+            [class.text-stone-900]="activeChartMetric() === 'revenue'"
+            [class.dark:text-stone-100]="activeChartMetric() === 'revenue'"
+            [class.text-stone-500]="activeChartMetric() !== 'revenue'"
+          >
+            Revenue (PKR)
+          </button>
+          <button
+            type="button"
+            (click)="activeChartMetric.set('orders')"
+            class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            [class.bg-white]="activeChartMetric() === 'orders'"
+            [class.dark:bg-stone-900]="activeChartMetric() === 'orders'"
+            [class.shadow-2xs]="activeChartMetric() === 'orders'"
+            [class.text-stone-900]="activeChartMetric() === 'orders'"
+            [class.dark:text-stone-100]="activeChartMetric() === 'orders'"
+            [class.text-stone-500]="activeChartMetric() !== 'orders'"
+          >
+            Orders Volume
+          </button>
+        </div>
+
+        <button
+          type="button"
+          (click)="store.adminTab.set('sales')"
+          class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer hidden sm:inline"
+        >
+          Full Sales Intelligence →
+        </button>
+      </div>
+    </div>
+
+    <!-- Native Angular Area Chart -->
+    <div class="pt-2">
+      @if (store.adminOrdersLoading() && store.orders().length === 0) {
+        <div class="h-56 rounded-2xl bg-stone-100 dark:bg-stone-800 animate-pulse"></div>
+      } @else {
+        <app-admin-area-chart 
+          [data]="dashboardChartPoints()" 
+          [color]="activeChartMetric() === 'revenue' ? '#f59e0b' : '#3b82f6'"
+          [prefix]="activeChartMetric() === 'revenue' ? 'Rs. ' : ''"
+          [suffix]="activeChartMetric() === 'orders' ? ' Orders' : ''"
+        ></app-admin-area-chart>
+      }
+    </div>
+
+    <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 pt-2 border-t border-stone-100 dark:border-stone-800">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full" [style.background-color]="activeChartMetric() === 'revenue' ? '#f59e0b' : '#3b82f6'"></span>
+          <span>{{ activeChartMetric() === 'revenue' ? 'Delivered Revenue' : 'Non-cancelled Orders' }}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span>{{ activeChartMetric() === 'revenue' ? 'Delivered Product Profit' : 'Delivered Orders' }}</span>
+        </span>
+      </div>
+      <span class="font-mono text-[11px]">Updated {{ lastRefreshedTime() }}</span>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 5. TOP PRODUCTS & INVENTORY ALERTS (2 COLS)-->
+  <!-- ========================================== -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- Top Selling Products -->
+    <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🏆</span>
+          <h2 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
+            Top Selling Products
+          </h2>
+        </div>
+        <button
+          type="button"
+          (click)="store.adminTab.set('products')"
+          class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+        >
+          View All Products →
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        @for (prod of topProducts(); track prod.id) {
+          <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between gap-3 text-xs hover:border-amber-500/40 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                [src]="prod.images[0]"
+                [alt]="prod.name"
+                referrerpolicy="no-referrer"
+                class="w-12 h-12 rounded-xl object-cover bg-stone-200 dark:bg-stone-700 shrink-0 border border-stone-200 dark:border-stone-700 shadow-2xs"
+              />
+              <div class="min-w-0">
+                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-xs">{{ prod.name }}</div>
+                <div class="text-[10px] text-stone-400 truncate font-mono">{{ prod.sku }} • {{ prod.brand }}</div>
+                <div class="text-[10px] text-stone-500 dark:text-stone-400 mt-0.5">
+                  <span class="font-bold text-amber-600 dark:text-amber-400">{{ prod.unitsSold }} units</span> sold
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right shrink-0">
+              <div class="font-mono font-black text-stone-900 dark:text-stone-100 text-xs sm:text-sm">
+                {{ store.formatPKR(prod.price) }}
+              </div>
+              <span 
+                class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold"
+                [class.bg-emerald-100]="prod.stock > 5"
+                [class.text-emerald-800]="prod.stock > 5"
+                [class.dark:bg-emerald-950]="prod.stock > 5"
+                [class.dark:text-emerald-300]="prod.stock > 5"
+                [class.bg-amber-100]="prod.stock > 0 && prod.stock <= 5"
+                [class.text-amber-800]="prod.stock > 0 && prod.stock <= 5"
+                [class.dark:bg-amber-950]="prod.stock > 0 && prod.stock <= 5"
+                [class.dark:text-amber-300]="prod.stock > 0 && prod.stock <= 5"
+                [class.bg-rose-100]="prod.stock === 0"
+                [class.text-rose-800]="prod.stock === 0"
+                [class.dark:bg-rose-950]="prod.stock === 0"
+                [class.dark:text-rose-300]="prod.stock === 0"
+              >
+                {{ prod.stock > 0 ? (prod.stock + ' in stock') : 'Out of Stock' }}
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Inventory Alerts Panel -->
+    <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base">⚠️</span>
+          <h2 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
+            Inventory Health & Restock Alerts
+          </h2>
+        </div>
+        <button
+          type="button"
+          (click)="store.adminTab.set('inventory')"
+          class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+        >
+          View Inventory →
+        </button>
+      </div>
+
+      <!-- Quick Inventory Metric Pills -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40 text-center">
+          <div class="text-lg font-black font-mono text-emerald-700 dark:text-emerald-300">{{ inventorySummary().healthyCount }}</div>
+          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Healthy (>5)</div>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 text-center">
+          <div class="text-lg font-black font-mono text-amber-700 dark:text-amber-300">{{ inventorySummary().lowStockCount }}</div>
+          <div class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold">Low (1-5)</div>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/40 text-center">
+          <div class="text-lg font-black font-mono text-rose-700 dark:text-rose-300">{{ inventorySummary().outOfStockCount }}</div>
+          <div class="text-[10px] text-rose-600 dark:text-rose-400 font-semibold">Depleted (0)</div>
+        </div>
+      </div>
+
+      <!-- Alert Items List -->
+      <div class="space-y-3">
+        @for (item of inventorySummary().alertItems; track item.id) {
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                [src]="item.images[0]"
+                [alt]="item.name"
+                referrerpolicy="no-referrer"
+                class="w-10 h-10 rounded-xl object-cover bg-stone-200 dark:bg-stone-700 shrink-0 border border-stone-200 dark:border-stone-700"
+              />
+              <div class="min-w-0">
+                <div class="font-bold text-stone-900 dark:text-stone-100 truncate">{{ item.name }}</div>
+                <div class="text-[10px] text-stone-400 font-mono">{{ item.sku }}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span 
+                class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono"
+                [class.bg-rose-100]="item.stock === 0"
+                [class.text-rose-800]="item.stock === 0"
+                [class.dark:bg-rose-950]="item.stock === 0"
+                [class.dark:text-rose-300]="item.stock === 0"
+                [class.bg-amber-100]="item.stock > 0"
+                [class.text-amber-800]="item.stock > 0"
+                [class.dark:bg-amber-950]="item.stock > 0"
+                [class.dark:text-amber-300]="item.stock > 0"
+              >
+                {{ item.stock }} left
+              </span>
+
+              <button
+                type="button"
+                (click)="quickRestock(item)"
+                class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-[10px] transition-colors cursor-pointer"
+                title="Add +5 warehouse units immediately"
+              >
+                +5 Restock
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 6. ORDER OVERVIEW & RECENT ORDERS TABLE    -->
+  <!-- ========================================== -->
+  <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 dark:border-stone-800 pb-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-base">📦</span>
+          <h2 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100">
+            Order Lifecycle & Recent Bookings
+          </h2>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+          Real-time order stream across Pakistan courier hubs with customer and delivery details.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="navigateToOrders()"
+        class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+      >
+        Open Full Orders Manager ({{ activeOrders().length }}) →
+      </button>
+    </div>
+
+    <!-- Status Lifecycle Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700">
+        <div class="text-[11px] text-stone-500 dark:text-stone-400 font-semibold mb-1">Placed</div>
+        <div class="text-xl font-black font-mono text-stone-900 dark:text-stone-100">{{ orderLifecycle().placed }}</div>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
+        <div class="text-[11px] text-amber-800 dark:text-amber-400 font-semibold mb-1">Processing</div>
+        <div class="text-xl font-black font-mono text-amber-900 dark:text-amber-300">{{ orderLifecycle().processing }}</div>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40">
+        <div class="text-[11px] text-blue-800 dark:text-blue-400 font-semibold mb-1">Shipped</div>
+        <div class="text-xl font-black font-mono text-blue-900 dark:text-blue-300">{{ orderLifecycle().shipped }}</div>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
+        <div class="text-[11px] text-emerald-800 dark:text-emerald-400 font-semibold mb-1">Delivered</div>
+        <div class="text-xl font-black font-mono text-emerald-900 dark:text-emerald-300">{{ orderLifecycle().delivered }}</div>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/40">
+        <div class="text-[11px] text-rose-800 dark:text-rose-400 font-semibold mb-1">Cancelled</div>
+        <div class="text-xl font-black font-mono text-rose-900 dark:text-rose-300">{{ orderLifecycle().cancelled }}</div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+          <tr>
+            <th class="px-4 py-3.5">Order ID</th>
+            <th class="px-4 py-3.5">Customer</th>
+            <th class="px-4 py-3.5">City & Destination</th>
+            <th class="px-4 py-3.5">Items</th>
+            <th class="px-4 py-3.5">Amount</th>
+            <th class="px-4 py-3.5">Payment</th>
+            <th class="px-4 py-3.5">Status</th>
+            <th class="px-4 py-3.5 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+          @for (order of activeOrders().slice(0, 8); track order.id) {
+            <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/50 transition-colors">
+              <td class="px-4 py-3.5 font-mono font-bold text-amber-600 dark:text-amber-400">
+                #{{ order.id }}
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="font-bold text-stone-900 dark:text-stone-100">{{ order.customer.name }}</div>
+                <div class="text-[10px] text-stone-400 font-mono">{{ order.customer.phone }}</div>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="font-semibold text-stone-800 dark:text-stone-200">{{ order.customer.city }}</div>
+                <div class="text-[10px] text-stone-400 truncate max-w-[150px]">{{ order.customer.address }}</div>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-2.5">
+                  @if (order.items[0]?.product?.images?.length) {
+                    <img 
+                      [src]="order.items[0].product.images[0]" 
+                      (click)="viewProductInCatalog(order.items[0].product)"
+                      class="w-10 h-10 rounded-xl object-cover bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0 cursor-pointer hover:border-amber-500 transition-colors shadow-2xs" 
+                      [alt]="order.items[0].product.name"
+                      title="Inspect product in catalog"
+                    />
+                  }
+                  <div class="min-w-0 max-w-[190px]">
+                    <div 
+                      (click)="viewProductInCatalog(order.items[0].product)"
+                      class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px] hover:text-amber-500 cursor-pointer" 
+                      [title]="order.items[0]?.product?.name"
+                    >
+                      {{ order.items[0]?.product?.name }}
+                    </div>
+                    <div class="text-[10px] text-stone-400 font-mono flex items-center gap-1.5 mt-0.5">
+                      <span>{{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }}</span>
+                      <span>•</span>
+                      <span>Qty: {{ order.items[0]?.quantity }}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1">
+                      <button
+                        type="button"
+                        (click)="viewProductInStore(order.items[0].product)"
+                        class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
+                        title="View on public storefront"
+                      >
+                        Store ↗
+                      </button>
+                      <span class="text-stone-300 dark:text-stone-700">•</span>
+                      <button
+                        type="button"
+                        (click)="viewProductInCatalog(order.items[0].product)"
+                        class="text-[10px] text-stone-600 dark:text-stone-400 hover:text-amber-500 font-semibold cursor-pointer"
+                        title="Edit product details in catalog"
+                      >
+                        Edit ✏️
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 font-mono font-black text-stone-900 dark:text-stone-100">
+                {{ store.formatPKR(order.total) }}
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+                  {{ order.paymentMethod.toUpperCase() }}
+                </span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span 
+                  class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
+                  [class.bg-amber-100]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
+                  [class.text-amber-800]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
+                  [class.dark:bg-amber-950]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
+                  [class.dark:text-amber-300]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
+                  [class.bg-blue-100]="order.orderStatus === 'shipped'"
+                  [class.text-blue-800]="order.orderStatus === 'shipped'"
+                  [class.dark:bg-blue-950]="order.orderStatus === 'shipped'"
+                  [class.dark:text-blue-300]="order.orderStatus === 'shipped'"
+                  [class.bg-emerald-100]="order.orderStatus === 'delivered'"
+                  [class.text-emerald-800]="order.orderStatus === 'delivered'"
+                  [class.dark:bg-emerald-950]="order.orderStatus === 'delivered'"
+                  [class.dark:text-emerald-300]="order.orderStatus === 'delivered'"
+                  [class.bg-rose-100]="order.orderStatus === 'cancelled'"
+                  [class.text-rose-800]="order.orderStatus === 'cancelled'"
+                  [class.dark:bg-rose-950]="order.orderStatus === 'cancelled'"
+                  [class.dark:text-rose-300]="order.orderStatus === 'cancelled'"
+                >
+                  {{ order.orderStatus }}
+                </span>
+              </td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <div class="flex items-center justify-end gap-1.5 ml-auto">
+                  <button
+                    type="button"
+                    (click)="viewOrderDetails(order)"
+                    class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold transition-all cursor-pointer text-xs shadow-2xs flex items-center gap-1 active:scale-95"
+                    title="Open this order and its products in Orders tab"
+                  >
+                    <span>📦</span>
+                    <span>Manage</span>
+                  </button>
+                  @if (order.items[0]?.product) {
+                    <button
+                      type="button"
+                      (click)="viewProductInCatalog(order.items[0].product)"
+                      class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 font-bold transition-all cursor-pointer text-xs flex items-center gap-1"
+                      title="Inspect product in catalog modal"
+                    >
+                      <span>🔍</span>
+                      <span class="hidden sm:inline">Product</span>
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="px-4 py-8 text-center text-stone-400 text-xs">
+                <span class="text-2xl block mb-1">📅</span>
+                <span class="font-bold">No orders found for {{ activeDateFilterLabel() }}.</span>
+                <div class="mt-1 text-[11px] text-stone-500">Try selecting another year, month, or "Whole Year" in the toolbar above.</div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 7. FINANCIAL REVENUE / PROFIT WATERFALL & CUSTOMERS (2 COLS)    -->
+  <!-- ============================================================== -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- Financial Revenue Waterfall Card -->
+    <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-base">💰</span>
+          <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">
+            Financial & Profitability Breakdown
+          </h2>
+        </div>
+        <button
+          type="button"
+          (click)="store.adminTab.set('tax')"
+          class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+        >
+          FBR Tax Slab Info →
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <div class="flex items-center justify-between p-2 rounded-xl bg-stone-50 dark:bg-stone-800/50">
+          <span class="text-stone-600 dark:text-stone-400">Gross Sales Revenue (Delivered Orders)</span>
+          <span class="font-mono font-bold text-stone-900 dark:text-stone-100">{{ store.formatPKR(grossSales()) }}</span>
+        </div>
+        <div class="flex items-center justify-between p-2 rounded-xl bg-stone-50 dark:bg-stone-800/50">
+          <span class="text-stone-600 dark:text-stone-400">Promotions & Discounts Applied</span>
+          <span class="font-mono font-bold text-rose-600 dark:text-rose-400">-{{ store.formatPKR(totalDiscountsApplied()) }}</span>
+        </div>
+        <div class="flex items-center justify-between p-2 rounded-xl bg-stone-50 dark:bg-stone-800/50">
+          <span class="text-stone-600 dark:text-stone-400">Cancelled Bookings (Not Counted As Sales)</span>
+          <span class="font-mono font-bold text-rose-600 dark:text-rose-400">{{ store.formatPKR(refundedAmount()) }}</span>
+        </div>
+        <div class="flex items-center justify-between p-2 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 font-bold">
+          <span class="text-amber-900 dark:text-amber-300">Net Sales Volume</span>
+          <span class="font-mono text-amber-950 dark:text-amber-200">{{ store.formatPKR(netSales()) }}</span>
+        </div>
+        <div class="flex items-center justify-between p-2 rounded-xl bg-stone-50 dark:bg-stone-800/50">
+          <span class="text-stone-600 dark:text-stone-400">Estimated Cost of Goods Sold (COGS)</span>
+          <span class="font-mono font-bold text-stone-600 dark:text-stone-400">-{{ store.formatPKR(costOfGoodsSold()) }}</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/30">
+          <div>
+            <div class="font-black text-emerald-800 dark:text-emerald-300 text-sm">Net Store Profit</div>
+            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Consolidated margin: {{ profitMarginPercent() }}%</div>
+          </div>
+          <div class="text-xl font-black font-mono text-emerald-800 dark:text-emerald-300">
+            {{ store.formatPKR(netProfit()) }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Overview & Top VIPs -->
+    <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-base">👥</span>
+          <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">
+            Customer Intelligence & VIP Clients
+          </h2>
+        </div>
+        <span class="text-xs font-mono font-bold text-stone-500 dark:text-stone-400">
+          Avg Spend: {{ store.formatPKR(customerStats().avgCustomerSpend) }}
+        </span>
+      </div>
+
+      <!-- Quick Metrics Pills -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-center border border-stone-200/60 dark:border-stone-700">
+          <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ customerStats().totalCustomers }}</div>
+          <div class="text-[10px] text-stone-500">Total Buyers</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-center border border-stone-200/60 dark:border-stone-700">
+          <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ customerStats().repeatCustomers }}</div>
+          <div class="text-[10px] text-stone-500">Repeat Buyers</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-center border border-stone-200/60 dark:border-stone-700">
+          <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ customerStats().newCustomers }}</div>
+          <div class="text-[10px] text-stone-500">New Clients</div>
+        </div>
+      </div>
+
+      <!-- Top VIP Buyers List -->
+      <div class="space-y-2.5">
+        <div class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Top Spenders (VIP Buyers)</div>
+        @for (vip of customerStats().topVipCustomers; track vip.phone) {
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between text-xs">
+            <div>
+              <div class="font-bold text-stone-900 dark:text-stone-100">{{ vip.name }}</div>
+              <div class="text-[10px] text-stone-400 font-mono">{{ vip.city }} • {{ vip.orderCount }} orders</div>
+            </div>
+            <div class="text-right">
+              <div class="font-mono font-bold text-amber-600 dark:text-amber-400">{{ store.formatPKR(vip.totalSpent) }}</div>
+              <span class="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">VIP Verified</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 8. PAYMENT CHANNELS & MARKETING / PROMOTIONS SUMMARY (2 COLS)  -->
+  <!-- ============================================================== -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- Payment Overview -->
+    <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-base">💳</span>
+          <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">
+            Payment Channels & Clearance
+          </h2>
+        </div>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+          {{ paymentOverview().statusCounts.paid + paymentOverview().statusCounts.advance_paid }} Settled
+        </span>
+      </div>
+
+      <!-- Payment Methods Distribution -->
+      <div class="space-y-3 text-xs">
+        @for (meth of paymentOverview().methodBreakdown; track meth.method) {
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-100 dark:border-stone-700/60 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-stone-900 dark:text-stone-100">{{ meth.label }}</span>
+              <span class="font-mono font-bold text-stone-900 dark:text-stone-100">{{ store.formatPKR(meth.total) }}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
+              <span>{{ meth.count }} orders</span>
+              <span>{{ meth.percentage }}% of total</span>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full h-1.5 bg-stone-200 dark:bg-stone-700 rounded-full overflow-hidden">
+              <div 
+                class="h-full bg-amber-500 rounded-full"
+                [style.width.%]="meth.percentage"
+              ></div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Marketing, Promos & Fraud Radar Summary -->
+    <div class="space-y-6">
+      
+      <!-- Marketing & Campaigns Summary -->
+      <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🎨</span>
+            <h2 class="text-sm font-bold text-stone-900 dark:text-stone-100">
+              Active Marketing & Promotions Studio
+            </h2>
+          </div>
+          <button
+            type="button"
+            (click)="store.adminTab.set('banners_promo')"
+            class="text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline cursor-pointer"
+          >
+            Manage Studio →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
+            <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">{{ store.promoCards().length }}</div>
+            <div class="text-[10px] text-stone-500">Promo Cards</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
+            <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">3</div>
+            <div class="text-[10px] text-stone-500">Hero Banners</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
+            <div class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">Active</div>
+            <div class="text-[10px] text-stone-500">Discounts</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fraud & Risk Radar Summary -->
+      <div class="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🛡️</span>
+            <h2 class="text-sm font-bold text-stone-900 dark:text-stone-100">
+              Pakistan Fraud Radar & Delivery Shield
+            </h2>
+          </div>
+          <button
+            type="button"
+            (click)="store.adminTab.set('fraud')"
+            class="text-xs text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer"
+          >
+            Fraud Radar →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
+            <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ store.cityStats().length }}</div>
+            <div class="text-[10px] text-stone-500">Monitored Cities</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/40">
+            <div class="text-lg font-black font-mono text-rose-600 dark:text-rose-400">{{ store.blacklistedCities().length }}</div>
+            <div class="text-[10px] text-rose-600 dark:text-rose-400">Blacklisted</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40">
+            <div class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">89.4%</div>
+            <div class="text-[10px] text-emerald-600 dark:text-emerald-400">Delivery Rate</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 9. BUSINESS INSIGHTS & RECENT ADMIN ACTIVITY (2 COLS)          -->
+  <!-- ============================================================== -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- Business Insights -->
+    <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center gap-2 border-b border-stone-100 dark:border-stone-800 pb-3">
+        <span class="text-base">💡</span>
+        <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">
+          Executive Business Insights
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        @for (insight of businessInsights(); track insight.title) {
+          <div 
+            class="p-4 rounded-2xl border text-xs space-y-1 transition-all"
+            [class.bg-emerald-500/5]="insight.type === 'positive'"
+            [class.border-emerald-500/20]="insight.type === 'positive'"
+            [class.bg-amber-500/5]="insight.type === 'warning'"
+            [class.border-amber-500/20]="insight.type === 'warning'"
+            [class.bg-stone-50]="insight.type === 'info'"
+            [class.dark:bg-stone-800/50]="insight.type === 'info'"
+            [class.border-stone-200]="insight.type === 'info'"
+            [class.dark:border-stone-700/60]="insight.type === 'info'"
+          >
+            <div class="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
+              <span>{{ insight.icon }}</span>
+              <span>{{ insight.title }}</span>
+            </div>
+            <p class="text-[11px] text-stone-600 dark:text-stone-300 leading-relaxed pl-5">
+              {{ insight.text }}
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Recent Admin Activity Audit Trail -->
+    <div class="bg-white dark:bg-stone-900 p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 dark:border-stone-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-base">📝</span>
+          <h2 class="text-base font-bold text-stone-900 dark:text-stone-100">
+            Recent Admin Activity & Audit Log
+          </h2>
+        </div>
+        <span class="text-xs text-stone-400 font-mono">Live Timeline</span>
+      </div>
+
+      <div class="space-y-3">
+        @for (act of recentActivities(); track act.id) {
+          <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 flex items-start gap-3 text-xs">
+            <span class="text-base p-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 shrink-0 shadow-2xs">
+              {{ act.icon }}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-stone-900 dark:text-stone-100 truncate">{{ act.adminName }}</span>
+                <span class="text-[10px] text-stone-400 font-mono shrink-0">{{ act.timestamp }}</span>
+              </div>
+              <div class="text-stone-700 dark:text-stone-300 font-medium text-[11px] mt-0.5">{{ act.action }}</div>
+              <div class="text-stone-400 text-[10px] font-mono mt-0.5 truncate">{{ act.target }}</div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+
+</div>
