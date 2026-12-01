@@ -69,7 +69,7 @@
       <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
         {{ store.formatPKR(deliveredRevenue()) }}
       </div>
-      <div class="text-[11px] text-stone-500 dark:text-stone-400 font-semibold mt-1">
+      <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 font-semibold mt-1">
         Revenue is recognized only after delivery
       </div>
     </div>
@@ -82,7 +82,7 @@
       <div class="text-2xl font-black font-luxury-display text-stone-900 dark:text-stone-100">
         {{ topRevenueCategory()?.category || 'No delivered sales' }}
       </div>
-      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
+      <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-1">
         {{ topRevenueCategory() ? store.formatPKR(topRevenueCategory()?.sales || 0) : 'Awaiting delivered orders' }}
       </div>
     </div>
@@ -95,7 +95,7 @@
       <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
         {{ topDeliveredCity()?.city || 'No delivered orders' }}
       </div>
-      <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
+      <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-1">
         {{ topDeliveredCity()?.deliveredOrders || 0 }} delivered orders
       </div>
     </div>
@@ -108,7 +108,7 @@
       <div class="text-2xl font-black font-mono text-amber-950 dark:text-amber-200">
         {{ store.blacklistedCities().length }} Restricted
       </div>
-      <div class="text-[11px] text-amber-900/80 dark:text-amber-300/80 font-medium mt-1">
+      <div class="text-[0.6875rem] text-amber-900/80 dark:text-amber-300/80 font-medium mt-1">
         Instant checkout alert active
       </div>
     </div>
@@ -180,7 +180,7 @@
                 <span class="font-bold text-stone-900 dark:text-stone-100">{{ cat.category }}</span>
                 <span class="font-bold font-mono text-emerald-600 dark:text-emerald-400">{{ cat.growth }}</span>
               </div>
-              <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
+              <div class="flex items-center justify-between text-[0.6875rem] text-stone-500 dark:text-stone-400 font-mono">
                 <span>{{ store.formatPKR(cat.sales) }}</span>
                 <span>{{ cat.units }} units sold</span>
               </div>
@@ -264,7 +264,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead>
-              <tr class="border-b border-stone-100 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[10px]">
+              <tr class="border-b border-stone-100 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[0.625rem]">
                 <th class="py-3 px-3">City Name</th>
                 <th class="py-3 px-3">Total Orders</th>
                 <th class="py-3 px-3">Delivered</th>
@@ -285,7 +285,7 @@
                       <span>📍</span>
                       <span>{{ city.city }}</span>
                     </div>
-                    <div class="text-[10px] text-stone-400 font-mono">
+                    <div class="text-[0.625rem] text-stone-400 font-mono">
                       {{ store.formatPKR(city.totalRevenue) }} volume
                     </div>
                   </td>
@@ -308,7 +308,7 @@
                   <!-- Fraud Rate -->
                   <td class="py-3.5 px-3 font-mono">
                     <span 
-                      class="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                      class="px-2 py-0.5 rounded-full text-[0.625rem] font-bold"
                       [class.bg-emerald-500/10]="city.fraudRate < 12"
                       [class.text-emerald-600]="city.fraudRate < 12"
                       [class.dark:text-emerald-400]="city.fraudRate < 12"
@@ -326,15 +326,15 @@
                   <!-- Risk Status Badge -->
                   <td class="py-3.5 px-3">
                     @if (city.riskLevel === 'high') {
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-400 font-bold text-[10px]">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-400 font-bold text-[0.625rem]">
                         <span>⚠️</span> High Risk
                       </span>
                     } @else if (city.riskLevel === 'medium') {
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-400 font-bold text-[10px]">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-400 font-bold text-[0.625rem]">
                         <span>⚠️</span> Moderate Risk
                       </span>
                     } @else {
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold text-[10px]">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-bold text-[0.625rem]">
                         <span>✓</span> Safe Delivery Zone
                       </span>
                     }
@@ -343,11 +343,11 @@
                   <!-- Blacklist Status -->
                   <td class="py-3.5 px-3">
                     @if (city.isBlacklisted) {
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-900 text-white font-black text-[10px] uppercase tracking-wider shadow-xs">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-900 text-white font-black text-[0.625rem] uppercase tracking-wider shadow-xs">
                         <span>🚫</span> Blacklisted
                       </span>
                     } @else {
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 text-[10px] font-medium">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 text-[0.625rem] font-medium">
                         Allowed
                       </span>
                     }
@@ -359,7 +359,7 @@
                       <button
                         type="button"
                         (click)="store.unblacklistCity(city.city)"
-                        class="px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                        class="px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 text-[0.6875rem] font-bold transition-all cursor-pointer shadow-2xs"
                       >
                         Unblacklist ✅
                       </button>
@@ -367,7 +367,7 @@
                       <button
                         type="button"
                         (click)="store.blacklistCity(city.city, 'Excessive delivery cancellations and doorstep COD refusal')"
-                        class="px-3 py-1.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                        class="px-3 py-1.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-[0.6875rem] font-bold transition-all cursor-pointer shadow-2xs"
                       >
                         Blacklist City 🚫
                       </button>
@@ -391,7 +391,7 @@
             <span class="text-xl">🚫</span>
             <div>
               <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100">Manually Blacklist a City / Sector</h4>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+              <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400">
                 Enter any custom Pakistani city, town, or industrial zone to restrict orders.
               </p>
             </div>
@@ -445,7 +445,7 @@
                       <span>🚫</span>
                       <span>{{ b.city }}</span>
                     </div>
-                    <div class="text-[9px] text-rose-600 dark:text-rose-400 leading-tight max-w-[200px] truncate">
+                    <div class="text-[0.5625rem] text-rose-600 dark:text-rose-400 leading-tight max-w-[12.5rem] truncate">
                       {{ b.reason }}
                     </div>
                   </div>
@@ -469,7 +469,7 @@
             <span class="text-xl">🔔</span>
             <div>
               <h4 class="text-sm font-bold text-amber-400">Live Customer Checkout Alert Simulation</h4>
-              <p class="text-[11px] text-stone-400">
+              <p class="text-[0.6875rem] text-stone-400">
                 Preview of the security notification displayed when a customer enters a high-risk delivery destination:
               </p>
             </div>
@@ -486,7 +486,7 @@
                 <div class="text-xs text-white font-medium mt-1 leading-relaxed">
                   "The selected delivery destination is marked as a high-risk zone under logistics audit. Cash on delivery requires phone verification or advance deposit prior to courier dispatch."
                 </div>
-                <div class="text-[10px] text-rose-400 mt-2 font-mono">
+                <div class="text-[0.625rem] text-rose-400 mt-2 font-mono">
                   Triggered instantly via StoreService.isCityBlacklisted()
                 </div>
               </div>
@@ -499,7 +499,7 @@
               <span>⚡</span>
               <span>How This Protects Your U-KNOW CART Store:</span>
             </div>
-            <ul class="list-disc list-inside space-y-1 text-[11px] text-stone-400 leading-relaxed">
+            <ul class="list-disc list-inside space-y-1 text-[0.6875rem] text-stone-400 leading-relaxed">
               <li><strong>Prevents Fake COD Deliveries:</strong> Dispatches to fraudulent addresses are intercepted before courier handover.</li>
               <li><strong>Custom City Freedom:</strong> Customers can freely type their custom city name in checkout, while our real-time regex scanner verifies blacklist status dynamically.</li>
               <li><strong>Instant Admin Notifications:</strong> Store owner and customer are notified immediately.</li>

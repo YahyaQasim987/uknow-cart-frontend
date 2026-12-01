@@ -25,7 +25,7 @@
             <button 
               type="button"
               (click)="removeFromCompare(pA.id)"
-              class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-stone-800 text-stone-300 hover:text-white border border-stone-600 flex items-center justify-center text-[10px] cursor-pointer"
+              class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-stone-800 text-stone-300 hover:text-white border border-stone-600 flex items-center justify-center text-[0.625rem] cursor-pointer"
               title="Remove item"
             >
               ✕
@@ -46,7 +46,7 @@
             <button 
               type="button"
               (click)="removeFromCompare(pB.id)"
-              class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-stone-800 text-stone-300 hover:text-white border border-stone-600 flex items-center justify-center text-[10px] cursor-pointer"
+              class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-stone-800 text-stone-300 hover:text-white border border-stone-600 flex items-center justify-center text-[0.625rem] cursor-pointer"
               title="Remove item"
             >
               ✕
@@ -65,7 +65,7 @@
         <div class="text-xs font-bold text-amber-400 truncate">
           {{ store.comparisonProducts().length }}/2 Selected
         </div>
-        <div class="text-[10px] text-stone-400 truncate">
+        <div class="text-[0.625rem] text-stone-400 truncate">
           @if (store.comparisonProducts().length === 1) {
             Select 1 more to compare
           } @else {
@@ -93,7 +93,7 @@
         class="px-3.5 sm:px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold cursor-pointer transition-all shadow-md flex items-center gap-1.5"
       >
         <span>Compare</span>
-        <span class="font-mono text-[11px] bg-stone-950/20 px-1 rounded">
+        <span class="font-mono text-[0.6875rem] bg-stone-950/20 px-1 rounded">
           {{ store.comparisonProducts().length }}/2
         </span>
       </button>
@@ -129,7 +129,7 @@
                 Side-by-Side Product Comparison
               }
             </h2>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+            <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 truncate">
               @if (store.comparisonMode() === 'other_websites') {
                 Live pricing comparison with Daraz Flagship, Telemart, Shophive & Chrono24
               } @else {
@@ -169,7 +169,7 @@
             >
               <span>🌐 Other Websites</span>
               <span
-                class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold uppercase"
+                class="px-1.5 py-0.2 rounded-full text-[0.5625rem] font-extrabold uppercase"
                 [class.bg-amber-500]="store.comparisonMode() === 'other_websites'"
                 [class.text-stone-950]="store.comparisonMode() === 'other_websites'"
                 [class.bg-amber-200]="store.comparisonMode() !== 'other_websites'"
@@ -223,7 +223,7 @@
             }
           </div>
 
-          <div class="text-[11px] text-amber-800 dark:text-amber-400 font-medium">
+          <div class="text-[0.6875rem] text-amber-800 dark:text-amber-400 font-medium">
             U-KNOW CART Verified Authentic Catalog
           </div>
         </div>
@@ -243,7 +243,7 @@
               <div class="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-linear-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[0.625rem] font-bold uppercase tracking-wider">
                       ✓ Verified Market Benchmark
                     </span>
                     <span class="text-xs font-bold text-amber-800 dark:text-amber-300">
@@ -253,18 +253,18 @@
                   <h3 class="font-luxury-display text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
                     Compare With Other Websites (Daraz Flagship, Telemart, Shophive & More)
                   </h3>
-                  <p class="text-[11px] sm:text-xs text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
+                  <p class="text-[0.6875rem] sm:text-xs text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
                     Check karein Pakistan aur international market ki doosri websites par ye same product kitne ki mil rahi hai. U-KNOW aap ko guaranteed authentic product behtareen price par provide karta hai.
                   </p>
                 </div>
 
                 @if (bestExternalSavings(); as savings) {
                   <div class="p-3 sm:p-3.5 rounded-2xl bg-emerald-600 text-white shrink-0 text-center sm:text-right shadow-lg">
-                    <div class="text-[10px] uppercase font-bold tracking-wider opacity-90">Best Market Savings</div>
+                    <div class="text-[0.625rem] uppercase font-bold tracking-wider opacity-90">Best Market Savings</div>
                     <div class="text-base sm:text-lg font-black font-mono">
                       Save {{ store.formatPrice(savings.amount) }}
                     </div>
-                    <div class="text-[10px] font-bold opacity-90">
+                    <div class="text-[0.625rem] font-bold opacity-90">
                       Up to {{ savings.percent }}% Cheaper on U-KNOW!
                     </div>
                   </div>
@@ -278,11 +278,11 @@
                 <div class="lg:col-span-5 bg-white dark:bg-stone-900 border-2 border-amber-500/60 rounded-3xl p-4 sm:p-5 shadow-xl relative space-y-4">
                   <!-- Badge -->
                   <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-1 rounded-full bg-amber-600 text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs">
+                    <span class="px-2.5 py-1 rounded-full bg-amber-600 text-white text-[0.625rem] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs">
                       <span>⭐</span>
                       <span>U-KNOW Official Store</span>
                     </span>
-                    <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                    <span class="text-[0.625rem] font-mono text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                       <span>✓</span>
                       <span>Lowest Verified Price</span>
                     </span>
@@ -294,7 +294,7 @@
                       <img [src]="anchor.images[0]" [alt]="anchor.name" class="w-full h-full object-cover" />
                     </div>
                     <div class="min-w-0 flex-1 space-y-1">
-                      <div class="text-[10px] uppercase font-mono font-bold text-amber-800 dark:text-amber-400">
+                      <div class="text-[0.625rem] uppercase font-mono font-bold text-amber-800 dark:text-amber-400">
                         {{ anchor.brand || anchor.category }}
                       </div>
                       <h4 class="font-luxury-display text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 line-clamp-2">
@@ -363,7 +363,7 @@
                             <button
                               type="button"
                               (click)="setCategoryFilter(cat.id)"
-                              class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                              class="px-2 py-0.5 rounded-lg text-[0.625rem] font-bold whitespace-nowrap cursor-pointer transition-colors"
                               [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
                               [class.text-white]="selectedCategoryFilter() === cat.id"
                               [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
@@ -384,8 +384,8 @@
                             >
                               <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
                               <div class="min-w-0 flex-1">
-                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
-                                <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[0.6875rem]">{{ p.name }}</div>
+                                <div class="text-[0.625rem] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
                               </div>
                             </button>
                           }
@@ -423,18 +423,18 @@
                   <div class="flex items-center justify-between px-1">
                     <h4 class="font-bold text-xs sm:text-sm text-stone-900 dark:text-stone-100 flex items-center gap-2">
                       <span>🌐 Competitor Prices (Same Product)</span>
-                      <span class="px-2 py-0.5 rounded-full bg-stone-200 dark:bg-stone-800 text-[10px] font-mono">
+                      <span class="px-2 py-0.5 rounded-full bg-stone-200 dark:bg-stone-800 text-[0.625rem] font-mono">
                         {{ externalOffers().length }} Sources
                       </span>
                     </h4>
-                    <span class="text-[10px] text-stone-400">Real-Time Market Benchmark</span>
+                    <span class="text-[0.625rem] text-stone-400">Real-Time Market Benchmark</span>
                   </div>
 
                   @if (externalComparison.isLoading()) {
                     <div class="py-12 text-center space-y-3 bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800">
                       <div class="inline-block w-7 h-7 border-2 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
                       <div class="text-xs font-bold text-stone-700 dark:text-stone-300">Fetching live competitor prices...</div>
-                      <div class="text-[11px] text-stone-400">Connecting to Daraz, Telemart, Shophive and Chrono24...</div>
+                      <div class="text-[0.6875rem] text-stone-400">Connecting to Daraz, Telemart, Shophive and Chrono24...</div>
                     </div>
                   } @else {
                     <div class="space-y-3">
@@ -451,11 +451,11 @@
                                   <span class="font-bold text-xs sm:text-sm text-stone-900 dark:text-stone-100">
                                     {{ offer.merchantName }}
                                   </span>
-                                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-500">
+                                  <span class="px-1.5 py-0.2 rounded text-[0.5625rem] font-mono bg-stone-100 dark:bg-stone-800 text-stone-500">
                                     {{ offer.merchantDomain }}
                                   </span>
                                 </div>
-                                <div class="text-[10px] text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                                <div class="text-[0.625rem] text-stone-500 dark:text-stone-400 truncate mt-0.5">
                                   {{ offer.title }}
                                 </div>
                               </div>
@@ -467,29 +467,29 @@
                                 {{ store.formatPrice(offer.pricePKR || offer.price) }}
                               </div>
                               @if ((offer.pricePKR || offer.price) > anchor.price) {
-                                <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                                <div class="text-[0.625rem] font-bold text-rose-600 dark:text-rose-400">
                                   +{{ store.formatPrice((offer.pricePKR || offer.price) - anchor.price) }} (+{{ getSavingsPercent((offer.pricePKR || offer.price), anchor.price) }}%) More
                                 </div>
-                                <div class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[9px] font-bold mt-0.5">
+                                <div class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[0.5625rem] font-bold mt-0.5">
                                   Save with U-KNOW!
                                 </div>
                               } @else if ((offer.pricePKR || offer.price) === anchor.price) {
-                                <div class="text-[10px] text-stone-400 font-bold">Same Price</div>
+                                <div class="text-[0.625rem] text-stone-400 font-bold">Same Price</div>
                               } @else {
-                                <div class="text-[10px] text-amber-600 font-bold">Open-Box / Display Unit</div>
+                                <div class="text-[0.625rem] text-amber-600 font-bold">Open-Box / Display Unit</div>
                               }
                             </div>
                           </div>
 
                           <!-- Match Spec & Notes -->
-                          <div class="pt-2 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-400">
+                          <div class="pt-2 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] text-stone-500 dark:text-stone-400">
                             <div class="flex items-center gap-2 flex-wrap">
-                              <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold text-[10px]">
+                              <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold text-[0.625rem]">
                                 <span>✓</span>
                                 <span>{{ offer.matchNotes || 'Exact Model & Specifications Verified' }}</span>
                               </span>
                               <span class="hidden sm:inline text-stone-300">•</span>
-                              <span class="text-[10px] text-stone-500">
+                              <span class="text-[0.625rem] text-stone-500">
                                 🚚 {{ offer.shipping || 'Standard Courier' }}
                               </span>
                             </div>
@@ -498,7 +498,7 @@
                               [href]="offer.url"
                               target="_blank"
                               rel="noopener noreferrer"
-                              class="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
+                              class="text-[0.6875rem] font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
                             >
                               <span>Check {{ offer.merchantDomain }}</span>
                               <span>↗</span>
@@ -518,7 +518,7 @@
                 <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-1">
                   <div class="text-base">🛡️</div>
                   <div class="text-xs font-bold text-stone-900 dark:text-stone-100">100% Original Brand Sourcing</div>
-                  <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
+                  <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 leading-tight">
                     Direct from official brand distributors. Guaranteed zero replicas or counterfeit units.
                   </div>
                 </div>
@@ -526,7 +526,7 @@
                 <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-1">
                   <div class="text-base">📦</div>
                   <div class="text-xs font-bold text-stone-900 dark:text-stone-100">Parcel Checking on Delivery</div>
-                  <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
+                  <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 leading-tight">
                     Check your sealed product in front of TCS courier rider before paying Cash on Delivery.
                   </div>
                 </div>
@@ -534,7 +534,7 @@
                 <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-1">
                   <div class="text-base">💰</div>
                   <div class="text-xs font-bold text-stone-900 dark:text-stone-100">Best Price Commitment</div>
-                  <div class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
+                  <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 leading-tight">
                     No extra shipping surcharges or hidden card processing fees. Fair transparent luxury pricing.
                   </div>
                 </div>
@@ -592,7 +592,7 @@
                       title="View product details"
                     />
                     @if (discountPercent(pA) > 0) {
-                      <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-amber-600 text-white text-[8px] font-bold">
+                      <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-amber-600 text-white text-[0.5rem] font-bold">
                         -{{ discountPercent(pA) }}%
                       </span>
                     }
@@ -601,11 +601,11 @@
                   <!-- Details -->
                   <div class="flex-1 min-w-0 pr-5">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-bold uppercase tracking-wider">
+                      <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[0.5625rem] font-bold uppercase tracking-wider">
                         {{ pA.brand || pA.category }}
                       </span>
                       @if (pA.luxuryTier) {
-                        <span class="px-1.5 py-0.5 rounded text-[9px] font-luxury-display uppercase text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
+                        <span class="px-1.5 py-0.5 rounded text-[0.5625rem] font-luxury-display uppercase text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
                           {{ pA.luxuryTier }}
                         </span>
                       }
@@ -614,7 +614,7 @@
                     <h4 class="font-luxury-display text-sm font-bold text-stone-900 dark:text-stone-100 mt-1 truncate" [title]="pA.name">
                       {{ pA.name }}
                     </h4>
-                    <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                    <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 truncate">
                       {{ pA.subtitle || pA.category }}
                     </p>
 
@@ -662,7 +662,7 @@
                             <button
                               type="button"
                               (click)="setCategoryFilter(cat.id)"
-                              class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                              class="px-2 py-0.5 rounded-lg text-[0.625rem] font-bold whitespace-nowrap cursor-pointer transition-colors"
                               [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
                               [class.text-white]="selectedCategoryFilter() === cat.id"
                               [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
@@ -683,8 +683,8 @@
                             >
                               <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
                               <div class="min-w-0 flex-1">
-                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
-                                <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[0.6875rem]">{{ p.name }}</div>
+                                <div class="text-[0.625rem] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
                               </div>
                             </button>
                           }
@@ -744,7 +744,7 @@
                       title="View product details"
                     />
                     @if (discountPercent(pB) > 0) {
-                      <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-amber-600 text-white text-[8px] font-bold">
+                      <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-amber-600 text-white text-[0.5rem] font-bold">
                         -{{ discountPercent(pB) }}%
                       </span>
                     }
@@ -753,11 +753,11 @@
                   <!-- Details -->
                   <div class="flex-1 min-w-0 pr-5">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-bold uppercase tracking-wider">
+                      <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[0.5625rem] font-bold uppercase tracking-wider">
                         {{ pB.brand || pB.category }}
                       </span>
                       @if (pB.luxuryTier) {
-                        <span class="px-1.5 py-0.5 rounded text-[9px] font-luxury-display uppercase text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
+                        <span class="px-1.5 py-0.5 rounded text-[0.5625rem] font-luxury-display uppercase text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-700">
                           {{ pB.luxuryTier }}
                         </span>
                       }
@@ -766,7 +766,7 @@
                     <h4 class="font-luxury-display text-sm font-bold text-stone-900 dark:text-stone-100 mt-1 truncate" [title]="pB.name">
                       {{ pB.name }}
                     </h4>
-                    <p class="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                    <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 truncate">
                       {{ pB.subtitle || pB.category }}
                     </p>
 
@@ -814,7 +814,7 @@
                             <button
                               type="button"
                               (click)="setCategoryFilter(cat.id)"
-                              class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                              class="px-2 py-0.5 rounded-lg text-[0.625rem] font-bold whitespace-nowrap cursor-pointer transition-colors"
                               [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
                               [class.text-white]="selectedCategoryFilter() === cat.id"
                               [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
@@ -835,8 +835,8 @@
                             >
                               <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
                               <div class="min-w-0 flex-1">
-                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
-                                <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                                <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[0.6875rem]">{{ p.name }}</div>
+                                <div class="text-[0.625rem] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
                               </div>
                             </button>
                           }
@@ -876,7 +876,7 @@
                 <h4 class="text-xs font-bold text-stone-800 dark:text-stone-200">
                   Select 2nd Product
                 </h4>
-                <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 max-w-xs">
+                <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-0.5 max-w-xs">
                   Choose another masterpiece from the catalog to compare side by side.
                 </p>
 
@@ -909,7 +909,7 @@
                           <button
                             type="button"
                             (click)="setCategoryFilter(cat.id)"
-                            class="px-2 py-0.5 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                            class="px-2 py-0.5 rounded-lg text-[0.625rem] font-bold whitespace-nowrap cursor-pointer transition-colors"
                             [class.bg-amber-600]="selectedCategoryFilter() === cat.id"
                             [class.text-white]="selectedCategoryFilter() === cat.id"
                             [class.bg-stone-100]="selectedCategoryFilter() !== cat.id"
@@ -930,8 +930,8 @@
                           >
                             <img [src]="p.images[0]" [alt]="p.name" class="w-8 h-8 rounded object-cover shrink-0" />
                             <div class="min-w-0 flex-1">
-                              <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">{{ p.name }}</div>
-                              <div class="text-[10px] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
+                              <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[0.6875rem]">{{ p.name }}</div>
+                              <div class="text-[0.625rem] text-amber-700 dark:text-amber-400 font-mono">{{ store.formatPrice(p.price) }}</div>
                             </div>
                           </button>
                         }
@@ -952,7 +952,7 @@
               
               <!-- TABLE HEADER -->
               <div class="grid grid-cols-12 bg-stone-100/90 dark:bg-stone-800/80 px-4 py-3 text-xs font-bold text-stone-700 dark:text-stone-300 border-b border-stone-200 dark:border-stone-700">
-                <div class="col-span-4 sm:col-span-3 uppercase tracking-wider text-[11px] text-stone-500 dark:text-stone-400 font-luxury-display">
+                <div class="col-span-4 sm:col-span-3 uppercase tracking-wider text-[0.6875rem] text-stone-500 dark:text-stone-400 font-luxury-display">
                   Specification
                 </div>
                 <div class="col-span-4 sm:col-span-4.5 truncate text-stone-900 dark:text-stone-100">
@@ -968,7 +968,7 @@
               </div>
 
               <!-- SECTION: PRICING & COMMERCE -->
-              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
+              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
                 <span>💰</span>
                 <span>Pricing & Commercial Terms</span>
               </div>
@@ -981,7 +981,7 @@
                 <div class="col-span-4 sm:col-span-4.5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
                   {{ store.formatPrice(pA.price) }}
                   @if (prodB() && pA.price < prodB()!.price) {
-                    <span class="ml-1 text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
+                    <span class="ml-1 text-[0.625rem] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
                       Best Price
                     </span>
                   }
@@ -990,7 +990,7 @@
                   @if (prodB(); as pB) {
                     {{ store.formatPrice(pB.price) }}
                     @if (pB.price < pA.price) {
-                      <span class="ml-1 text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
+                      <span class="ml-1 text-[0.625rem] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
                         Best Price
                       </span>
                     }
@@ -1011,7 +1011,7 @@
                       {{ discountPercent(pA) }}% OFF
                     </span>
                     @if (pA.originalPrice) {
-                      <span class="text-stone-400 line-through text-[11px] ml-1">
+                      <span class="text-stone-400 line-through text-[0.6875rem] ml-1">
                         ({{ store.formatPrice(pA.originalPrice) }})
                       </span>
                     }
@@ -1026,7 +1026,7 @@
                         {{ discountPercent(pB) }}% OFF
                       </span>
                       @if (pB.originalPrice) {
-                        <span class="text-stone-400 line-through text-[11px] ml-1">
+                        <span class="text-stone-400 line-through text-[0.6875rem] ml-1">
                           ({{ store.formatPrice(pB.originalPrice) }})
                         </span>
                       }
@@ -1040,7 +1040,7 @@
               </div>
 
               <!-- SECTION: RATINGS & CUSTOMER FEEDBACK -->
-              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
+              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
                 <span>★</span>
                 <span>Customer Sentiment & Ratings</span>
               </div>
@@ -1052,12 +1052,12 @@
                 </div>
                 <div class="col-span-4 sm:col-span-4.5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
                   <span class="text-amber-500 font-bold text-sm">★ {{ pA.rating }}</span>
-                  <span class="text-stone-400 text-[11px]">/ 5.0</span>
+                  <span class="text-stone-400 text-[0.6875rem]">/ 5.0</span>
                 </div>
                 <div class="col-span-4 sm:col-span-4.5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
                   @if (prodB(); as pB) {
                     <span class="text-amber-500 font-bold text-sm">★ {{ pB.rating }}</span>
-                    <span class="text-stone-400 text-[11px]">/ 5.0</span>
+                    <span class="text-stone-400 text-[0.6875rem]">/ 5.0</span>
                   } @else {
                     <span class="text-stone-400">—</span>
                   }
@@ -1082,7 +1082,7 @@
               </div>
 
               <!-- SECTION: SPECIFICATIONS & AVAILABILITY -->
-              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
+              <div class="px-4 py-2 bg-stone-50/60 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5 font-luxury-display">
                 <span>📋</span>
                 <span>Specifications & Craftsmanship</span>
               </div>
@@ -1093,13 +1093,13 @@
                   Luxury Tier
                 </div>
                 <div class="col-span-4 sm:col-span-4.5">
-                  <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[11px] border border-stone-200 dark:border-stone-700 font-luxury-display">
+                  <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[0.6875rem] border border-stone-200 dark:border-stone-700 font-luxury-display">
                     {{ pA.luxuryTier || 'Premium Selection' }}
                   </span>
                 </div>
                 <div class="col-span-4 sm:col-span-4.5">
                   @if (prodB(); as pB) {
-                    <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[11px] border border-stone-200 dark:border-stone-700 font-luxury-display">
+                    <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[0.6875rem] border border-stone-200 dark:border-stone-700 font-luxury-display">
                       {{ pB.luxuryTier || 'Premium Selection' }}
                     </span>
                   } @else {
@@ -1147,10 +1147,10 @@
                 <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
                   Catalog SKU
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-4.5 font-mono text-[0.6875rem] text-stone-500 dark:text-stone-400">
                   {{ pA.sku || ('UKN-' + pA.id.toUpperCase()) }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-4.5 font-mono text-[0.6875rem] text-stone-500 dark:text-stone-400">
                   @if (prodB(); as pB) {
                     {{ pB.sku || ('UKN-' + pB.id.toUpperCase()) }}
                   } @else {
@@ -1212,7 +1212,7 @@
                 </div>
                 <div class="col-span-4 sm:col-span-4.5 flex flex-wrap gap-1">
                   @for (tag of pA.tags; track tag) {
-                    <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[10px]">
+                    <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[0.625rem]">
                       {{ tag }}
                     </span>
                   }
@@ -1220,7 +1220,7 @@
                 <div class="col-span-4 sm:col-span-4.5 flex flex-wrap gap-1">
                   @if (prodB(); as pB) {
                     @for (tag of pB.tags; track tag) {
-                      <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[10px]">
+                      <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[0.625rem]">
                         {{ tag }}
                       </span>
                     }
@@ -1235,10 +1235,10 @@
                 <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
                   Curator Note
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[11px] leading-relaxed pr-2">
+                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[0.6875rem] leading-relaxed pr-2">
                   {{ pA.description }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[11px] leading-relaxed">
+                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[0.6875rem] leading-relaxed">
                   @if (prodB(); as pB) {
                     {{ pB.description }}
                   } @else {

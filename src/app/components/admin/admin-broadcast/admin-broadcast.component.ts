@@ -70,7 +70,7 @@ interface QuickTemplate {
           <span class="text-xs font-bold uppercase tracking-wider font-mono text-stone-500 dark:text-stone-400">
             ⚡ Quick 1-Click Campaign Templates (فوری ٹیمپلیٹس)
           </span>
-          <span class="text-[11px] text-stone-400">Click any preset to load into composer</span>
+          <span class="text-[0.6875rem] text-stone-400">Click any preset to load into composer</span>
         </div>
         <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           @for (tpl of quickTemplates; track tpl.name) {
@@ -120,9 +120,9 @@ interface QuickTemplate {
                   >
                     <div>
                       <div class="font-bold text-stone-900 dark:text-stone-100">{{ seg.label }}</div>
-                      <div class="text-[10px] text-stone-500 dark:text-stone-400">{{ seg.desc }}</div>
+                      <div class="text-[0.625rem] text-stone-500 dark:text-stone-400">{{ seg.desc }}</div>
                     </div>
-                    <span class="text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 shrink-0 ml-2">
+                    <span class="text-[0.625rem] font-mono font-bold text-amber-700 dark:text-amber-400 shrink-0 ml-2">
                       {{ seg.count }}
                     </span>
                   </button>
@@ -136,7 +136,7 @@ interface QuickTemplate {
                 <label class="text-xs font-bold text-stone-700 dark:text-stone-300">
                   Notification Title / Headline *
                 </label>
-                <span class="text-[10px] font-mono text-stone-400" [class.text-rose-500]="broadcastTitle().length > 60">
+                <span class="text-[0.625rem] font-mono text-stone-400" [class.text-rose-500]="broadcastTitle().length > 60">
                   {{ broadcastTitle().length }}/65 chars
                 </span>
               </div>
@@ -156,7 +156,7 @@ interface QuickTemplate {
                 <label class="text-xs font-bold text-stone-700 dark:text-stone-300">
                   Broadcast Message Body *
                 </label>
-                <span class="text-[10px] font-mono text-stone-400" [class.text-rose-500]="broadcastMessage().length > 170">
+                <span class="text-[0.625rem] font-mono text-stone-400" [class.text-rose-500]="broadcastMessage().length > 170">
                   {{ broadcastMessage().length }}/180 chars
                 </span>
               </div>
@@ -292,7 +292,7 @@ interface QuickTemplate {
               <h3 class="font-bold text-stone-900 dark:text-stone-100 text-xs font-luxury-display uppercase tracking-wider">
                 📱 Live Shopper Device Simulation
               </h3>
-              <div class="flex items-center gap-1 bg-stone-100 dark:bg-stone-800 p-0.5 rounded-lg text-[10px] font-bold">
+              <div class="flex items-center gap-1 bg-stone-100 dark:bg-stone-800 p-0.5 rounded-lg text-[0.625rem] font-bold">
                 <button
                   type="button"
                   (click)="previewDevice.set('mobile')"
@@ -319,7 +319,7 @@ interface QuickTemplate {
             <!-- Mock Phone Lock Screen Notification Card -->
             <div class="bg-stone-950 text-white p-4 rounded-3xl shadow-xl border border-stone-800 relative overflow-hidden">
               <!-- Notch & Clock Header -->
-              <div class="flex items-center justify-between text-[11px] text-stone-400 pb-3 border-b border-stone-800/80 font-mono">
+              <div class="flex items-center justify-between text-[0.6875rem] text-stone-400 pb-3 border-b border-stone-800/80 font-mono">
                 <span>9:41</span>
                 <div class="w-16 h-3.5 bg-stone-900 rounded-full mx-auto"></div>
                 <span>5G 100%</span>
@@ -330,12 +330,12 @@ interface QuickTemplate {
                 <!-- App header -->
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <div class="w-5 h-5 rounded-md bg-amber-500 text-stone-950 font-black text-[9px] flex items-center justify-center">
+                    <div class="w-5 h-5 rounded-md bg-amber-500 text-stone-950 font-black text-[0.5625rem] flex items-center justify-center">
                       UK
                     </div>
                     <span class="text-xs font-bold uppercase tracking-wider text-stone-200">U-KNOW CART</span>
                   </div>
-                  <span class="text-[10px] text-stone-400 font-mono">Just now</span>
+                  <span class="text-[0.625rem] text-stone-400 font-mono">Just now</span>
                 </div>
 
                 <!-- Title & Body -->
@@ -343,7 +343,7 @@ interface QuickTemplate {
                   <div class="text-xs font-bold text-white line-clamp-1">
                     {{ broadcastTitle() || '🌙 Notification Headline Preview' }}
                   </div>
-                  <div class="text-[11px] text-stone-300 mt-0.5 line-clamp-2">
+                  <div class="text-[0.6875rem] text-stone-300 mt-0.5 line-clamp-2">
                     {{ broadcastMessage() || 'Your broadcast body copy will render here in real-time across customer lock screens.' }}
                   </div>
                 </div>
@@ -363,14 +363,14 @@ interface QuickTemplate {
                 <!-- Action Button in notification -->
                 @if (actionButtonText()) {
                   <div class="pt-1 flex justify-end">
-                    <span class="px-3 py-1 rounded-lg bg-amber-500 text-stone-950 text-[10px] font-bold uppercase tracking-wider">
+                    <span class="px-3 py-1 rounded-lg bg-amber-500 text-stone-950 text-[0.625rem] font-bold uppercase tracking-wider">
                       {{ actionButtonText() }}
                     </span>
                   </div>
                 }
               </div>
 
-              <div class="text-center pt-4 text-[10px] text-stone-500">
+              <div class="text-center pt-4 text-[0.625rem] text-stone-500">
                 Swipe up or tap to open in U-KNOW CART
               </div>
             </div>
@@ -378,15 +378,15 @@ interface QuickTemplate {
             <!-- Projected Delivery Meter -->
             <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-850 border border-stone-200 dark:border-stone-800 grid grid-cols-3 gap-2 text-center text-xs">
               <div>
-                <span class="text-[10px] text-stone-400 block">Deliverability</span>
+                <span class="text-[0.625rem] text-stone-400 block">Deliverability</span>
                 <strong class="text-emerald-600 dark:text-emerald-400 font-mono">98.8%</strong>
               </div>
               <div>
-                <span class="text-[10px] text-stone-400 block">Projected CTR</span>
+                <span class="text-[0.625rem] text-stone-400 block">Projected CTR</span>
                 <strong class="text-amber-600 dark:text-amber-400 font-mono">11.4%</strong>
               </div>
               <div>
-                <span class="text-[10px] text-stone-400 block">Speed</span>
+                <span class="text-[0.625rem] text-stone-400 block">Speed</span>
                 <strong class="text-stone-700 dark:text-stone-300 font-mono">&lt; 3.2s</strong>
               </div>
             </div>
@@ -403,7 +403,7 @@ interface QuickTemplate {
               </div>
             </div>
 
-            <div class="space-y-3 max-h-[460px] overflow-y-auto no-scrollbar">
+            <div class="space-y-3 max-h-[28.75rem] overflow-y-auto no-scrollbar">
               @for (item of broadcastHistory(); track item.id) {
                 <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-850 border border-stone-200 dark:border-stone-800 space-y-2">
                   <div class="flex items-start justify-between gap-2">
@@ -411,10 +411,10 @@ interface QuickTemplate {
                       <div class="font-bold text-stone-900 dark:text-stone-100 text-xs truncate">
                         {{ item.title }}
                       </div>
-                      <span class="text-[10px] text-stone-400 font-mono">{{ item.sentAt }}</span>
+                      <span class="text-[0.625rem] text-stone-400 font-mono">{{ item.sentAt }}</span>
                     </div>
                     <span
-                      class="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold uppercase shrink-0"
+                      class="px-2 py-0.5 rounded-md text-[0.5625rem] font-mono font-bold uppercase shrink-0"
                       [class.bg-rose-100]="item.priority === 'urgent'"
                       [class.text-rose-800]="item.priority === 'urgent'"
                       [class.bg-amber-100]="item.priority === 'high'"
@@ -430,7 +430,7 @@ interface QuickTemplate {
                     {{ item.message }}
                   </p>
 
-                  <div class="flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800 text-[10px] font-mono">
+                  <div class="flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800 text-[0.625rem] font-mono">
                     <span class="text-stone-500">
                       Audience: <strong class="text-stone-700 dark:text-stone-300">{{ item.audienceLabel }}</strong>
                     </span>
@@ -444,7 +444,7 @@ interface QuickTemplate {
                     <button
                       type="button"
                       (click)="duplicateCampaign(item)"
-                      class="px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 hover:bg-amber-500 hover:text-white text-[10px] font-bold transition-all cursor-pointer"
+                      class="px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 hover:bg-amber-500 hover:text-white text-[0.625rem] font-bold transition-all cursor-pointer"
                       title="Load this campaign into composer to resend"
                     >
                       ↺ Duplicate
@@ -452,7 +452,7 @@ interface QuickTemplate {
                     <button
                       type="button"
                       (click)="deleteHistoryItem(item.id)"
-                      class="px-2.5 py-1 rounded-lg text-stone-400 hover:text-rose-600 text-[10px] transition-all cursor-pointer"
+                      class="px-2.5 py-1 rounded-lg text-stone-400 hover:text-rose-600 text-[0.625rem] transition-all cursor-pointer"
                       title="Delete log entry"
                     >
                       ✕

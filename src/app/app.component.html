@@ -25,25 +25,25 @@
           <p class="text-stone-400 leading-relaxed text-xs">
             {{ settings.settings().storeTagline }}
           </p>
-          <div class="text-[11px] text-stone-500 flex items-start gap-1.5 pt-1">
+          <div class="text-[0.6875rem] text-stone-500 flex items-start gap-1.5 pt-1">
             <span>📍</span>
             <span>{{ settings.settings().storeAddress }}</span>
           </div>
         </div>
         <div>
-          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">Nationwide Dispatch</div>
+          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[0.6875rem]">Nationwide Dispatch</div>
           <p>Express tracked delivery via {{ settings.settings().primaryCourier | uppercase }} & courier partners across all cities in Pakistan.</p>
-          <div class="text-[11px] text-amber-400 mt-2 font-mono font-medium">
+          <div class="text-[0.6875rem] text-amber-400 mt-2 font-mono font-medium">
             Standard Delivery: Rs. {{ settings.settings().standardShippingFee }} Nationwide
           </div>
         </div>
         <div>
-          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">Operational Hours</div>
+          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[0.6875rem]">Operational Hours</div>
           <p class="text-xs text-stone-300">{{ settings.settings().businessHours }}</p>
-          <p class="text-[11px] text-stone-500 mt-1.5">{{ settings.settings().holidayNotice }}</p>
+          <p class="text-[0.6875rem] text-stone-500 mt-1.5">{{ settings.settings().holidayNotice }}</p>
         </div>
         <div class="space-y-2">
-          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[11px]">Direct Support Desk</div>
+          <div class="font-bold text-white mb-2 uppercase tracking-wider text-[0.6875rem]">Direct Support Desk</div>
           <div class="text-stone-300 font-mono text-xs flex items-center gap-1.5 flex-wrap">
             <span class="text-emerald-400">💬 WhatsApp:</span>
             <a [href]="'https://wa.me/' + settings.settings().whatsappNumber.replace('+', '').replace(' ', '')" target="_blank" class="hover:underline text-amber-400 font-bold">
@@ -62,17 +62,17 @@
               <a [href]="'tel:' + settings.settings().alternatePhone" class="hover:underline">
                 {{ settings.settings().alternatePhone }}
               </a>
-              <span class="text-[9px] text-stone-400">(Voice Call)</span>
+              <span class="text-[0.5625rem] text-stone-400">(Voice Call)</span>
             </div>
           }
-          <div class="text-[11px] text-stone-300 pt-1">
+          <div class="text-[0.6875rem] text-stone-300 pt-1">
             <span class="text-stone-500">Email:</span>
             <a [href]="'mailto:' + settings.settings().supportEmail" class="hover:underline text-stone-300 ml-1 font-mono">
               {{ settings.settings().supportEmail }}
             </a>
           </div>
           @if (settings.settings().complaintsEmail) {
-            <div class="text-[11px] text-stone-300">
+            <div class="text-[0.6875rem] text-stone-300">
               <span class="text-stone-500">Corporate:</span>
               <a [href]="'mailto:' + settings.settings().complaintsEmail" class="hover:underline text-stone-300 ml-1 font-mono">
                 {{ settings.settings().complaintsEmail }}
@@ -81,7 +81,7 @@
           }
         </div>
       </div>
-      <div class="site-container pt-8 mt-8 border-t border-stone-800/80 text-center text-stone-500 text-[11px]">
+      <div class="site-container pt-8 mt-8 border-t border-stone-800/80 text-center text-stone-500 text-[0.6875rem]">
         © 2026 {{ settings.settings().storeName }}. All rights reserved.
       </div>
     </footer>
@@ -117,7 +117,7 @@
     @for (item of store.toastNotifications(); track item.id) {
       <div class="bg-stone-900/95 text-white backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-white/10 pointer-events-auto animate-in slide-in-from-top-2">
         <div class="text-xs font-bold text-amber-400">{{ item.title }}</div>
-        <div class="text-[11px] text-stone-300 mt-0.5">{{ item.message }}</div>
+        <div class="text-[0.6875rem] text-stone-300 mt-0.5">{{ item.message }}</div>
       </div>
     }
   </div>

@@ -36,12 +36,12 @@ import { StoreService } from '../../services/store.service';
 
             <!-- Top Left: YouTube-Style Sponsored & Badge Pill -->
             <div class="absolute top-2 left-2 flex flex-col gap-1 z-10 pointer-events-none">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[9px] sm:text-[10px] font-black uppercase tracking-wider shadow-sm font-mono">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[0.5625rem] sm:text-[0.625rem] font-black uppercase tracking-wider shadow-sm font-mono">
                 <span>✦</span>
                 <span>SPONSORED</span>
               </span>
               @if (ad.badge) {
-                <span class="px-2 py-0.5 rounded-full bg-stone-900/90 backdrop-blur-md text-amber-200 border border-amber-500/30 text-[8px] sm:text-[9px] font-semibold w-fit shadow-xs">
+                <span class="px-2 py-0.5 rounded-full bg-stone-900/90 backdrop-blur-md text-amber-200 border border-amber-500/30 text-[0.5rem] sm:text-[0.5625rem] font-semibold w-fit shadow-xs">
                   {{ ad.badge }}
                 </span>
               }
@@ -64,22 +64,22 @@ import { StoreService } from '../../services/store.service';
             @if (showAdInfo()) {
               <div
                 (click)="$event.stopPropagation()"
-                class="absolute inset-x-2 top-10 z-30 p-3 rounded-xl bg-stone-900/95 backdrop-blur-md text-white border border-amber-500/40 shadow-2xl text-[11px] space-y-2 animate-in fade-in zoom-in-95 duration-150"
+                class="absolute inset-x-2 top-10 z-30 p-3 rounded-xl bg-stone-900/95 backdrop-blur-md text-white border border-amber-500/40 shadow-2xl text-[0.6875rem] space-y-2 animate-in fade-in zoom-in-95 duration-150"
               >
                 <div class="flex items-center justify-between pb-1 border-b border-stone-800">
-                  <span class="font-bold text-amber-400 font-mono text-[10px] uppercase">About this Sponsor</span>
+                  <span class="font-bold text-amber-400 font-mono text-[0.625rem] uppercase">About this Sponsor</span>
                   <button (click)="showAdInfo.set(false); $event.stopPropagation()" class="text-stone-400 hover:text-white text-xs font-bold">✕</button>
                 </div>
-                <p class="text-stone-300 text-[10px] leading-tight">
+                <p class="text-stone-300 text-[0.625rem] leading-tight">
                   This sponsored recommendation is curated by <strong>U-KNOW CART</strong> promotional network based on luxury collection relevance.
                 </p>
                 <div class="flex items-center justify-between pt-1">
-                  <span class="text-[9px] text-stone-400 font-mono">Partner: {{ ad.campaignName }}</span>
+                  <span class="text-[0.5625rem] text-stone-400 font-mono">Partner: {{ ad.campaignName }}</span>
                   @if (dismissible()) {
                     <button
                       type="button"
                       (click)="dismissAd($event)"
-                      class="text-[9px] text-rose-400 hover:underline font-bold cursor-pointer"
+                      class="text-[0.5625rem] text-rose-400 hover:underline font-bold cursor-pointer"
                     >
                       Hide Ad
                     </button>
@@ -90,10 +90,10 @@ import { StoreService } from '../../services/store.service';
 
             <!-- Bottom Floating Teaser inside Image -->
             <div class="absolute bottom-2 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
-              <span class="px-2 py-0.5 rounded-md bg-stone-950/80 backdrop-blur-xs text-[9px] text-stone-300 font-mono">
+              <span class="px-2 py-0.5 rounded-md bg-stone-950/80 backdrop-blur-xs text-[0.5625rem] text-stone-300 font-mono">
                 Ad • In-Feed Discovery
               </span>
-              <span class="text-amber-400 font-luxury-display text-[10px] font-bold tracking-wide">
+              <span class="text-amber-400 font-luxury-display text-[0.625rem] font-bold tracking-wide">
                 {{ ad.campaignName }}
               </span>
             </div>
@@ -103,7 +103,7 @@ import { StoreService } from '../../services/store.service';
           <div class="p-3 sm:p-4 flex flex-col flex-1 justify-between gap-2.5">
             <div class="space-y-1.5">
               <!-- Sponsor Brand Line -->
-              <div class="flex items-center gap-1.5 text-stone-500 dark:text-stone-400 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+              <div class="flex items-center gap-1.5 text-stone-500 dark:text-stone-400 text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-wider">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                 <span class="truncate">{{ ad.name }}</span>
                 <span class="text-amber-500" title="Verified Sponsor">✓</span>
@@ -115,19 +115,19 @@ import { StoreService } from '../../services/store.service';
               </h4>
 
               <!-- Pitch Description -->
-              <p class="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
+              <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
                 {{ ad.description }}
               </p>
             </div>
 
             <!-- Perk Badge & CTA Action -->
             <div class="pt-2 border-t border-stone-100 dark:border-stone-800 space-y-2">
-              <div class="flex items-center justify-between text-[10px] text-amber-700 dark:text-amber-400 font-semibold">
+              <div class="flex items-center justify-between text-[0.625rem] text-amber-700 dark:text-amber-400 font-semibold">
                 <span class="flex items-center gap-1 truncate">
                   <span>🏛️</span>
                   <span class="truncate">Verified Luxury Partner</span>
                 </span>
-                <span class="text-stone-400 dark:text-stone-500 text-[9px] font-mono shrink-0">Official Ad</span>
+                <span class="text-stone-400 dark:text-stone-500 text-[0.5625rem] font-mono shrink-0">Official Ad</span>
               </div>
 
               <!-- Action Button Styled like YouTube/Marketplace Promoted Cards -->

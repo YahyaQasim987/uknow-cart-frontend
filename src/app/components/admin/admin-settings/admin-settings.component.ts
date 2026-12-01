@@ -32,7 +32,7 @@ type SettingsTab =
             </span>
             <!-- Live Backend Sync Status Indicator -->
             <span 
-              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold"
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.6875rem] font-mono font-bold"
               [class.bg-emerald-500-15]="settingsService.backendSyncStatus() === 'synced'"
               [class.text-emerald-700]="settingsService.backendSyncStatus() === 'synced'"
               [class.dark:text-emerald-400]="settingsService.backendSyncStatus() === 'synced'"
@@ -105,7 +105,7 @@ type SettingsTab =
           <div class="flex items-center gap-2">
             <span class="text-base">✅</span>
             <span class="font-bold">{{ saveSuccessMessage() }}</span>
-            <span class="font-mono text-[11px] opacity-75">({{ settingsService.lastSyncTimestamp() }})</span>
+            <span class="font-mono text-[0.6875rem] opacity-75">({{ settingsService.lastSyncTimestamp() }})</span>
           </div>
           <button type="button" (click)="saveSuccessMessage.set('')" class="text-emerald-700 hover:text-emerald-900 cursor-pointer font-bold text-xs">✕</button>
         </div>
@@ -118,7 +118,7 @@ type SettingsTab =
             <h2 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
               <span>🏦</span> My Seller Bank Account
             </h2>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">
+            <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-1">
               These details are shown only to customers who buy your products. Every admin/seller has their own bank account.
             </p>
           </div>
@@ -133,7 +133,7 @@ type SettingsTab =
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label class="space-y-1">
-            <span class="block text-[11px] font-bold text-stone-700 dark:text-stone-300">Bank Name *</span>
+            <span class="block text-[0.6875rem] font-bold text-stone-700 dark:text-stone-300">Bank Name *</span>
             <input
               type="text"
               [ngModel]="sellerBankName()"
@@ -144,7 +144,7 @@ type SettingsTab =
             />
           </label>
           <label class="space-y-1">
-            <span class="block text-[11px] font-bold text-stone-700 dark:text-stone-300">Account Holder Name *</span>
+            <span class="block text-[0.6875rem] font-bold text-stone-700 dark:text-stone-300">Account Holder Name *</span>
             <input
               type="text"
               [ngModel]="sellerBankAccountTitle()"
@@ -155,7 +155,7 @@ type SettingsTab =
             />
           </label>
           <label class="space-y-1">
-            <span class="block text-[11px] font-bold text-stone-700 dark:text-stone-300">Bank Account Number *</span>
+            <span class="block text-[0.6875rem] font-bold text-stone-700 dark:text-stone-300">Bank Account Number *</span>
             <input
               type="text"
               [ngModel]="sellerBankAccountNumber()"
@@ -347,7 +347,7 @@ type SettingsTab =
                   This identity is reflected across website headers, order receipts, tax invoices, and courier packing slips.
                 </p>
               </div>
-              <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 text-[10px] font-mono font-bold uppercase">
+              <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 text-[0.625rem] font-mono font-bold uppercase">
                 Binds to Frontend & Invoices
               </span>
             </div>
@@ -365,7 +365,7 @@ type SettingsTab =
                   placeholder="e.g. U-KNOW CART"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-bold focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Displayed in storefront top header, browser title & customer SMS</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Displayed in storefront top header, browser title & customer SMS</span>
               </div>
 
               <!-- Store Tagline -->
@@ -380,7 +380,7 @@ type SettingsTab =
                   placeholder="e.g. Pakistan's Multi-Vendor Marketplace for Every Category"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Shows below the logo in hero banners and footer</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Shows below the logo in hero banners and footer</span>
               </div>
 
               <!-- Legal Registered Entity Name -->
@@ -395,7 +395,7 @@ type SettingsTab =
                   placeholder="e.g. U-KNOW CART Pvt. Ltd."
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Official SECP company name for legal tax invoices</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Official SECP company name for legal tax invoices</span>
               </div>
 
               <!-- Tax & NTN Registration Number -->
@@ -410,7 +410,7 @@ type SettingsTab =
                   placeholder="e.g. STRN-7492841-9 / NTN: 948201-1"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Printed on printable tax invoice and customer receipts</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Printed on printable tax invoice and customer receipts</span>
               </div>
 
               <!-- Store Logo URL -->
@@ -449,8 +449,8 @@ type SettingsTab =
             </div>
 
             <!-- Live Preview Card of Store Identity -->
-            <div class="mt-4 p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2">
+            <div class="mt-4 p-4 rounded-xl bg-linear-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30">
+              <div class="text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2">
                 Live Storefront Brand Header Preview
               </div>
               <div class="flex items-center gap-3 bg-stone-950 p-4 rounded-xl text-white">
@@ -461,7 +461,7 @@ type SettingsTab =
                   <div class="font-luxury-display text-base font-bold tracking-wider uppercase text-amber-400 truncate">
                     {{ form.storeName || 'U-KNOW CART' }}
                   </div>
-                  <div class="text-[11px] text-stone-300 truncate">
+                  <div class="text-[0.6875rem] text-stone-300 truncate">
                     {{ form.storeTagline || "Pakistan's Multi-Vendor Marketplace for Every Category" }}
                   </div>
                 </div>
@@ -487,7 +487,7 @@ type SettingsTab =
                   Customer order notifications, WhatsApp direct dispatch messages, and contact buttons use these official details.
                 </p>
               </div>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 text-[10px] font-mono font-bold uppercase">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 text-[0.625rem] font-mono font-bold uppercase">
                 Direct WhatsApp Sync
               </span>
             </div>
@@ -497,7 +497,7 @@ type SettingsTab =
               <div>
                 <label class="block text-xs font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                   <span>Official WhatsApp Hotline (واٹس ایپ نمبر - صرف 0300 پر) *</span>
-                  <span class="text-emerald-600 dark:text-emerald-400 font-mono text-[10px]">WhatsApp exclusively on 0300</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-mono text-[0.625rem]">WhatsApp exclusively on 0300</span>
                 </label>
                 <div class="relative">
                   <span class="absolute left-3.5 top-2.5 text-stone-400 font-mono text-sm">💬</span>
@@ -509,7 +509,7 @@ type SettingsTab =
                     class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono font-bold focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                   />
                 </div>
-                <div class="flex items-center justify-between mt-1 text-[11px]">
+                <div class="flex items-center justify-between mt-1 text-[0.6875rem]">
                   <span class="text-stone-400">Primary WhatsApp channel for order confirmations & 1-click checkout</span>
                   <a [href]="'https://wa.me/' + cleanPhone(form.whatsappNumber)" target="_blank" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">
                     Test Chat Link →
@@ -532,7 +532,7 @@ type SettingsTab =
                     class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono font-bold focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                   />
                 </div>
-                <span class="text-[11px] text-stone-400 mt-1 block">Primary phone line for inquiries and customer calls (0300)</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Primary phone line for inquiries and customer calls (0300)</span>
               </div>
 
               <!-- Support Email -->
@@ -550,7 +550,7 @@ type SettingsTab =
                     class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                   />
                 </div>
-                <span class="text-[11px] text-stone-400 mt-1 block">Main email for automated order confirmations and customer queries</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Main email for automated order confirmations and customer queries</span>
               </div>
 
               <!-- Alternate Phone / Landline -->
@@ -568,7 +568,7 @@ type SettingsTab =
                     class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                   />
                 </div>
-                <span class="text-[11px] text-stone-400 mt-1 block">Secondary direct line (03340255740) — Calls only (no WhatsApp)</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Secondary direct line (03340255740) — Calls only (no WhatsApp)</span>
               </div>
 
               <!-- Complaints Desk Email -->
@@ -586,7 +586,7 @@ type SettingsTab =
                     class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none transition-all"
                   />
                 </div>
-                <span class="text-[11px] text-stone-400 mt-1 block">Corporate institutional email for billing & disputes (qasimabha@bul.com.pk)</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Corporate institutional email for billing & disputes (qasimabha@bul.com.pk)</span>
               </div>
 
               <!-- Urgent Operations Contact -->
@@ -626,7 +626,7 @@ type SettingsTab =
                   Configure default base currency, exchange rates for overseas shoppers, and order prefix formatting.
                 </p>
               </div>
-              <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 text-[10px] font-mono font-bold uppercase">
+              <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 text-[0.625rem] font-mono font-bold uppercase">
                 Instant Storefront Sync
               </span>
             </div>
@@ -648,7 +648,7 @@ type SettingsTab =
                   <option value="EUR">EUR — Euro (€)</option>
                   <option value="GBP">GBP — British Pound (£)</option>
                 </select>
-                <span class="text-[11px] text-stone-400 mt-1 block">Base currency used for inventory valuation & accounting</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Base currency used for inventory valuation & accounting</span>
               </div>
 
               <!-- Currency Symbol Display -->
@@ -692,7 +692,7 @@ type SettingsTab =
                   placeholder="UKM-"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-mono font-bold uppercase focus:ring-2 focus:ring-amber-500 outline-none"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Generates invoice numbers like: {{ form.orderPrefix || 'UKM-' }}8492</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Generates invoice numbers like: {{ form.orderPrefix || 'UKM-' }}8492</span>
               </div>
 
               <!-- Timezone -->
@@ -733,7 +733,7 @@ type SettingsTab =
               </h4>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
-                  <div class="text-[10px] font-bold text-stone-500 dark:text-stone-400">1 USD ($)</div>
+                  <div class="text-[0.625rem] font-bold text-stone-500 dark:text-stone-400">1 USD ($)</div>
                   <div class="flex items-center gap-1 mt-1">
                     <span class="text-xs font-mono text-stone-400">Rs.</span>
                     <input
@@ -746,7 +746,7 @@ type SettingsTab =
                 </div>
 
                 <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
-                  <div class="text-[10px] font-bold text-stone-500 dark:text-stone-400">1 AED (AED)</div>
+                  <div class="text-[0.625rem] font-bold text-stone-500 dark:text-stone-400">1 AED (AED)</div>
                   <div class="flex items-center gap-1 mt-1">
                     <span class="text-xs font-mono text-stone-400">Rs.</span>
                     <input
@@ -759,7 +759,7 @@ type SettingsTab =
                 </div>
 
                 <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
-                  <div class="text-[10px] font-bold text-stone-500 dark:text-stone-400">1 EUR (€)</div>
+                  <div class="text-[0.625rem] font-bold text-stone-500 dark:text-stone-400">1 EUR (€)</div>
                   <div class="flex items-center gap-1 mt-1">
                     <span class="text-xs font-mono text-stone-400">Rs.</span>
                     <input
@@ -772,7 +772,7 @@ type SettingsTab =
                 </div>
 
                 <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
-                  <div class="text-[10px] font-bold text-stone-500 dark:text-stone-400">1 GBP (£)</div>
+                  <div class="text-[0.625rem] font-bold text-stone-500 dark:text-stone-400">1 GBP (£)</div>
                   <div class="flex items-center gap-1 mt-1">
                     <span class="text-xs font-mono text-stone-400">Rs.</span>
                     <input
@@ -844,7 +844,7 @@ type SettingsTab =
                   />
                   <div>
                     <div class="text-xs font-bold text-stone-900 dark:text-stone-100">24/7 Always Open (Recommended)</div>
-                    <div class="text-[11px] text-stone-400 mt-0.5">Customers can place orders anytime; warehouse dispatches during working hours</div>
+                    <div class="text-[0.6875rem] text-stone-400 mt-0.5">Customers can place orders anytime; warehouse dispatches during working hours</div>
                   </div>
                 </label>
 
@@ -864,7 +864,7 @@ type SettingsTab =
                   />
                   <div>
                     <div class="text-xs font-bold text-stone-900 dark:text-stone-100">Operating Hours Only</div>
-                    <div class="text-[11px] text-stone-400 mt-0.5">Checkout is automatically locked outside scheduled business hours</div>
+                    <div class="text-[0.6875rem] text-stone-400 mt-0.5">Checkout is automatically locked outside scheduled business hours</div>
                   </div>
                 </label>
 
@@ -884,7 +884,7 @@ type SettingsTab =
                   />
                   <div>
                     <div class="text-xs font-bold text-rose-600 dark:text-rose-400">Temporarily Paused</div>
-                    <div class="text-[11px] text-stone-400 mt-0.5">Orders temporarily halted for emergency stock counting</div>
+                    <div class="text-[0.6875rem] text-stone-400 mt-0.5">Orders temporarily halted for emergency stock counting</div>
                   </div>
                 </label>
               </div>
@@ -952,7 +952,7 @@ type SettingsTab =
                   placeholder="05:00 PM (Orders after 5 PM dispatched next business day)"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-bold focus:ring-2 focus:ring-amber-500 outline-none"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Informs buyers when their shipment will leave the vault</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Informs buyers when their shipment will leave the vault</span>
               </div>
 
               <!-- Public Summary Display Line -->
@@ -967,7 +967,7 @@ type SettingsTab =
                   placeholder="Mon - Sun: 9:00 AM - 10:00 PM (PKT) • Online Orders 24/7"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-bold focus:ring-2 focus:ring-amber-500 outline-none"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">This single line is rendered directly on footer, checkout drawer, and customer invoice</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">This single line is rendered directly on footer, checkout drawer, and customer invoice</span>
               </div>
 
               <!-- Holiday Notice -->
@@ -1004,7 +1004,7 @@ type SettingsTab =
                   Configure primary boutique address, courier fulfillment warehouse, returns hub, and Google Maps pin.
                 </p>
               </div>
-              <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 text-[10px] font-mono font-bold uppercase">
+              <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 text-[0.625rem] font-mono font-bold uppercase">
                 Courier Waybill Origin
               </span>
             </div>
@@ -1021,7 +1021,7 @@ type SettingsTab =
                 placeholder="Plot 42-B, Commercial Avenue, Sector Y, DHA Phase 6, Lahore, Pakistan"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-bold focus:ring-2 focus:ring-amber-500 outline-none"
               ></textarea>
-              <span class="text-[11px] text-stone-400 mt-1 block">Printed on tax invoice header, customer receipts, and website footer</span>
+              <span class="text-[0.6875rem] text-stone-400 mt-1 block">Printed on tax invoice header, customer receipts, and website footer</span>
             </div>
 
             <!-- Detailed Breakup -->
@@ -1156,7 +1156,7 @@ type SettingsTab =
                   placeholder="Central Logistics Facility, Warehouse #14, Multan Road Industrial Estate, Lahore"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
                 ></textarea>
-                <span class="text-[11px] text-stone-400 mt-1 block">Origin address used when booking courier pickups with TCS / Leopards</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Origin address used when booking courier pickups with TCS / Leopards</span>
               </div>
 
               <div>
@@ -1170,7 +1170,7 @@ type SettingsTab =
                   placeholder="U-KNOW CART Quality & Returns Processing Desk, DHA Phase 6, Lahore"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
                 ></textarea>
-                <span class="text-[11px] text-stone-400 mt-1 block">Return shipping address provided to customers who request an exchange</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Return shipping address provided to customers who request an exchange</span>
               </div>
             </div>
 
@@ -1226,7 +1226,7 @@ type SettingsTab =
                 <div class="text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider mb-1">
                   🚫 Free Delivery Disabled
                 </div>
-                <p class="text-[11px] text-amber-800/80 dark:text-amber-200/80 leading-relaxed">
+                <p class="text-[0.6875rem] text-amber-800/80 dark:text-amber-200/80 leading-relaxed">
                   Delivery is never free. Products without a custom delivery charge automatically use the standard Rs. {{ form.standardShippingFee || 350 }} fee, and every custom product charge is shown at checkout.
                 </p>
               </div>
@@ -1350,7 +1350,7 @@ type SettingsTab =
                   [(ngModel)]="form.lowStockThreshold"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-bold focus:ring-2 focus:ring-amber-500 outline-none"
                 />
-                <span class="text-[11px] text-stone-400 mt-1 block">Highlights red warnings when stock falls below this quantity</span>
+                <span class="text-[0.6875rem] text-stone-400 mt-1 block">Highlights red warnings when stock falls below this quantity</span>
               </div>
 
               <div>
@@ -1362,7 +1362,7 @@ type SettingsTab =
                   [(ngModel)]="form.customerCancellationHours"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-100 text-sm font-bold focus:ring-2 focus:ring-amber-500 outline-none"
                 />
-                <span class="text-[11px] text-amber-600 dark:text-amber-400 mt-1 block">Default: 36 hours window before dispatch handover</span>
+                <span class="text-[0.6875rem] text-amber-600 dark:text-amber-400 mt-1 block">Default: 36 hours window before dispatch handover</span>
               </div>
 
               <div>

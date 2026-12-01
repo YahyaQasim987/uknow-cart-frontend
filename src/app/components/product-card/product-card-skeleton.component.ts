@@ -24,7 +24,7 @@ import { Component } from '@angular/core';
             <div class="h-2.5 w-16 rounded-full bg-stone-100 dark:bg-stone-800"></div>
           </div>
           <div class="flex items-center gap-1 sm:gap-1.5">
-            <div class="h-7 sm:h-8 w-[56px] sm:w-[76px] rounded-lg sm:rounded-xl bg-stone-100 dark:bg-stone-800 shrink-0"></div>
+            <div class="h-7 sm:h-8 w-[3.5rem] sm:w-[4.75rem] rounded-lg sm:rounded-xl bg-stone-100 dark:bg-stone-800 shrink-0"></div>
             <div class="h-7 sm:h-8 2xl:h-10 flex-1 rounded-lg sm:rounded-xl 2xl:rounded-2xl bg-amber-200/70 dark:bg-amber-900/40"></div>
           </div>
         </div>

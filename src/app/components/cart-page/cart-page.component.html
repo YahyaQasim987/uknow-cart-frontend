@@ -99,7 +99,7 @@
                   />
 
                   <div class="min-w-0 space-y-1">
-                    <div class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-400 tracking-wider">
+                    <div class="text-[0.625rem] uppercase font-bold text-amber-800 dark:text-amber-400 tracking-wider">
                       {{ item.product.brand || 'Bespoke' }}
                     </div>
                     <h3 
@@ -111,15 +111,15 @@
 
                     @if (item.selectedVariant) {
                       <div class="text-xs text-stone-500 dark:text-stone-400 font-medium flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[10px] font-bold">
+                        <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[0.625rem] font-bold">
                           {{ item.selectedVariant.name }}
                         </span>
                       </div>
                     }
 
-                    <div class="flex items-center gap-2 flex-wrap text-[11px] pt-1">
+                    <div class="flex items-center gap-2 flex-wrap text-[0.6875rem] pt-1">
                       <span class="text-stone-500 dark:text-stone-400">⚡ {{ item.product.deliveryDays || 3 }} Days Courier</span>
-                      <span class="text-emerald-700 dark:text-emerald-400 font-semibold text-[10px]">
+                      <span class="text-emerald-700 dark:text-emerald-400 font-semibold text-[0.625rem]">
                         ✓ 100% COD
                       </span>
                     </div>
@@ -133,7 +133,7 @@
                       {{ store.formatPrice(item.product.price * item.quantity) }}
                     </div>
                     @if (item.quantity > 1) {
-                      <div class="text-[10px] text-stone-400 font-mono">
+                      <div class="text-[0.625rem] text-stone-400 font-mono">
                         {{ store.formatPrice(item.product.price) }} each
                       </div>
                     }
@@ -229,7 +229,7 @@
                   </button>
                 </div>
                 @if (couponError()) {
-                  <p class="text-[11px] text-rose-500 font-medium">{{ couponError() }}</p>
+                  <p class="text-[0.6875rem] text-rose-500 font-medium">{{ couponError() }}</p>
                 }
               </form>
             }
@@ -284,7 +284,7 @@
             </button>
 
             <!-- Trust Badges -->
-            <div class="pt-2 text-[11px] text-stone-500 dark:text-stone-400 space-y-1.5 border-t border-stone-100 dark:border-stone-800">
+            <div class="pt-2 text-[0.6875rem] text-stone-500 dark:text-stone-400 space-y-1.5 border-t border-stone-100 dark:border-stone-800">
               <div class="flex items-center gap-2">
                 <span>🛡️</span>
                 <span>FBR Registered & 100% Insured Courier Dispatch</span>

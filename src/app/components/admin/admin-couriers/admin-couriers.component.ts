@@ -73,12 +73,12 @@ import { StoreService } from '../../../services/store.service';
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 class="text-sm font-bold text-stone-900 dark:text-stone-100 truncate">{{ p.displayName }}</h2>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">{{ p.providerKey }}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[0.625rem] font-mono font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">{{ p.providerKey }}</span>
                   @if (p.isDefault) {
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">DEFAULT</span>
+                    <span class="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">DEFAULT</span>
                   }
                 </div>
-                <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-0.5">
                   {{ p.configured ? 'API key & endpoints configured' : 'Waiting for API key / base URL' }} · {{ p.apiKeyPreview || 'no key saved' }}
                 </p>
               </div>
@@ -88,7 +88,7 @@ import { StoreService } from '../../../services/store.service';
                 <input type="checkbox" [(ngModel)]="d.enabled" class="w-4 h-4 accent-amber-600" />
                 Enabled
               </label>
-              <button type="button" (click)="setDefault(p)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer">
+              <button type="button" (click)="setDefault(p)" class="text-[0.6875rem] font-bold px-2.5 py-1 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer">
                 Set default
               </button>
             </div>
@@ -179,8 +179,8 @@ import { StoreService } from '../../../services/store.service';
 
               <label class="text-xs font-bold text-stone-600 dark:text-stone-300">
                 Booking payload template (JSON)
-                <textarea [(ngModel)]="d.payloadTemplate" rows="14" spellcheck="false" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-600 bg-stone-950 text-emerald-200 font-mono text-[11px] leading-relaxed"></textarea>
-                <span class="block mt-1 text-[10px] font-normal text-stone-500 dark:text-stone-400">
+                <textarea [(ngModel)]="d.payloadTemplate" rows="14" spellcheck="false" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-300 dark:border-stone-600 bg-stone-950 text-emerald-200 font-mono text-[0.6875rem] leading-relaxed"></textarea>
+                <span class="block mt-1 text-[0.625rem] font-normal text-stone-500 dark:text-stone-400">
                   Placeholders: orderId, customerName, customerPhone, customerEmail, customerCity, customerAddress,
                   postalCode, itemsJson, itemCount, weight, orderTotal, codAmount, paymentType, pickupAddressId,
                   serviceCode, note. Do not wrap placeholders in quotes.
@@ -189,7 +189,7 @@ import { StoreService } from '../../../services/store.service';
             </div>
 
             @if (p.notes) {
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">{{ p.notes }}</p>
+              <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400">{{ p.notes }}</p>
             }
 
             @if (testResults()[p.providerKey]; as result) {

@@ -30,7 +30,7 @@
         [attr.x]="paddingLeft - 8" 
         [attr.y]="grid.y + 4" 
         text-anchor="end" 
-        class="text-[10px] font-mono fill-stone-400 dark:fill-stone-500 select-none"
+        class="text-[0.625rem] font-mono fill-stone-400 dark:fill-stone-500 select-none"
       >
         {{ formatY(grid.value) }}
       </text>
@@ -115,7 +115,7 @@
         [attr.x]="pt.x" 
         [attr.y]="height - 6" 
         text-anchor="middle" 
-        class="text-[10px] font-mono fill-stone-500 dark:fill-stone-400 select-none"
+        class="text-[0.625rem] font-mono fill-stone-500 dark:fill-stone-400 select-none"
         [class.font-bold]="hoveredIndex() === i"
         [class.fill-stone-900]="hoveredIndex() === i"
         [class.dark:fill-stone-100]="hoveredIndex() === i"
@@ -131,17 +131,17 @@
       class="absolute z-20 pointer-events-none -translate-x-1/2 -top-2 bg-stone-900/95 dark:bg-stone-950/95 text-white px-3 py-2 rounded-2xl shadow-xl border border-stone-700/80 backdrop-blur-md text-xs whitespace-nowrap transition-all duration-150"
       [style.left.px]="p.x"
     >
-      <div class="font-bold text-stone-300 text-[10px] tracking-wide">{{ p.label }}</div>
+      <div class="font-bold text-stone-300 text-[0.625rem] tracking-wide">{{ p.label }}</div>
       <div class="flex items-center gap-1.5 font-mono font-black text-amber-400 text-xs">
         <span>{{ prefix() }}{{ formatTooltipValue(p.value) }}{{ suffix() }}</span>
       </div>
       @if (p.secondaryValue !== undefined) {
-        <div class="flex items-center gap-1.5 font-mono font-semibold text-emerald-400 text-[10px] mt-0.5">
+        <div class="flex items-center gap-1.5 font-mono font-semibold text-emerald-400 text-[0.625rem] mt-0.5">
           <span>Profit: Rs. {{ p.secondaryValue.toLocaleString() }}</span>
         </div>
       }
       @if (p.hint) {
-        <div class="text-[9px] text-stone-400 mt-0.5">{{ p.hint }}</div>
+        <div class="text-[0.5625rem] text-stone-400 mt-0.5">{{ p.hint }}</div>
       }
     </div>
   }

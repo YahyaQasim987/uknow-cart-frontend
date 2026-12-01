@@ -66,11 +66,11 @@ const emptyCityRule = (): CityRuleDraft => ({
         <div class="px-5 py-4 border-b border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-black text-stone-900 dark:text-stone-100">Global Policy — All My Products</h2>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+            <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-0.5">
               Applies to every order containing your products, unless a product or city rule overrides it.
             </p>
           </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full"
+          <span class="text-[0.625rem] font-bold uppercase tracking-wider px-2 py-1 rounded-full"
             [class]="globalEnabled() ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'">
             {{ globalEnabled() ? 'Active' : 'Off' }}
           </span>
@@ -82,7 +82,7 @@ const emptyCityRule = (): CityRuleDraft => ({
             <label class="flex items-start justify-between gap-3 cursor-pointer">
               <div>
                 <div class="text-xs font-black text-stone-900 dark:text-stone-100">Product Advance Payment</div>
-                <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">Collect an advance on the product price for every order.</p>
+                <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-0.5">Collect an advance on the product price for every order.</p>
               </div>
               <input type="checkbox" class="w-4 h-4 mt-1 accent-amber-600"
                 [checked]="global().productAdvanceEnabled"
@@ -101,7 +101,7 @@ const emptyCityRule = (): CityRuleDraft => ({
                   (input)="updateGlobal('productAdvanceValue', $any($event.target).value)"
                   [placeholder]="global().productAdvanceType === 'percentage' ? 'e.g. 20' : 'e.g. 1000'" />
               </div>
-              <p class="text-[10px] text-stone-500 dark:text-stone-400">
+              <p class="text-[0.625rem] text-stone-500 dark:text-stone-400">
                 {{ global().productAdvanceType === 'percentage'
                   ? 'Percentage is calculated on each product price.'
                   : 'Fixed amount is charged per unit, capped at the product price.' }}
@@ -114,7 +114,7 @@ const emptyCityRule = (): CityRuleDraft => ({
             <label class="flex items-start justify-between gap-3 cursor-pointer">
               <div>
                 <div class="text-xs font-black text-stone-900 dark:text-stone-100">Delivery Advance Payment</div>
-                <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">Collect part or all of the delivery fee before dispatch.</p>
+                <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-0.5">Collect part or all of the delivery fee before dispatch.</p>
               </div>
               <input type="checkbox" class="w-4 h-4 mt-1 accent-emerald-600"
                 [checked]="global().deliveryAdvanceEnabled"
@@ -133,7 +133,7 @@ const emptyCityRule = (): CityRuleDraft => ({
                   (input)="updateGlobal('deliveryAdvanceValue', $any($event.target).value)"
                   [placeholder]="global().deliveryAdvanceType === 'percentage' ? 'e.g. 50' : 'e.g. 350'" />
               </div>
-              <label class="flex items-center gap-2 text-[11px] text-stone-600 dark:text-stone-300 cursor-pointer">
+              <label class="flex items-center gap-2 text-[0.6875rem] text-stone-600 dark:text-stone-300 cursor-pointer">
                 <input type="checkbox" class="w-4 h-4 accent-emerald-600"
                   [checked]="global().applyDeliveryAdvanceToUrgent"
                   (change)="updateGlobal('applyDeliveryAdvanceToUrgent', $any($event.target).checked)" />
@@ -144,7 +144,7 @@ const emptyCityRule = (): CityRuleDraft => ({
         </div>
 
         <div class="px-5 pb-5 flex flex-wrap items-center justify-between gap-3">
-          <p class="text-[11px] text-stone-500 dark:text-stone-400">
+          <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400">
             Delivery advance is calculated on the delivery fee (Rs. 350 standard / custom product rate), never on the product price.
           </p>
           <button type="button" (click)="saveGlobal()" [disabled]="savingGlobal()"
@@ -159,13 +159,13 @@ const emptyCityRule = (): CityRuleDraft => ({
         <div class="xl:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xs p-5 space-y-4">
           <div>
             <h2 class="text-sm font-black text-stone-900 dark:text-stone-100">City-Targeted Rule</h2>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+            <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-0.5">
               Force advance payment for every order delivered to a specific city.
             </p>
           </div>
 
           <label class="block space-y-1">
-            <span class="text-[11px] font-bold text-stone-600 dark:text-stone-400">City Name *</span>
+            <span class="text-[0.6875rem] font-bold text-stone-600 dark:text-stone-400">City Name *</span>
             <input type="text" list="city-policy-suggestions"
               class="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-xs"
               placeholder="e.g. Karachi"
@@ -180,7 +180,7 @@ const emptyCityRule = (): CityRuleDraft => ({
 
           <div class="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/50 space-y-2">
             <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span class="text-[11px] font-bold text-stone-700 dark:text-stone-300">Product Advance for this city</span>
+              <span class="text-[0.6875rem] font-bold text-stone-700 dark:text-stone-300">Product Advance for this city</span>
               <input type="checkbox" class="w-4 h-4 accent-amber-600"
                 [checked]="cityDraft().productAdvanceEnabled"
                 (change)="updateCity('productAdvanceEnabled', $any($event.target).checked)" />
@@ -203,7 +203,7 @@ const emptyCityRule = (): CityRuleDraft => ({
 
           <div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 space-y-2">
             <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span class="text-[11px] font-bold text-stone-700 dark:text-stone-300">Delivery Advance for this city</span>
+              <span class="text-[0.6875rem] font-bold text-stone-700 dark:text-stone-300">Delivery Advance for this city</span>
               <input type="checkbox" class="w-4 h-4 accent-emerald-600"
                 [checked]="cityDraft().deliveryAdvanceEnabled"
                 (change)="updateCity('deliveryAdvanceEnabled', $any($event.target).checked)" />
@@ -221,7 +221,7 @@ const emptyCityRule = (): CityRuleDraft => ({
                   (input)="updateCity('deliveryAdvanceValue', $any($event.target).value)"
                   placeholder="Value" />
               </div>
-              <label class="flex items-center gap-2 text-[10px] text-stone-600 dark:text-stone-300 cursor-pointer">
+              <label class="flex items-center gap-2 text-[0.625rem] text-stone-600 dark:text-stone-300 cursor-pointer">
                 <input type="checkbox" class="w-3.5 h-3.5 accent-emerald-600"
                   [checked]="cityDraft().applyDeliveryAdvanceToUrgent"
                   (change)="updateCity('applyDeliveryAdvanceToUrgent', $any($event.target).checked)" />
@@ -230,7 +230,7 @@ const emptyCityRule = (): CityRuleDraft => ({
             }
           </div>
 
-          <label class="flex items-center gap-2 text-[11px] text-stone-600 dark:text-stone-300 cursor-pointer">
+          <label class="flex items-center gap-2 text-[0.6875rem] text-stone-600 dark:text-stone-300 cursor-pointer">
             <input type="checkbox" class="w-4 h-4 accent-stone-700"
               [checked]="cityDraft().isActive"
               (change)="updateCity('isActive', $any($event.target).checked)" />
@@ -254,7 +254,7 @@ const emptyCityRule = (): CityRuleDraft => ({
         <div class="xl:col-span-3 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xs overflow-hidden">
           <div class="px-5 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
             <h2 class="text-sm font-black text-stone-900 dark:text-stone-100">Active City Rules</h2>
-            <span class="text-[10px] font-mono font-bold text-stone-500">{{ cityRules().length }} rules</span>
+            <span class="text-[0.625rem] font-mono font-bold text-stone-500">{{ cityRules().length }} rules</span>
           </div>
 
           @if (cityRules().length === 0) {
@@ -268,12 +268,12 @@ const emptyCityRule = (): CityRuleDraft => ({
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <span class="text-sm font-black text-stone-900 dark:text-stone-100">{{ rule.cityName }}</span>
-                      <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full"
+                      <span class="text-[0.5625rem] font-bold uppercase px-1.5 py-0.5 rounded-full"
                         [class]="rule.isActive ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'">
                         {{ rule.isActive ? 'Active' : 'Paused' }}
                       </span>
                     </div>
-                    <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
                       @if (rule.productAdvanceEnabled) {
                         <span>Product: {{ rule.productAdvanceValue }}{{ rule.productAdvanceType === 'percentage' ? '%' : ' PKR' }}</span>
                       }
@@ -287,11 +287,11 @@ const emptyCityRule = (): CityRuleDraft => ({
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <button type="button" (click)="editCity(rule)"
-                      class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 text-[11px] font-bold hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer">
+                      class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 text-[0.6875rem] font-bold hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer">
                       Edit
                     </button>
                     <button type="button" (click)="deleteCity(rule)"
-                      class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold cursor-pointer">
+                      class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[0.6875rem] font-bold cursor-pointer">
                       Delete
                     </button>
                   </div>
@@ -302,7 +302,7 @@ const emptyCityRule = (): CityRuleDraft => ({
         </div>
       </section>
 
-      <div class="p-4 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-[11px] text-stone-600 dark:text-stone-400 leading-relaxed">
+      <div class="p-4 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-[0.6875rem] text-stone-600 dark:text-stone-400 leading-relaxed">
         <strong class="text-stone-900 dark:text-stone-100">Priority order:</strong>
         product-level advance settings override these rules. A city rule overrides the global rule. The checkout advance is
         the product advance plus the delivery advance, and the delivery advance can never exceed the delivery fee.

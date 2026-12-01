@@ -12,7 +12,7 @@
           <h1 class="text-lg sm:text-2xl font-black font-luxury-display tracking-tight text-stone-900 dark:text-stone-100">
             SEO Control Center
           </h1>
-          <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+          <span class="px-2 py-0.2 rounded-full text-[0.625rem] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
             PRO SUITE
           </span>
         </div>
@@ -85,7 +85,7 @@
       [class.dark:hover:bg-stone-800]="activeTab() !== 'entities'"
     >
       <span>📄</span> Page & Entity SEO
-      <span class="px-1.5 py-0.2 rounded-md text-[10px] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
+      <span class="px-1.5 py-0.2 rounded-md text-[0.625rem] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
         {{ store.seoEntities().length }}
       </span>
     </button>
@@ -116,7 +116,7 @@
       [class.dark:hover:bg-stone-800]="activeTab() !== 'images'"
     >
       <span>🖼️</span> Image Alt SEO
-      <span class="px-1.5 py-0.2 rounded-md text-[10px] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
+      <span class="px-1.5 py-0.2 rounded-md text-[0.625rem] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
         {{ store.seoImageAlts().length }}
       </span>
     </button>
@@ -162,7 +162,7 @@
     >
       <span>🛡️</span> Audit & Fix Center
       @if (openAuditIssues().length > 0) {
-        <span class="px-1.5 py-0.2 rounded-md text-[10px] font-black bg-rose-500 text-white animate-pulse">
+        <span class="px-1.5 py-0.2 rounded-md text-[0.625rem] font-black bg-rose-500 text-white animate-pulse">
           {{ openAuditIssues().length }}
         </span>
       }
@@ -264,7 +264,7 @@
       <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-xs">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs min-w-155">
-            <thead class="bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[10px] tracking-wider font-bold">
+            <thead class="bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[0.625rem] tracking-wider font-bold">
               <tr>
                 <th class="py-3 px-4">Entity & Scope</th>
                 <th class="py-3 px-4">Title & Description</th>
@@ -279,8 +279,8 @@
                 <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/40 transition-colors">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-stone-900 dark:text-stone-100">{{ entity.name }}</div>
-                    <div class="text-[11px] text-amber-600 dark:text-amber-400 font-mono mt-0.5">{{ entity.preferredSlug }}</div>
-                    <span class="inline-block mt-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase"
+                    <div class="text-[0.6875rem] text-amber-600 dark:text-amber-400 font-mono mt-0.5">{{ entity.preferredSlug }}</div>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded text-[0.5625rem] font-bold uppercase"
                       [class.bg-blue-100]="entity.entityType === 'page'"
                       [class.text-blue-800]="entity.entityType === 'page'"
                       [class.dark:bg-blue-950]="entity.entityType === 'page'"
@@ -301,26 +301,26 @@
                     <div class="font-semibold text-stone-900 dark:text-stone-100 truncate" [title]="entity.seoTitle">
                       {{ entity.seoTitle }}
                     </div>
-                    <div class="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-1 mt-0.5">
+                    <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 line-clamp-1 mt-0.5">
                       {{ entity.metaDescription }}
                     </div>
                   </td>
                   <td class="py-3.5 px-4">
                     @if (entity.targetKeyword) {
-                      <span class="px-2 py-1 rounded-md text-[10px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700">
+                      <span class="px-2 py-1 rounded-md text-[0.625rem] font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700">
                         🎯 {{ entity.targetKeyword }}
                       </span>
                     } @else {
-                      <span class="text-stone-400 text-[11px]">—</span>
+                      <span class="text-stone-400 text-[0.6875rem]">—</span>
                     }
                   </td>
                   <td class="py-3.5 px-4 whitespace-nowrap">
                     @if (entity.robotsIndex) {
-                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+                      <span class="px-2 py-0.5 rounded text-[0.625rem] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
                         Index, Follow
                       </span>
                     } @else {
-                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-400">
+                      <span class="px-2 py-0.5 rounded text-[0.625rem] font-bold bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-400">
                         NoIndex
                       </span>
                     }
@@ -358,7 +358,7 @@
         <!-- Modal Header -->
         <div class="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-800">
           <div>
-            <div class="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">
+            <div class="text-[0.625rem] uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">
               {{ entity.entityType }} SEO Editor
             </div>
             <h2 class="text-lg font-black text-stone-900 dark:text-stone-100 mt-0.5">
@@ -377,13 +377,13 @@
         <!-- Google SERP Live Simulator -->
         <div class="bg-stone-50 dark:bg-stone-950 p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-2">
           <div class="flex items-center justify-between">
-            <div class="text-[11px] font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1.5">
+            <div class="text-[0.6875rem] font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
               </svg>
               Google Search Result Simulator
             </div>
-            <div class="flex items-center gap-1 bg-stone-200 dark:bg-stone-800 p-0.5 rounded-lg text-[10px] font-bold">
+            <div class="flex items-center gap-1 bg-stone-200 dark:bg-stone-800 p-0.5 rounded-lg text-[0.625rem] font-bold">
               <button
                 type="button"
                 (click)="serpPreviewDevice.set('desktop')"
@@ -409,15 +409,15 @@
 
           <!-- Snippet Result Container -->
           <div class="p-3 bg-white dark:bg-stone-900 rounded-xl border border-stone-200 dark:border-stone-800 font-sans text-left">
-            <div class="text-[12px] text-stone-600 dark:text-stone-400 flex items-center gap-1 truncate">
+            <div class="text-[0.75rem] text-stone-600 dark:text-stone-400 flex items-center gap-1 truncate">
               <span>https://uknowcart.com.pk</span>
               <span class="text-stone-400">›</span>
               <span class="text-stone-800 dark:text-stone-200 truncate">{{ entity.preferredSlug }}</span>
             </div>
-            <div class="text-[16px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium leading-snug line-clamp-1 mt-0.5">
+            <div class="text-[1rem] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer font-medium leading-snug line-clamp-1 mt-0.5">
               {{ entity.seoTitle || entity.name }}
             </div>
-            <div class="text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-2 mt-1">
+            <div class="text-[0.8125rem] text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-2 mt-1">
               {{ entity.metaDescription || 'No meta description configured for this public resource.' }}
             </div>
           </div>
@@ -429,7 +429,7 @@
           <div>
             <div class="flex items-center justify-between text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
               <label>SEO Meta Title</label>
-              <span class="font-mono text-[11px]"
+              <span class="font-mono text-[0.6875rem]"
                 [class.text-emerald-600]="entity.seoTitle.length >= 30 && entity.seoTitle.length <= 60"
                 [class.text-amber-600]="entity.seoTitle.length < 30 || entity.seoTitle.length > 60"
               >
@@ -447,7 +447,7 @@
           <div>
             <div class="flex items-center justify-between text-xs font-bold text-stone-700 dark:text-stone-300 mb-1">
               <label>Meta Description</label>
-              <span class="font-mono text-[11px]"
+              <span class="font-mono text-[0.6875rem]"
                 [class.text-emerald-600]="entity.metaDescription.length >= 120 && entity.metaDescription.length <= 160"
                 [class.text-amber-600]="entity.metaDescription.length < 120 || entity.metaDescription.length > 160"
               >
@@ -569,7 +569,7 @@
               (input)="productTitleTemplate.set($any($event.target).value)"
               class="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 font-mono"
             />
-            <div class="text-[11px] text-stone-500">
+            <div class="text-[0.6875rem] text-stone-500">
               Variables: <span class="font-mono text-amber-600">{{ '{Product Name}' }}</span>, <span class="font-mono text-amber-600">{{ '{Brand}' }}</span>, <span class="font-mono text-amber-600">{{ '{Category}' }}</span>
             </div>
           </div>
@@ -583,7 +583,7 @@
               (input)="categoryTitleTemplate.set($any($event.target).value)"
               class="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 font-mono"
             />
-            <div class="text-[11px] text-stone-500">
+            <div class="text-[0.6875rem] text-stone-500">
               Variables: <span class="font-mono text-amber-600">{{ '{Category Name}' }}</span>, <span class="font-mono text-amber-600">{{ '{City}' }}</span>
             </div>
           </div>
@@ -643,7 +643,7 @@
             <div class="flex-1 min-w-0 space-y-2 text-xs">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-stone-900 dark:text-stone-100 truncate">{{ img.entityName }}</span>
-                <span class="text-[10px] font-mono text-stone-400">{{ img.dimensions || '800x800' }}</span>
+                <span class="text-[0.625rem] font-mono text-stone-400">{{ img.dimensions || '800x800' }}</span>
               </div>
 
               <!-- Alt Input -->
@@ -659,7 +659,7 @@
               </div>
 
               <div class="flex items-center justify-between pt-1">
-                <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-stone-500">
+                <label class="flex items-center gap-1.5 cursor-pointer text-[0.6875rem] text-stone-500">
                   <input
                     type="checkbox"
                     [checked]="img.isDecorative"
@@ -672,7 +672,7 @@
                 <button
                   type="button"
                   (click)="saveImageAlt(img, altInput.value)"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-900 dark:bg-amber-600 text-white hover:bg-stone-800 dark:hover:bg-amber-500 transition-colors cursor-pointer"
+                  class="px-2.5 py-1 rounded-lg text-[0.6875rem] font-bold bg-stone-900 dark:bg-amber-600 text-white hover:bg-stone-800 dark:hover:bg-amber-500 transition-colors cursor-pointer"
                 >
                   Save Alt
                 </button>
@@ -853,7 +853,7 @@
           <!-- Redirects Table -->
           <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 overflow-x-auto shadow-xs">
             <table class="w-full text-left text-xs min-w-130">
-              <thead class="bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[10px] tracking-wider font-bold">
+              <thead class="bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[0.625rem] tracking-wider font-bold">
                 <tr>
                   <th class="py-3 px-4">Source URL</th>
                   <th class="py-3 px-4">Destination URL</th>
@@ -868,7 +868,7 @@
                     <td class="py-3 px-4 font-mono text-stone-900 dark:text-stone-100">{{ redir.sourceUrl }}</td>
                     <td class="py-3 px-4 font-mono text-emerald-600 dark:text-emerald-400">{{ redir.destinationUrl }}</td>
                     <td class="py-3 px-4">
-                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+                      <span class="px-2 py-0.5 rounded text-[0.625rem] font-bold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
                         {{ redir.statusCode }}
                       </span>
                     </td>
@@ -900,7 +900,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Schema.org Product Structured Data</h3>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+            <span class="px-2 py-0.5 rounded text-[0.625rem] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
               100% Genuine Stored Reviews Only
             </span>
           </div>
@@ -942,7 +942,7 @@
           <div class="bg-white dark:bg-stone-900 p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xs space-y-2 text-xs">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider"
+                <span class="px-2 py-0.5 rounded text-[0.625rem] font-black uppercase tracking-wider"
                   [class.bg-rose-600]="issue.severity === 'critical'"
                   [class.text-white]="issue.severity === 'critical'"
                   [class.bg-amber-600]="issue.severity === 'high'"
@@ -956,7 +956,7 @@
                 </span>
                 <span class="font-bold text-stone-900 dark:text-stone-100">{{ issue.title }}</span>
               </div>
-              <span class="text-[11px] font-mono text-stone-400">{{ issue.category }}</span>
+              <span class="text-[0.6875rem] font-mono text-stone-400">{{ issue.category }}</span>
             </div>
 
             <p class="text-stone-600 dark:text-stone-300">{{ issue.description }}</p>
@@ -967,7 +967,7 @@
             </div>
 
             <div class="flex items-center justify-between pt-2">
-              <span class="font-mono text-[11px] text-stone-400 truncate max-w-md">{{ issue.pageUrl }}</span>
+              <span class="font-mono text-[0.6875rem] text-stone-400 truncate max-w-md">{{ issue.pageUrl }}</span>
               <div class="flex items-center gap-2">
                 @if (issue.autoFixable) {
                   <button
@@ -1093,7 +1093,7 @@
         <!-- Keywords Table -->
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs min-w-125">
-            <thead class="bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[10px] tracking-wider font-bold">
+            <thead class="bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 uppercase text-[0.625rem] tracking-wider font-bold">
               <tr>
                 <th class="py-2.5 px-3">Target Query</th>
                 <th class="py-2.5 px-3">Search Intent</th>
@@ -1107,12 +1107,12 @@
                 <tr>
                   <td class="py-3 px-3 font-bold text-stone-900 dark:text-stone-100">🎯 {{ kw.keyword }}</td>
                   <td class="py-3 px-3">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                    <span class="px-2 py-0.5 rounded text-[0.625rem] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
                       {{ kw.searchIntent }}
                     </span>
                   </td>
-                  <td class="py-3 px-3 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">{{ kw.targetPageUrl }}</td>
-                  <td class="py-3 px-3 text-stone-500 text-[11px]">{{ kw.notes }}</td>
+                  <td class="py-3 px-3 font-mono text-[0.6875rem] text-emerald-600 dark:text-emerald-400">{{ kw.targetPageUrl }}</td>
+                  <td class="py-3 px-3 text-stone-500 text-[0.6875rem]">{{ kw.notes }}</td>
                   <td class="py-3 px-3 text-right">
                     <button
                       type="button"

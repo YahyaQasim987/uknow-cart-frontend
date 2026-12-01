@@ -22,8 +22,8 @@
             <div class="absolute inset-0 bg-linear-to-tr from-transparent via-amber-400/10 to-transparent pointer-events-none group-hover:opacity-100 opacity-60 transition-opacity"></div>
             <!-- Medallion Monogram with Crown Star -->
             <div class="flex flex-col items-center justify-center leading-none relative z-10">
-              <span class="text-[7px] text-amber-400/90 tracking-widest leading-none mb-0.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">✦</span>
-              <span class="font-luxury-display font-black text-xs lg:text-[13px] tracking-[0.16em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+              <span class="text-[0.4375rem] text-amber-400/90 tracking-widest leading-none mb-0.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">✦</span>
+              <span class="font-luxury-display font-black text-xs lg:text-[0.8125rem] tracking-[0.16em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
                 UK
               </span>
             </div>
@@ -106,10 +106,10 @@
                 <!-- LEVEL 1: BRANDS LIST (Visible initially on hovering Categories) -->
                 <div class="w-56 flex flex-col bg-white dark:bg-stone-900">
                   <div class="p-3 border-b border-stone-100 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-950/40 flex items-center justify-between">
-                    <span class="text-[10px] font-luxury-display uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400">
+                    <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400">
                       ✦ Brands (برانڈز)
                     </span>
-                    <span class="text-[9px] font-mono text-stone-400 font-bold">
+                    <span class="text-[0.5625rem] font-mono text-stone-400 font-bold">
                       {{ allCatalogBrands().length }}
                     </span>
                   </div>
@@ -132,7 +132,7 @@
                       >
                         <span class="truncate">{{ b.name }}</span>
                         <div class="flex items-center gap-1 shrink-0">
-                          <span class="text-[10px] font-mono text-stone-400" [class.text-amber-700]="isBActive">
+                          <span class="text-[0.625rem] font-mono text-stone-400" [class.text-amber-700]="isBActive">
                             ({{ b.count }})
                           </span>
                           <svg class="w-3.5 h-3.5 text-stone-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -153,10 +153,10 @@
                 @if (hoveredBrand()) {
                   <div class="w-60 flex flex-col bg-stone-50/50 dark:bg-stone-900/60 border-l border-stone-100 dark:border-stone-800 animate-in fade-in slide-in-from-left-2 duration-150">
                     <div class="p-3 border-b border-stone-100 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-950/40 flex items-center justify-between">
-                      <span class="text-[10px] font-luxury-display uppercase tracking-widest font-bold text-stone-700 dark:text-stone-300 truncate">
+                      <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest font-bold text-stone-700 dark:text-stone-300 truncate">
                         {{ hoveredBrand() }} Categories
                       </span>
-                      <span class="text-[9px] font-mono text-amber-700 dark:text-amber-400 font-bold shrink-0">
+                      <span class="text-[0.5625rem] font-mono text-amber-700 dark:text-amber-400 font-bold shrink-0">
                         {{ categoriesForHoveredBrand().length }}
                       </span>
                     </div>
@@ -187,7 +187,7 @@
                             <span class="truncate">{{ cat.name }}</span>
                           </span>
                           <div class="flex items-center gap-1 shrink-0">
-                            <span class="text-[10px] font-mono text-stone-400" [class.text-amber-700]="isCActive">
+                            <span class="text-[0.625rem] font-mono text-stone-400" [class.text-amber-700]="isCActive">
                               ({{ cat.count }})
                             </span>
                             <svg class="w-3.5 h-3.5 text-stone-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -204,10 +204,10 @@
                 @if (hoveredCategory()) {
                   <div class="w-64 flex flex-col bg-white dark:bg-stone-900 border-l border-stone-100 dark:border-stone-800 animate-in fade-in slide-in-from-left-2 duration-150">
                     <div class="p-3 border-b border-stone-100 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-950/40 flex items-center justify-between">
-                      <span class="text-[10px] font-luxury-display uppercase tracking-widest font-bold text-stone-700 dark:text-stone-300 truncate">
+                      <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest font-bold text-stone-700 dark:text-stone-300 truncate">
                         Sub-Categories
                       </span>
-                      <span class="text-[9px] font-mono text-stone-400 font-bold shrink-0">
+                      <span class="text-[0.5625rem] font-mono text-stone-400 font-bold shrink-0">
                         {{ subcategoriesForHoveredCategory().length }}
                       </span>
                     </div>
@@ -218,7 +218,7 @@
                           <button
                             type="button"
                             (click)="selectCategoryAndSub(hoveredCategory() || 'all', 'all', hoveredBrand() || 'all')"
-                            class="px-3 py-1.5 rounded-lg bg-amber-500 text-stone-950 font-bold text-[11px] cursor-pointer"
+                            class="px-3 py-1.5 rounded-lg bg-amber-500 text-stone-950 font-bold text-[0.6875rem] cursor-pointer"
                           >
                             Explore Collection →
                           </button>
@@ -234,7 +234,7 @@
                             <span class="text-amber-600 dark:text-amber-400 font-bold">›</span>
                             <span class="truncate">{{ sub.name }}</span>
                           </span>
-                          <span class="text-[10px] font-mono text-stone-400 group-hover:text-amber-700 dark:group-hover:text-amber-400 shrink-0">
+                          <span class="text-[0.625rem] font-mono text-stone-400 group-hover:text-amber-700 dark:group-hover:text-amber-400 shrink-0">
                             ({{ sub.count }})
                           </span>
                         </button>
@@ -246,7 +246,7 @@
                       <button
                         type="button"
                         (click)="selectCategoryAndSub(hoveredCategory() || 'all', 'all', hoveredBrand() || 'all')"
-                        class="w-full py-1.5 px-3 rounded-lg text-center text-[11px] font-luxury-display uppercase tracking-wider text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-500/10 transition-colors cursor-pointer flex items-center justify-center gap-1"
+                        class="w-full py-1.5 px-3 rounded-lg text-center text-[0.6875rem] font-luxury-display uppercase tracking-wider text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-500/10 transition-colors cursor-pointer flex items-center justify-center gap-1"
                       >
                         <span>Explore {{ hoveredBrand() || 'Collection' }}</span>
                         <span>→</span>
@@ -333,7 +333,7 @@
                 title="Close and restore navbar (Esc)"
               >
                 <span class="text-xs">✕</span>
-                <span class="hidden sm:inline text-[11px]">Close</span>
+                <span class="hidden sm:inline text-[0.6875rem]">Close</span>
               </button>
             }
           </div>
@@ -345,20 +345,20 @@
             
             @if (store.searchQuery().trim()) {
               <!-- Active Query Results Header -->
-              <div class="px-3 py-2 flex items-center justify-between border-b border-stone-100 dark:border-stone-800 text-[11px] text-stone-500 dark:text-stone-400 bg-stone-50/70 dark:bg-stone-950/50 rounded-2xl">
+              <div class="px-3 py-2 flex items-center justify-between border-b border-stone-100 dark:border-stone-800 text-[0.6875rem] text-stone-500 dark:text-stone-400 bg-stone-50/70 dark:bg-stone-950/50 rounded-2xl">
                 <span class="font-medium flex items-center gap-1.5">
                   <span>🔍</span>
                   <span>Results for "<strong class="text-stone-900 dark:text-stone-100">{{ store.searchQuery() }}</strong>"</span>
                 </span>
-                <span class="text-[10px] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider font-luxury-display">Live Matches</span>
+                <span class="text-[0.625rem] text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider font-luxury-display">Live Matches</span>
               </div>
 
               <div class="max-h-105 overflow-y-auto space-y-3.5 p-2 no-scrollbar">
 
                 <!-- Matching Recent Searches Row (when typing) -->
                 @if (matchingRecentSearches().length > 0) {
-                  <div class="px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto text-[11px] text-stone-500 dark:text-stone-400 bg-stone-50/80 dark:bg-stone-950/40 rounded-xl border border-stone-200/60 dark:border-stone-800/60 no-scrollbar">
-                    <span class="text-[9px] uppercase font-bold tracking-wider text-amber-700 dark:text-amber-400 shrink-0 flex items-center gap-1">
+                  <div class="px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto text-[0.6875rem] text-stone-500 dark:text-stone-400 bg-stone-50/80 dark:bg-stone-950/40 rounded-xl border border-stone-200/60 dark:border-stone-800/60 no-scrollbar">
+                    <span class="text-[0.5625rem] uppercase font-bold tracking-wider text-amber-700 dark:text-amber-400 shrink-0 flex items-center gap-1">
                       <svg class="w-3 h-3 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
@@ -380,12 +380,12 @@
                 <!-- 1. MATCHING PRODUCT CATEGORIES (With matching text highlighted) -->
                 @if (matchingCategories().length > 0) {
                   <div class="space-y-1.5">
-                    <div class="px-2 flex items-center justify-between text-[10px] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400">
+                    <div class="px-2 flex items-center justify-between text-[0.625rem] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400">
                       <span class="flex items-center gap-1">
                         <span>🏷️</span>
                         <span>Matching Categories (کیٹیگریز)</span>
                       </span>
-                      <span class="text-stone-400 font-mono text-[9px]">{{ matchingCategories().length }} found</span>
+                      <span class="text-stone-400 font-mono text-[0.5625rem]">{{ matchingCategories().length }} found</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       @for (cat of matchingCategories(); track cat.id) {
@@ -406,10 +406,10 @@
                                   }
                                 }
                               </div>
-                              <div class="text-[9px] text-stone-400 font-mono uppercase tracking-wider">Category</div>
+                              <div class="text-[0.5625rem] text-stone-400 font-mono uppercase tracking-wider">Category</div>
                             </div>
                           </div>
-                          <span class="text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 shrink-0 px-1.5 py-0.5 rounded-full bg-white dark:bg-stone-900 border border-amber-200 dark:border-amber-800">
+                          <span class="text-[0.625rem] font-mono font-bold text-amber-700 dark:text-amber-400 shrink-0 px-1.5 py-0.5 rounded-full bg-white dark:bg-stone-900 border border-amber-200 dark:border-amber-800">
                             {{ cat.count }}
                           </span>
                         </button>
@@ -421,12 +421,12 @@
                 <!-- 2. MATCHING POPULAR BRANDS (With matching text highlighted) -->
                 @if (matchingBrands().length > 0) {
                   <div class="space-y-1.5 pt-1 border-t border-stone-100 dark:border-stone-800/80">
-                    <div class="px-2 flex items-center justify-between text-[10px] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400">
+                    <div class="px-2 flex items-center justify-between text-[0.625rem] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400">
                       <span class="flex items-center gap-1">
                         <span>✦</span>
                         <span>Matching Popular Brands (مشہور برانڈز)</span>
                       </span>
-                      <span class="text-stone-400 font-mono text-[9px]">{{ matchingBrands().length }} found</span>
+                      <span class="text-stone-400 font-mono text-[0.5625rem]">{{ matchingBrands().length }} found</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5 px-1">
                       @for (b of matchingBrands(); track b.name) {
@@ -445,7 +445,7 @@
                               }
                             }
                           </span>
-                          <span class="text-[10px] font-mono opacity-70">({{ b.count }})</span>
+                          <span class="text-[0.625rem] font-mono opacity-70">({{ b.count }})</span>
                         </button>
                       }
                     </div>
@@ -455,12 +455,12 @@
                 <!-- 3. MATCHING PRODUCTS (With matching text highlighted) -->
                 @if (searchResults().length > 0) {
                   <div class="space-y-1.5 pt-1 border-t border-stone-100 dark:border-stone-800/80">
-                    <div class="px-2 flex items-center justify-between text-[10px] font-luxury-display uppercase tracking-widest font-bold text-stone-500 dark:text-stone-400">
+                    <div class="px-2 flex items-center justify-between text-[0.625rem] font-luxury-display uppercase tracking-widest font-bold text-stone-500 dark:text-stone-400">
                       <span class="flex items-center gap-1">
                         <span>🛍️</span>
                         <span>Matching Products (پروڈکٹس)</span>
                       </span>
-                      <span class="text-stone-400 font-mono text-[9px]">{{ searchResults().length }} shown</span>
+                      <span class="text-stone-400 font-mono text-[0.5625rem]">{{ searchResults().length }} shown</span>
                     </div>
                     <div class="divide-y divide-stone-100 dark:divide-stone-800/60">
                       @for (item of searchResults(); track item.id) {
@@ -484,7 +484,7 @@
                                 }
                               }
                             </div>
-                            <div class="text-[10px] text-stone-400 truncate uppercase tracking-wider font-luxury-display flex items-center gap-1.5 mt-0.5">
+                            <div class="text-[0.625rem] text-stone-400 truncate uppercase tracking-wider font-luxury-display flex items-center gap-1.5 mt-0.5">
                               <span class="text-amber-700 dark:text-amber-400 font-semibold">{{ item.brand }}</span>
                               <span>•</span>
                               <span>{{ item.category }}</span>
@@ -509,7 +509,7 @@
                     <div class="text-xs font-semibold text-stone-700 dark:text-stone-300">
                       No matches found for "{{ store.searchQuery() }}"
                     </div>
-                    <p class="text-[11px] text-stone-400 max-w-xs mx-auto">
+                    <p class="text-[0.6875rem] text-stone-400 max-w-xs mx-auto">
                       Try searching for watches, perfumes, bracelets, or brands like Maison Noir or Horology Studio.
                     </p>
                   </div>
@@ -533,7 +533,7 @@
                 <!-- Recent Searches Dropdown Section (Persisted Last 5 Queries) -->
                 @if (store.recentSearches().length > 0) {
                   <div class="pb-3 border-b border-stone-100 dark:border-stone-800/80">
-                    <div class="flex items-center justify-between text-[10px] uppercase font-bold tracking-widest text-stone-500 dark:text-stone-400 mb-2 font-luxury-display">
+                    <div class="flex items-center justify-between text-[0.625rem] uppercase font-bold tracking-widest text-stone-500 dark:text-stone-400 mb-2 font-luxury-display">
                       <span class="flex items-center gap-1.5 text-stone-800 dark:text-stone-200 font-semibold">
                         <svg class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <circle cx="12" cy="12" r="10" />
@@ -544,7 +544,7 @@
                       <button
                         type="button"
                         (click)="clearRecentSearches($event)"
-                        class="text-[10px] lowercase text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer font-medium flex items-center gap-1"
+                        class="text-[0.625rem] lowercase text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer font-medium flex items-center gap-1"
                         title="Clear all recent searches"
                       >
                         <span>Clear all</span>
@@ -584,7 +584,7 @@
                 
                 <!-- Popular Search Keywords -->
                 <div>
-                  <div class="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-amber-700 dark:text-amber-400 mb-2 font-luxury-display">
+                  <div class="flex items-center gap-1.5 text-[0.625rem] uppercase font-bold tracking-widest text-amber-700 dark:text-amber-400 mb-2 font-luxury-display">
                     <span>🔥</span>
                     <span>Popular Searches (مشہور تلاشیں)</span>
                   </div>
@@ -603,7 +603,7 @@
 
                 <!-- Suggested Departments -->
                 <div class="pt-2 border-t border-stone-100 dark:border-stone-800">
-                  <div class="text-[10px] uppercase font-bold tracking-widest text-stone-400 mb-2 font-luxury-display flex items-center justify-between">
+                  <div class="text-[0.625rem] uppercase font-bold tracking-widest text-stone-400 mb-2 font-luxury-display flex items-center justify-between">
                     <span>Quick Categories (براؤز کیٹیگری)</span>
                     <a routerLink="/shop" (click)="goToShop()" class="text-amber-700 dark:text-amber-400 font-bold lowercase hover:underline cursor-pointer no-underline">
                       view all in shop →
@@ -619,7 +619,7 @@
                         <div class="text-xs font-bold text-stone-800 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 truncate">
                           {{ dept.name }}
                         </div>
-                        <div class="text-[10px] font-mono text-stone-400">
+                        <div class="text-[0.625rem] font-mono text-stone-400">
                           {{ dept.count }} items
                         </div>
                       </button>
@@ -629,7 +629,7 @@
 
                 <!-- Suggested Brands -->
                 <div class="pt-2 border-t border-stone-100 dark:border-stone-800">
-                  <div class="text-[10px] uppercase font-bold tracking-widest text-stone-400 mb-2 font-luxury-display">
+                  <div class="text-[0.625rem] uppercase font-bold tracking-widest text-stone-400 mb-2 font-luxury-display">
                     Signature Brands (ٹاپ برانڈز)
                   </div>
                   <div class="flex flex-wrap gap-1.5">
@@ -641,7 +641,7 @@
                       >
                         <span>✦</span>
                         <span>{{ b.name }}</span>
-                        <span class="text-[10px] opacity-60">({{ b.count }})</span>
+                        <span class="text-[0.625rem] opacity-60">({{ b.count }})</span>
                       </button>
                     }
                   </div>
@@ -663,7 +663,7 @@
           type="button"
           (click)="store.triggerCloudSync()"
           [title]="store.cloudSyncStatus() === 'syncing' ? store.t().syncing : (store.isOffline() ? store.t().offline : store.t().synced)"
-          class="hidden 2xl:flex items-center gap-1.5 px-2 py-1.5 rounded-full text-[10px] font-luxury-display uppercase tracking-wider transition-all border cursor-pointer shrink-0"
+          class="hidden 2xl:flex items-center gap-1.5 px-2 py-1.5 rounded-full text-[0.625rem] font-luxury-display uppercase tracking-wider transition-all border cursor-pointer shrink-0"
           [class.bg-emerald-50]="store.cloudSyncStatus() === 'synced' && !store.isOffline()"
           [class.dark:bg-emerald-950/30]="store.cloudSyncStatus() === 'synced' && !store.isOffline()"
           [class.text-emerald-700]="store.cloudSyncStatus() === 'synced' && !store.isOffline()"
@@ -684,18 +684,18 @@
               <line x1="1" y1="1" x2="23" y2="23" />
               <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" />
             </svg>
-            <span class="text-[9px] font-bold">{{ store.t().offline }}</span>
+            <span class="text-[0.5625rem] font-bold">{{ store.t().offline }}</span>
           } @else if (store.cloudSyncStatus() === 'syncing') {
             <svg class="w-3.5 h-3.5 text-amber-600 animate-spin shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            <span class="text-[9px] font-bold">{{ store.t().syncing }}</span>
+            <span class="text-[0.5625rem] font-bold">{{ store.t().syncing }}</span>
           } @else {
             <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z" />
             </svg>
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-            <span class="text-[9px] font-bold">{{ store.t().synced }}</span>
+            <span class="text-[0.5625rem] font-bold">{{ store.t().synced }}</span>
           }
         </button>
 
@@ -711,7 +711,7 @@
               <circle cx="12" cy="12" r="10" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
             </svg>
-            <span class="text-[11px] font-semibold uppercase">{{ store.language() }}</span>
+            <span class="text-[0.6875rem] font-semibold uppercase">{{ store.language() }}</span>
           </button>
 
           @if (isLangDropdownOpen()) {
@@ -754,7 +754,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M18.09 10.37A6 6 0 1110.34 18" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 6h1.5a1.5 1.5 0 010 3H7m0 0h2a1.5 1.5 0 010 3H7m1-6v7" />
             </svg>
-            <span class="text-[11px] font-semibold">{{ store.currency() }}</span>
+            <span class="text-[0.6875rem] font-semibold">{{ store.currency() }}</span>
           </button>
 
           @if (isCurrencyDropdownOpen()) {
@@ -770,7 +770,7 @@
                   [class.bg-amber-500/5]="store.currency() === curr.code"
                 >
                   <span class="flex items-center gap-2">
-                    <span class="w-5 font-mono text-stone-400 dark:text-stone-500 text-[11px]">{{ curr.symbol }}</span>
+                    <span class="w-5 font-mono text-stone-400 dark:text-stone-500 text-[0.6875rem]">{{ curr.symbol }}</span>
                     <span>{{ curr.code }}</span>
                   </span>
                   @if (store.currency() === curr.code) {
@@ -833,7 +833,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
           @if (store.wishlist().length > 0) {
-            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[0.5625rem] font-bold flex items-center justify-center shadow-xs">
               {{ store.wishlist().length }}
             </span>
           }
@@ -855,7 +855,7 @@
           <span class="text-xs font-luxury-display uppercase tracking-wider hidden 2xl:inline">
             {{ store.t().cart }}
           </span>
-          <span class="w-4 h-4 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold flex items-center justify-center shrink-0">
+          <span class="w-4 h-4 rounded-full bg-amber-500 text-stone-950 text-[0.625rem] font-bold flex items-center justify-center shrink-0">
             {{ store.cartCount() }}
           </span>
         </a>
@@ -897,12 +897,12 @@
                   <div class="font-bold text-stone-900 dark:text-stone-100 truncate flex items-center justify-between gap-1">
                     <span>{{ user.name }}</span>
                     @if (user.role === 'admin') {
-                      <span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[9px] font-black uppercase">
+                      <span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[0.5625rem] font-black uppercase">
                         Admin
                       </span>
                     }
                   </div>
-                  <div class="text-[10px] text-stone-400 truncate">{{ user.email }}</div>
+                  <div class="text-[0.625rem] text-stone-400 truncate">{{ user.email }}</div>
                 </div>
 
                 @if (user.role === 'admin') {
@@ -952,7 +952,7 @@
                 <line x1="20" y1="8" x2="20" y2="14" />
                 <line x1="23" y1="11" x2="17" y2="11" />
               </svg>
-              <span class="text-[11px] font-semibold">Sign In</span>
+              <span class="text-[0.6875rem] font-semibold">Sign In</span>
             </button>
           }
         </div>
@@ -1075,7 +1075,7 @@
             </div>
             <span>{{ store.t().pushNotifications }}</span>
             @if (store.unreadNotificationCount() > 0) {
-              <span class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-400 text-[9px] font-bold">
+              <span class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-400 text-[0.5625rem] font-bold">
                 {{ store.unreadNotificationCount() }}
               </span>
             }
@@ -1156,7 +1156,7 @@
           
           @if (store.searchQuery().trim()) {
             <!-- Mobile Query Header -->
-            <div class="px-2 py-1 flex items-center justify-between border-b border-stone-100 dark:border-stone-800 text-[10px] text-stone-500 dark:text-stone-400">
+            <div class="px-2 py-1 flex items-center justify-between border-b border-stone-100 dark:border-stone-800 text-[0.625rem] text-stone-500 dark:text-stone-400">
               <span class="font-medium truncate">Search "{{ store.searchQuery() }}"</span>
               <span class="text-amber-700 dark:text-amber-400 font-bold uppercase shrink-0">Live Suggestions</span>
             </div>
@@ -1165,13 +1165,13 @@
               
               <!-- Mobile Matching Recent Searches (when typing) -->
               @if (matchingRecentSearches().length > 0) {
-                <div class="px-2 py-1 flex items-center gap-1 overflow-x-auto text-[10px] text-stone-500 dark:text-stone-400 bg-stone-50 dark:bg-stone-950/40 rounded-lg border border-stone-200/60 dark:border-stone-800/60 no-scrollbar">
-                  <span class="text-[9px] uppercase font-bold text-amber-700 dark:text-amber-400 shrink-0">Recent:</span>
+                <div class="px-2 py-1 flex items-center gap-1 overflow-x-auto text-[0.625rem] text-stone-500 dark:text-stone-400 bg-stone-50 dark:bg-stone-950/40 rounded-lg border border-stone-200/60 dark:border-stone-800/60 no-scrollbar">
+                  <span class="text-[0.5625rem] uppercase font-bold text-amber-700 dark:text-amber-400 shrink-0">Recent:</span>
                   @for (rec of matchingRecentSearches(); track rec) {
                     <button
                       type="button"
                       (click)="selectRecentSearch(rec)"
-                      class="px-2 py-0.5 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-[11px] shrink-0 font-medium"
+                      class="px-2 py-0.5 rounded-full bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-[0.6875rem] shrink-0 font-medium"
                     >
                       {{ rec }}
                     </button>
@@ -1182,7 +1182,7 @@
               <!-- 1. Matching Categories on Mobile -->
               @if (matchingCategories().length > 0) {
                 <div class="space-y-1">
-                  <div class="px-1 text-[9px] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400 flex items-center justify-between">
+                  <div class="px-1 text-[0.5625rem] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400 flex items-center justify-between">
                     <span>🏷️ Categories (کیٹیگریز)</span>
                     <span class="text-stone-400 font-mono">{{ matchingCategories().length }}</span>
                   </div>
@@ -1205,7 +1205,7 @@
                             }
                           </span>
                         </div>
-                        <span class="text-[10px] font-mono text-amber-700 dark:text-amber-400 font-bold shrink-0">
+                        <span class="text-[0.625rem] font-mono text-amber-700 dark:text-amber-400 font-bold shrink-0">
                           {{ cat.count }} items
                         </span>
                       </button>
@@ -1217,7 +1217,7 @@
               <!-- 2. Matching Brands on Mobile -->
               @if (matchingBrands().length > 0) {
                 <div class="space-y-1 pt-1 border-t border-stone-100 dark:border-stone-800">
-                  <div class="px-1 text-[9px] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400 flex items-center justify-between">
+                  <div class="px-1 text-[0.5625rem] font-luxury-display uppercase tracking-widest font-bold text-amber-800 dark:text-amber-400 flex items-center justify-between">
                     <span>✦ Brands (مشہور برانڈز)</span>
                     <span class="text-stone-400 font-mono">{{ matchingBrands().length }}</span>
                   </div>
@@ -1238,7 +1238,7 @@
                             }
                           }
                         </span>
-                        <span class="text-[10px] opacity-60 font-mono">({{ b.count }})</span>
+                        <span class="text-[0.625rem] opacity-60 font-mono">({{ b.count }})</span>
                       </button>
                     }
                   </div>
@@ -1248,7 +1248,7 @@
               <!-- 3. Matching Products on Mobile -->
               @if (searchResults().length > 0) {
                 <div class="space-y-1 pt-1 border-t border-stone-100 dark:border-stone-800">
-                  <div class="px-1 text-[9px] font-luxury-display uppercase tracking-widest font-bold text-stone-400 flex items-center justify-between">
+                  <div class="px-1 text-[0.5625rem] font-luxury-display uppercase tracking-widest font-bold text-stone-400 flex items-center justify-between">
                     <span>🛍️ Products (پروڈکٹس)</span>
                     <span class="text-stone-400 font-mono">{{ searchResults().length }}</span>
                   </div>
@@ -1274,7 +1274,7 @@
                               }
                             }
                           </div>
-                          <div class="text-[10px] text-stone-400 truncate font-luxury-display">
+                          <div class="text-[0.625rem] text-stone-400 truncate font-luxury-display">
                             {{ item.brand || item.category }}
                           </div>
                           <div class="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
@@ -1311,7 +1311,7 @@
               <!-- Recent Searches on Mobile (Persisted Last 5 Queries) -->
               @if (store.recentSearches().length > 0) {
                 <div class="pb-2.5 border-b border-stone-100 dark:border-stone-800">
-                  <div class="flex items-center justify-between text-[10px] uppercase font-bold tracking-widest text-stone-500 dark:text-stone-400 mb-1.5 font-luxury-display">
+                  <div class="flex items-center justify-between text-[0.625rem] uppercase font-bold tracking-widest text-stone-500 dark:text-stone-400 mb-1.5 font-luxury-display">
                     <span class="flex items-center gap-1 text-stone-800 dark:text-stone-200 font-semibold">
                       <svg class="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10" />
@@ -1322,14 +1322,14 @@
                     <button
                       type="button"
                       (click)="clearRecentSearches($event)"
-                      class="text-[9px] lowercase text-stone-400 hover:text-rose-600 transition-colors cursor-pointer"
+                      class="text-[0.5625rem] lowercase text-stone-400 hover:text-rose-600 transition-colors cursor-pointer"
                     >
                       clear all
                     </button>
                   </div>
                   <div class="flex flex-wrap gap-1">
                     @for (item of store.recentSearches(); track item) {
-                      <div class="inline-flex items-center bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200/80 dark:border-stone-700 rounded-full pl-2 pr-1 py-0.5 text-[11px] font-medium shadow-2xs">
+                      <div class="inline-flex items-center bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200/80 dark:border-stone-700 rounded-full pl-2 pr-1 py-0.5 text-[0.6875rem] font-medium shadow-2xs">
                         <button
                           type="button"
                           (click)="selectRecentSearch(item)"
@@ -1358,7 +1358,7 @@
               }
 
               <div>
-                <div class="text-[10px] uppercase font-bold tracking-widest text-amber-700 dark:text-amber-400 mb-1.5 font-luxury-display">
+                <div class="text-[0.625rem] uppercase font-bold tracking-widest text-amber-700 dark:text-amber-400 mb-1.5 font-luxury-display">
                   🔥 Trending Searches
                 </div>
                 <div class="flex flex-wrap gap-1">
@@ -1366,7 +1366,7 @@
                     <button
                       type="button"
                       (click)="applySearchSuggestion(kw)"
-                      class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[11px] font-medium transition-colors cursor-pointer"
+                      class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[0.6875rem] font-medium transition-colors cursor-pointer"
                     >
                       {{ kw }}
                     </button>
@@ -1375,7 +1375,7 @@
               </div>
 
               <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800">
-                <div class="text-[10px] uppercase font-bold tracking-widest text-stone-400 mb-1.5 font-luxury-display">
+                <div class="text-[0.625rem] uppercase font-bold tracking-widest text-stone-400 mb-1.5 font-luxury-display">
                   Top Categories
                 </div>
                 <div class="grid grid-cols-2 gap-1">
@@ -1392,7 +1392,7 @@
               </div>
 
               <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800">
-                <div class="text-[10px] uppercase font-bold tracking-widest text-stone-400 mb-1.5 font-luxury-display">
+                <div class="text-[0.625rem] uppercase font-bold tracking-widest text-stone-400 mb-1.5 font-luxury-display">
                   Popular Brands
                 </div>
                 <div class="flex flex-wrap gap-1">
@@ -1400,7 +1400,7 @@
                     <button
                       type="button"
                       (click)="selectSuggestedBrand(b.name)"
-                      class="px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[11px] font-medium"
+                      class="px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[0.6875rem] font-medium"
                     >
                       ✦ {{ b.name }}
                     </button>
@@ -1450,7 +1450,7 @@
                 <span>{{ store.t().pushNotifications }}</span>
               }
             </h3>
-            <span class="text-[10px] text-stone-500 dark:text-stone-400">
+            <span class="text-[0.625rem] text-stone-500 dark:text-stone-400">
               @if (store.currentUser()?.role === 'admin') {
                 Customer bookings & store alerts
               } @else {
@@ -1462,13 +1462,13 @@
 
         <div class="flex items-center gap-2 shrink-0">
           @if (store.unreadRoleNotificationCount() > 0) {
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 text-[10px] font-bold border border-amber-500/20">
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 text-[0.625rem] font-bold border border-amber-500/20">
               {{ store.unreadRoleNotificationCount() }} new
             </span>
             <button
               type="button"
               (click)="store.markAllNotificationsRead()"
-              class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline uppercase tracking-wider font-semibold cursor-pointer"
+              class="text-[0.625rem] text-amber-700 dark:text-amber-400 hover:underline uppercase tracking-wider font-semibold cursor-pointer"
             >
               {{ store.t().markAllAsRead }}
             </button>
@@ -1513,14 +1513,14 @@
                 <span class="w-2 h-2 rounded-full shrink-0" [class.bg-amber-500]="!notif.read" [class.bg-stone-400]="notif.read"></span>
                 <span class="text-xs font-bold text-stone-900 dark:text-stone-100 truncate">{{ notif.title }}</span>
               </div>
-              <span class="text-[9px] text-stone-400 font-mono shrink-0">{{ notif.timestamp }}</span>
+              <span class="text-[0.5625rem] text-stone-400 font-mono shrink-0">{{ notif.timestamp }}</span>
             </div>
 
             <!-- Message Text -->
-            <p class="text-[11px] text-stone-600 dark:text-stone-300 leading-snug">{{ notif.message }}</p>
+            <p class="text-[0.6875rem] text-stone-600 dark:text-stone-300 leading-snug">{{ notif.message }}</p>
 
             @if (notif.customerName || notif.amount) {
-              <div class="mt-1 flex items-center gap-2 text-[10px] text-stone-500 dark:text-stone-400 font-mono">
+              <div class="mt-1 flex items-center gap-2 text-[0.625rem] text-stone-500 dark:text-stone-400 font-mono">
                 @if (notif.customerName) {
                   <span>Customer: <strong class="text-stone-800 dark:text-stone-200">{{ notif.customerName }}</strong></span>
                 }
@@ -1540,7 +1540,7 @@
       </div>
 
       <!-- Footer Info -->
-      <div class="px-3.5 py-1.5 bg-stone-50 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 text-[10px] text-stone-500 dark:text-stone-400 flex items-center justify-between shrink-0">
+      <div class="px-3.5 py-1.5 bg-stone-50 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 text-[0.625rem] text-stone-500 dark:text-stone-400 flex items-center justify-between shrink-0">
         <span class="flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
           Live Store Alerts

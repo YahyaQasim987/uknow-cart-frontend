@@ -21,7 +21,7 @@
         [attr.x]="paddingLeft - 8" 
         [attr.y]="grid.y + 4" 
         text-anchor="end" 
-        class="text-[10px] font-mono fill-stone-400 dark:fill-stone-500 select-none"
+        class="text-[0.625rem] font-mono fill-stone-400 dark:fill-stone-500 select-none"
       >
         {{ formatY(grid.value) }}
       </text>
@@ -49,7 +49,7 @@
           [attr.x]="bar.x + bar.width / 2" 
           [attr.y]="bar.y - 6" 
           text-anchor="middle" 
-          class="text-[10px] font-mono font-black fill-stone-900 dark:fill-white"
+          class="text-[0.625rem] font-mono font-black fill-stone-900 dark:fill-white"
         >
           {{ prefix() }}{{ formatTooltipValue(bar.value) }}{{ suffix() }}
         </text>
@@ -60,7 +60,7 @@
         [attr.x]="bar.x + bar.width / 2" 
         [attr.y]="height - 6" 
         text-anchor="middle" 
-        class="text-[10px] font-mono fill-stone-500 dark:fill-stone-400 select-none"
+        class="text-[0.625rem] font-mono fill-stone-500 dark:fill-stone-400 select-none"
         [class.font-bold]="hoveredIndex() === i"
         [class.fill-stone-900]="hoveredIndex() === i"
         [class.dark:fill-stone-100]="hoveredIndex() === i"
@@ -76,12 +76,12 @@
       class="absolute z-20 pointer-events-none -translate-x-1/2 -top-2 bg-stone-900/95 dark:bg-stone-950/95 text-white px-3 py-2 rounded-2xl shadow-xl border border-stone-700/80 backdrop-blur-md text-xs whitespace-nowrap transition-all duration-150"
       [style.left.px]="b.x + b.width / 2"
     >
-      <div class="font-bold text-stone-300 text-[10px] tracking-wide">{{ b.label }}</div>
+      <div class="font-bold text-stone-300 text-[0.625rem] tracking-wide">{{ b.label }}</div>
       <div class="flex items-center gap-1.5 font-mono font-black text-amber-400 text-xs">
         <span>{{ prefix() }}{{ formatTooltipValue(b.value) }}{{ suffix() }}</span>
       </div>
       @if (b.sublabel) {
-        <div class="text-[9px] text-stone-400 mt-0.5">{{ b.sublabel }}</div>
+        <div class="text-[0.5625rem] text-stone-400 mt-0.5">{{ b.sublabel }}</div>
       }
     </div>
   }

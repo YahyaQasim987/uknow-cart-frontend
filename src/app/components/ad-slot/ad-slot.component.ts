@@ -11,7 +11,7 @@ import { AdPlacement, StoreAd } from '../../models/ad.model';
   template: `
     @if (activeAd(); as ad) {
       <div 
-        class="w-full relative group overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-stone-900 via-stone-850 to-stone-950 text-white shadow-xl my-4 transition-all duration-300 hover:border-amber-400/60"
+        class="w-full relative group overflow-hidden rounded-2xl border border-amber-500/30 bg-linear-to-r from-stone-900 via-stone-850 to-stone-950 text-white shadow-xl my-4 transition-all duration-300 hover:border-amber-400/60"
         [class]="customClass()"
       >
         <!-- Background Atmospheric Backdrop -->
@@ -27,11 +27,11 @@ import { AdPlacement, StoreAd } from '../../models/ad.model';
         <div class="relative z-10 p-4 sm:p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[10px] font-bold uppercase tracking-widest font-mono">
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[0.625rem] font-bold uppercase tracking-widest font-mono">
                 Featured Partner
               </span>
               @if (ad.badge) {
-                <span class="px-2 py-0.5 rounded-full bg-white/10 text-stone-200 text-[10px] font-semibold tracking-wider">
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-stone-200 text-[0.625rem] font-semibold tracking-wider">
                   {{ ad.badge }}
                 </span>
               }
@@ -50,7 +50,7 @@ import { AdPlacement, StoreAd } from '../../models/ad.model';
             <button
               type="button"
               (click)="handleClick(ad)"
-              class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs sm:text-sm shadow-lg hover:shadow-amber-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 group-hover:scale-102"
+              class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-linear-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs sm:text-sm shadow-lg hover:shadow-amber-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 group-hover:scale-102"
             >
               <span>{{ ad.ctaText || 'Learn More' }}</span>
               <span class="text-xs">→</span>

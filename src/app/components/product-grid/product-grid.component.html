@@ -4,14 +4,14 @@
   <!-- Top Section Title & Mobile Filter Trigger Bar -->
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 2xl:mb-8 pb-4 border-b border-stone-200/80 dark:border-stone-800">
     <div>
-      <span class="text-[10px] 2xl:text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block mb-1">
+      <span class="text-[0.625rem] 2xl:text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold block mb-1">
         @if (store.selectedCategory() !== 'all') {
           Department: {{ store.selectedCategory() }}
         } @else {
           Multi-Vendor Marketplace
         }
       </span>
-      <h2 class="font-luxury-display text-2xl sm:text-3xl 2xl:text-4xl min-[1800px]:text-5xl font-black text-stone-900 dark:text-stone-100 flex items-center gap-2 flex-wrap">
+      <h2 class="font-luxury-display text-2xl sm:text-3xl 2xl:text-4xl min-[112.5rem]:text-5xl font-black text-stone-900 dark:text-stone-100 flex items-center gap-2 flex-wrap">
         @if (store.selectedSubCategory() !== 'all') {
           <span>{{ store.selectedSubCategory() }}</span>
         } @else if (store.selectedCategory() !== 'all') {
@@ -77,7 +77,7 @@
             Filter Masterpieces
           </h3>
         </div>
-        <span class="text-[10px] font-mono text-stone-400 dark:text-stone-500 font-semibold">
+        <span class="text-[0.625rem] font-mono text-stone-400 dark:text-stone-500 font-semibold">
           {{ store.shopTotal() }} matching
         </span>
       </div>
@@ -89,13 +89,13 @@
             <span>💰</span>
             <span>Price Range</span>
           </span>
-          <span class="font-mono font-bold text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/80 text-[11px]">
+          <span class="font-mono font-bold text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/80 text-[0.6875rem]">
             {{ store.formatPKR(store.minPrice()) }} — {{ store.formatPKR(store.maxPrice()) }}
           </span>
         </div>
 
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono text-stone-400">Rs. 0</span>
+          <span class="text-[0.625rem] font-mono text-stone-400">Rs. 0</span>
           <input
             type="range"
             min="0"
@@ -105,7 +105,7 @@
             (input)="onMaxChange($event)"
             class="w-full accent-amber-600 cursor-pointer h-1.5 bg-stone-100 dark:bg-stone-800 rounded-lg"
           />
-          <span class="text-[10px] font-mono text-stone-400">{{ store.formatPKR(store.catalogMaxPrice()) }}</span>
+          <span class="text-[0.625rem] font-mono text-stone-400">{{ store.formatPKR(store.catalogMaxPrice()) }}</span>
         </div>
 
         <!-- Quick Price Chips -->
@@ -113,7 +113,7 @@
           <button
             type="button"
             (click)="setQuickPrice(0, store.catalogMaxPrice())"
-            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border text-center"
+            class="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold transition-all cursor-pointer border text-center"
             [class.bg-stone-900]="store.minPrice() === 0 && store.maxPrice() === store.catalogMaxPrice()"
             [class.text-white]="store.minPrice() === 0 && store.maxPrice() === store.catalogMaxPrice()"
             [class.border-stone-900]="store.minPrice() === 0 && store.maxPrice() === store.catalogMaxPrice()"
@@ -130,7 +130,7 @@
           <button
             type="button"
             (click)="setQuickPrice(0, 50000)"
-            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border text-center"
+            class="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold transition-all cursor-pointer border text-center"
             [class.bg-stone-900]="store.minPrice() === 0 && store.maxPrice() === 50000"
             [class.text-white]="store.minPrice() === 0 && store.maxPrice() === 50000"
             [class.border-stone-900]="store.minPrice() === 0 && store.maxPrice() === 50000"
@@ -147,7 +147,7 @@
           <button
             type="button"
             (click)="setQuickPrice(100, 5000)"
-            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border text-center"
+            class="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold transition-all cursor-pointer border text-center"
             [class.bg-stone-900]="store.minPrice() === 100 && store.maxPrice() === 5000"
             [class.text-white]="store.minPrice() === 100 && store.maxPrice() === 5000"
             [class.border-stone-900]="store.minPrice() === 100 && store.maxPrice() === 5000"
@@ -164,7 +164,7 @@
           <button
             type="button"
             (click)="setQuickPrice(5000, 15000)"
-            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border text-center"
+            class="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold transition-all cursor-pointer border text-center"
             [class.bg-stone-900]="store.minPrice() === 5000 && store.maxPrice() === 15000"
             [class.text-white]="store.minPrice() === 5000 && store.maxPrice() === 15000"
             [class.border-stone-900]="store.minPrice() === 5000 && store.maxPrice() === 15000"
@@ -181,7 +181,7 @@
           <button
             type="button"
             (click)="setQuickPrice(15000, 50000)"
-            class="px-2 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border text-center"
+            class="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold transition-all cursor-pointer border text-center"
             [class.bg-stone-900]="store.minPrice() === 15000 && store.maxPrice() === 50000"
             [class.text-white]="store.minPrice() === 15000 && store.maxPrice() === 50000"
             [class.border-stone-900]="store.minPrice() === 15000 && store.maxPrice() === 50000"
@@ -199,7 +199,7 @@
 
       <!-- 2. LUXURY TIER FILTER -->
       <div class="pt-3.5 border-t border-stone-200/70 dark:border-stone-800 space-y-2">
-        <span class="text-[10px] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
+        <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
           💎 Luxury Tier:
         </span>
         <div class="flex flex-wrap gap-1.5">
@@ -239,14 +239,14 @@
                 Brands
               </span>
               @if (store.selectedBrand() !== 'all') {
-                <span class="px-1.5 py-0.2 rounded-md bg-amber-600 text-white text-[9px] font-bold">1</span>
+                <span class="px-1.5 py-0.2 rounded-md bg-amber-600 text-white text-[0.5625rem] font-bold">1</span>
               }
             </div>
             <div class="flex items-center gap-2">
               @if (store.selectedBrand() !== 'all') {
                 <span
                   (click)="$event.stopPropagation(); store.clearBrand(); currentPage.set(1)"
-                  class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
+                  class="text-[0.625rem] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
                 >
                   Clear
                 </span>
@@ -269,7 +269,7 @@
               <button
                 type="button"
                 (click)="store.clearBrand(); currentPage.set(1)"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer border"
+                class="px-2.5 py-1 rounded-lg text-[0.6875rem] font-medium transition-all cursor-pointer border"
                 [class.bg-stone-900]="store.selectedBrand() === 'all'"
                 [class.dark:bg-stone-100]="store.selectedBrand() === 'all'"
                 [class.text-white]="store.selectedBrand() === 'all'"
@@ -290,7 +290,7 @@
                 <button
                   type="button"
                   (click)="store.selectBrand(b.name); currentPage.set(1)"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer border"
+                  class="px-2.5 py-1 rounded-lg text-[0.6875rem] font-medium transition-all cursor-pointer border"
                   [class.bg-amber-600]="isBrandChosen"
                   [class.text-white]="isBrandChosen"
                   [class.border-amber-600]="isBrandChosen"
@@ -323,14 +323,14 @@
               Categories
             </span>
             @if (store.selectedCategory() !== 'all') {
-              <span class="px-1.5 py-0.2 rounded-md bg-amber-600 text-white text-[9px] font-bold">1</span>
+              <span class="px-1.5 py-0.2 rounded-md bg-amber-600 text-white text-[0.5625rem] font-bold">1</span>
             }
           </div>
           <div class="flex items-center gap-2">
             @if (store.selectedCategory() !== 'all') {
               <span
                 (click)="$event.stopPropagation(); store.selectCategory('all', 'all', store.selectedBrand()); currentPage.set(1)"
-                class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
+                class="text-[0.625rem] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
               >
                 Reset
               </span>
@@ -369,7 +369,7 @@
                 <span>🌟</span>
                 <span>All Collections</span>
               </span>
-              <span class="text-[10px] font-mono opacity-80">({{ store.products().length }})</span>
+              <span class="text-[0.625rem] font-mono opacity-80">({{ store.products().length }})</span>
             </button>
 
             <!-- Individual Departments -->
@@ -391,7 +391,7 @@
                   <span>{{ dept.icon }}</span>
                   <span class="truncate">{{ dept.name }}</span>
                 </span>
-                <span class="text-[10px] font-mono opacity-80">({{ dept.count }})</span>
+                <span class="text-[0.625rem] font-mono opacity-80">({{ dept.count }})</span>
               </button>
             }
           </div>
@@ -412,14 +412,14 @@
                 Sub-Categories
               </span>
               @if (store.selectedSubCategory() !== 'all') {
-                <span class="px-1.5 py-0.2 rounded-md bg-amber-600 text-white text-[9px] font-bold">1</span>
+                <span class="px-1.5 py-0.2 rounded-md bg-amber-600 text-white text-[0.5625rem] font-bold">1</span>
               }
             </div>
             <div class="flex items-center gap-2">
               @if (store.selectedSubCategory() !== 'all') {
                 <span
                   (click)="$event.stopPropagation(); store.clearSubCategory(); currentPage.set(1)"
-                  class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
+                  class="text-[0.625rem] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
                 >
                   Clear
                 </span>
@@ -475,7 +475,7 @@
                   [class.border-stone-200]="!isSubChosen"
                   [class.dark:border-stone-700]="!isSubChosen"
                 >
-                  {{ sub.name }} <span class="text-[10px] opacity-75">({{ sub.count }})</span>
+                  {{ sub.name }} <span class="text-[0.625rem] opacity-75">({{ sub.count }})</span>
                 </button>
               }
             </div>
@@ -500,7 +500,7 @@
           </span>
 
           @if (store.sortBy() !== 'relevance') {
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold text-[10px] border border-amber-300/50">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold text-[0.625rem] border border-amber-300/50">
               <span>Sort:</span>
               <span>{{ currentSortLabel() }}</span>
               <button 
@@ -555,7 +555,7 @@
                 role="listbox"
                 aria-label="Sort products"
               >
-                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 border-b border-stone-100 dark:border-stone-800 mb-1">
+                <div class="px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 border-b border-stone-100 dark:border-stone-800 mb-1">
                   Sort Options
                 </div>
                 
@@ -592,7 +592,7 @@
                           <span class="text-amber-600 dark:text-amber-400 text-xs font-bold">✓</span>
                         }
                       </div>
-                      <div class="text-[10px] text-stone-400 dark:text-stone-500 font-normal truncate">
+                      <div class="text-[0.625rem] text-stone-400 dark:text-stone-500 font-normal truncate">
                         {{ opt.description }}
                       </div>
                     </div>
@@ -623,7 +623,7 @@
         </div>
       } @else {
         <!-- Products Grid: Responsive 2-column on mobile, 3-column on tablet, and 4-5 column on high-res desktop -->
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1800px]:grid-cols-4 min-[2200px]:grid-cols-5 gap-2.5 sm:gap-3.5 md:gap-4.5 2xl:gap-5">
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[112.5rem]:grid-cols-4 min-[137.5rem]:grid-cols-5 gap-2.5 sm:gap-3.5 md:gap-4.5 2xl:gap-5">
           @if (store.shopLoading()) {
             <!-- One skeleton per product this page will actually contain. -->
             @for (placeholder of skeletonCards(); track placeholder) {
@@ -745,7 +745,7 @@
                 <span>💰</span>
                 <span>Price Range:</span>
               </span>
-              <span class="text-amber-700 dark:text-amber-400 font-mono text-[11px] bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-900">
+              <span class="text-amber-700 dark:text-amber-400 font-mono text-[0.6875rem] bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-900">
                 {{ store.formatPKR(store.minPrice()) }} — {{ store.formatPKR(store.maxPrice()) }}
               </span>
             </div>
@@ -762,7 +762,7 @@
 
           <!-- Luxury Tier in Mobile Drawer (Second) -->
           <div class="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2">
-            <span class="text-[10px] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
+            <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
               💎 Luxury Tier:
             </span>
             <div class="flex flex-wrap gap-1.5">
@@ -791,14 +791,14 @@
           @if (store.availableBrands().length > 0) {
             <div class="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
+                <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
                   🏷️ Brands:
                 </span>
                 @if (store.selectedBrand() !== 'all') {
                   <button
                     type="button"
                     (click)="store.clearBrand(); currentPage.set(1)"
-                    class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
+                    class="text-[0.625rem] text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
                   >
                     Clear
                   </button>
@@ -847,7 +847,7 @@
 
           <!-- Departments / Categories in Mobile Drawer (Fourth) -->
           <div class="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2">
-            <span class="text-[10px] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
+            <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
               🗂️ Categories:
             </span>
             <div class="space-y-1">
@@ -863,7 +863,7 @@
                 [class.dark:bg-stone-900]="store.selectedCategory() !== 'all'"
               >
                 <span>🌟 All Collections</span>
-                <span class="text-[10px] font-mono">({{ store.products().length }})</span>
+                <span class="text-[0.625rem] font-mono">({{ store.products().length }})</span>
               </button>
 
               @for (dept of store.availableDepartments(); track dept.id) {
@@ -883,7 +883,7 @@
                     <span>{{ dept.icon }}</span>
                     <span>{{ dept.name }}</span>
                   </span>
-                  <span class="text-[10px] font-mono">({{ dept.count }})</span>
+                  <span class="text-[0.625rem] font-mono">({{ dept.count }})</span>
                 </button>
               }
             </div>
@@ -892,7 +892,7 @@
           <!-- Sub-categories in Mobile Drawer (Fifth) -->
           @if (store.availableSubCategories().length > 0) {
             <div class="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2">
-              <span class="text-[10px] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
+              <span class="text-[0.625rem] font-luxury-display uppercase tracking-widest text-stone-400 font-bold block">
                 📂 Sub-Categories:
               </span>
               <div class="flex flex-wrap gap-1.5">

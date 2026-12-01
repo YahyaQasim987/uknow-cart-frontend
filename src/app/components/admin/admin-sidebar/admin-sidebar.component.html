@@ -22,8 +22,8 @@
       <div class="relative w-8 h-8 rounded-xl bg-linear-to-b from-stone-900 via-stone-950 to-black text-white flex items-center justify-center border border-amber-500/40 shadow-xs shrink-0 ring-1 ring-amber-400/20 overflow-hidden">
         <div class="absolute inset-0 bg-linear-to-tr from-transparent via-amber-400/10 to-transparent pointer-events-none opacity-60"></div>
         <div class="flex flex-col items-center justify-center leading-none relative z-10">
-          <span class="text-[6px] text-amber-400/90 leading-none mb-0.5">✦</span>
-          <span class="font-luxury-display font-black text-[11px] tracking-[0.14em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent">
+          <span class="text-[0.375rem] text-amber-400/90 leading-none mb-0.5">✦</span>
+          <span class="font-luxury-display font-black text-[0.6875rem] tracking-[0.14em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent">
             UK
           </span>
         </div>
@@ -74,7 +74,7 @@
     @for (group of navGroups(); track group.groupTitle) {
       <div class="space-y-1">
         @if (!isCollapsed()) {
-          <div class="px-3 pb-1 text-[10px] uppercase tracking-wider font-bold text-stone-400 dark:text-stone-500">
+          <div class="px-3 pb-1 text-[0.625rem] uppercase tracking-wider font-bold text-stone-400 dark:text-stone-500">
             {{ group.groupTitle }}
           </div>
         } @else {
@@ -214,7 +214,7 @@
                   <span class="truncate">{{ item.label }}</span>
                   @if (item.badge !== undefined && item.badge !== null) {
                     <span
-                      class="px-1.5 py-0.5 rounded-md text-[10px] tracking-tight ml-2 shrink-0"
+                      class="px-1.5 py-0.5 rounded-md text-[0.625rem] tracking-tight ml-2 shrink-0"
                       [class.bg-stone-800]="isActive"
                       [class.text-stone-200]="isActive"
                       [class]="!isActive ? (item.badgeColor || 'bg-stone-100 text-stone-600 border border-stone-200') : ''"
@@ -255,7 +255,7 @@
             <span class="text-xs font-bold text-stone-900 dark:text-stone-100 block truncate">
               {{ store.currentUser()?.name || 'Administrator' }}
             </span>
-            <span class="text-[10px] text-stone-500 dark:text-stone-400 font-medium block truncate">
+            <span class="text-[0.625rem] text-stone-500 dark:text-stone-400 font-medium block truncate">
               {{ store.currentUser()?.role === 'admin' ? 'Role: Administrator' : 'Executive Suite' }} • Online
             </span>
           </div>
@@ -279,8 +279,8 @@
       </svg>
       @if (!isCollapsed()) {
         <div class="flex-1 flex items-center justify-between text-left truncate">
-          <span class="truncate uppercase tracking-wider text-[11px] font-black">Sign Out (Logout)</span>
-          <span class="text-[9px] uppercase tracking-wider font-extrabold text-rose-100 bg-rose-700/90 px-2 py-0.5 rounded-md">
+          <span class="truncate uppercase tracking-wider text-[0.6875rem] font-black">Sign Out (Logout)</span>
+          <span class="text-[0.5625rem] uppercase tracking-wider font-extrabold text-rose-100 bg-rose-700/90 px-2 py-0.5 rounded-md">
             Exit
           </span>
         </div>

@@ -133,16 +133,16 @@
             <!-- Category Tag Badge + Image Action -->
             <div class="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
               <div class="min-w-0 space-y-1">
-                <span class="inline-flex max-w-full px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-[11px] font-bold uppercase tracking-wider border border-white/20">
+                <span class="inline-flex max-w-full px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-[0.6875rem] font-bold uppercase tracking-wider border border-white/20">
                   <span class="min-w-0 truncate">✦ {{ cat.name }}</span>
                 </span>
                 <div>
                   @if (cat.hasDedicatedImage) {
-                    <span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-500/90 text-white text-[9px] font-mono font-bold">
+                    <span class="inline-flex px-2 py-0.5 rounded-full bg-emerald-500/90 text-white text-[0.5625rem] font-mono font-bold">
                       ✓ Dedicated Image
                     </span>
                   } @else {
-                    <span class="inline-flex px-2 py-0.5 rounded-full bg-stone-800/80 text-amber-300 text-[9px] font-mono">
+                    <span class="inline-flex px-2 py-0.5 rounded-full bg-stone-800/80 text-amber-300 text-[0.5625rem] font-mono">
                       Product Fallback
                     </span>
                   }
@@ -152,7 +152,7 @@
               <button
                 type="button"
                 (click)="openImageEditor('category', cat.id, cat.name, cat.image)"
-                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-xl bg-white/90 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 dark:hover:bg-amber-500 dark:hover:text-stone-950 text-stone-800 dark:text-stone-200 text-[11px] font-bold backdrop-blur-xs transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
+                class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-xl bg-white/90 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 dark:hover:bg-amber-500 dark:hover:text-stone-950 text-stone-800 dark:text-stone-200 text-[0.6875rem] font-bold backdrop-blur-xs transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
               >
                 <span>📷</span>
                 <span>Change Image</span>
@@ -161,7 +161,7 @@
 
             <!-- Bottom Banner Info -->
             <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-white text-xs">
-              <span class="min-w-0 truncate font-mono text-[11px] opacity-90">
+              <span class="min-w-0 truncate font-mono text-[0.6875rem] opacity-90">
                 {{ cat.count }} Products Listed
               </span>
               <button
@@ -185,7 +185,7 @@
                 <button
                   type="button"
                   (click)="openAddModal('subcategory')"
-                  class="text-[11px] text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
+                  class="text-[0.6875rem] text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
                 >
                   + Add Sub-Category
                 </button>
@@ -210,7 +210,7 @@
                           <div class="text-xs font-bold text-stone-900 dark:text-stone-100 truncate">
                             {{ sub.name }}
                           </div>
-                          <div class="flex items-center gap-1.5 text-[10px] text-stone-500 dark:text-stone-400">
+                          <div class="flex items-center gap-1.5 text-[0.625rem] text-stone-500 dark:text-stone-400">
                             <span>{{ sub.count }} items</span>
                             @if (sub.hasDedicatedImage) {
                               <span class="text-emerald-700 dark:text-emerald-400 font-semibold">• Custom Image</span>
@@ -233,7 +233,7 @@
               }
             </div>
 
-            <div class="pt-2 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between gap-2 text-[11px] text-stone-400">
+            <div class="pt-2 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between gap-2 text-[0.6875rem] text-stone-400">
               <span class="min-w-0 truncate">Category Key: <code class="font-mono text-stone-600 dark:text-stone-300">{{ cat.id }}</code></span>
               <button
                 type="button"
@@ -262,11 +262,11 @@
                 [alt]="sub.subCategoryName"
                 class="w-full h-full object-cover"
               />
-              <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-white text-[9px] font-bold uppercase tracking-wider">
+              <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-white text-[0.5625rem] font-bold uppercase tracking-wider">
                 {{ sub.categoryName }}
               </div>
               @if (sub.hasDedicatedImage) {
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[8px] font-mono font-bold">
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[0.5rem] font-mono font-bold">
                   ✓ Custom Image
                 </span>
               }
@@ -276,7 +276,7 @@
               <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100 break-words">
                 {{ sub.subCategoryName }}
               </h3>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+              <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400">
                 {{ sub.count }} Products Registered
               </p>
             </div>
@@ -330,11 +330,11 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent"></div>
                 
                 @if (b.hasDedicatedImage) {
-                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[8px] font-mono font-bold shadow-xs">
+                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[0.5rem] font-mono font-bold shadow-xs">
                     ✓ Custom Brand Image
                   </span>
                 } @else {
-                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-stone-800/80 text-amber-300 text-[8px] font-mono">
+                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-stone-800/80 text-amber-300 text-[0.5rem] font-mono">
                     Product Fallback
                   </span>
                 }
@@ -347,13 +347,13 @@
               </div>
 
               <div class="flex items-center justify-between text-xs">
-                <span class="text-stone-500 dark:text-stone-400 font-mono text-[11px]">
+                <span class="text-stone-500 dark:text-stone-400 font-mono text-[0.6875rem]">
                   {{ b.count }} Products Listed
                 </span>
                 <button
                   type="button"
                   (click)="viewProductsByBrand(b.name)"
-                  class="text-amber-700 dark:text-amber-400 hover:underline font-bold text-[11px] cursor-pointer"
+                  class="text-amber-700 dark:text-amber-400 hover:underline font-bold text-[0.6875rem] cursor-pointer"
                 >
                   View Products →
                 </button>
@@ -382,7 +382,7 @@
         <!-- Modal Header -->
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[10px] font-bold uppercase tracking-wider mb-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">
               <span>📷</span>
               <span>Edit Dedicated {{ target.type === 'category' ? 'Category' : (target.type === 'subcategory' ? 'Sub-Category' : 'Brand') }} Image</span>
             </div>
@@ -465,7 +465,7 @@
                 class="p-1.5 rounded-xl border border-stone-200 dark:border-stone-800 hover:border-amber-500 bg-stone-50 dark:bg-stone-800/60 flex items-center gap-2 text-left cursor-pointer transition-all"
               >
                 <img [src]="p.url" [alt]="p.title" class="w-7 h-7 rounded-lg object-cover shrink-0" />
-                <span class="text-[10px] font-medium text-stone-800 dark:text-stone-200 truncate">
+                <span class="text-[0.625rem] font-medium text-stone-800 dark:text-stone-200 truncate">
                   {{ p.title }}
                 </span>
               </button>
@@ -506,7 +506,7 @@
               <span>🖼️</span>
               <span>Assign Dedicated Visual Image</span>
             </h3>
-            <p class="text-[11px] text-stone-400 mt-0.5">Select category, sub-category, or brand from the list</p>
+            <p class="text-[0.6875rem] text-stone-400 mt-0.5">Select category, sub-category, or brand from the list</p>
           </div>
           <button (click)="closeAddModal()" class="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 text-sm font-bold cursor-pointer">✕</button>
         </div>
@@ -579,7 +579,7 @@
             <button
               type="button"
               (click)="isCustomEntry.set(!isCustomEntry())"
-              class="text-[11px] text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
+              class="text-[0.6875rem] text-amber-700 dark:text-amber-400 hover:underline font-medium cursor-pointer"
             >
               {{ isCustomEntry() ? '← Choose from existing' : '+ Or type custom' }}
             </button>
@@ -676,7 +676,7 @@
 
         <!-- Quick Presets -->
         <div class="space-y-1">
-          <label class="text-[11px] font-bold text-stone-400 block">Or pick a curated preset:</label>
+          <label class="text-[0.6875rem] font-bold text-stone-400 block">Or pick a curated preset:</label>
           <div class="flex gap-2 overflow-x-auto no-scrollbar py-1">
             @for (p of presetSuggestions; track p.title) {
               <button
@@ -685,7 +685,7 @@
                 class="p-1 rounded-lg border border-stone-200 dark:border-stone-800 hover:border-amber-500 bg-white dark:bg-stone-800 shrink-0 flex items-center gap-1.5 cursor-pointer"
               >
                 <img [src]="p.url" [alt]="p.title" class="w-6 h-6 rounded object-cover" />
-                <span class="text-[10px] text-stone-700 dark:text-stone-300 max-w-[80px] truncate">{{ p.title }}</span>
+                <span class="text-[0.625rem] text-stone-700 dark:text-stone-300 max-w-[5rem] truncate">{{ p.title }}</span>
               </button>
             }
           </div>

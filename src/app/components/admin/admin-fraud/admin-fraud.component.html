@@ -32,7 +32,7 @@
       <div class="text-2xl font-black font-mono text-stone-900 dark:text-stone-100">
         {{ store.cityStats().length }} Cities
       </div>
-      <div class="text-[11px] text-stone-400 mt-1">Nationwide courier delivery nodes</div>
+      <div class="text-[0.6875rem] text-stone-400 mt-1">Nationwide courier delivery nodes</div>
     </div>
 
     <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
@@ -43,7 +43,7 @@
       <div class="text-2xl font-black font-mono text-rose-600 dark:text-rose-400">
         {{ store.blacklistedCities().length }} Nodes
       </div>
-      <div class="text-[11px] text-rose-600 dark:text-rose-400 mt-1">Checkout is blocked for these cities</div>
+      <div class="text-[0.6875rem] text-rose-600 dark:text-rose-400 mt-1">Checkout is blocked for these cities</div>
     </div>
 
     <div class="bg-white dark:bg-stone-900 p-5 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
@@ -54,7 +54,7 @@
       <div class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">
         89.4%
       </div>
-      <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">Successful courier doorstep handovers</div>
+      <div class="text-[0.6875rem] text-emerald-600 dark:text-emerald-400 mt-1">Successful courier doorstep handovers</div>
     </div>
   </div>
 
@@ -66,7 +66,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Delivery Success by Major Cities</h3>
-          <p class="text-[11px] text-stone-400">Doorstep delivery acceptance %</p>
+          <p class="text-[0.6875rem] text-stone-400">Doorstep delivery acceptance %</p>
         </div>
         <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
           TCS / Leopard / Call Courier
@@ -84,7 +84,7 @@
         <span class="text-xl">⚠️</span>
         <div>
           <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Add City to Risk Blacklist</h3>
-          <p class="text-[11px] text-stone-400">Block checkout orders from this city</p>
+          <p class="text-[0.6875rem] text-stone-400">Block checkout orders from this city</p>
         </div>
       </div>
 
@@ -119,7 +119,7 @@
         </button>
       </div>
 
-      <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-[11px] text-amber-900 dark:text-amber-300 leading-relaxed">
+      <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-[0.6875rem] text-amber-900 dark:text-amber-300 leading-relaxed">
         <strong>Automatic Protection:</strong> Orders from blacklisted cities are blocked before confirmation. Checkout currently accepts Cash on Delivery only.
       </div>
     </div>
@@ -147,7 +147,7 @@
 
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs">
-        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[0.625rem] border-b border-stone-200 dark:border-stone-800">
           <tr>
             <th class="px-6 py-4">City</th>
             <th class="px-6 py-4">Dispatched Orders</th>
@@ -190,15 +190,15 @@
               </td>
               <td class="px-6 py-4">
                 @if (isBlocked) {
-                  <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 text-[9px] font-black uppercase">
+                  <span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 text-[0.5625rem] font-black uppercase">
                     Blacklisted ⛔
                   </span>
                 } @else if (c.riskLevel === 'high') {
-                  <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-black uppercase">
+                  <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[0.5625rem] font-black uppercase">
                     High Risk
                   </span>
                 } @else {
-                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[9px] font-black uppercase">
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[0.5625rem] font-black uppercase">
                     Safe City
                   </span>
                 }

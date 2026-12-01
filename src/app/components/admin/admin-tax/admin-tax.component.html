@@ -52,12 +52,12 @@
 
     <div class="w-full h-4 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden p-0.5 border border-stone-200 dark:border-stone-700">
       <div 
-        class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 rounded-full transition-all duration-700"
+        class="h-full bg-linear-to-r from-emerald-500 via-amber-500 to-rose-500 rounded-full transition-all duration-700"
         [style.width.%]="getExemptionPercent()"
       ></div>
     </div>
 
-    <div class="flex flex-wrap justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-400">
+    <div class="flex flex-wrap justify-between gap-2 text-[0.6875rem] text-stone-500 dark:text-stone-400">
       <span>Rs. 0 (Zero Tax Start)</span>
       <span class="font-bold text-stone-800 dark:text-stone-200">Rs. 600,000 (Exemption Limit)</span>
       <span>Above 6 Lac (Taxable)</span>
@@ -80,7 +80,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
       <div class="sm:col-span-6">
-        <label class="text-[11px] font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider block mb-1">
+        <label class="text-[0.6875rem] font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider block mb-1">
           Annual Amount (Rs.)
         </label>
         <input
@@ -98,7 +98,7 @@
         <div class="text-2xl font-black font-mono text-stone-950 dark:text-stone-100">
           Tax: {{ taxService.formatPKR(simulatedResult.taxPayablePKR) }}
         </div>
-        <div class="text-[11px] text-amber-900 dark:text-amber-200 font-medium">
+        <div class="text-[0.6875rem] text-amber-900 dark:text-amber-200 font-medium">
           {{ simulatedResult.calculationBreakdown }}
         </div>
       </div>
@@ -113,7 +113,7 @@
 
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs text-stone-900 dark:text-stone-200">
-        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px]">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[0.625rem]">
           <tr>
             <th class="px-6 py-3.5">Slab</th>
             <th class="px-6 py-3.5">Income Bracket</th>
@@ -127,7 +127,7 @@
               <td class="px-6 py-3.5">
                 <span class="font-mono">#{{ slab.id }}</span>
                 @if (currentTax.slabNumber === slab.id) {
-                  <span class="ml-2 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-black">ACTIVE</span>
+                  <span class="ml-2 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[0.5625rem] font-black">ACTIVE</span>
                 }
               </td>
               <td class="px-6 py-3.5">{{ slab.slabLabel }}</td>

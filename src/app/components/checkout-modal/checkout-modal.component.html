@@ -36,7 +36,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
             />
             @if (checkoutForm.controls.customerName.invalid && checkoutForm.controls.customerName.touched) {
-              <span class="text-rose-600 dark:text-rose-400 text-[10px] mt-1 block">Valid full name is required</span>
+              <span class="text-rose-600 dark:text-rose-400 text-[0.625rem] mt-1 block">Valid full name is required</span>
             }
           </div>
 
@@ -49,7 +49,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
             />
             @if (checkoutForm.controls.customerPhone.invalid && checkoutForm.controls.customerPhone.touched) {
-              <span class="text-rose-600 dark:text-rose-400 text-[10px] mt-1 block">Valid Pakistani mobile number required</span>
+              <span class="text-rose-600 dark:text-rose-400 text-[0.625rem] mt-1 block">Valid Pakistani mobile number required</span>
             }
           </div>
         </div>
@@ -58,7 +58,7 @@
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="font-bold text-stone-700 dark:text-stone-300 block">Destination City *</label>
-            <span class="text-[10px] text-amber-700 dark:text-amber-400 font-bold">Custom City</span>
+            <span class="text-[0.625rem] text-amber-700 dark:text-amber-400 font-bold">Custom City</span>
           </div>
           <input
             type="text"
@@ -81,8 +81,8 @@
             <div class="mt-2 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800/80 text-xs text-rose-800 dark:text-rose-300 flex items-start gap-2 shadow-xs">
               <span class="text-sm shrink-0">⚠️</span>
               <div>
-                <strong class="font-black text-rose-900 dark:text-rose-200 block text-[11px]">Notice: High-Risk / Blacklisted Delivery Zone</strong>
-                <span class="text-[10px] text-rose-700 dark:text-rose-300">{{ restrictedCityInfo()?.reason || 'Delivery requires phone verification prior to dispatch.' }}</span>
+                <strong class="font-black text-rose-900 dark:text-rose-200 block text-[0.6875rem]">Notice: High-Risk / Blacklisted Delivery Zone</strong>
+                <span class="text-[0.625rem] text-rose-700 dark:text-rose-300">{{ restrictedCityInfo()?.reason || 'Delivery requires phone verification prior to dispatch.' }}</span>
               </div>
             </div>
           }
@@ -91,12 +91,12 @@
             <div class="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-600 dark:border-amber-500 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2 shadow-xs">
               <span class="text-base shrink-0">🛡️</span>
               <div class="space-y-1">
-                <strong class="font-black text-amber-900 dark:text-amber-300 block text-[11px]">Security Notice: City Not Eligible for Item(s)</strong>
-                <p class="text-[10px] text-stone-700 dark:text-stone-300">
+                <strong class="font-black text-amber-900 dark:text-amber-300 block text-[0.6875rem]">Security Notice: City Not Eligible for Item(s)</strong>
+                <p class="text-[0.625rem] text-stone-700 dark:text-stone-300">
                   These items cannot be shipped to "{{ checkoutForm.controls.customerCity.value }}":
                 </p>
                 @for (item of cartCityBlockedItems(); track item.product.id) {
-                  <div class="text-[10px] bg-white/60 dark:bg-stone-900/60 p-1.5 rounded-lg border border-amber-500/20 font-medium">
+                  <div class="text-[0.625rem] bg-white/60 dark:bg-stone-900/60 p-1.5 rounded-lg border border-amber-500/20 font-medium">
                     {{ item.product.name }} (Allowed: {{ item.allowedCities.join(', ') }})
                   </div>
                 }
@@ -114,7 +114,7 @@
             class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all"
           ></textarea>
           @if (checkoutForm.controls.customerAddress.invalid && checkoutForm.controls.customerAddress.touched) {
-            <span class="text-rose-600 dark:text-rose-400 text-[10px] mt-1 block">Detailed delivery address is required</span>
+            <span class="text-rose-600 dark:text-rose-400 text-[0.625rem] mt-1 block">Detailed delivery address is required</span>
           }
         </div>
 
@@ -129,7 +129,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-mono focus:bg-white dark:focus:bg-stone-900 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-hidden transition-all text-xs"
             />
             @if (checkoutForm.controls.postalCode.invalid && checkoutForm.controls.postalCode.touched) {
-              <span class="text-rose-600 dark:text-rose-400 text-[10px] mt-1 block">Enter 4-6 digit postal code</span>
+              <span class="text-rose-600 dark:text-rose-400 text-[0.625rem] mt-1 block">Enter 4-6 digit postal code</span>
             }
           </div>
 
@@ -166,12 +166,12 @@
                   <span class="flex items-center gap-1.5"><span>💳</span><span>Advance Payment Required</span></span>
                   <span class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">Rs. {{ getAdvancePaymentDue() | number }}</span>
                 </div>
-                <p class="text-[10px] text-amber-800 dark:text-amber-300 leading-relaxed">
+                <p class="text-[0.625rem] text-amber-800 dark:text-amber-300 leading-relaxed">
                   Is product ke liye advance payment lazmi hai. Aap bina rukawat ke abhi order place kar sakte hain. Order ke baad <strong>My Orders</strong> mein payment receipt submit karenge. Har seller apni payment manually verify karega.
                 </p>
                 <div class="space-y-1.5">
                   @for (seller of checkoutAdvanceSellers(); track seller.adminId) {
-                    <div class="p-2 rounded-lg bg-white/80 dark:bg-stone-900/80 border border-amber-200 dark:border-amber-900/60 text-[10px]">
+                    <div class="p-2 rounded-lg bg-white/80 dark:bg-stone-900/80 border border-amber-200 dark:border-amber-900/60 text-[0.625rem]">
                       <div class="flex justify-between gap-2 font-bold text-stone-900 dark:text-stone-100">
                         <span>{{ seller.sellerName }}</span>
                         <span class="font-mono text-amber-700 dark:text-amber-400">{{ store.formatPKR(seller.amountDue) }}</span>
@@ -199,7 +199,7 @@
                             class="w-full px-2 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono" />
                           <input type="file" accept="image/jpeg,image/png,image/webp"
                             (change)="onAdvanceProofImageSelected(seller.adminId, $event)"
-                            class="block w-full text-[10px] file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-amber-100 file:text-amber-900 cursor-pointer" />
+                            class="block w-full text-[0.625rem] file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[0.625rem] file:font-bold file:bg-amber-100 file:text-amber-900 cursor-pointer" />
                           @if (getAdvanceProofDraft(seller.adminId).image) {
                             <span class="text-emerald-600 font-bold">✓ Screenshot selected</span>
                           }
@@ -208,7 +208,7 @@
                     </div>
                   }
                 </div>
-                <div class="text-[10px] text-stone-600 dark:text-stone-400 font-mono">
+                <div class="text-[0.625rem] text-stone-600 dark:text-stone-400 font-mono">
                   Delivery par baqi raqam (COD): <strong>Rs. {{ getCodRemainingDue() | number }}</strong>
                 </div>
               </div>
@@ -219,7 +219,7 @@
                   <span>💵</span>
                   <span>Cash on Delivery</span>
                 </div>
-                <span class="text-[10px] text-stone-500 dark:text-stone-400 mt-1">Pay courier upon delivery</span>
+                <span class="text-[0.625rem] text-stone-500 dark:text-stone-400 mt-1">Pay courier upon delivery</span>
               </div>
             }
           </div>

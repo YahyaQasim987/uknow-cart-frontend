@@ -1,1160 +1,539 @@
-import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
-import { firstValueFrom, Observable } from 'rxjs';
-import {
-  CarouselSettings,
-  HeroBannerSlide,
-  Product,
-  ProductVariant,
-  PromoCard,
-  TrustIndicator
-} from '../models/product.model';
+import { Injectable, inject } from '@angular/core';
+import { HeroBannerSlide, CarouselSettings, PromoCard, TrustIndicator } from '../models/product.model';
+import { AuthTokenStore } from './api/core/api-base';
+import { AuthApi, AuthResponse } from './api/auth/api';
+import { ProductsApi } from './api/products/api';
+import { UploadsApi } from './api/uploads/api';
+import { CartApi } from './api/cart/api';
+import { WishlistApi } from './api/wishlist/api';
+import { NotificationsApi } from './api/notifications/api';
+import { OrdersApi } from './api/orders/api';
+import { RefundsApi } from './api/refunds/api';
+import { PaymentsApi } from './api/payments/api';
+import { PaymentPoliciesApi } from './api/payment-policies/api';
+import { ShipmentsApi } from './api/shipments/api';
+import { CouriersApi } from './api/couriers/api';
+import { CategoriesApi } from './api/categories/api';
+import { BrandsApi } from './api/brands/api';
+import { InventoryApi } from './api/inventory/api';
+import { AdsApi } from './api/ads/api';
+import { BannersApi } from './api/banners/api';
+import { DiscountsApi } from './api/discounts/api';
+import { SeoApi } from './api/seo/api';
+import { CustomersApi } from './api/customers/api';
+import { TaxApi } from './api/tax/api';
+import { AnalyticsApi } from './api/analytics/api';
+import { FraudApi } from './api/fraud/api';
+import { BroadcastsApi } from './api/broadcasts/api';
+import { SettingsApi } from './api/settings/api';
+import { ReviewsApi } from './api/reviews/api';
 
-export interface CourierProvider {
-  id: string;
-  providerKey: string;
-  displayName: string;
-  enabled: boolean;
-  isDefault: boolean;
-  apiBaseUrl: string;
-  apiKey?: string;
-  apiKeySet?: boolean;
-  apiKeyPreview?: string;
-  authHeader: string;
-  authScheme: string;
-  bookMethod: string;
-  bookPath: string;
-  trackMethod: string;
-  trackPath: string;
-  cancelMethod: string;
-  cancelPath: string;
-  labelPath: string;
-  pickupAddressId: string;
-  serviceCode: string;
-  defaultWeightKg: number;
-  trackingField: string;
-  statusField: string;
-  eventsField: string;
-  labelField: string;
-  extraHeaders?: string;
-  payloadTemplate: string;
-  notes: string;
-  configured: boolean;
-}
+// Re-exported so existing imports from `services/api.service` keep working.
+export type { AuthResponse } from './api/auth/api';
+export type {
+  ProductListQuery,
+  ProductListSummary,
+  ProductFilterOptions,
+  ProductListResponse,
+  ProductUpdatePayload
+} from './api/products/api';
+export type { CourierProvider } from './api/couriers/api';
+export type { AdvancePaymentPolicy, CityAdvancePaymentPolicy } from './api/payment-policies/api';
+export type { RefundWorkflow } from './api/refunds/api';
 
-export interface ProductListQuery {
-  category?: string;
-  subCategory?: string;
-  brand?: string;
-  tier?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  search?: string;
-  city?: string;
-  featured?: boolean;
-  showOnHome?: boolean;
-  showOnBanner?: boolean;
-  carousel?: boolean;
-  stockStatus?: 'in-stock' | 'low-stock' | 'out-of-stock';
-  archived?: boolean;
-  includeArchived?: boolean;
-  ownerId?: string;
-  sortBy?: 'relevance' | 'price-asc' | 'price-desc' | 'name-asc' | 'stock-desc';
-  page?: number;
-  limit?: number;
-}
-
-export interface ProductListSummary {
-  total: number;
-  banner: number;
-  lowStock: number;
-  outOfStock: number;
-}
-
-export interface ProductFilterOptions {
-  categories: string[];
-  brands: string[];
-  subCategories: string[];
-}
-
-export interface ProductListResponse {
-  success: boolean;
-  count: number;
-  total: number;
-  page: number;
-  limit?: number;
-  pages?: number;
-  products: Product[];
-  summary?: ProductListSummary;
-  filterOptions?: ProductFilterOptions;
-}
-
-export type ProductUpdatePayload = Omit<Partial<Product>, 'expiresAt'> & {
-  clearDiscount?: boolean;
-  expiresAt?: string | null;
-};
-
-export interface AuthResponse {
-  success: boolean;
-  message?: string;
-  method?: 'website' | 'google' | 'facebook';
-  verificationUrl?: string;
-  token?: string;
-  user?: {
-    id: string;
-    name: string;
-    fullName?: string;
-    email: string;
-    role: 'admin' | 'customer';
-    signupMethod: 'website' | 'google' | 'facebook' | 'unknown';
-    status: string;
-    phone?: string;
-    primaryPhone?: string;
-    secondaryPhone?: string;
-    whatsappNumber?: string;
-    avatar?: string;
-    profileImage?: string;
-    city?: string;
-    address?: string;
-    bio?: string;
-    bankName?: string;
-    bankAccountTitle?: string;
-    bankAccountNumber?: string;
-    lastLoginAt?: string;
-  };
-  debugResetToken?: string;
-}
-
-export interface AdvancePaymentPolicy {
-  productAdvanceEnabled: boolean;
-  productAdvanceType: 'percentage' | 'fixed';
-  productAdvanceValue: number | null;
-  deliveryAdvanceEnabled: boolean;
-  deliveryAdvanceType: 'percentage' | 'fixed';
-  deliveryAdvanceValue: number | null;
-  applyDeliveryAdvanceToUrgent: boolean;
-}
-
-export interface CityAdvancePaymentPolicy extends AdvancePaymentPolicy {
-  id?: string;
-  cityName: string;
-  isActive: boolean;
-}
-
-export interface RefundWorkflow {
-  id: string;
-  orderId: string;
-  provider: 'bank_transfer' | 'easypaisa' | 'jazzcash' | 'other';
-  amount: number;
-  destinationHint?: string;
-  status: 'requested' | 'under_review' | 'approved' | 'rejected' | 'processing' | 'completed' | 'failed' | 'cancelled' | 'manually_refunded';
-  providerReference?: string;
-  paymentReference?: string;
-  paymentTransactionId?: string;
-  reason?: string;
-  notes?: string;
-  refundMethod?: string;
-  refundDate?: string;
-  adminNotes?: string;
-  proofUrl?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
+/**
+ * Facade over the per-feature API modules in `services/api/<feature>/api.ts`.
+ * Each domain lives in its own folder; this class only forwards the call and
+ * keeps the historical `ApiService` surface used across the app.
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-  private http = inject(HttpClient);
-  private readonly baseUrl = '/api/v1';
+  private readonly tokenStore = inject(AuthTokenStore);
+  private readonly authApi = inject(AuthApi);
+  private readonly productsApi = inject(ProductsApi);
+  private readonly uploadsApi = inject(UploadsApi);
+  private readonly cartApi = inject(CartApi);
+  private readonly wishlistApi = inject(WishlistApi);
+  private readonly notificationsApi = inject(NotificationsApi);
+  private readonly ordersApi = inject(OrdersApi);
+  private readonly refundsApi = inject(RefundsApi);
+  private readonly paymentsApi = inject(PaymentsApi);
+  private readonly paymentPoliciesApi = inject(PaymentPoliciesApi);
+  private readonly shipmentsApi = inject(ShipmentsApi);
+  private readonly couriersApi = inject(CouriersApi);
+  private readonly categoriesApi = inject(CategoriesApi);
+  private readonly brandsApi = inject(BrandsApi);
+  private readonly inventoryApi = inject(InventoryApi);
+  private readonly adsApi = inject(AdsApi);
+  private readonly bannersApi = inject(BannersApi);
+  private readonly discountsApi = inject(DiscountsApi);
+  private readonly seoApi = inject(SeoApi);
+  private readonly customersApi = inject(CustomersApi);
+  private readonly taxApi = inject(TaxApi);
+  private readonly analyticsApi = inject(AnalyticsApi);
+  private readonly fraudApi = inject(FraudApi);
+  private readonly broadcastsApi = inject(BroadcastsApi);
+  private readonly settingsApi = inject(SettingsApi);
+  private readonly reviewsApi = inject(ReviewsApi);
 
-  // JWT Token State
-  token = signal<string | null>(this.loadStoredToken());
+  /** JWT token state (shared with every feature module). */
+  readonly token = this.tokenStore.token;
 
-  private loadStoredToken(): string | null {
-    if (typeof window !== 'undefined') {
-      try {
-        return localStorage.getItem('uknow_jwt_token') || localStorage.getItem('uknow_auth_token');
-      } catch (e) {
-        return null;
-      }
-    }
-    return null;
-  }
-
-  setToken(jwt: string | null) {
-    this.token.set(jwt);
-    if (typeof window !== 'undefined') {
-      try {
-        if (jwt) {
-          localStorage.setItem('uknow_jwt_token', jwt);
-          localStorage.removeItem('uknow_auth_token');
-        } else {
-          localStorage.removeItem('uknow_jwt_token');
-          localStorage.removeItem('uknow_auth_token');
-        }
-      } catch (e) {}
-    }
-  }
-
-  private getHeaders(): HttpHeaders {
-    let headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    const currentToken = this.token();
-    if (currentToken) {
-      headers = headers.set('Authorization', `Bearer ${currentToken}`);
-    }
-    return headers;
+  setToken(jwt: string | null): void {
+    this.tokenStore.setToken(jwt);
   }
 
   // ==========================================
-  // AUTHENTICATION & RECOVERY
+  // AUTHENTICATION & RECOVERY  ->  services/api/auth/api.ts
   // ==========================================
 
-  private async authRequest<T extends { success?: boolean; message?: string; method?: string; token?: string; verificationUrl?: string; user?: { id?: string; role?: string; signupMethod?: string } }>(
-    operation: string,
-    path: string,
-    request: () => Observable<HttpResponse<T>>
-  ): Promise<T> {
-    const url = `${this.baseUrl}${path}`;
-
-    try {
-      const response = await firstValueFrom(request());
-      const body = response.body;
-      if (!body) {
-        throw new Error(`${operation} returned an empty response.`);
-      }
-      return body;
-    } catch (error) {
-      const httpError = error instanceof HttpErrorResponse ? error : null;
-      const responseBody = httpError?.error;
-      const serverMessage = responseBody && typeof responseBody === 'object' &&
-        'message' in responseBody && typeof responseBody.message === 'string'
-        ? responseBody.message
-        : typeof responseBody === 'string' ? responseBody.slice(0, 500) : undefined;
-      console.error(`[Auth API] ${operation} failed`, {
-        status: httpError?.status ?? null,
-        statusText: httpError?.statusText ?? null,
-        url: httpError?.url ?? url,
-        requestId: httpError?.headers.get('X-Request-Id') ?? undefined,
-        serverMessage,
-        errorName: error instanceof Error ? error.name : 'UnknownError',
-        errorMessage: error instanceof Error ? error.message : String(error),
-        likelyBackendUnavailable: httpError?.status === 0
-      });
-      throw error;
-    }
+  register(data: { method: 'website'; name: string; email: string; password: string; phone?: string; city?: string; address?: string }): Promise<AuthResponse> {
+    return this.authApi.register(data);
   }
 
-  async register(data: { method: 'website'; name: string; email: string; password: string; phone?: string; city?: string; address?: string }): Promise<AuthResponse> {
-    const res = await this.authRequest<AuthResponse>(
-      'Website signup',
-      '/auth/register',
-      () => this.http.post<AuthResponse>(`${this.baseUrl}/auth/register`, data, { observe: 'response' })
-    );
-    if (res.token) {
-      this.setToken(res.token);
-    }
-    return res;
+  login(data: { email: string; password: string }): Promise<AuthResponse> {
+    return this.authApi.login(data);
   }
 
-  async login(data: { email: string; password: string }): Promise<AuthResponse> {
-    const res = await this.authRequest<AuthResponse>(
-      'Website login',
-      '/auth/login',
-      () => this.http.post<AuthResponse>(`${this.baseUrl}/auth/login`, data, { observe: 'response' })
-    );
-    if (res.token) {
-      this.setToken(res.token);
-    }
-    return res;
+  oauthLogin(data: ({ method: 'google'; idToken: string } | { method: 'facebook'; accessToken: string }) & { phone?: string; city?: string; address?: string }): Promise<AuthResponse> {
+    return this.authApi.oauthLogin(data);
   }
 
-  async oauthLogin(data: ({ method: 'google'; idToken: string } | { method: 'facebook'; accessToken: string }) & { phone?: string; city?: string; address?: string }): Promise<AuthResponse> {
-    const res = await this.authRequest<AuthResponse>(
-      `${data.method} OAuth login`,
-      '/auth/oauth-login',
-      () => this.http.post<AuthResponse>(`${this.baseUrl}/auth/oauth-login`, data, { observe: 'response' })
-    );
-    if (res.token) {
-      this.setToken(res.token);
-    }
-    return res;
+  resendVerificationEmail(email: string): Promise<{ success: boolean; message: string; verificationUrl?: string }> {
+    return this.authApi.resendVerificationEmail(email);
   }
 
-  async resendVerificationEmail(email: string): Promise<{ success: boolean; message: string; verificationUrl?: string }> {
-    return this.authRequest(
-      'Resend email verification',
-      '/auth/resend-verification',
-      () => this.http.post<{ success: boolean; message: string; verificationUrl?: string }>(
-        `${this.baseUrl}/auth/resend-verification`, { email }, { observe: 'response' }
-      )
-    );
+  forgotPassword(email: string): Promise<AuthResponse> {
+    return this.authApi.forgotPassword(email);
   }
 
-  async forgotPassword(email: string): Promise<AuthResponse> {
-    return this.authRequest(
-      'Forgot password',
-      '/auth/forgot-password',
-      () => this.http.post<AuthResponse>(`${this.baseUrl}/auth/forgot-password`, { email }, { observe: 'response' })
-    );
+  resetPassword(data: { token: string; newPassword: string }): Promise<{ success: boolean; message: string }> {
+    return this.authApi.resetPassword(data);
   }
 
-  async resetPassword(data: { token: string; newPassword: string }): Promise<{ success: boolean; message: string }> {
-    return this.authRequest(
-      'Reset password',
-      '/auth/reset-password',
-      () => this.http.post<{ success: boolean; message: string }>(
-        `${this.baseUrl}/auth/reset-password`, data, { observe: 'response' }
-      )
-    );
+  changePassword(data: { currentPassword: string; newPassword: string }): Promise<{ success: boolean; message: string }> {
+    return this.authApi.changePassword(data);
   }
 
-  async changePassword(data: { currentPassword: string; newPassword: string }): Promise<{ success: boolean; message: string }> {
-    return this.authRequest(
-      'Change password',
-      '/auth/change-password',
-      () => this.http.post<{ success: boolean; message: string }>(
-        `${this.baseUrl}/auth/change-password`, data, { headers: this.getHeaders(), observe: 'response' }
-      )
-    );
+  getMe(): Promise<{ success: boolean; user: AuthResponse['user'] }> {
+    return this.authApi.getMe();
   }
 
-  async getMe(): Promise<{ success: boolean; user: AuthResponse['user'] }> {
-    return this.authRequest(
-      'Load current user',
-      '/auth/me',
-      () => this.http.get<{ success: boolean; user: AuthResponse['user'] }>(
-        `${this.baseUrl}/auth/me`, { headers: this.getHeaders(), observe: 'response' }
-      )
-    );
-  }
-
-  async updateProfile(data: any): Promise<{ success: boolean; user: AuthResponse['user']; message: string }> {
-    return firstValueFrom(
-      this.http.put<{ success: boolean; user: AuthResponse['user']; message: string }>(`${this.baseUrl}/auth/profile`, data, { headers: this.getHeaders() })
-    );
+  updateProfile(data: any): Promise<{ success: boolean; user: AuthResponse['user']; message: string }> {
+    return this.authApi.updateProfile(data);
   }
 
   // ==========================================
-  // PRODUCTS & INVENTORY
+  // PRODUCTS & INVENTORY  ->  services/api/products/api.ts
   // ==========================================
 
-  async getProducts(query: ProductListQuery = {}): Promise<ProductListResponse> {
-    const params = new HttpParams({
-      fromObject: Object.fromEntries(
-        Object.entries(query)
-          .filter(([, value]) => value !== undefined && value !== null)
-          .map(([key, value]) => [key, String(value)])
-      )
-    });
-    return firstValueFrom(
-      this.http.get<ProductListResponse>(`${this.baseUrl}/products`, { params, headers: this.getHeaders() })
-    );
+  getProducts(query: import('./api/products/api').ProductListQuery = {}): ReturnType<ProductsApi['getProducts']> {
+    return this.productsApi.getProducts(query);
   }
 
-  async getCatalogFacets(): Promise<{
-    success: boolean;
-    categories: Array<{ id: string; count: number }>;
-    brands: Array<{ name: string; count: number }>;
-    brandCategories: Array<{ brand: string; category: string; count: number }>;
-    storefrontCounts?: {
-      shopTotal: number;
-      homeCount: number;
-      carouselCount: number;
-      bannerProductCount: number;
-      heroBannerCount: number;
-      promoCardCount: number;
-      trustCount: number;
-    };
-  }> {
-    return firstValueFrom(
-      this.http.get<{
-        success: boolean;
-        categories: Array<{ id: string; count: number }>;
-        brands: Array<{ name: string; count: number }>;
-        brandCategories: Array<{ brand: string; category: string; count: number }>;
-        storefrontCounts?: {
-          shopTotal: number;
-          homeCount: number;
-          carouselCount: number;
-          bannerProductCount: number;
-          heroBannerCount: number;
-          promoCardCount: number;
-          trustCount: number;
-        };
-      }>(`${this.baseUrl}/products/facets`)
-    );
+  getCatalogFacets(): ReturnType<ProductsApi['getCatalogFacets']> {
+    return this.productsApi.getCatalogFacets();
   }
 
-  async getProductById(id: string): Promise<{ success: boolean; product: Product }> {
-    return firstValueFrom(
-      this.http.get<{ success: boolean; product: Product }>(`${this.baseUrl}/products/${encodeURIComponent(id)}`)
-    );
+  getProductById(id: string): ReturnType<ProductsApi['getProductById']> {
+    return this.productsApi.getProductById(id);
   }
 
-  /**
-   * Asks the backend for the next globally unique SKU (products and variants
-   * share one namespace). The admin can still edit the value before saving.
-   */
-  async generateSku(payload: {
-    category?: string;
-    brand?: string;
-    productName?: string;
-    parentProductId?: string;
-    variantCode?: string;
-    variantName?: string;
-    color?: string;
-    size?: string;
-    variantType?: string;
-  }): Promise<{ success: boolean; sku: string }> {
-    return firstValueFrom(
-      this.http.post<{ success: boolean; sku: string }>(`${this.baseUrl}/products/generate-sku`, payload, { headers: this.getHeaders() })
-    );
+  generateSku(payload: Parameters<ProductsApi['generateSku']>[0]): ReturnType<ProductsApi['generateSku']> {
+    return this.productsApi.generateSku(payload);
   }
 
-  async createProduct(productData: Partial<Product> & Pick<Product, 'name' | 'price' | 'sku' | 'category'>): Promise<{ success: boolean; product: Product; message: string }> {
-    return firstValueFrom(
-      this.http.post<{ success: boolean; product: Product; message: string }>(`${this.baseUrl}/products`, productData, { headers: this.getHeaders() })
-    );
+  createProduct(productData: Parameters<ProductsApi['createProduct']>[0]): ReturnType<ProductsApi['createProduct']> {
+    return this.productsApi.createProduct(productData);
   }
 
-  async updateProduct(id: string, productData: ProductUpdatePayload): Promise<{ success: boolean; product: Product; message: string }> {
-    return firstValueFrom(
-      this.http.put<{ success: boolean; product: Product; message: string }>(`${this.baseUrl}/products/${encodeURIComponent(id)}`, productData, { headers: this.getHeaders() })
-    );
+  updateProduct(id: string, productData: Parameters<ProductsApi['updateProduct']>[1]): ReturnType<ProductsApi['updateProduct']> {
+    return this.productsApi.updateProduct(id, productData);
   }
 
-  async deleteProduct(id: string): Promise<{ success: boolean; message: string }> {
-    return firstValueFrom(
-      this.http.delete<{ success: boolean; message: string }>(`${this.baseUrl}/products/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deleteProduct(id: string): ReturnType<ProductsApi['deleteProduct']> {
+    return this.productsApi.deleteProduct(id);
   }
 
-  async restoreProduct(id: string): Promise<{ success: boolean; product: Product; message: string }> {
-    return firstValueFrom(
-      this.http.patch<{ success: boolean; product: Product; message: string }>(
-        `${this.baseUrl}/products/${encodeURIComponent(id)}/restore`,
-        {},
-        { headers: this.getHeaders() }
-      )
-    );
+  restoreProduct(id: string): ReturnType<ProductsApi['restoreProduct']> {
+    return this.productsApi.restoreProduct(id);
   }
 
-  async purgeProduct(id: string): Promise<{ success: boolean; message: string }> {
-    return firstValueFrom(
-      this.http.delete<{ success: boolean; message: string }>(
-        `${this.baseUrl}/products/${encodeURIComponent(id)}/permanent`,
-        { headers: this.getHeaders(), body: { confirmation: 'DELETE' } }
-      )
-    );
+  purgeProduct(id: string): ReturnType<ProductsApi['purgeProduct']> {
+    return this.productsApi.purgeProduct(id);
   }
 
-  async createProductVariant(productId: string, variantData: Partial<ProductVariant> & Pick<ProductVariant, 'name' | 'sku' | 'price'>): Promise<{ success: boolean; variantId: string; productId: string; message: string; sku?: string }> {
-    return firstValueFrom(
-      this.http.post<{ success: boolean; variantId: string; productId: string; message: string }>(
-        `${this.baseUrl}/products/${encodeURIComponent(productId)}/variants`,
-        variantData,
-        { headers: this.getHeaders() }
-      )
-    );
+  createProductVariant(productId: string, variantData: Parameters<ProductsApi['createProductVariant']>[1]): ReturnType<ProductsApi['createProductVariant']> {
+    return this.productsApi.createProductVariant(productId, variantData);
   }
 
-  async updateProductVariant(id: string, variantData: Partial<ProductVariant>): Promise<{ success: boolean; productId: string; message: string }> {
-    return firstValueFrom(
-      this.http.put<{ success: boolean; productId: string; message: string }>(
-        `${this.baseUrl}/products/variants/${encodeURIComponent(id)}`,
-        variantData,
-        { headers: this.getHeaders() }
-      )
-    );
+  updateProductVariant(id: string, variantData: Parameters<ProductsApi['updateProductVariant']>[1]): ReturnType<ProductsApi['updateProductVariant']> {
+    return this.productsApi.updateProductVariant(id, variantData);
   }
 
-  async deleteProductVariant(id: string): Promise<{ success: boolean; productId: string; message: string }> {
-    return firstValueFrom(
-      this.http.delete<{ success: boolean; productId: string; message: string }>(
-        `${this.baseUrl}/products/variants/${encodeURIComponent(id)}`,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async uploadVariantImage(productId: string, variantId: string, image: File): Promise<{ success: boolean; url: string; message: string }> {
-    const formData = new FormData();
-    formData.append('image', image);
-    return firstValueFrom(
-      this.http.post<{ success: boolean; url: string; message: string }>(
-        `${this.baseUrl}/uploads/products/${encodeURIComponent(productId)}/variants/${encodeURIComponent(variantId)}/image`,
-        formData,
-        { headers: this.getHeaders().delete('Content-Type') }
-      )
-    );
-  }
-
-  async uploadImage(entity: 'products' | 'categories' | 'subcategories' | 'brands' | 'banners' | 'promo-cards', id: string, variant: 'image' | 'desktop' | 'tablet' | 'mobile', image: File): Promise<{ success: boolean; url: string; message: string }> {
-    const formData = new FormData();
-    formData.append('image', image);
-    let headers = new HttpHeaders();
-    const currentToken = this.token();
-    if (currentToken) headers = headers.set('Authorization', `Bearer ${currentToken}`);
-    return firstValueFrom(
-      this.http.post<{ success: boolean; url: string; message: string }>(
-        `${this.baseUrl}/uploads/${entity}/${encodeURIComponent(id)}/${variant}`,
-        formData,
-        { headers }
-      )
-    );
+  deleteProductVariant(id: string): ReturnType<ProductsApi['deleteProductVariant']> {
+    return this.productsApi.deleteProductVariant(id);
   }
 
   // ==========================================
-  // ADVANCE PAYMENT POLICIES (GLOBAL + CITY)
+  // UPLOADS  ->  services/api/uploads/api.ts
   // ==========================================
 
-  async getPaymentPolicies(): Promise<{
-    success: boolean;
-    adminId: string;
-    globalPolicy: AdvancePaymentPolicy;
-    cityPolicies: CityAdvancePaymentPolicy[];
-  }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<{
-        success: boolean;
-        adminId: string;
-        globalPolicy: AdvancePaymentPolicy;
-        cityPolicies: CityAdvancePaymentPolicy[];
-      }>(`${this.baseUrl}/payment-policies`, { headers: this.getHeaders() })
-    );
+  uploadVariantImage(productId: string, variantId: string, image: File): Promise<{ success: boolean; url: string; message: string }> {
+    return this.uploadsApi.uploadVariantImage(productId, variantId, image);
   }
 
-  async updateGlobalPaymentPolicy(payload: Partial<AdvancePaymentPolicy>): Promise<{ success: boolean; message: string; globalPolicy: AdvancePaymentPolicy }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<{ success: boolean; message: string; globalPolicy: AdvancePaymentPolicy }>(
-        `${this.baseUrl}/payment-policies`,
-        payload,
-        { headers: this.getHeaders() }
-      )
-    );
+  uploadImage(entity: Parameters<UploadsApi['uploadImage']>[0], id: string, variant: Parameters<UploadsApi['uploadImage']>[2], image: File): Promise<{ success: boolean; url: string; message: string }> {
+    return this.uploadsApi.uploadImage(entity, id, variant, image);
   }
 
-  async saveCityPaymentPolicy(payload: Partial<CityAdvancePaymentPolicy>): Promise<{ success: boolean; message: string; cityPolicy: CityAdvancePaymentPolicy }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; message: string; cityPolicy: CityAdvancePaymentPolicy }>(
-        `${this.baseUrl}/payment-policies/cities`,
-        payload,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async deleteCityPaymentPolicy(id: string): Promise<{ success: boolean; message: string }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<{ success: boolean; message: string }>(
-        `${this.baseUrl}/payment-policies/cities/${encodeURIComponent(id)}`,
-        { headers: this.getHeaders() }
-      )
-    );
+  uploadRefundReceipt(refundId: string, image: File): Promise<{ success: boolean; url: string }> {
+    return this.uploadsApi.uploadRefundReceipt(refundId, image);
   }
 
   // ==========================================
-  // ORDERS & CHECKOUT PRICING
+  // PAYMENT POLICIES  ->  services/api/payment-policies/api.ts
   // ==========================================
 
-  async calculatePricing(orderPayload: any): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders/pricing/calculate`, orderPayload)
-    );
+  getPaymentPolicies(): ReturnType<PaymentPoliciesApi['getPaymentPolicies']> {
+    return this.paymentPoliciesApi.getPaymentPolicies();
   }
 
-  async createOrder(orderPayload: any, clientOrderId?: string): Promise<any> {
-    let headers = this.getHeaders();
-    if (clientOrderId) headers = headers.set('X-Client-Order-Id', clientOrderId);
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders`, orderPayload, { headers })
-    );
+  updateGlobalPaymentPolicy(payload: Parameters<PaymentPoliciesApi['updateGlobalPaymentPolicy']>[0]): ReturnType<PaymentPoliciesApi['updateGlobalPaymentPolicy']> {
+    return this.paymentPoliciesApi.updateGlobalPaymentPolicy(payload);
   }
 
-  async updateOrderPaymentStatus(orderId: string, payload: {
-    paymentStatus: 'pending' | 'partially_paid' | 'paid' | 'failed' | 'refunded' | 'reversed' | 'disputed';
-    reference?: string;
-    reason: string;
-    verifiedManually?: boolean;
-  }): Promise<{ success: boolean; orderId: string; paymentStatus: string; orderStatus: string; paymentReview: boolean }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<{ success: boolean; orderId: string; paymentStatus: string; orderStatus: string; paymentReview: boolean }>(
-        `${this.baseUrl}/payments/orders/${encodeURIComponent(orderId)}/status`,
-        payload,
-        { headers: this.getHeaders() }
-      )
-    );
+  saveCityPaymentPolicy(payload: Parameters<PaymentPoliciesApi['saveCityPaymentPolicy']>[0]): ReturnType<PaymentPoliciesApi['saveCityPaymentPolicy']> {
+    return this.paymentPoliciesApi.saveCityPaymentPolicy(payload);
   }
 
-  async releaseOrderPaymentReview(orderId: string): Promise<{ success: boolean; orderId: string; orderStatus: string; paymentReview: boolean }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; orderId: string; orderStatus: string; paymentReview: boolean }>(
-        `${this.baseUrl}/payments/orders/${encodeURIComponent(orderId)}/release-review`,
-        {},
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async getMyOrders(): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/my-orders`, { headers: this.getHeaders() })
-    );
-  }
-
-  async getCustomerOrder(id: string, guestToken?: string): Promise<any> {
-    let headers = this.getHeaders();
-    if (guestToken) headers = headers.set('X-Guest-Token', guestToken);
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/${encodeURIComponent(id)}`, { headers })
-    );
-  }
-
-  async cancelCustomerOrder(id: string, reason: string, guestToken?: string): Promise<any> {
-    let headers = this.getHeaders();
-    if (guestToken) headers = headers.set('X-Guest-Token', guestToken);
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders/${encodeURIComponent(id)}/cancel`, { reason }, { headers })
-    );
-  }
-
-  async submitOrderPaymentProof(orderId: string, proof: {
-    adminId: string;
-    accountHolderName: string;
-    paymentPlatform: string;
-    transactionReference: string;
-    amount: number;
-    image: File;
-  }): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    const body = new FormData();
-    body.append('adminId', proof.adminId);
-    body.append('accountHolderName', proof.accountHolderName);
-    body.append('paymentPlatform', proof.paymentPlatform);
-    body.append('transactionReference', proof.transactionReference);
-    body.append('amount', String(proof.amount));
-    body.append('image', proof.image);
-    const headers = this.getHeaders().delete('Content-Type');
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/payment-proofs`, body, { headers })
-    );
-  }
-
-  async getOrderPaymentProofImage(orderId: string, proofId: string): Promise<Blob> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.get(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/payment-proofs/${encodeURIComponent(proofId)}/image`, {
-        headers: this.getHeaders(),
-        responseType: 'blob'
-      })
-    );
-  }
-
-  async reviewOrderPaymentProof(orderId: string, proofId: string, status: 'verified' | 'rejected', reason = ''): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<any>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/payment-proofs/${encodeURIComponent(proofId)}/review`,
-        { status, reason },
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async confirmOrderAdvancePayment(orderId: string, details: {
-    transactionReference?: string;
-    accountHolderName?: string;
-    paymentPlatform?: string;
-    amount?: number;
-    note?: string;
-  }): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/confirm-advance`,
-        details,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async hideCancelledCustomerOrder(orderId: string): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.delete<any>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/customer-visibility`,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async requestCustomerRefund(orderId: string, reason: string): Promise<{ success: boolean; refund: RefundWorkflow }> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; refund: RefundWorkflow }>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/refunds/request`,
-        { reason },
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async getOrders(query: { status?: string; page?: number; limit?: number; search?: string; city?: string } = {}): Promise<any> {
-    await this.ensureAdminToken();
-    let params = new HttpParams();
-    if (query.status) params = params.set('status', query.status);
-    if (query.page) params = params.set('page', query.page);
-    if (query.limit) params = params.set('limit', query.limit);
-    if (query.search) params = params.set('search', query.search);
-    if (query.city) params = params.set('city', query.city);
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders`, { headers: this.getHeaders(), params })
-    );
-  }
-
-  async getCart(): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/cart`, { headers: this.getHeaders() }));
-  }
-
-  async addCartItem(data: { productId: string; variantId?: string; quantity: number }): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.post<any>(`${this.baseUrl}/cart/items`, data, { headers: this.getHeaders() }));
-  }
-
-  async updateCartItem(id: string, quantity: number): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.put<any>(`${this.baseUrl}/cart/items/${encodeURIComponent(id)}`, { quantity }, { headers: this.getHeaders() }));
-  }
-
-  async removeCartItem(id: string): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.delete<any>(`${this.baseUrl}/cart/items/${encodeURIComponent(id)}`, { headers: this.getHeaders() }));
-  }
-
-  async clearCustomerCart(): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.delete<any>(`${this.baseUrl}/cart`, { headers: this.getHeaders() }));
-  }
-
-  async getWishlist(): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/wishlist`, { headers: this.getHeaders() }));
-  }
-
-  async addWishlistItem(productId: string): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.post<any>(`${this.baseUrl}/wishlist/items`, { productId }, { headers: this.getHeaders() }));
-  }
-
-  async removeWishlistItem(productId: string): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(this.http.delete<any>(`${this.baseUrl}/wishlist/items/${encodeURIComponent(productId)}`, { headers: this.getHeaders() }));
-  }
-
-  async updateOrderStatus(id: string, status: string, reason = ''): Promise<any> {
-    await this.ensureAdminToken();
-    const url = `${this.baseUrl}/orders/${encodeURIComponent(id)}/status`;
-    try {
-      return await firstValueFrom(
-        this.http.patch<any>(url, { status, reason }, { headers: this.getHeaders() })
-      );
-    } catch (error) {
-      const httpError = error instanceof HttpErrorResponse ? error : null;
-      console.error('[Orders API] Status update request failed', {
-        orderId: id,
-        status,
-        httpStatus: httpError?.status ?? null,
-        url: httpError?.url ?? url,
-        response: httpError?.error ?? (error instanceof Error ? error.message : String(error))
-      });
-      throw error;
-    }
-  }
-
-  async deleteOrder(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/orders/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
-  }
-
-  async getNotifications(): Promise<{ success: boolean; notifications: any[] }> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.get<{ success: boolean; notifications: any[] }>(`${this.baseUrl}/notifications`, { headers: this.getHeaders() })
-    );
-  }
-
-  async markNotificationRead(id: string): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.patch<any>(`${this.baseUrl}/notifications/${encodeURIComponent(id)}/read`, {}, { headers: this.getHeaders() })
-    );
-  }
-
-  async markAllNotificationsRead(): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.patch<any>(`${this.baseUrl}/notifications/read-all`, {}, { headers: this.getHeaders() })
-    );
-  }
-
-  async deleteNotification(id: string): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/notifications/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
-  }
-
-  async clearNotifications(): Promise<any> {
-    await this.ensureAuthenticatedToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/notifications`, { headers: this.getHeaders() })
-    );
-  }
-
-  async getOrderRefunds(orderId: string): Promise<{ success: boolean; refunds: RefundWorkflow[] }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<{ success: boolean; refunds: RefundWorkflow[] }>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/refunds`,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async createOrderRefund(orderId: string, payload: {
-    provider: RefundWorkflow['provider'];
-    amount: number;
-    destinationHint?: string;
-    notes?: string;
-  }): Promise<{ success: boolean; refund: RefundWorkflow; message: string }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; refund: RefundWorkflow; message: string }>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/refunds`,
-        payload,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async updateOrderRefund(orderId: string, refundId: string, payload: {
-    status: RefundWorkflow['status'];
-    providerReference?: string;
-    notes?: string;
-    refundMethod?: string;
-    refundDate?: string;
-    adminNotes?: string;
-    proofUrl?: string;
-    confirmManualRefund?: boolean;
-  }): Promise<{ success: boolean; refund: RefundWorkflow; message: string }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<{ success: boolean; refund: RefundWorkflow; message: string }>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/refunds/${encodeURIComponent(refundId)}`,
-        payload,
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async uploadRefundReceipt(refundId: string, image: File): Promise<{ success: boolean; url: string }> {
-    await this.ensureAdminToken();
-    const formData = new FormData();
-    formData.append('image', image);
-    return firstValueFrom(
-      this.http.post<{ success: boolean; url: string }>(
-        `${this.baseUrl}/uploads/refunds/${encodeURIComponent(refundId)}/receipt`,
-        formData,
-        { headers: this.getHeaders().delete('Content-Type') }
-      )
-    );
-  }
-
-  async preparePostExShipment(orderId: string): Promise<{ success: boolean; shipment: Record<string, unknown> }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; shipment: Record<string, unknown> }>(
-        `${this.baseUrl}/orders/${encodeURIComponent(orderId)}/postex/prepare`,
-        {},
-        { headers: this.getHeaders() }
-      )
-    );
-  }
-
-  async bookPostExShipment(orderId: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/postex/book`, {}, { headers: this.getHeaders() })
-    );
-  }
-
-  async trackPostExShipment(orderId: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/postex/tracking`, { headers: this.getHeaders() })
-    );
-  }
-
-  async getPostExLabel(orderId: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/postex/label`, { headers: this.getHeaders() })
-    );
+  deleteCityPaymentPolicy(id: string): ReturnType<PaymentPoliciesApi['deleteCityPaymentPolicy']> {
+    return this.paymentPoliciesApi.deleteCityPaymentPolicy(id);
   }
 
   // ==========================================
-  // COURIER INTEGRATIONS (Trax + additional couriers)
+  // ORDERS  ->  services/api/orders/api.ts
   // ==========================================
 
-  async getCourierProviders(): Promise<{ success: boolean; providers: CourierProvider[] }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<{ success: boolean; providers: CourierProvider[] }>(`${this.baseUrl}/couriers`, { headers: this.getHeaders() })
-    );
+  calculatePricing(orderPayload: any): Promise<any> {
+    return this.ordersApi.calculatePricing(orderPayload);
   }
 
-  async createCourierProvider(payload: Partial<CourierProvider> & { providerKey: string }): Promise<{ success: boolean; provider: CourierProvider }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; provider: CourierProvider }>(`${this.baseUrl}/couriers`, payload, { headers: this.getHeaders() })
-    );
+  createOrder(orderPayload: any, clientOrderId?: string): Promise<any> {
+    return this.ordersApi.createOrder(orderPayload, clientOrderId);
   }
 
-  async updateCourierProvider(key: string, payload: Partial<CourierProvider>): Promise<{ success: boolean; provider: CourierProvider }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<{ success: boolean; provider: CourierProvider }>(`${this.baseUrl}/couriers/${encodeURIComponent(key)}`, payload, { headers: this.getHeaders() })
-    );
+  getMyOrders(): Promise<any> {
+    return this.ordersApi.getMyOrders();
   }
 
-  async deleteCourierProvider(key: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/couriers/${encodeURIComponent(key)}`, { headers: this.getHeaders() })
-    );
+  getCustomerOrder(id: string, guestToken?: string): Promise<any> {
+    return this.ordersApi.getCustomerOrder(id, guestToken);
   }
 
-  async testCourierProvider(key: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/couriers/${encodeURIComponent(key)}/test`, {}, { headers: this.getHeaders() })
-    );
+  cancelCustomerOrder(id: string, reason: string, guestToken?: string): Promise<any> {
+    return this.ordersApi.cancelCustomerOrder(id, reason, guestToken);
   }
 
-  async previewOrderShipment(orderId: string, provider?: string): Promise<any> {
-    await this.ensureAdminToken();
-    const params = provider ? new HttpParams().set('provider', provider) : undefined;
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/courier/preview`, { headers: this.getHeaders(), params })
-    );
+  submitOrderPaymentProof(orderId: string, proof: Parameters<OrdersApi['submitOrderPaymentProof']>[1]): Promise<any> {
+    return this.ordersApi.submitOrderPaymentProof(orderId, proof);
   }
 
-  async bookOrderShipment(orderId: string, provider?: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/courier/book`, { provider }, { headers: this.getHeaders() })
-    );
+  getOrderPaymentProofImage(orderId: string, proofId: string): Promise<Blob> {
+    return this.ordersApi.getOrderPaymentProofImage(orderId, proofId);
   }
 
-  async trackOrderShipment(orderId: string, provider?: string): Promise<any> {
-    await this.ensureAdminToken();
-    const params = provider ? new HttpParams().set('provider', provider) : undefined;
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/courier/track`, { headers: this.getHeaders(), params })
-    );
+  reviewOrderPaymentProof(orderId: string, proofId: string, status: 'verified' | 'rejected', reason = ''): Promise<any> {
+    return this.ordersApi.reviewOrderPaymentProof(orderId, proofId, status, reason);
   }
 
-  async cancelOrderShipment(orderId: string, reason = ''): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/courier/cancel`, { reason }, { headers: this.getHeaders() })
-    );
+  confirmOrderAdvancePayment(orderId: string, details: Parameters<OrdersApi['confirmOrderAdvancePayment']>[1]): Promise<any> {
+    return this.ordersApi.confirmOrderAdvancePayment(orderId, details);
   }
 
-  async getOrderShipmentLabel(orderId: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/orders/${encodeURIComponent(orderId)}/courier/label`, { headers: this.getHeaders() })
-    );
+  hideCancelledCustomerOrder(orderId: string): Promise<any> {
+    return this.ordersApi.hideCancelledCustomerOrder(orderId);
   }
 
-  async assignOrderCourier(id: string, courierPartner: string, trackingNumber: string, note = ''): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<any>(`${this.baseUrl}/orders/${encodeURIComponent(id)}/courier`, { courierPartner, trackingNumber, note }, { headers: this.getHeaders() })
-    );
+  getOrders(query: Parameters<OrdersApi['getOrders']>[0] = {}): Promise<any> {
+    return this.ordersApi.getOrders(query);
+  }
+
+  updateOrderStatus(id: string, status: string, reason = ''): Promise<any> {
+    return this.ordersApi.updateOrderStatus(id, status, reason);
+  }
+
+  deleteOrder(id: string): Promise<any> {
+    return this.ordersApi.deleteOrder(id);
   }
 
   // ==========================================
-  // CATEGORIES & BRANDS
+  // PAYMENTS  ->  services/api/payments/api.ts
   // ==========================================
 
-  async getCategories(): Promise<any> {
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/categories`)
-    );
+  updateOrderPaymentStatus(orderId: string, payload: Parameters<PaymentsApi['updateOrderPaymentStatus']>[1]): ReturnType<PaymentsApi['updateOrderPaymentStatus']> {
+    return this.paymentsApi.updateOrderPaymentStatus(orderId, payload);
   }
 
-  async createCategory(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/categories`, data, { headers: this.getHeaders() })
-    );
-  }
-
-  async updateCategory(id: string, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/categories/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() })
-    );
-  }
-
-  async deleteCategory(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/categories/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
-  }
-
-  async createSubcategory(categoryId: string, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/categories/${encodeURIComponent(categoryId)}/subcategories`, data, { headers: this.getHeaders() })
-    );
-  }
-
-  async updateSubcategory(id: string | number, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/categories/subcategories/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() })
-    );
-  }
-
-  async deleteSubcategory(id: string | number): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/categories/subcategories/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
-  }
-
-  async getBrands(): Promise<any> {
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/brands`)
-    );
-  }
-
-  async createBrand(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/brands`, data, { headers: this.getHeaders() })
-    );
-  }
-
-  async updateBrand(id: string, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/brands/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() })
-    );
-  }
-
-  async deleteBrand(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/brands/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  releaseOrderPaymentReview(orderId: string): ReturnType<PaymentsApi['releaseOrderPaymentReview']> {
+    return this.paymentsApi.releaseOrderPaymentReview(orderId);
   }
 
   // ==========================================
-  // INVENTORY
+  // REFUNDS  ->  services/api/refunds/api.ts
   // ==========================================
 
-  async getInventoryLevels(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/inventory/levels`, { headers: this.getHeaders() })
-    );
+  requestCustomerRefund(orderId: string, reason: string): ReturnType<RefundsApi['requestCustomerRefund']> {
+    return this.refundsApi.requestCustomerRefund(orderId, reason);
   }
 
-  async adjustInventory(payload: { productId: string; adjustment: number; reason: string; variantId?: string }): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/inventory/adjust`, payload, { headers: this.getHeaders() })
-    );
+  getOrderRefunds(orderId: string): ReturnType<RefundsApi['getOrderRefunds']> {
+    return this.refundsApi.getOrderRefunds(orderId);
   }
 
-  // ==========================================
-  // ADS MANAGER
-  // ==========================================
-
-  async getActiveAds(): Promise<any> {
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/ads`)
-    );
+  createOrderRefund(orderId: string, payload: Parameters<RefundsApi['createOrderRefund']>[1]): ReturnType<RefundsApi['createOrderRefund']> {
+    return this.refundsApi.createOrderRefund(orderId, payload);
   }
 
-  async getAdminAds(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/ads/admin/all`, { headers: this.getHeaders() })
-    );
-  }
-
-  async recordAdImpression(id: string): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/ads/${encodeURIComponent(id)}/impression`, {})
-    );
-  }
-
-  async recordAdClick(id: string): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/ads/${encodeURIComponent(id)}/click`, {})
-    );
-  }
-
-  async createAd(adData: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/ads`, adData, { headers: this.getHeaders() })
-    );
-  }
-
-  async moderateAd(id: string, status: string, feedback = ''): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<any>(`${this.baseUrl}/ads/${encodeURIComponent(id)}/moderate`, { status, rejectionReason: feedback }, { headers: this.getHeaders() })
-    );
-  }
-
-  async updateAd(id: string, adData: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/ads/${encodeURIComponent(id)}`, adData, { headers: this.getHeaders() })
-    );
-  }
-
-  async deleteAd(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/ads/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  updateOrderRefund(orderId: string, refundId: string, payload: Parameters<RefundsApi['updateOrderRefund']>[2]): ReturnType<RefundsApi['updateOrderRefund']> {
+    return this.refundsApi.updateOrderRefund(orderId, refundId, payload);
   }
 
   // ==========================================
-  // BANNERS & PROMOS
+  // CART  ->  services/api/cart/api.ts
   // ==========================================
 
-  async getStorefrontBanners(): Promise<{
+  getCart(): Promise<any> {
+    return this.cartApi.getCart();
+  }
+
+  addCartItem(data: { productId: string; variantId?: string; quantity: number }): Promise<any> {
+    return this.cartApi.addCartItem(data);
+  }
+
+  updateCartItem(id: string, quantity: number): Promise<any> {
+    return this.cartApi.updateCartItem(id, quantity);
+  }
+
+  removeCartItem(id: string): Promise<any> {
+    return this.cartApi.removeCartItem(id);
+  }
+
+  clearCustomerCart(): Promise<any> {
+    return this.cartApi.clearCustomerCart();
+  }
+
+  // ==========================================
+  // WISHLIST  ->  services/api/wishlist/api.ts
+  // ==========================================
+
+  getWishlist(): Promise<any> {
+    return this.wishlistApi.getWishlist();
+  }
+
+  addWishlistItem(productId: string): Promise<any> {
+    return this.wishlistApi.addWishlistItem(productId);
+  }
+
+  removeWishlistItem(productId: string): Promise<any> {
+    return this.wishlistApi.removeWishlistItem(productId);
+  }
+
+  // ==========================================
+  // NOTIFICATIONS  ->  services/api/notifications/api.ts
+  // ==========================================
+
+  getNotifications(): Promise<{ success: boolean; notifications: any[] }> {
+    return this.notificationsApi.getNotifications();
+  }
+
+  markNotificationRead(id: string): Promise<any> {
+    return this.notificationsApi.markNotificationRead(id);
+  }
+
+  markAllNotificationsRead(): Promise<any> {
+    return this.notificationsApi.markAllNotificationsRead();
+  }
+
+  deleteNotification(id: string): Promise<any> {
+    return this.notificationsApi.deleteNotification(id);
+  }
+
+  clearNotifications(): Promise<any> {
+    return this.notificationsApi.clearNotifications();
+  }
+
+  // ==========================================
+  // SHIPMENTS  ->  services/api/shipments/api.ts
+  // ==========================================
+
+  preparePostExShipment(orderId: string): Promise<{ success: boolean; shipment: Record<string, unknown> }> {
+    return this.shipmentsApi.preparePostExShipment(orderId);
+  }
+
+  bookPostExShipment(orderId: string): Promise<any> {
+    return this.shipmentsApi.bookPostExShipment(orderId);
+  }
+
+  trackPostExShipment(orderId: string): Promise<any> {
+    return this.shipmentsApi.trackPostExShipment(orderId);
+  }
+
+  getPostExLabel(orderId: string): Promise<any> {
+    return this.shipmentsApi.getPostExLabel(orderId);
+  }
+
+  previewOrderShipment(orderId: string, provider?: string): Promise<any> {
+    return this.shipmentsApi.previewOrderShipment(orderId, provider);
+  }
+
+  bookOrderShipment(orderId: string, provider?: string): Promise<any> {
+    return this.shipmentsApi.bookOrderShipment(orderId, provider);
+  }
+
+  trackOrderShipment(orderId: string, provider?: string): Promise<any> {
+    return this.shipmentsApi.trackOrderShipment(orderId, provider);
+  }
+
+  cancelOrderShipment(orderId: string, reason = ''): Promise<any> {
+    return this.shipmentsApi.cancelOrderShipment(orderId, reason);
+  }
+
+  getOrderShipmentLabel(orderId: string): Promise<any> {
+    return this.shipmentsApi.getOrderShipmentLabel(orderId);
+  }
+
+  assignOrderCourier(id: string, courierPartner: string, trackingNumber: string, note = ''): Promise<any> {
+    return this.shipmentsApi.assignOrderCourier(id, courierPartner, trackingNumber, note);
+  }
+
+  // ==========================================
+  // COURIERS  ->  services/api/couriers/api.ts
+  // ==========================================
+
+  getCourierProviders(): ReturnType<CouriersApi['getCourierProviders']> {
+    return this.couriersApi.getCourierProviders();
+  }
+
+  createCourierProvider(payload: Parameters<CouriersApi['createCourierProvider']>[0]): ReturnType<CouriersApi['createCourierProvider']> {
+    return this.couriersApi.createCourierProvider(payload);
+  }
+
+  updateCourierProvider(key: string, payload: Parameters<CouriersApi['updateCourierProvider']>[1]): ReturnType<CouriersApi['updateCourierProvider']> {
+    return this.couriersApi.updateCourierProvider(key, payload);
+  }
+
+  deleteCourierProvider(key: string): Promise<any> {
+    return this.couriersApi.deleteCourierProvider(key);
+  }
+
+  testCourierProvider(key: string): Promise<any> {
+    return this.couriersApi.testCourierProvider(key);
+  }
+
+  // ==========================================
+  // CATEGORIES & BRANDS  ->  services/api/categories | brands /api.ts
+  // ==========================================
+
+  getCategories(): Promise<any> {
+    return this.categoriesApi.getCategories();
+  }
+
+  createCategory(data: any): Promise<any> {
+    return this.categoriesApi.createCategory(data);
+  }
+
+  updateCategory(id: string, data: any): Promise<any> {
+    return this.categoriesApi.updateCategory(id, data);
+  }
+
+  deleteCategory(id: string): Promise<any> {
+    return this.categoriesApi.deleteCategory(id);
+  }
+
+  createSubcategory(categoryId: string, data: any): Promise<any> {
+    return this.categoriesApi.createSubcategory(categoryId, data);
+  }
+
+  updateSubcategory(id: string | number, data: any): Promise<any> {
+    return this.categoriesApi.updateSubcategory(id, data);
+  }
+
+  deleteSubcategory(id: string | number): Promise<any> {
+    return this.categoriesApi.deleteSubcategory(id);
+  }
+
+  getBrands(): Promise<any> {
+    return this.brandsApi.getBrands();
+  }
+
+  createBrand(data: any): Promise<any> {
+    return this.brandsApi.createBrand(data);
+  }
+
+  updateBrand(id: string, data: any): Promise<any> {
+    return this.brandsApi.updateBrand(id, data);
+  }
+
+  deleteBrand(id: string): Promise<any> {
+    return this.brandsApi.deleteBrand(id);
+  }
+
+  // ==========================================
+  // INVENTORY  ->  services/api/inventory/api.ts
+  // ==========================================
+
+  getInventoryLevels(): Promise<any> {
+    return this.inventoryApi.getInventoryLevels();
+  }
+
+  adjustInventory(payload: { productId: string; adjustment: number; reason: string; variantId?: string }): Promise<any> {
+    return this.inventoryApi.adjustInventory(payload);
+  }
+
+  // ==========================================
+  // ADS MANAGER  ->  services/api/ads/api.ts
+  // ==========================================
+
+  getActiveAds(): Promise<any> {
+    return this.adsApi.getActiveAds();
+  }
+
+  getAdminAds(): Promise<any> {
+    return this.adsApi.getAdminAds();
+  }
+
+  recordAdImpression(id: string): Promise<any> {
+    return this.adsApi.recordAdImpression(id);
+  }
+
+  recordAdClick(id: string): Promise<any> {
+    return this.adsApi.recordAdClick(id);
+  }
+
+  createAd(adData: any): Promise<any> {
+    return this.adsApi.createAd(adData);
+  }
+
+  moderateAd(id: string, status: string, feedback = ''): Promise<any> {
+    return this.adsApi.moderateAd(id, status, feedback);
+  }
+
+  updateAd(id: string, adData: any): Promise<any> {
+    return this.adsApi.updateAd(id, adData);
+  }
+
+  deleteAd(id: string): Promise<any> {
+    return this.adsApi.deleteAd(id);
+  }
+
+  // ==========================================
+  // BANNERS & PROMOS  ->  services/api/banners/api.ts
+  // ==========================================
+
+  getStorefrontBanners(): Promise<{
     success: boolean;
     data: {
       heroBanners: HeroBannerSlide[];
@@ -1163,435 +542,258 @@ export class ApiService {
       carouselSettings: CarouselSettings;
     };
   }> {
-    return firstValueFrom(
-      this.http.get<{
-        success: boolean;
-        data: {
-          heroBanners: HeroBannerSlide[];
-          promoCards: PromoCard[];
-          trustIndicators: TrustIndicator[];
-          carouselSettings: CarouselSettings;
-        };
-      }>(`${this.baseUrl}/banners`)
-    );
+    return this.bannersApi.getStorefrontBanners();
   }
 
-  async getHeroBanners(): Promise<{ success: boolean; count: number; data: HeroBannerSlide[] }> {
-    return firstValueFrom(
-      this.http.get<{ success: boolean; count: number; data: HeroBannerSlide[] }>(`${this.baseUrl}/banners/hero`)
-    );
+  getHeroBanners(): Promise<{ success: boolean; count: number; data: HeroBannerSlide[] }> {
+    return this.bannersApi.getHeroBanners();
   }
 
-  async createHeroBanner(bannerData: Partial<HeroBannerSlide>): Promise<{ success: boolean; data: HeroBannerSlide }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; data: HeroBannerSlide }>(`${this.baseUrl}/banners/hero`, bannerData, { headers: this.getHeaders() })
-    );
+  createHeroBanner(bannerData: Partial<HeroBannerSlide>): Promise<{ success: boolean; data: HeroBannerSlide }> {
+    return this.bannersApi.createHeroBanner(bannerData);
   }
 
-  async updateHeroBanner(id: string, bannerData: Partial<HeroBannerSlide>): Promise<{ success: boolean; data: HeroBannerSlide | null }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<{ success: boolean; data: HeroBannerSlide | null }>(`${this.baseUrl}/banners/hero/${encodeURIComponent(id)}`, bannerData, { headers: this.getHeaders() })
-    );
+  updateHeroBanner(id: string, bannerData: Partial<HeroBannerSlide>): Promise<{ success: boolean; data: HeroBannerSlide | null }> {
+    return this.bannersApi.updateHeroBanner(id, bannerData);
   }
 
-  async deleteHeroBanner(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/banners/hero/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deleteHeroBanner(id: string): Promise<any> {
+    return this.bannersApi.deleteHeroBanner(id);
   }
 
-  async getPromoCards(): Promise<{ success: boolean; count: number; data: PromoCard[] }> {
-    return firstValueFrom(
-      this.http.get<{ success: boolean; count: number; data: PromoCard[] }>(`${this.baseUrl}/banners/promo`)
-    );
+  getPromoCards(): Promise<{ success: boolean; count: number; data: PromoCard[] }> {
+    return this.bannersApi.getPromoCards();
   }
 
-  async createPromoCard(promoData: Partial<PromoCard>): Promise<{ success: boolean; data: PromoCard }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; data: PromoCard }>(`${this.baseUrl}/banners/promo`, promoData, { headers: this.getHeaders() })
-    );
+  createPromoCard(promoData: Partial<PromoCard>): Promise<{ success: boolean; data: PromoCard }> {
+    return this.bannersApi.createPromoCard(promoData);
   }
 
-  async updatePromoCard(id: string, promoData: Partial<PromoCard>): Promise<{ success: boolean; data: PromoCard | null }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<{ success: boolean; data: PromoCard | null }>(`${this.baseUrl}/banners/promo/${encodeURIComponent(id)}`, promoData, { headers: this.getHeaders() })
-    );
+  updatePromoCard(id: string, promoData: Partial<PromoCard>): Promise<{ success: boolean; data: PromoCard | null }> {
+    return this.bannersApi.updatePromoCard(id, promoData);
   }
 
-  async deletePromoCard(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/banners/promo/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deletePromoCard(id: string): Promise<any> {
+    return this.bannersApi.deletePromoCard(id);
   }
 
-  async getCarouselSettings(): Promise<{ success: boolean; data: CarouselSettings }> {
-    return firstValueFrom(
-      this.http.get<{ success: boolean; data: CarouselSettings }>(`${this.baseUrl}/banners/carousel-settings`)
-    );
+  getCarouselSettings(): Promise<{ success: boolean; data: CarouselSettings }> {
+    return this.bannersApi.getCarouselSettings();
   }
 
-  async updateCarouselSettings(settings: Partial<CarouselSettings>): Promise<{ success: boolean; data: CarouselSettings }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<{ success: boolean; data: CarouselSettings }>(`${this.baseUrl}/banners/carousel-settings`, settings, { headers: this.getHeaders() })
-    );
+  updateCarouselSettings(settings: Partial<CarouselSettings>): Promise<{ success: boolean; data: CarouselSettings }> {
+    return this.bannersApi.updateCarouselSettings(settings);
   }
 
-  async getTrustIndicators(): Promise<{ success: boolean; count: number; data: TrustIndicator[] }> {
-    return firstValueFrom(
-      this.http.get<{ success: boolean; count: number; data: TrustIndicator[] }>(`${this.baseUrl}/banners/trust`)
-    );
+  getTrustIndicators(): Promise<{ success: boolean; count: number; data: TrustIndicator[] }> {
+    return this.bannersApi.getTrustIndicators();
   }
 
-  async createTrustIndicator(data: Partial<TrustIndicator>): Promise<{ success: boolean; data: TrustIndicator }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<{ success: boolean; data: TrustIndicator }>(`${this.baseUrl}/banners/trust`, data, { headers: this.getHeaders() })
-    );
+  createTrustIndicator(data: Partial<TrustIndicator>): Promise<{ success: boolean; data: TrustIndicator }> {
+    return this.bannersApi.createTrustIndicator(data);
   }
 
-  async updateTrustIndicator(id: string, data: Partial<TrustIndicator>): Promise<{ success: boolean; data: TrustIndicator | null }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<{ success: boolean; data: TrustIndicator | null }>(`${this.baseUrl}/banners/trust/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() })
-    );
+  updateTrustIndicator(id: string, data: Partial<TrustIndicator>): Promise<{ success: boolean; data: TrustIndicator | null }> {
+    return this.bannersApi.updateTrustIndicator(id, data);
   }
 
-  async deleteTrustIndicator(id: string): Promise<{ success: boolean; message: string }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<{ success: boolean; message: string }>(`${this.baseUrl}/banners/trust/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deleteTrustIndicator(id: string): Promise<{ success: boolean; message: string }> {
+    return this.bannersApi.deleteTrustIndicator(id);
   }
 
   // ==========================================
-  // DISCOUNTS & COUPONS
+  // DISCOUNTS & COUPONS  ->  services/api/discounts/api.ts
   // ==========================================
 
-  async getCoupons(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/discounts/coupons`, { headers: this.getHeaders() })
-    );
+  getCoupons(): Promise<any> {
+    return this.discountsApi.getCoupons();
   }
 
-  async createCoupon(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/discounts/coupons`, data, { headers: this.getHeaders() })
-    );
+  createCoupon(data: any): Promise<any> {
+    return this.discountsApi.createCoupon(data);
   }
 
-  async deleteCoupon(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/discounts/coupons/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deleteCoupon(id: string): Promise<any> {
+    return this.discountsApi.deleteCoupon(id);
   }
 
-  async applyProductDiscount(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/discounts/apply-product`, data, { headers: this.getHeaders() })
-    );
+  applyProductDiscount(data: any): Promise<any> {
+    return this.discountsApi.applyProductDiscount(data);
   }
 
-  async applyBulkDiscount(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/discounts/apply-bulk`, data, { headers: this.getHeaders() })
-    );
+  applyBulkDiscount(data: any): Promise<any> {
+    return this.discountsApi.applyBulkDiscount(data);
   }
 
-  async removeProductDiscount(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/discounts/remove-product`, data, { headers: this.getHeaders() })
-    );
+  removeProductDiscount(data: any): Promise<any> {
+    return this.discountsApi.removeProductDiscount(data);
   }
 
   // ==========================================
-  // SEO CONTROL CENTER
+  // SEO CONTROL CENTER  ->  services/api/seo/api.ts
   // ==========================================
 
-  async getSeoEntities(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/seo/admin/entities`, { headers: this.getHeaders() })
-    );
+  getSeoEntities(): Promise<any> {
+    return this.seoApi.getSeoEntities();
   }
 
-  async updateSeoEntity(id: string, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/seo/entities/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() })
-    );
+  updateSeoEntity(id: string, data: any): Promise<any> {
+    return this.seoApi.updateSeoEntity(id, data);
   }
 
-  async getSeoRedirects(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/seo/admin/redirects`, { headers: this.getHeaders() })
-    );
+  getSeoRedirects(): Promise<any> {
+    return this.seoApi.getSeoRedirects();
   }
 
-  async createSeoRedirect(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/seo/redirects`, data, { headers: this.getHeaders() })
-    );
+  createSeoRedirect(data: any): Promise<any> {
+    return this.seoApi.createSeoRedirect(data);
   }
 
-  async deleteSeoRedirect(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/seo/redirects/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deleteSeoRedirect(id: string): Promise<any> {
+    return this.seoApi.deleteSeoRedirect(id);
   }
 
-  async updateSeoRedirect(id: string, isActive: boolean): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<any>(`${this.baseUrl}/seo/redirects/${encodeURIComponent(id)}`, { isActive }, { headers: this.getHeaders() })
-    );
+  updateSeoRedirect(id: string, isActive: boolean): Promise<any> {
+    return this.seoApi.updateSeoRedirect(id, isActive);
   }
 
-  async getSeoImageAlts(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/seo/images`, { headers: this.getHeaders() }));
+  getSeoImageAlts(): Promise<any> {
+    return this.seoApi.getSeoImageAlts();
   }
 
-  async saveSeoImageAlt(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.put<any>(`${this.baseUrl}/seo/images/${encodeURIComponent(data.id)}`, data, { headers: this.getHeaders() }));
+  saveSeoImageAlt(data: any): Promise<any> {
+    return this.seoApi.saveSeoImageAlt(data);
   }
 
-  async getSeoRobotsConfig(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/seo/robots`, { headers: this.getHeaders() }));
+  getSeoRobotsConfig(): Promise<any> {
+    return this.seoApi.getSeoRobotsConfig();
   }
 
-  async updateSeoRobotsConfig(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.put<any>(`${this.baseUrl}/seo/robots`, data, { headers: this.getHeaders() }));
+  updateSeoRobotsConfig(data: any): Promise<any> {
+    return this.seoApi.updateSeoRobotsConfig(data);
   }
 
-  async getSeoAuditIssues(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/seo/audit`, { headers: this.getHeaders() }));
+  getSeoAuditIssues(): Promise<any> {
+    return this.seoApi.getSeoAuditIssues();
   }
 
-  async updateSeoAuditIssue(id: string, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.patch<any>(`${this.baseUrl}/seo/audit/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() }));
+  updateSeoAuditIssue(id: string, data: any): Promise<any> {
+    return this.seoApi.updateSeoAuditIssue(id, data);
   }
 
-  async getSeoKeywords(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/seo/keywords`, { headers: this.getHeaders() }));
+  getSeoKeywords(): Promise<any> {
+    return this.seoApi.getSeoKeywords();
   }
 
-  async createSeoKeyword(data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.post<any>(`${this.baseUrl}/seo/keywords`, data, { headers: this.getHeaders() }));
+  createSeoKeyword(data: any): Promise<any> {
+    return this.seoApi.createSeoKeyword(data);
   }
 
-  async deleteSeoKeyword(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(this.http.delete<any>(`${this.baseUrl}/seo/keywords/${encodeURIComponent(id)}`, { headers: this.getHeaders() }));
+  deleteSeoKeyword(id: string): Promise<any> {
+    return this.seoApi.deleteSeoKeyword(id);
   }
 
   // ==========================================
-  // CUSTOMERS & VIPS
+  // CUSTOMERS  ->  services/api/customers/api.ts
   // ==========================================
 
-  async getCustomers(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/customers`, { headers: this.getHeaders() })
-    );
+  getCustomers(): Promise<any> {
+    return this.customersApi.getCustomers();
   }
 
   // ==========================================
-  // SALES TAX & FBR
+  // SALES TAX & FBR  ->  services/api/tax/api.ts
   // ==========================================
 
-  async getTaxSlabs(): Promise<any> {
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/tax/slabs`)
-    );
+  getTaxSlabs(): Promise<any> {
+    return this.taxApi.getTaxSlabs();
   }
 
-  async updateTaxSlab(id: string, data: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/tax/slabs/${encodeURIComponent(id)}`, data, { headers: this.getHeaders() })
-    );
+  updateTaxSlab(id: string, data: any): Promise<any> {
+    return this.taxApi.updateTaxSlab(id, data);
   }
 
-  async calculateTax(payload: any): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/tax/calculate`, payload)
-    );
+  calculateTax(payload: any): Promise<any> {
+    return this.taxApi.calculateTax(payload);
   }
 
   // ==========================================
-  // ANALYTICS
+  // ANALYTICS  ->  services/api/analytics/api.ts
   // ==========================================
 
-  async getAnalyticsOverview(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/analytics/overview`, { headers: this.getHeaders() })
-    );
+  getAnalyticsOverview(): Promise<any> {
+    return this.analyticsApi.getAnalyticsOverview();
   }
 
-  async getSalesAnalytics(period = '365d'): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/analytics/sales?period=${encodeURIComponent(period)}`, { headers: this.getHeaders() })
-    );
+  getSalesAnalytics(period = '365d'): Promise<any> {
+    return this.analyticsApi.getSalesAnalytics(period);
   }
 
   // ==========================================
-  // FRAUD RADAR
+  // FRAUD RADAR  ->  services/api/fraud/api.ts
   // ==========================================
 
-  async getBlacklistedCities(): Promise<any> {
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/fraud/cities`)
-    );
+  getBlacklistedCities(): Promise<any> {
+    return this.fraudApi.getBlacklistedCities();
   }
 
-  async addBlacklistedCity(data: { city: string; reason?: string; isHighRisk?: boolean }): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/fraud/cities`, data, { headers: this.getHeaders() })
-    );
+  addBlacklistedCity(data: { city: string; reason?: string; isHighRisk?: boolean }): Promise<any> {
+    return this.fraudApi.addBlacklistedCity(data);
   }
 
-  async removeBlacklistedCity(city: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/fraud/cities/${encodeURIComponent(city)}`, { headers: this.getHeaders() })
-    );
+  removeBlacklistedCity(city: string): Promise<any> {
+    return this.fraudApi.removeBlacklistedCity(city);
   }
 
   // ==========================================
-  // PUSH BROADCASTER
+  // PUSH BROADCASTER  ->  services/api/broadcasts/api.ts
   // ==========================================
 
-  async getBroadcasts(): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/broadcasts`, { headers: this.getHeaders() })
-    );
+  getBroadcasts(): Promise<any> {
+    return this.broadcastsApi.getBroadcasts();
   }
 
-  async getBroadcastAudienceCounts(): Promise<{ success: boolean; counts: Record<string, number> }> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<{ success: boolean; counts: Record<string, number> }>(
-        `${this.baseUrl}/broadcasts/audiences`,
-        { headers: this.getHeaders() }
-      )
-    );
+  getBroadcastAudienceCounts(): Promise<{ success: boolean; counts: Record<string, number> }> {
+    return this.broadcastsApi.getBroadcastAudienceCounts();
   }
 
-  async sendBroadcast(data: {
-    title: string;
-    message: string;
-    audience: string;
-    audienceLabel: string;
-    priority: 'normal' | 'high' | 'urgent';
-    imageUrl?: string;
-    actionText?: string;
-    actionUrl?: string;
-  }): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.post<any>(`${this.baseUrl}/broadcasts`, data, { headers: this.getHeaders() })
-    );
+  sendBroadcast(data: Parameters<BroadcastsApi['sendBroadcast']>[0]): Promise<any> {
+    return this.broadcastsApi.sendBroadcast(data);
   }
 
-  async deleteBroadcast(id: string): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.delete<any>(`${this.baseUrl}/broadcasts/${encodeURIComponent(id)}`, { headers: this.getHeaders() })
-    );
+  deleteBroadcast(id: string): Promise<any> {
+    return this.broadcastsApi.deleteBroadcast(id);
   }
 
   // ==========================================
-  // STORE SETTINGS
+  // STORE SETTINGS  ->  services/api/settings/api.ts
   // ==========================================
 
-  async getSettings(): Promise<any> {
-    return firstValueFrom(
-      this.http.get<any>(`${this.baseUrl}/settings`)
-    );
+  getSettings(): Promise<any> {
+    return this.settingsApi.getSettings();
   }
 
-  async updateSettings(settings: any): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.put<any>(`${this.baseUrl}/settings`, settings, { headers: this.getHeaders() })
-    );
+  updateSettings(settings: any): Promise<any> {
+    return this.settingsApi.updateSettings(settings);
   }
 
   // ==========================================
-  // REVIEWS & 30-SEC VIDEOS
+  // REVIEWS & 30-SEC VIDEOS  ->  services/api/reviews/api.ts
   // ==========================================
 
-  async getReviews(productId?: string): Promise<any> {
-    const url = productId
-      ? `${this.baseUrl}/reviews/product/${encodeURIComponent(productId)}`
-      : `${this.baseUrl}/reviews`;
-    return firstValueFrom(this.http.get<any>(url));
+  getReviews(productId?: string): Promise<any> {
+    return this.reviewsApi.getReviews(productId);
   }
 
-  async getAdminReviews(status: 'all' | 'pending' | 'approved' | 'rejected' = 'pending'): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.get<any>(
-        `${this.baseUrl}/reviews/admin/all?status=${encodeURIComponent(status)}`,
-        { headers: this.getHeaders() }
-      )
-    );
+  getAdminReviews(status: 'all' | 'pending' | 'approved' | 'rejected' = 'pending'): Promise<any> {
+    return this.reviewsApi.getAdminReviews(status);
   }
 
-  async moderateReview(id: string, status: 'pending' | 'approved' | 'rejected'): Promise<any> {
-    await this.ensureAdminToken();
-    return firstValueFrom(
-      this.http.patch<any>(
-        `${this.baseUrl}/reviews/${encodeURIComponent(id)}/moderate`,
-        { status },
-        { headers: this.getHeaders() }
-      )
-    );
+  moderateReview(id: string, status: 'pending' | 'approved' | 'rejected'): Promise<any> {
+    return this.reviewsApi.moderateReview(id, status);
   }
 
-  async submitReview(review: FormData): Promise<any> {
-    return firstValueFrom(
-      this.http.post<any>(
-        `${this.baseUrl}/reviews`,
-        review,
-        { headers: this.getHeaders().delete('Content-Type') }
-      )
-    );
-  }
-
-  private async ensureAuthenticatedToken(): Promise<void> {
-    if (!this.token()) throw new Error('Sign in before using this operation.');
-  }
-
-  // Admin requests must use the token from an explicit sign-in.
-  private async ensureAdminToken(): Promise<void> {
-    await this.ensureAuthenticatedToken();
+  submitReview(review: FormData): Promise<any> {
+    return this.reviewsApi.submitReview(review);
   }
 }

@@ -11,10 +11,10 @@
       <div>
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          <span class="font-luxury-display uppercase tracking-[0.2em] text-[11px] font-bold text-amber-800 dark:text-amber-400">
+          <span class="font-luxury-display uppercase tracking-[0.2em] text-[0.6875rem] font-bold text-amber-800 dark:text-amber-400">
             Exclusive Atelier Showcase
           </span>
-          <span class="px-2 py-0.5 rounded-full text-[9px] font-luxury-display uppercase tracking-wider bg-amber-100/80 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60 font-bold">
+          <span class="px-2 py-0.5 rounded-full text-[0.5625rem] font-luxury-display uppercase tracking-wider bg-amber-100/80 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60 font-bold">
             Curated Picks
           </span>
         </div>
@@ -85,7 +85,7 @@
           <div class="flex -mx-2.5">
             @for (slide of desktopSkeletonSlides(); track slide) {
               <div class="w-1/3 shrink-0 px-2.5">
-                <div class="relative rounded-2xl overflow-hidden bg-stone-950 border border-stone-200/80 dark:border-stone-800/90 shadow-md h-[340px] flex flex-col justify-between animate-pulse">
+                <div class="relative rounded-2xl overflow-hidden bg-stone-950 border border-stone-200/80 dark:border-stone-800/90 shadow-md h-[21.25rem] flex flex-col justify-between animate-pulse">
                   <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/75 to-stone-800/40"></div>
                   <div class="relative z-10 p-3.5 flex items-start justify-between">
                     <span class="h-5 w-20 rounded-full bg-stone-800 border border-amber-500/25"></span>
@@ -115,14 +115,14 @@
               <div
                 (click)="openProduct(product)"
                 id="desktop-carousel-item-{{ product.id }}"
-                class="group relative rounded-2xl overflow-hidden bg-stone-950 border border-stone-200/80 dark:border-stone-800/90 shadow-md hover:shadow-xl cursor-pointer h-[340px] flex flex-col justify-between transition-all duration-500"
+                class="group relative rounded-2xl overflow-hidden bg-stone-950 border border-stone-200/80 dark:border-stone-800/90 shadow-md hover:shadow-xl cursor-pointer h-[21.25rem] flex flex-col justify-between transition-all duration-500"
               >
                 <!-- Background Product Image: Scales Up + Blurs slightly on Hover -->
                 <div class="absolute inset-0 overflow-hidden">
                   <img
                     [src]="product.images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'"
                     [alt]="product.name"
-                    class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-110 group-hover:blur-[2px] group-hover:brightness-75"
+                    class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-110 group-hover:blur-[0.125rem] group-hover:brightness-75"
                     loading="lazy"
                     decoding="async"
                   />
@@ -133,11 +133,11 @@
                 <!-- Top Badges & Wishlist Button -->
                 <div class="relative z-10 p-3.5 flex items-start justify-between">
                   <div class="flex flex-col gap-1">
-                    <span class="px-2.5 py-0.5 rounded-full bg-stone-900/80 backdrop-blur-md border border-amber-500/40 text-[9px] font-luxury-display uppercase tracking-wider font-bold text-amber-300 w-fit">
+                    <span class="px-2.5 py-0.5 rounded-full bg-stone-900/80 backdrop-blur-md border border-amber-500/40 text-[0.5625rem] font-luxury-display uppercase tracking-wider font-bold text-amber-300 w-fit">
                       {{ product.brand || product.category }}
                     </span>
                     @if (product.stock && product.stock <= 5) {
-                      <span class="px-2 py-0.5 rounded-md bg-rose-950/80 backdrop-blur-xs border border-rose-500/40 text-[8px] font-mono text-rose-300 font-bold w-fit">
+                      <span class="px-2 py-0.5 rounded-md bg-rose-950/80 backdrop-blur-xs border border-rose-500/40 text-[0.5rem] font-mono text-rose-300 font-bold w-fit">
                         Only {{ product.stock }} left
                       </span>
                     }
@@ -161,9 +161,9 @@
                 <div class="relative z-10 p-4 bg-gradient-to-t from-stone-950 via-stone-950/90 to-transparent">
                   <!-- Title & Category Preview -->
                   <div class="space-y-0.5 mb-1.5">
-                    <div class="flex items-center justify-between text-[11px] text-amber-400/90 font-luxury-display uppercase tracking-wider font-semibold">
+                    <div class="flex items-center justify-between text-[0.6875rem] text-amber-400/90 font-luxury-display uppercase tracking-wider font-semibold">
                       <span>{{ product.category }}</span>
-                      <span class="flex items-center gap-1 text-amber-300 font-bold text-[11px]">
+                      <span class="flex items-center gap-1 text-amber-300 font-bold text-[0.6875rem]">
                         ★ {{ product.rating || '4.9' }}
                       </span>
                     </div>
@@ -175,7 +175,7 @@
                         {{ store.formatPrice(product.price) }}
                       </span>
                       @if (product.originalPrice && product.originalPrice > product.price) {
-                        <span class="text-[10px] font-mono text-stone-400 line-through">
+                        <span class="text-[0.625rem] font-mono text-stone-400 line-through">
                           {{ store.formatPrice(product.originalPrice) }}
                         </span>
                       }
@@ -184,7 +184,7 @@
 
                   <!-- Details & Action Buttons: Slid up from bottom on Hover -->
                   <div class="max-h-0 opacity-0 overflow-hidden transform translate-y-4 group-hover:max-h-36 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-400 ease-out space-y-2 pt-1.5 border-t border-stone-800/80">
-                    <p class="text-[11px] text-stone-300 line-clamp-1 font-light leading-relaxed">
+                    <p class="text-[0.6875rem] text-stone-300 line-clamp-1 font-light leading-relaxed">
                       {{ product.description }}
                     </p>
 
@@ -194,7 +194,7 @@
                       <button
                         type="button"
                         (click)="openProduct(product)"
-                        class="flex-1 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-[11px] uppercase tracking-wider font-luxury-display flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
+                        class="flex-1 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-[0.6875rem] uppercase tracking-wider font-luxury-display flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
                       >
                         <span>View Details</span>
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -241,7 +241,7 @@
           <div class="flex">
             @for (slide of mobileSkeletonSlides(); track slide) {
               <div class="shrink-0 pr-3 w-[86%] sm:w-[68%]">
-                <div class="relative rounded-[26px] overflow-hidden bg-stone-950 shadow-lg shadow-stone-900/10 aspect-16/10 sm:aspect-16/9 animate-pulse">
+                <div class="relative rounded-[1.625rem] overflow-hidden bg-stone-950 shadow-lg shadow-stone-900/10 aspect-16/10 sm:aspect-16/9 animate-pulse">
                   <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/70 to-stone-800/40"></div>
                   <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
                     <span class="h-6 w-20 rounded-full bg-stone-800/90 border border-white/15"></span>
@@ -277,7 +277,7 @@
               <div 
                 (click)="openProduct(product)"
                 id="mobile-carousel-card-{{ product.id }}"
-                class="group relative rounded-[26px] overflow-hidden bg-stone-100 dark:bg-stone-950 shadow-lg shadow-stone-900/10 cursor-pointer aspect-16/10 sm:aspect-16/9"
+                class="group relative rounded-[1.625rem] overflow-hidden bg-stone-100 dark:bg-stone-950 shadow-lg shadow-stone-900/10 cursor-pointer aspect-16/10 sm:aspect-16/9"
               >
                 <!-- Full-bleed product artwork -->
                 <img
@@ -293,7 +293,7 @@
 
                 <!-- Top Row: Brand / Category Pill + Wishlist -->
                 <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
-                  <span class="px-2.5 py-1 rounded-full bg-stone-950/45 backdrop-blur-md border border-white/15 text-[9px] font-luxury-display uppercase tracking-widest font-bold text-white">
+                  <span class="px-2.5 py-1 rounded-full bg-stone-950/45 backdrop-blur-md border border-white/15 text-[0.5625rem] font-luxury-display uppercase tracking-widest font-bold text-white">
                     {{ product.brand || product.category }}
                   </span>
 
@@ -313,7 +313,7 @@
                 <!-- Bottom Row: Product Name, Price and Round Actions -->
                 <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex items-end justify-between gap-2">
                   <div class="min-w-0">
-                    <span class="block text-[9px] font-luxury-display uppercase tracking-[0.18em] font-semibold text-amber-300 mb-0.5">
+                    <span class="block text-[0.5625rem] font-luxury-display uppercase tracking-[0.18em] font-semibold text-amber-300 mb-0.5">
                       {{ product.category }}
                     </span>
                     <h3 class="font-luxury-serif text-base sm:text-lg text-white font-medium line-clamp-1">
@@ -324,11 +324,11 @@
                         {{ store.formatPrice(product.price) }}
                       </span>
                       @if (product.originalPrice && product.originalPrice > product.price) {
-                        <span class="text-[10px] font-mono text-stone-300/80 line-through">
+                        <span class="text-[0.625rem] font-mono text-stone-300/80 line-through">
                           {{ store.formatPrice(product.originalPrice) }}
                         </span>
                       }
-                      <span class="text-[9px] font-mono text-amber-200/90">
+                      <span class="text-[0.5625rem] font-mono text-amber-200/90">
                         ★ {{ product.rating || '4.9' }}
                       </span>
                     </div>

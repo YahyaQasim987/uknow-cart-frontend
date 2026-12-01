@@ -256,7 +256,7 @@ export class AdminSidebarComponent {
             label: 'Tax Calculator (FBR) ⚖️',
             icon: 'scale',
             badge: 'PKR 600K Free',
-            badgeColor: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold text-[9px]'
+            badgeColor: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold text-[0.5625rem]'
           }
         ]
       },

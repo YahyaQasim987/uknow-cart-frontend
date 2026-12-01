@@ -34,7 +34,7 @@ import { StoreService } from '../../../services/store.service';
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-850 text-stone-500 dark:text-stone-400 uppercase font-mono text-[10px]">
+              <tr class="border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-850 text-stone-500 dark:text-stone-400 uppercase font-mono text-[0.625rem]">
                 <th class="p-3.5 pl-5">Client</th>
                 <th class="p-3.5">Contact & City</th>
                 <th class="p-3.5">Orders Count</th>
@@ -48,11 +48,11 @@ import { StoreService } from '../../../services/store.service';
                 <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-850/50 transition-colors">
                   <td class="p-3.5 pl-5">
                     <div class="font-bold text-stone-900 dark:text-stone-100 text-sm">{{ cust.name }}</div>
-                    <div class="text-[11px] text-stone-400 font-mono">{{ cust.email }}</div>
+                    <div class="text-[0.6875rem] text-stone-400 font-mono">{{ cust.email }}</div>
                   </td>
                   <td class="p-3.5">
                     <div class="font-mono text-stone-700 dark:text-stone-300">{{ cust.phone }}</div>
-                    <div class="text-[11px] text-amber-700 dark:text-amber-400">{{ cust.city }}</div>
+                    <div class="text-[0.6875rem] text-amber-700 dark:text-amber-400">{{ cust.city }}</div>
                   </td>
                   <td class="p-3.5 font-mono font-bold text-stone-900 dark:text-stone-100">
                     {{ cust.orderCount }} order(s)
@@ -62,7 +62,7 @@ import { StoreService } from '../../../services/store.service';
                   </td>
                   <td class="p-3.5">
                     <span 
-                      class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-mono border"
+                      class="px-2.5 py-1 rounded-full text-[0.625rem] font-bold uppercase tracking-wider font-mono border"
                       [class.bg-amber-100]="cust.totalSpend >= 200000"
                       [class.text-amber-900]="cust.totalSpend >= 200000"
                       [class.border-amber-300]="cust.totalSpend >= 200000"
@@ -82,7 +82,7 @@ import { StoreService } from '../../../services/store.service';
                       {{ cust.totalSpend >= 200000 ? '👑 Royal Patron' : cust.totalSpend >= 80000 ? '💎 High VIP' : '✦ Verified Client' }}
                     </span>
                   </td>
-                  <td class="p-3.5 pr-5 text-right font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
+                  <td class="p-3.5 pr-5 text-right font-mono text-[0.6875rem] text-emerald-600 dark:text-emerald-400 font-bold">
                     Active Verified
                   </td>
                 </tr>

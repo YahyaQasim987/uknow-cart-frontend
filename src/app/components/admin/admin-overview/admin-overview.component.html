@@ -128,7 +128,7 @@
         @if (dateFilterMode() === 'date_range') {
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white dark:bg-stone-900 p-1.5 px-3 rounded-xl border border-amber-500/50 dark:border-amber-600/50 shadow-2xs animate-in fade-in duration-150">
             <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400">From:</span>
+              <span class="text-[0.6875rem] font-bold text-stone-500 dark:text-stone-400">From:</span>
               <input
                 type="date"
                 [value]="startDate()"
@@ -138,7 +138,7 @@
             </div>
             <span class="text-stone-300 dark:text-stone-600 font-bold">→</span>
             <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400">To:</span>
+              <span class="text-[0.6875rem] font-bold text-stone-500 dark:text-stone-400">To:</span>
               <input
                 type="date"
                 [value]="endDate()"
@@ -152,7 +152,7 @@
         <!-- Contextual Calendar Date Picker (when Period is 'Specific Date') -->
         @if (dateFilterMode() === 'specific_date') {
           <div class="flex items-center gap-2 bg-white dark:bg-stone-900 p-1.5 px-3 rounded-xl border border-amber-500/50 dark:border-amber-600/50 shadow-2xs animate-in fade-in duration-150">
-            <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400">Date:</span>
+            <span class="text-[0.6875rem] font-bold text-stone-500 dark:text-stone-400">Date:</span>
             <input
               type="date"
               [value]="selectedCalendarDate()"
@@ -167,7 +167,7 @@
           <button
             type="button"
             (click)="setPeriodMode('today')"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
+            class="px-2.5 py-1 rounded-lg text-[0.6875rem] font-bold transition-all cursor-pointer"
             [class.bg-amber-500]="dateFilterMode() === 'today'"
             [class.text-stone-950]="dateFilterMode() === 'today'"
             [class.text-stone-600]="dateFilterMode() !== 'today'"
@@ -178,7 +178,7 @@
           <button
             type="button"
             (click)="setPeriodMode('specific_month')"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
+            class="px-2.5 py-1 rounded-lg text-[0.6875rem] font-bold transition-all cursor-pointer"
             [class.bg-amber-500]="dateFilterMode() === 'specific_month'"
             [class.text-stone-950]="dateFilterMode() === 'specific_month'"
             [class.text-stone-600]="dateFilterMode() !== 'specific_month'"
@@ -189,7 +189,7 @@
           <button
             type="button"
             (click)="setPeriodMode('entire_year')"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
+            class="px-2.5 py-1 rounded-lg text-[0.6875rem] font-bold transition-all cursor-pointer"
             [class.bg-amber-500]="dateFilterMode() === 'entire_year'"
             [class.text-stone-950]="dateFilterMode() === 'entire_year'"
             [class.text-stone-600]="dateFilterMode() !== 'entire_year'"
@@ -241,7 +241,7 @@
           {{ store.formatPKR(netSales()) }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-stone-400">Delivered orders only</span>
         <span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">{{ orderLifecycle().delivered }} delivered</span>
       </div>
@@ -263,7 +263,7 @@
           {{ orderLifecycle().total }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-stone-400">{{ orderLifecycle().delivered }} Delivered</span>
         <span class="text-blue-600 dark:text-blue-400 font-bold font-mono">{{ orderLifecycle().delivered }} delivered</span>
       </div>
@@ -285,7 +285,7 @@
           {{ store.formatPKR(averageOrderValue()) }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-stone-400">Per cart checkout</span>
         <span class="text-indigo-600 dark:text-indigo-400 font-bold font-mono">Premium Tier</span>
       </div>
@@ -307,7 +307,7 @@
           {{ store.formatPKR(netProfit()) }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ profitMarginPercent() }}% margin</span>
         <span class="text-emerald-600 dark:text-emerald-400 font-bold font-mono">Delivered orders only</span>
       </div>
@@ -328,7 +328,7 @@
           {{ customerStats().totalCustomers }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-stone-400">{{ customerStats().repeatCustomers }} Repeat Buyers</span>
         <span class="text-purple-600 dark:text-purple-400 font-bold font-mono">{{ customerStats().newCustomers }} New</span>
       </div>
@@ -350,7 +350,7 @@
           {{ orderLifecycle().placed + orderLifecycle().processing }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-amber-600 dark:text-amber-400 font-semibold">Requires Dispatch</span>
         <span class="text-amber-600 dark:text-amber-400 font-bold hover:underline">Process Now →</span>
       </div>
@@ -372,7 +372,7 @@
           {{ inventorySummary().lowStockCount + inventorySummary().outOfStockCount }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-rose-500">{{ inventorySummary().outOfStockCount }} Out of Stock</span>
         <span class="text-rose-600 dark:text-rose-400 font-bold hover:underline">Restock →</span>
       </div>
@@ -394,7 +394,7 @@
           {{ orderLifecycle().cancelled }}
         }
       </div>
-      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between text-[0.6875rem] mt-2 pt-2 border-t border-stone-100 dark:border-stone-800/80">
         <span class="text-stone-400">Vol: {{ store.formatPKR(refundedAmount()) }}</span>
         <span class="text-stone-500 dark:text-stone-400 font-bold font-mono">Cancelled</span>
       </div>
@@ -433,12 +433,12 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between">
               <span class="text-lg">{{ item.icon }}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase font-mono bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+              <span class="px-2 py-0.5 rounded-full text-[0.625rem] font-black uppercase font-mono bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
                 {{ item.count }} items
               </span>
             </div>
             <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">{{ item.title }}</h3>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
+            <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
               {{ item.description }}
             </p>
           </div>
@@ -542,7 +542,7 @@
           <span>{{ activeChartMetric() === 'revenue' ? 'Delivered Product Profit' : 'Delivered Orders' }}</span>
         </span>
       </div>
-      <span class="font-mono text-[11px]">Updated {{ lastRefreshedTime() }}</span>
+      <span class="font-mono text-[0.6875rem]">Updated {{ lastRefreshedTime() }}</span>
     </div>
   </div>
 
@@ -581,8 +581,8 @@
               />
               <div class="min-w-0">
                 <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-xs">{{ prod.name }}</div>
-                <div class="text-[10px] text-stone-400 truncate font-mono">{{ prod.sku }} • {{ prod.brand }}</div>
-                <div class="text-[10px] text-stone-500 dark:text-stone-400 mt-0.5">
+                <div class="text-[0.625rem] text-stone-400 truncate font-mono">{{ prod.sku }} • {{ prod.brand }}</div>
+                <div class="text-[0.625rem] text-stone-500 dark:text-stone-400 mt-0.5">
                   <span class="font-bold text-amber-600 dark:text-amber-400">{{ prod.unitsSold }} units</span> sold
                 </div>
               </div>
@@ -593,7 +593,7 @@
                 {{ store.formatPKR(prod.price) }}
               </div>
               <span 
-                class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold"
+                class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[0.5625rem] font-bold"
                 [class.bg-emerald-100]="prod.stock > 5"
                 [class.text-emerald-800]="prod.stock > 5"
                 [class.dark:bg-emerald-950]="prod.stock > 5"
@@ -637,15 +637,15 @@
       <div class="grid grid-cols-3 gap-2">
         <div class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40 text-center">
           <div class="text-lg font-black font-mono text-emerald-700 dark:text-emerald-300">{{ inventorySummary().healthyCount }}</div>
-          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Healthy (>5)</div>
+          <div class="text-[0.625rem] text-emerald-600 dark:text-emerald-400 font-semibold">Healthy (>5)</div>
         </div>
         <div class="p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 text-center">
           <div class="text-lg font-black font-mono text-amber-700 dark:text-amber-300">{{ inventorySummary().lowStockCount }}</div>
-          <div class="text-[10px] text-amber-600 dark:text-amber-400 font-semibold">Low (1-5)</div>
+          <div class="text-[0.625rem] text-amber-600 dark:text-amber-400 font-semibold">Low (1-5)</div>
         </div>
         <div class="p-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/40 text-center">
           <div class="text-lg font-black font-mono text-rose-700 dark:text-rose-300">{{ inventorySummary().outOfStockCount }}</div>
-          <div class="text-[10px] text-rose-600 dark:text-rose-400 font-semibold">Depleted (0)</div>
+          <div class="text-[0.625rem] text-rose-600 dark:text-rose-400 font-semibold">Depleted (0)</div>
         </div>
       </div>
 
@@ -662,13 +662,13 @@
               />
               <div class="min-w-0">
                 <div class="font-bold text-stone-900 dark:text-stone-100 truncate">{{ item.name }}</div>
-                <div class="text-[10px] text-stone-400 font-mono">{{ item.sku }}</div>
+                <div class="text-[0.625rem] text-stone-400 font-mono">{{ item.sku }}</div>
               </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
               <span 
-                class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono"
+                class="px-2 py-0.5 rounded-full text-[0.625rem] font-bold font-mono"
                 [class.bg-rose-100]="item.stock === 0"
                 [class.text-rose-800]="item.stock === 0"
                 [class.dark:bg-rose-950]="item.stock === 0"
@@ -684,7 +684,7 @@
               <button
                 type="button"
                 (click)="quickRestock(item)"
-                class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-[10px] transition-colors cursor-pointer"
+                class="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-[0.625rem] transition-colors cursor-pointer"
                 title="Add +5 warehouse units immediately"
               >
                 +5 Restock
@@ -726,23 +726,23 @@
     <!-- Status Lifecycle Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
       <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700">
-        <div class="text-[11px] text-stone-500 dark:text-stone-400 font-semibold mb-1">Placed</div>
+        <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 font-semibold mb-1">Placed</div>
         <div class="text-xl font-black font-mono text-stone-900 dark:text-stone-100">{{ orderLifecycle().placed }}</div>
       </div>
       <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
-        <div class="text-[11px] text-amber-800 dark:text-amber-400 font-semibold mb-1">Processing</div>
+        <div class="text-[0.6875rem] text-amber-800 dark:text-amber-400 font-semibold mb-1">Processing</div>
         <div class="text-xl font-black font-mono text-amber-900 dark:text-amber-300">{{ orderLifecycle().processing }}</div>
       </div>
       <div class="p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40">
-        <div class="text-[11px] text-blue-800 dark:text-blue-400 font-semibold mb-1">Shipped</div>
+        <div class="text-[0.6875rem] text-blue-800 dark:text-blue-400 font-semibold mb-1">Shipped</div>
         <div class="text-xl font-black font-mono text-blue-900 dark:text-blue-300">{{ orderLifecycle().shipped }}</div>
       </div>
       <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
-        <div class="text-[11px] text-emerald-800 dark:text-emerald-400 font-semibold mb-1">Delivered</div>
+        <div class="text-[0.6875rem] text-emerald-800 dark:text-emerald-400 font-semibold mb-1">Delivered</div>
         <div class="text-xl font-black font-mono text-emerald-900 dark:text-emerald-300">{{ orderLifecycle().delivered }}</div>
       </div>
       <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/40">
-        <div class="text-[11px] text-rose-800 dark:text-rose-400 font-semibold mb-1">Cancelled</div>
+        <div class="text-[0.6875rem] text-rose-800 dark:text-rose-400 font-semibold mb-1">Cancelled</div>
         <div class="text-xl font-black font-mono text-rose-900 dark:text-rose-300">{{ orderLifecycle().cancelled }}</div>
       </div>
     </div>
@@ -750,7 +750,7 @@
     <!-- Recent Orders Table -->
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs">
-        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[10px] border-b border-stone-200 dark:border-stone-800">
+        <thead class="bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-400 font-bold uppercase text-[0.625rem] border-b border-stone-200 dark:border-stone-800">
           <tr>
             <th class="px-4 py-3.5">Order ID</th>
             <th class="px-4 py-3.5">Customer</th>
@@ -770,11 +770,11 @@
               </td>
               <td class="px-4 py-3.5">
                 <div class="font-bold text-stone-900 dark:text-stone-100">{{ order.customer.name }}</div>
-                <div class="text-[10px] text-stone-400 font-mono">{{ order.customer.phone }}</div>
+                <div class="text-[0.625rem] text-stone-400 font-mono">{{ order.customer.phone }}</div>
               </td>
               <td class="px-4 py-3.5">
                 <div class="font-semibold text-stone-800 dark:text-stone-200">{{ order.customer.city }}</div>
-                <div class="text-[10px] text-stone-400 truncate max-w-[150px]">{{ order.customer.address }}</div>
+                <div class="text-[0.625rem] text-stone-400 truncate max-w-[9.375rem]">{{ order.customer.address }}</div>
               </td>
               <td class="px-4 py-3.5">
                 <div class="flex items-center gap-2.5">
@@ -787,15 +787,15 @@
                       title="Inspect product in catalog"
                     />
                   }
-                  <div class="min-w-0 max-w-[190px]">
+                  <div class="min-w-0 max-w-[11.875rem]">
                     <div 
                       (click)="viewProductInCatalog(order.items[0].product)"
-                      class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px] hover:text-amber-500 cursor-pointer" 
+                      class="font-bold text-stone-900 dark:text-stone-100 truncate text-[0.6875rem] hover:text-amber-500 cursor-pointer" 
                       [title]="order.items[0]?.product?.name"
                     >
                       {{ order.items[0]?.product?.name }}
                     </div>
-                    <div class="text-[10px] text-stone-400 font-mono flex items-center gap-1.5 mt-0.5">
+                    <div class="text-[0.625rem] text-stone-400 font-mono flex items-center gap-1.5 mt-0.5">
                       <span>{{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }}</span>
                       <span>•</span>
                       <span>Qty: {{ order.items[0]?.quantity }}</span>
@@ -804,7 +804,7 @@
                       <button
                         type="button"
                         (click)="viewProductInStore(order.items[0].product)"
-                        class="text-[10px] text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
+                        class="text-[0.625rem] text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
                         title="View on public storefront"
                       >
                         Store ↗
@@ -813,7 +813,7 @@
                       <button
                         type="button"
                         (click)="viewProductInCatalog(order.items[0].product)"
-                        class="text-[10px] text-stone-600 dark:text-stone-400 hover:text-amber-500 font-semibold cursor-pointer"
+                        class="text-[0.625rem] text-stone-600 dark:text-stone-400 hover:text-amber-500 font-semibold cursor-pointer"
                         title="Edit product details in catalog"
                       >
                         Edit ✏️
@@ -826,13 +826,13 @@
                 {{ store.formatPKR(order.total) }}
               </td>
               <td class="px-4 py-3.5">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+                <span class="px-2 py-0.5 rounded-md text-[0.625rem] font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
                   {{ order.paymentMethod.toUpperCase() }}
                 </span>
               </td>
               <td class="px-4 py-3.5">
                 <span 
-                  class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
+                  class="px-2.5 py-1 rounded-full text-[0.625rem] font-bold uppercase tracking-wider"
                   [class.bg-amber-100]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
                   [class.text-amber-800]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
                   [class.dark:bg-amber-950]="order.orderStatus === 'placed' || order.orderStatus === 'processing'"
@@ -883,7 +883,7 @@
               <td colspan="8" class="px-4 py-8 text-center text-stone-400 text-xs">
                 <span class="text-2xl block mb-1">📅</span>
                 <span class="font-bold">No orders found for {{ activeDateFilterLabel() }}.</span>
-                <div class="mt-1 text-[11px] text-stone-500">Try selecting another year, month, or "Whole Year" in the toolbar above.</div>
+                <div class="mt-1 text-[0.6875rem] text-stone-500">Try selecting another year, month, or "Whole Year" in the toolbar above.</div>
               </td>
             </tr>
           }
@@ -939,7 +939,7 @@
         <div class="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/30">
           <div>
             <div class="font-black text-emerald-800 dark:text-emerald-300 text-sm">Net Store Profit</div>
-            <div class="text-[10px] text-emerald-700 dark:text-emerald-400">Consolidated margin: {{ profitMarginPercent() }}%</div>
+            <div class="text-[0.625rem] text-emerald-700 dark:text-emerald-400">Consolidated margin: {{ profitMarginPercent() }}%</div>
           </div>
           <div class="text-xl font-black font-mono text-emerald-800 dark:text-emerald-300">
             {{ store.formatPKR(netProfit()) }}
@@ -966,30 +966,30 @@
       <div class="grid grid-cols-3 gap-2">
         <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-center border border-stone-200/60 dark:border-stone-700">
           <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ customerStats().totalCustomers }}</div>
-          <div class="text-[10px] text-stone-500">Total Buyers</div>
+          <div class="text-[0.625rem] text-stone-500">Total Buyers</div>
         </div>
         <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-center border border-stone-200/60 dark:border-stone-700">
           <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ customerStats().repeatCustomers }}</div>
-          <div class="text-[10px] text-stone-500">Repeat Buyers</div>
+          <div class="text-[0.625rem] text-stone-500">Repeat Buyers</div>
         </div>
         <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 text-center border border-stone-200/60 dark:border-stone-700">
           <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ customerStats().newCustomers }}</div>
-          <div class="text-[10px] text-stone-500">New Clients</div>
+          <div class="text-[0.625rem] text-stone-500">New Clients</div>
         </div>
       </div>
 
       <!-- Top VIP Buyers List -->
       <div class="space-y-2.5">
-        <div class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Top Spenders (VIP Buyers)</div>
+        <div class="text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider">Top Spenders (VIP Buyers)</div>
         @for (vip of customerStats().topVipCustomers; track vip.phone) {
           <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 flex items-center justify-between text-xs">
             <div>
               <div class="font-bold text-stone-900 dark:text-stone-100">{{ vip.name }}</div>
-              <div class="text-[10px] text-stone-400 font-mono">{{ vip.city }} • {{ vip.orderCount }} orders</div>
+              <div class="text-[0.625rem] text-stone-400 font-mono">{{ vip.city }} • {{ vip.orderCount }} orders</div>
             </div>
             <div class="text-right">
               <div class="font-mono font-bold text-amber-600 dark:text-amber-400">{{ store.formatPKR(vip.totalSpent) }}</div>
-              <span class="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">VIP Verified</span>
+              <span class="text-[0.5625rem] text-emerald-600 dark:text-emerald-400 font-semibold">VIP Verified</span>
             </div>
           </div>
         }
@@ -1025,7 +1025,7 @@
               <span class="font-bold text-stone-900 dark:text-stone-100">{{ meth.label }}</span>
               <span class="font-mono font-bold text-stone-900 dark:text-stone-100">{{ store.formatPKR(meth.total) }}</span>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
+            <div class="flex items-center justify-between text-[0.6875rem] text-stone-500 dark:text-stone-400 font-mono">
               <span>{{ meth.count }} orders</span>
               <span>{{ meth.percentage }}% of total</span>
             </div>
@@ -1065,15 +1065,15 @@
         <div class="grid grid-cols-3 gap-2 pt-1 text-center">
           <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
             <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">{{ store.promoCards().length }}</div>
-            <div class="text-[10px] text-stone-500">Promo Cards</div>
+            <div class="text-[0.625rem] text-stone-500">Promo Cards</div>
           </div>
           <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
             <div class="text-lg font-black font-mono text-amber-600 dark:text-amber-400">3</div>
-            <div class="text-[10px] text-stone-500">Hero Banners</div>
+            <div class="text-[0.625rem] text-stone-500">Hero Banners</div>
           </div>
           <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
             <div class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">Active</div>
-            <div class="text-[10px] text-stone-500">Discounts</div>
+            <div class="text-[0.625rem] text-stone-500">Discounts</div>
           </div>
         </div>
       </div>
@@ -1099,15 +1099,15 @@
         <div class="grid grid-cols-3 gap-2 pt-1 text-center">
           <div class="p-3 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700">
             <div class="text-lg font-black font-mono text-stone-900 dark:text-stone-100">{{ store.cityStats().length }}</div>
-            <div class="text-[10px] text-stone-500">Monitored Cities</div>
+            <div class="text-[0.625rem] text-stone-500">Monitored Cities</div>
           </div>
           <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/40">
             <div class="text-lg font-black font-mono text-rose-600 dark:text-rose-400">{{ store.blacklistedCities().length }}</div>
-            <div class="text-[10px] text-rose-600 dark:text-rose-400">Blacklisted</div>
+            <div class="text-[0.625rem] text-rose-600 dark:text-rose-400">Blacklisted</div>
           </div>
           <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40">
             <div class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">89.4%</div>
-            <div class="text-[10px] text-emerald-600 dark:text-emerald-400">Delivery Rate</div>
+            <div class="text-[0.625rem] text-emerald-600 dark:text-emerald-400">Delivery Rate</div>
           </div>
         </div>
       </div>
@@ -1147,7 +1147,7 @@
               <span>{{ insight.icon }}</span>
               <span>{{ insight.title }}</span>
             </div>
-            <p class="text-[11px] text-stone-600 dark:text-stone-300 leading-relaxed pl-5">
+            <p class="text-[0.6875rem] text-stone-600 dark:text-stone-300 leading-relaxed pl-5">
               {{ insight.text }}
             </p>
           </div>
@@ -1176,10 +1176,10 @@
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-1">
                 <span class="font-bold text-stone-900 dark:text-stone-100 truncate">{{ act.adminName }}</span>
-                <span class="text-[10px] text-stone-400 font-mono shrink-0">{{ act.timestamp }}</span>
+                <span class="text-[0.625rem] text-stone-400 font-mono shrink-0">{{ act.timestamp }}</span>
               </div>
-              <div class="text-stone-700 dark:text-stone-300 font-medium text-[11px] mt-0.5">{{ act.action }}</div>
-              <div class="text-stone-400 text-[10px] font-mono mt-0.5 truncate">{{ act.target }}</div>
+              <div class="text-stone-700 dark:text-stone-300 font-medium text-[0.6875rem] mt-0.5">{{ act.action }}</div>
+              <div class="text-stone-400 text-[0.625rem] font-mono mt-0.5 truncate">{{ act.target }}</div>
             </div>
           </div>
         }

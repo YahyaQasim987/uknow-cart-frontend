@@ -56,7 +56,7 @@
       </div>
     } @else {
       <!-- Wishlist Grid: 2 columns on mobile, 3 on tablet, 4 on desktop, 5 on wide, 6 on 4k -->
-      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 min-[2200px]:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 2xl:gap-6">
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 min-[137.5rem]:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 2xl:gap-6">
         @for (prod of store.wishlistProducts(); track prod.id) {
           <div class="bg-white rounded-xl sm:rounded-2xl border border-stone-200 overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group">
             
@@ -79,7 +79,7 @@
               </button>
 
               @if (prod.luxuryTier) {
-                <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-950/80 text-amber-300 text-[8px] sm:text-[9px] font-bold uppercase backdrop-blur-xs truncate max-w-24">
+                <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-950/80 text-amber-300 text-[0.5rem] sm:text-[0.5625rem] font-bold uppercase backdrop-blur-xs truncate max-w-24">
                   {{ prod.luxuryTier }}
                 </span>
               }
@@ -88,7 +88,7 @@
             <!-- Details -->
             <div class="p-2.5 sm:p-4 space-y-1.5 sm:space-y-2 flex-1 flex flex-col justify-between">
               <div>
-                <div class="text-[9px] sm:text-[10px] uppercase font-bold text-amber-800 tracking-wider">
+                <div class="text-[0.5625rem] sm:text-[0.625rem] uppercase font-bold text-amber-800 tracking-wider">
                   {{ prod.brand || 'Bespoke' }}
                 </div>
                 <h3 
@@ -97,7 +97,7 @@
                 >
                   {{ prod.name }}
                 </h3>
-                <p class="text-[10px] sm:text-[11px] text-stone-500 line-clamp-1 mt-0.5">
+                <p class="text-[0.625rem] sm:text-[0.6875rem] text-stone-500 line-clamp-1 mt-0.5">
                   {{ prod.subtitle }}
                 </p>
               </div>
@@ -108,7 +108,7 @@
                     {{ store.formatPrice(prod.price) }}
                   </div>
                   @if (prod.originalPrice && prod.originalPrice > prod.price) {
-                    <div class="font-mono text-[9px] sm:text-xs text-stone-400 line-through">
+                    <div class="font-mono text-[0.5625rem] sm:text-xs text-stone-400 line-through">
                       {{ store.formatPrice(prod.originalPrice) }}
                     </div>
                   }
@@ -118,9 +118,9 @@
                   <button
                     type="button"
                     (click)="moveToBag(prod)"
-                    class="flex-1 h-8 sm:h-auto py-1 sm:py-2 rounded-lg sm:rounded-xl bg-stone-950 hover:bg-amber-600 text-white text-[9px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs"
+                    class="flex-1 h-8 sm:h-auto py-1 sm:py-2 rounded-lg sm:rounded-xl bg-stone-950 hover:bg-amber-600 text-white text-[0.5625rem] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs"
                   >
-                    <span class="text-[11px]">🛍️</span>
+                    <span class="text-[0.6875rem]">🛍️</span>
                     <span>Move to Bag</span>
                   </button>
                   <button

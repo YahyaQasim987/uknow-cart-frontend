@@ -7,11 +7,11 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest">{{ product.brand }}</span>
-            <span class="px-2 py-0.5 rounded-full bg-stone-900 dark:bg-stone-800 text-amber-300 text-[10px] font-bold border border-amber-500/20">
+            <span class="px-2 py-0.5 rounded-full bg-stone-900 dark:bg-stone-800 text-amber-300 text-[0.625rem] font-bold border border-amber-500/20">
               {{ product.luxuryTier || 'Ultra Luxury' }}
             </span>
             @if (product.showOnBanner) {
-              <span class="px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold flex items-center gap-1 shadow-2xs">
+              <span class="px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[0.625rem] font-bold flex items-center gap-1 shadow-2xs">
                 <span>⭐</span>
                 <span>Featured on Banner</span>
               </span>
@@ -61,7 +61,7 @@
               <button
                 type="button"
                 (click)="showVideo.set(!showVideo())"
-                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-stone-950/80 hover:bg-amber-600 text-white text-[11px] font-bold backdrop-blur-xs flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-stone-950/80 hover:bg-amber-600 text-white text-[0.6875rem] font-bold backdrop-blur-xs flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
               >
                 <span>{{ showVideo() ? '📷 View Photos' : '🎬 Watch Video' }}</span>
               </button>
@@ -92,7 +92,7 @@
                   [class.border-transparent]="!showVideo()"
                 >
                   <span class="text-lg">🎬</span>
-                  <span class="text-[9px] font-bold">Video</span>
+                  <span class="text-[0.5625rem] font-bold">Video</span>
                 </button>
               }
             </div>
@@ -105,12 +105,12 @@
                 <span>🚚</span>
                 <span>Fast Nationwide Delivery</span>
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-[10px] font-black border border-emerald-300 dark:border-emerald-800">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-[0.625rem] font-black border border-emerald-300 dark:border-emerald-800">
                 ⚡ {{ product.deliveryDays || 3 }} Days Courier
               </span>
             </div>
 
-            <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-[11px]">
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-[0.6875rem]">
               <span class="text-emerald-800 dark:text-emerald-400 font-semibold block">
                 ✓ 100% Cash on Delivery (COD) supported nationwide.
               </span>
@@ -180,7 +180,7 @@
                     >
                       <div class="font-bold text-stone-900 dark:text-stone-100 text-xs">{{ variant.name || variant.color }}</div>
                       @if (variant.size) {
-                        <div class="text-[10px] text-stone-500 dark:text-stone-400">{{ variant.size }}</div>
+                        <div class="text-[0.625rem] text-stone-500 dark:text-stone-400">{{ variant.size }}</div>
                       }
                       <div class="font-mono font-bold text-amber-900 dark:text-amber-300 text-xs mt-1">
                         {{ store.formatPKR(variant.price) }}
@@ -194,17 +194,17 @@
             <!-- Specs Grid -->
             <div class="grid grid-cols-2 gap-3 text-xs pt-2">
               <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700">
-                <span class="text-stone-400 dark:text-stone-500 block text-[10px] uppercase font-bold">Category</span>
+                <span class="text-stone-400 dark:text-stone-500 block text-[0.625rem] uppercase font-bold">Category</span>
                 <span class="font-bold text-stone-900 dark:text-stone-100 uppercase">{{ product.category }} • {{ product.subCategory }}</span>
               </div>
               <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700">
-                <span class="text-stone-400 dark:text-stone-500 block text-[10px] uppercase font-bold">Availability</span>
+                <span class="text-stone-400 dark:text-stone-500 block text-[0.625rem] uppercase font-bold">Availability</span>
                 <span class="font-bold" [class.text-emerald-700]="product.stock > 0" [class.dark:text-emerald-400]="product.stock > 0" [class.text-rose-700]="product.stock <= 0" [class.dark:text-rose-400]="product.stock <= 0">
                   {{ product.stock > 0 ? (product.stock + ' Units in Vault') : 'Sold Out' }}
                 </span>
               </div>
               <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 col-span-2">
-                <span class="text-stone-400 dark:text-stone-500 block text-[10px] uppercase font-bold">SKU</span>
+                <span class="text-stone-400 dark:text-stone-500 block text-[0.625rem] uppercase font-bold">SKU</span>
                 <span class="font-mono font-bold text-stone-900 dark:text-stone-100 break-all">
                   {{ (selectedVariant()?.sku || product.sku) || 'N/A' }}
                 </span>
@@ -213,11 +213,11 @@
 
             @if (product.cityRestrictionMode === 'restricted' && product.allowedCities && product.allowedCities.length > 0) {
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
-                <div class="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300 text-[11px]">
+                <div class="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300 text-[0.6875rem]">
                   <span>🛡️ Anti-Fraud City Restriction:</span>
-                  <span class="px-1.5 py-0.2 rounded bg-amber-200 dark:bg-amber-900 text-[9px] uppercase font-bold text-amber-900 dark:text-amber-100">Verified Cities</span>
+                  <span class="px-1.5 py-0.2 rounded bg-amber-200 dark:bg-amber-900 text-[0.5625rem] uppercase font-bold text-amber-900 dark:text-amber-100">Verified Cities</span>
                 </div>
-                <p class="text-[10px] text-stone-600 dark:text-stone-400 mt-1">
+                <p class="text-[0.625rem] text-stone-600 dark:text-stone-400 mt-1">
                   Deliverable only to: <strong class="text-stone-900 dark:text-stone-100">{{ product.allowedCities.join(', ') }}</strong>.
                 </p>
               </div>

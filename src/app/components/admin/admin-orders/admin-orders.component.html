@@ -138,7 +138,7 @@
 
     <!-- Quick City Filter Chips Strip -->
     <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-stone-100/70 dark:border-stone-800/60">
-      <span class="text-[11px] font-bold text-stone-500 dark:text-stone-400 mr-1 flex items-center gap-1">
+      <span class="text-[0.6875rem] font-bold text-stone-500 dark:text-stone-400 mr-1 flex items-center gap-1">
         <span>📍</span> Quick City:
       </span>
 
@@ -177,7 +177,7 @@
         [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'karachi'"
       >
         <span>Karachi</span>
-        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Karachi') }})</span>
+        <span class="text-[0.625rem] opacity-80">({{ getCityOrderCount('Karachi') }})</span>
       </button>
 
       <!-- Lahore Chip -->
@@ -196,7 +196,7 @@
         [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'lahore'"
       >
         <span>Lahore</span>
-        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Lahore') }})</span>
+        <span class="text-[0.625rem] opacity-80">({{ getCityOrderCount('Lahore') }})</span>
       </button>
 
       <!-- Islamabad Chip -->
@@ -215,7 +215,7 @@
         [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'islamabad'"
       >
         <span>Islamabad</span>
-        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Islamabad') }})</span>
+        <span class="text-[0.625rem] opacity-80">({{ getCityOrderCount('Islamabad') }})</span>
       </button>
 
       <!-- Rawalpindi Chip -->
@@ -234,7 +234,7 @@
         [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'rawalpindi'"
       >
         <span>Rawalpindi</span>
-        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Rawalpindi') }})</span>
+        <span class="text-[0.625rem] opacity-80">({{ getCityOrderCount('Rawalpindi') }})</span>
       </button>
 
       <!-- Faisalabad Chip -->
@@ -253,14 +253,14 @@
         [class.dark:border-stone-700]="selectedCityFilter().toLowerCase() !== 'faisalabad'"
       >
         <span>Faisalabad</span>
-        <span class="text-[10px] opacity-80">({{ getCityOrderCount('Faisalabad') }})</span>
+        <span class="text-[0.625rem] opacity-80">({{ getCityOrderCount('Faisalabad') }})</span>
       </button>
 
       @if (selectedCityFilter() !== 'all') {
         <button
           type="button"
           (click)="setCityFilter('all')"
-          class="ml-auto text-[11px] text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer flex items-center gap-1"
+          class="ml-auto text-[0.6875rem] text-rose-600 dark:text-rose-400 font-bold hover:underline cursor-pointer flex items-center gap-1"
         >
           <span>✕ Reset City</span>
         </button>
@@ -290,7 +290,7 @@
       >
         <span>📑 All Orders</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'all'"
           [class.bg-stone-200]="selectedStatusFilter() !== 'all'"
           [class.dark:bg-stone-700]="selectedStatusFilter() !== 'all'"
@@ -317,7 +317,7 @@
       >
         <span>💳 Advance Orders</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'advance_pending'"
           [class.bg-amber-200]="selectedStatusFilter() !== 'advance_pending'"
           [class.dark:bg-amber-900]="selectedStatusFilter() !== 'advance_pending'"
@@ -344,7 +344,7 @@
       >
         <span>📦 Packing / Processing</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'processing'"
           [class.bg-blue-200]="selectedStatusFilter() !== 'processing'"
           [class.dark:bg-blue-900]="selectedStatusFilter() !== 'processing'"
@@ -371,7 +371,7 @@
       >
         <span>⚡ Order Placed</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'placed'"
           [class.bg-amber-200]="selectedStatusFilter() !== 'placed'"
           [class.dark:bg-amber-900]="selectedStatusFilter() !== 'placed'"
@@ -398,7 +398,7 @@
       >
         <span>🚚 Shipped to Courier</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'shipped'"
           [class.bg-purple-200]="selectedStatusFilter() !== 'shipped'"
           [class.dark:bg-purple-900]="selectedStatusFilter() !== 'shipped'"
@@ -425,7 +425,7 @@
       >
         <span>🏛️ Delivered (Order History)</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'delivered'"
           [class.bg-emerald-200]="selectedStatusFilter() !== 'delivered'"
           [class.dark:bg-emerald-900]="selectedStatusFilter() !== 'delivered'"
@@ -452,7 +452,7 @@
       >
         <span>✕ Cancelled</span>
         <span 
-          class="px-1.5 py-0.2 rounded-full text-[10px] font-black"
+          class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-black"
           [class.bg-white/20]="selectedStatusFilter() === 'cancelled'"
           [class.bg-rose-200]="selectedStatusFilter() !== 'cancelled'"
           [class.dark:bg-rose-900]="selectedStatusFilter() !== 'cancelled'"
@@ -520,7 +520,7 @@
               <span class="text-sm font-black font-mono text-stone-950 dark:text-stone-100">#{{ order.id }}</span>
               
               @if (store.adminSelectedOrderId() === order.id) {
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-black text-[10px] uppercase tracking-wider flex items-center gap-1 shadow-xs animate-pulse">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-black text-[0.625rem] uppercase tracking-wider flex items-center gap-1 shadow-xs animate-pulse">
                   <span>🎯</span>
                   <span>Target Order (Dashboard Managed)</span>
                 </span>
@@ -528,7 +528,7 @@
 
               <!-- Status Pill Badge -->
               <span 
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border uppercase tracking-wider flex items-center gap-1"
+                class="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold border uppercase tracking-wider flex items-center gap-1"
                 [class]="getStatusBadgeClass(order.orderStatus)"
               >
                 @if (order.orderStatus === 'delivered') {
@@ -541,7 +541,7 @@
 
               <!-- Delivered / History Indicator -->
               @if (order.orderStatus === 'delivered') {
-                <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-[10px] font-mono text-emerald-800 dark:text-emerald-400 font-bold border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-[0.625rem] font-mono text-emerald-800 dark:text-emerald-400 font-bold border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
                   <span>🏛️ Archived in History</span>
                   @if (order.deliveredAt) {
                     <span>• {{ order.deliveredAt | date:'shortDate' }}</span>
@@ -550,7 +550,7 @@
               }
 
               @if (order.courierPartner) {
-                <div class="flex items-center gap-1 text-[11px] font-mono bg-stone-50 dark:bg-stone-800 px-2 py-0.5 rounded-lg border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400">
+                <div class="flex items-center gap-1 text-[0.6875rem] font-mono bg-stone-50 dark:bg-stone-800 px-2 py-0.5 rounded-lg border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400">
                   <span>🚚 Dispatch:</span>
                   <strong class="text-stone-900 dark:text-stone-200 font-bold">{{ order.courierPartner }}</strong>
                 </div>
@@ -600,14 +600,14 @@
                 <span class="text-xs font-black text-amber-950 dark:text-amber-200 uppercase tracking-wider">
                   Targeted Order from Store Operations Dashboard
                 </span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold">
+                <span class="text-[0.625rem] px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold">
                   {{ order.items.length }} {{ order.items.length === 1 ? 'Product' : 'Products' }}
                 </span>
               </div>
               <button
                 type="button"
                 (click)="store.adminSelectedOrderId.set(null)"
-                class="text-[11px] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
+                class="text-[0.6875rem] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
               >
                 Clear Focus ✕
               </button>
@@ -626,21 +626,21 @@
                     <div class="font-bold text-xs text-stone-900 dark:text-stone-100 truncate">
                       {{ it.product.name }}
                     </div>
-                    <div class="text-[11px] text-stone-500 dark:text-stone-400 font-mono">
+                    <div class="text-[0.6875rem] text-stone-500 dark:text-stone-400 font-mono">
                       Qty: {{ it.quantity }} • {{ store.formatPKR(it.product.price * it.quantity) }}
                     </div>
                     <div class="flex items-center gap-2 mt-2">
                       <button
                         type="button"
                         (click)="viewProductInStore(it.product)"
-                        class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-[10px] font-bold cursor-pointer flex items-center gap-1"
+                        class="px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-[0.625rem] font-bold cursor-pointer flex items-center gap-1"
                       >
                         <span>🛍️</span> View Storefront
                       </button>
                       <button
                         type="button"
                         (click)="editProductInCatalog(it.product)"
-                        class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-[10px] font-bold cursor-pointer flex items-center gap-1"
+                        class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-[0.625rem] font-bold cursor-pointer flex items-center gap-1"
                       >
                         <span>✏️</span> Edit Product
                       </button>
@@ -657,9 +657,9 @@
           
           <!-- Left: Customer Information & Delivery Address -->
           <div class="space-y-2 bg-stone-50 dark:bg-stone-800/60 p-3.5 sm:p-4 rounded-2xl border border-stone-200/80 dark:border-stone-700/80 overflow-hidden">
-            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-400 dark:text-stone-500 flex items-center justify-between pb-1 border-b border-stone-200/50 dark:border-stone-700/50">
+            <div class="font-bold uppercase tracking-wider text-[0.625rem] text-stone-400 dark:text-stone-500 flex items-center justify-between pb-1 border-b border-stone-200/50 dark:border-stone-700/50">
               <span>Customer & Destination</span>
-              <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono text-[10px] font-bold uppercase">{{ order.paymentMethod }}</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono text-[0.625rem] font-bold uppercase">{{ order.paymentMethod }}</span>
             </div>
             
             <div class="text-sm font-bold text-stone-900 dark:text-stone-100 truncate">{{ order.customer.name }}</div>
@@ -676,7 +676,7 @@
                 </div>
                 <a
                   [href]="'tel:' + order.customer.phone"
-                  class="px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold text-[10px] transition-colors"
+                  class="px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold text-[0.625rem] transition-colors"
                 >
                   Call Customer
                 </a>
@@ -686,29 +686,29 @@
             @if (!order.customerDetailsLocked) {
             <div class="text-stone-600 dark:text-stone-400 flex items-center gap-1.5 flex-wrap">
               <span>📍 City:</span>
-              <span class="px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 font-bold text-[11px]">{{ order.customer.city }}</span>
+              <span class="px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 font-bold text-[0.6875rem]">{{ order.customer.city }}</span>
               @if (order.customer.postalCode) {
-                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-stone-200/70 dark:bg-stone-700 text-stone-600 dark:text-stone-300">
+                <span class="font-mono text-[0.625rem] px-1.5 py-0.5 rounded-md bg-stone-200/70 dark:bg-stone-700 text-stone-600 dark:text-stone-300">
                   Zip: {{ order.customer.postalCode }}
                 </span>
               }
             </div>
 
             @if (order.deliverySpeed === 'urgent') {
-              <div class="py-1 px-2.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-300 font-bold text-[10px] flex items-center justify-between">
+              <div class="py-1 px-2.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-300 font-bold text-[0.625rem] flex items-center justify-between">
                 <span>⚡ Urgent Delivery (24H Priority)</span>
                 <span class="font-mono">+Rs. {{ order.urgentDeliveryFee || store.urgentDeliveryFee() }}</span>
               </div>
             }
 
-            <div class="text-stone-500 dark:text-stone-400 pt-1 text-[11px] break-words leading-relaxed border-t border-stone-200/50 dark:border-stone-700/50">
+            <div class="text-stone-500 dark:text-stone-400 pt-1 text-[0.6875rem] break-words leading-relaxed border-t border-stone-200/50 dark:border-stone-700/50">
               <span class="font-medium text-stone-600 dark:text-stone-400">🏠 Delivery Address:</span>
               <div class="text-stone-800 dark:text-stone-200 mt-0.5 pl-1">{{ order.customer.address }}</div>
             </div>
             }
 
             @if (order.notes) {
-              <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-[11px] border border-rose-200 dark:border-rose-900 break-words">
+              <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-[0.6875rem] border border-rose-200 dark:border-rose-900 break-words">
                 <strong>Note:</strong> {{ order.notes }}
               </div>
             }
@@ -716,7 +716,7 @@
 
           <!-- Right: Purchased Items -->
           <div class="space-y-2 overflow-hidden">
-            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-400 dark:text-stone-500 flex items-center justify-between pb-1 border-b border-stone-200/50 dark:border-stone-700/50">
+            <div class="font-bold uppercase tracking-wider text-[0.625rem] text-stone-400 dark:text-stone-500 flex items-center justify-between pb-1 border-b border-stone-200/50 dark:border-stone-700/50">
               <span>Ordered Items ({{ order.items.length }})</span>
               <span class="font-mono text-stone-600 dark:text-stone-400">Item Total</span>
             </div>
@@ -734,10 +734,10 @@
                         [alt]="it.product.name"
                       />
                       <div class="min-w-0 flex-1">
-                        <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[11px]">
+                        <div class="font-bold text-stone-900 dark:text-stone-100 truncate text-[0.6875rem]">
                           {{ it.product.name }}
                         </div>
-                        <div class="text-[10px] text-stone-500 dark:text-stone-400 font-mono truncate">
+                        <div class="text-[0.625rem] text-stone-500 dark:text-stone-400 font-mono truncate">
                           SKU: {{ it.product.sku }} • Qty: {{ it.quantity }}
                         </div>
                       </div>
@@ -752,7 +752,7 @@
                     <button
                       type="button"
                       (click)="viewProductInStore(it.product)"
-                      class="px-2 py-1 rounded-lg bg-stone-200/70 hover:bg-stone-300 dark:bg-stone-700 dark:hover:bg-stone-600 text-stone-800 dark:text-stone-200 text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+                      class="px-2 py-1 rounded-lg bg-stone-200/70 hover:bg-stone-300 dark:bg-stone-700 dark:hover:bg-stone-600 text-stone-800 dark:text-stone-200 text-[0.625rem] font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
                       title="Open product on customer storefront"
                     >
                       <span>🛍️</span>
@@ -761,7 +761,7 @@
                     <button
                       type="button"
                       (click)="editProductInCatalog(it.product)"
-                      class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1 border border-amber-500/30 shadow-2xs"
+                      class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 text-[0.625rem] font-bold transition-colors cursor-pointer flex items-center gap-1 border border-amber-500/30 shadow-2xs"
                       title="Edit this product in admin catalog"
                     >
                       <span>✏️</span>
@@ -782,7 +782,7 @@
               <span class="text-base">🚚</span>
               <span class="font-bold text-stone-800 dark:text-stone-200">Courier Dispatch & Tracking:</span>
             </div>
-            <span class="text-[11px] text-stone-500 dark:text-stone-400">Select preset or type custom courier</span>
+            <span class="text-[0.6875rem] text-stone-500 dark:text-stone-400">Select preset or type custom courier</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
@@ -856,7 +856,7 @@
                 <span class="text-base">📦</span>
                 <span class="font-bold text-stone-800 dark:text-stone-200">Courier API Booking</span>
               </div>
-              <span class="text-[11px] text-stone-500 dark:text-stone-400">Books the parcel with the courier and stores its tracking number automatically</span>
+              <span class="text-[0.6875rem] text-stone-500 dark:text-stone-400">Books the parcel with the courier and stores its tracking number automatically</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
@@ -910,7 +910,7 @@
             </div>
 
             @if (order.trackingNumber) {
-              <div class="text-[11px] font-mono text-stone-600 dark:text-stone-300">
+              <div class="text-[0.6875rem] font-mono text-stone-600 dark:text-stone-300">
                 Tracking: <strong>{{ order.trackingNumber }}</strong> · {{ order.courierPartner || 'courier' }}
               </div>
             }
@@ -918,11 +918,11 @@
             @if (courierTracking()[order.id]; as tracking) {
               <div class="space-y-1 pt-1 border-t border-amber-200/70 dark:border-amber-900/60">
                 <div class="font-bold text-stone-800 dark:text-stone-200">
-                  {{ tracking.statusLabel || tracking.status }} · <span class="font-mono font-normal text-[11px]">{{ tracking.trackingNumber }}</span>
+                  {{ tracking.statusLabel || tracking.status }} · <span class="font-mono font-normal text-[0.6875rem]">{{ tracking.trackingNumber }}</span>
                 </div>
                 @if (tracking.events?.length) {
                   @for (event of tracking.events.slice(0, 5); track $index) {
-                    <div class="text-[11px] text-stone-600 dark:text-stone-300">
+                    <div class="text-[0.6875rem] text-stone-600 dark:text-stone-300">
                       <span class="font-mono text-stone-400">{{ event.timestamp }}</span>
                       <span class="font-semibold"> {{ event.rawStatus || event.status }}</span>
                       @if (event.location) {
@@ -939,8 +939,8 @@
         @if (postExDrafts()[order.id]; as postExDraft) {
           <div class="mt-3 p-3 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/30">
             <div class="text-xs font-bold text-blue-900 dark:text-blue-300">PostEx shipment draft — not booked</div>
-            <pre class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words text-[10px] text-stone-700 dark:text-stone-300">{{ postExDraft | json }}</pre>
-            <p class="mt-2 text-[10px] text-blue-800 dark:text-blue-300">Booking, carrier tracking, and carrier label retrieval stay disabled until official API documentation and server-side credentials are configured.</p>
+            <pre class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words text-[0.625rem] text-stone-700 dark:text-stone-300">{{ postExDraft | json }}</pre>
+            <p class="mt-2 text-[0.625rem] text-blue-800 dark:text-blue-300">Booking, carrier tracking, and carrier label retrieval stay disabled until official API documentation and server-side credentials are configured.</p>
           </div>
         }
 
@@ -950,7 +950,7 @@
               <span>📡 Client Broadcast:</span>
               <span class="font-bold">"{{ order.courierStatusNote }}"</span>
             </div>
-            <span class="font-mono text-[10px] text-stone-400">Live on Customer Portal</span>
+            <span class="font-mono text-[0.625rem] text-stone-400">Live on Customer Portal</span>
           </div>
         }
 
@@ -987,11 +987,11 @@
             </div>
             
             @if (order.advancePaymentDue) {
-              <div class="text-amber-800 dark:text-amber-400 font-medium text-[11px]">
+              <div class="text-amber-800 dark:text-amber-400 font-medium text-[0.6875rem]">
                 Advance Collected: <strong>{{ store.formatPKR(order.advancePaymentDue) }}</strong> • COD Due: <strong>{{ store.formatPKR(order.codRemainingDue || 0) }}</strong>
               </div>
             } @else {
-              <div class="text-stone-500 dark:text-stone-400 text-[10px]">
+              <div class="text-stone-500 dark:text-stone-400 text-[0.625rem]">
                 Full Cash on Delivery (COD) on Arrival: <strong class="font-mono">{{ store.formatPKR(order.total) }}</strong>
               </div>
             }
@@ -1063,7 +1063,7 @@
             }
 
             @if (hasCustomerWhatsApp(order) && paymentProofForShare(order)) {
-              <label class="w-full xl:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-[11px] font-bold cursor-pointer select-none" title="Attach the customer's private payment proof screenshot (loaded through the authenticated API only)">
+              <label class="w-full xl:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-[0.6875rem] font-bold cursor-pointer select-none" title="Attach the customer's private payment proof screenshot (loaded through the authenticated API only)">
                 <input
                   type="checkbox"
                   class="accent-amber-600 cursor-pointer"
@@ -1077,7 +1077,7 @@
           </div>
 
           @if (imageShareNote()[order.id]) {
-            <div class="w-full md:w-auto md:max-w-xs mt-2 md:mt-0 md:ml-2 px-3 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-[11px] leading-snug text-stone-700 dark:text-stone-300">
+            <div class="w-full md:w-auto md:max-w-xs mt-2 md:mt-0 md:ml-2 px-3 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-[0.6875rem] leading-snug text-stone-700 dark:text-stone-300">
               {{ imageShareNote()[order.id] }}
             </div>
           }
@@ -1092,10 +1092,10 @@
                 <span class="text-sm font-bold text-amber-950 dark:text-amber-200">Advance Payment / Payment Proof</span>
               </span>
               <span class="flex shrink-0 items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold font-mono text-[10px] uppercase">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold font-mono text-[0.625rem] uppercase">
                   {{ isConfirmedAdvance(order) ? 'PAID' : 'DUE' }}: {{ store.formatPKR(advanceDueForAdmin(order)) }}
                 </span>
-                <span class="text-[10px] text-amber-800 dark:text-amber-300">▼</span>
+                <span class="text-[0.625rem] text-amber-800 dark:text-amber-300">▼</span>
               </span>
             </summary>
             <div class="px-4 pb-4 space-y-3">
@@ -1109,23 +1109,23 @@
                     Advance Payment Awaiting Confirmation
                   </h3>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold font-mono text-[10px] uppercase">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold font-mono text-[0.625rem] uppercase">
                   Your Due: {{ store.formatPKR(advanceDueForAdmin(order)) }}
                 </span>
               </div>
 
               @if (order.adminAdvancePayment; as myAdvance) {
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 p-3 rounded-xl bg-amber-100/60 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-[11px]">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 p-3 rounded-xl bg-amber-100/60 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-[0.6875rem]">
                   <div>
-                    <span class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Bank Name</span>
+                    <span class="text-[0.625rem] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Bank Name</span>
                     <strong class="text-stone-900 dark:text-stone-100">{{ myAdvance.bankName || 'Not set in your profile' }}</strong>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Account Holder</span>
+                    <span class="text-[0.625rem] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Account Holder</span>
                     <strong class="text-stone-900 dark:text-stone-100">{{ myAdvance.bankAccountTitle || 'Not set in your profile' }}</strong>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Account Number</span>
+                    <span class="text-[0.625rem] uppercase font-bold text-amber-800 dark:text-amber-300 block">Your Account Number</span>
                     <strong class="font-mono text-stone-900 dark:text-stone-100 break-all">{{ myAdvance.bankAccountNumber || 'Not set in your profile' }}</strong>
                   </div>
                 </div>
@@ -1134,20 +1134,20 @@
               <!-- Advance Payment Verification Details (Transaction ID, Bande Ka Naam, Bank Name) -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-amber-200 dark:border-amber-900/60 text-xs">
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Transaction ID:</span>
-                  <strong class="font-mono text-stone-900 dark:text-stone-100 text-[11px] break-all">
+                  <span class="text-[0.625rem] uppercase font-bold text-stone-500 dark:text-stone-400 block">Transaction ID:</span>
+                  <strong class="font-mono text-stone-900 dark:text-stone-100 text-[0.6875rem] break-all">
                     {{ order.adminAdvancePayment?.transactionReference || order.paymentProof?.transactionReference || order.transactionReference || 'Not entered by customer' }}
                   </strong>
                 </div>
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bande Ka Naam (Sender):</span>
-                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                  <span class="text-[0.625rem] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bande Ka Naam (Sender):</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[0.6875rem]">
                     {{ order.adminAdvancePayment?.accountHolderName || order.paymentProof?.accountHolderName || order.accountHolderName || order.customer.name }}
                   </strong>
                 </div>
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bank Name / Platform:</span>
-                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                  <span class="text-[0.625rem] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bank Name / Platform:</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[0.6875rem]">
                     {{ order.adminAdvancePayment?.paymentPlatform || order.paymentProof?.paymentPlatform || order.paymentPlatform || 'Bank Transfer' }}
                   </strong>
                 </div>
@@ -1167,12 +1167,12 @@
                   } @else {
                     <div class="space-y-1.5">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-bold text-stone-500 dark:text-stone-400">Customer Proof Screenshot:</span>
-                        <button type="button" (click)="togglePaymentProofImage(order)" class="text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer">Hide</button>
+                        <span class="text-[0.625rem] font-bold text-stone-500 dark:text-stone-400">Customer Proof Screenshot:</span>
+                        <button type="button" (click)="togglePaymentProofImage(order)" class="text-[0.625rem] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer">Hide</button>
                       </div>
                       <button type="button" (click)="openProofZoom(proofImageUrls()[order.id])" class="relative block group cursor-zoom-in" title="Click to zoom">
                         <img [src]="proofImageUrls()[order.id]" alt="Customer payment proof" class="max-h-72 rounded-xl border border-stone-200 dark:border-stone-700 bg-white object-contain" />
-                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[10px] font-bold">🔍 Click to zoom</span>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[0.625rem] font-bold">🔍 Click to zoom</span>
                       </button>
                     </div>
                   }
@@ -1212,7 +1212,7 @@
                     Advance Payment Confirmed
                   </h3>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-mono text-[10px] font-bold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100 font-mono text-[0.625rem] font-bold">
                   PAID: {{ store.formatPKR(advanceDueForAdmin(order)) }}
                 </span>
               </div>
@@ -1220,26 +1220,26 @@
               <!-- Transaction Details Strip -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-white/80 dark:bg-stone-900/80 border border-emerald-200 dark:border-emerald-900/60 text-xs">
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Transaction ID:</span>
-                  <strong class="font-mono text-stone-900 dark:text-stone-100 text-[11px] break-all">
+                  <span class="text-[0.625rem] uppercase font-bold text-stone-500 dark:text-stone-400 block">Transaction ID:</span>
+                  <strong class="font-mono text-stone-900 dark:text-stone-100 text-[0.6875rem] break-all">
                     {{ order.adminAdvancePayment?.transactionReference || order.paymentProof?.transactionReference || order.transactionReference || 'Verified' }}
                   </strong>
                 </div>
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bande Ka Naam:</span>
-                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                  <span class="text-[0.625rem] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bande Ka Naam:</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[0.6875rem]">
                     {{ order.adminAdvancePayment?.accountHolderName || order.paymentProof?.accountHolderName || order.accountHolderName || order.customer.name }}
                   </strong>
                 </div>
                 <div>
-                  <span class="text-[10px] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bank Name:</span>
-                  <strong class="text-stone-900 dark:text-stone-100 text-[11px]">
+                  <span class="text-[0.625rem] uppercase font-bold text-stone-500 dark:text-stone-400 block">Bank Name:</span>
+                  <strong class="text-stone-900 dark:text-stone-100 text-[0.6875rem]">
                     {{ order.adminAdvancePayment?.paymentPlatform || order.paymentProof?.paymentPlatform || order.paymentPlatform || 'Bank Transfer' }}
                   </strong>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-600 dark:text-stone-400 pt-0.5">
+              <div class="flex items-center justify-between text-[0.6875rem] text-stone-600 dark:text-stone-400 pt-0.5">
                 <span>Remaining COD on Delivery: <strong class="font-mono text-stone-900 dark:text-stone-100">{{ store.formatPKR(order.codRemainingDue || 0) }}</strong></span>
                 @if (order.adminAdvancePayment?.hasImage || order.paymentProof?.hasImage) {
                   <button
@@ -1255,7 +1255,7 @@
               @if (proofImageUrls()[order.id]; as receiptUrl) {
                 <button type="button" (click)="openProofZoom(receiptUrl)" class="relative block group cursor-zoom-in" title="Click to zoom">
                   <img [src]="receiptUrl" alt="Customer payment proof" class="max-h-72 rounded-xl border border-stone-200 dark:border-stone-700 bg-white object-contain" />
-                  <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[10px] font-bold">🔍 Click to zoom</span>
+                  <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-white text-[0.625rem] font-bold">🔍 Click to zoom</span>
                 </button>
               }
             </section>
@@ -1330,7 +1330,7 @@
               <h3 class="font-bold text-sm sm:text-base text-stone-900 dark:text-stone-100">
                 Confirm Advance Payment
               </h3>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+              <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400">
                 Order #{{ order.id }} • Amount: Rs. {{ store.formatPKR(order.advancePaymentDue) }}
               </p>
             </div>

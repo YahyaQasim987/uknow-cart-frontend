@@ -3,7 +3,7 @@
   <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-stone-900 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xs">
     <div class="space-y-1">
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold text-[11px] font-mono uppercase tracking-wider">
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold text-[0.6875rem] font-mono uppercase tracking-wider">
           Monetization & Ads Suite
         </span>
         <span class="text-xs text-stone-400 font-medium">· Enterprise Delivery Engine</span>
@@ -47,7 +47,7 @@
         >
           <span>💼 Review Queue</span>
           @if (pendingReviewCount() > 0) {
-            <span class="px-1.5 py-0.2 rounded-full bg-amber-500 text-stone-950 text-[10px] font-mono font-bold">
+            <span class="px-1.5 py-0.2 rounded-full bg-amber-500 text-stone-950 text-[0.625rem] font-mono font-bold">
               {{ pendingReviewCount() }}
             </span>
           }
@@ -72,7 +72,7 @@
         type="button"
         (click)="openCreateModal()"
         id="admin-create-ad-btn"
-        class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-98 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[40px]"
+        class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-98 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[2.5rem]"
       >
         <span class="text-base leading-none font-bold">+</span>
         <span>Create New Ad</span>
@@ -83,43 +83,43 @@
   <!-- Performance KPI Overview Cards -->
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
     <div class="bg-white dark:bg-stone-900 p-3.5 sm:p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col justify-between">
-      <div class="text-[10px] sm:text-[11px] font-bold text-stone-400 uppercase tracking-wider font-mono">Active Campaigns</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider font-mono">Active Campaigns</div>
       <div class="text-xl sm:text-2xl lg:text-3xl font-bold font-mono text-stone-900 dark:text-stone-100 my-1 tabular-nums">
         {{ activeAdsCount() }} <span class="text-xs text-stone-400 font-normal">/ {{ adsService.ads().length }}</span>
       </div>
-      <div class="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 font-medium truncate">● Serving live</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] text-emerald-600 dark:text-emerald-400 font-medium truncate">● Serving live</div>
     </div>
 
     <div class="bg-white dark:bg-stone-900 p-3.5 sm:p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col justify-between">
-      <div class="text-[10px] sm:text-[11px] font-bold text-stone-400 uppercase tracking-wider font-mono">Pending Review</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider font-mono">Pending Review</div>
       <div class="text-xl sm:text-2xl lg:text-3xl font-bold font-mono text-amber-600 dark:text-amber-400 my-1 tabular-nums">
         {{ pendingReviewCount() }}
       </div>
-      <div class="text-[10px] sm:text-[11px] text-stone-500 dark:text-stone-400 font-medium truncate">Awaiting approval</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] text-stone-500 dark:text-stone-400 font-medium truncate">Awaiting approval</div>
     </div>
 
     <div class="bg-white dark:bg-stone-900 p-3.5 sm:p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col justify-between">
-      <div class="text-[10px] sm:text-[11px] font-bold text-stone-400 uppercase tracking-wider font-mono">Impressions</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider font-mono">Impressions</div>
       <div class="text-xl sm:text-2xl lg:text-3xl font-bold font-mono text-stone-900 dark:text-stone-100 my-1 tabular-nums">
         {{ totalImpressions().toLocaleString() }}
       </div>
-      <div class="text-[10px] sm:text-[11px] text-stone-500 dark:text-stone-400 font-medium truncate">Verified ad views</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] text-stone-500 dark:text-stone-400 font-medium truncate">Verified ad views</div>
     </div>
 
     <div class="bg-white dark:bg-stone-900 p-3.5 sm:p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col justify-between">
-      <div class="text-[10px] sm:text-[11px] font-bold text-stone-400 uppercase tracking-wider font-mono">Clicks / CTR</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider font-mono">Clicks / CTR</div>
       <div class="text-xl sm:text-2xl lg:text-3xl font-bold font-mono text-stone-900 dark:text-stone-100 my-1 tabular-nums">
         {{ totalClicks().toLocaleString() }} <span class="text-xs text-amber-600 font-semibold font-mono">({{ averageCtr() }}%)</span>
       </div>
-      <div class="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 font-medium truncate">Customer jumps</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] text-emerald-600 dark:text-emerald-400 font-medium truncate">Customer jumps</div>
     </div>
 
     <div class="bg-white dark:bg-stone-900 p-3.5 sm:p-4 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-2xs col-span-2 sm:col-span-1 flex flex-col justify-between">
-      <div class="text-[10px] sm:text-[11px] font-bold text-stone-400 uppercase tracking-wider font-mono">Ad Revenue</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider font-mono">Ad Revenue</div>
       <div class="text-lg sm:text-xl lg:text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 my-1 tabular-nums">
         PKR {{ totalSpending().toLocaleString() }}
       </div>
-      <div class="text-[10px] sm:text-[11px] text-stone-500 dark:text-stone-400 font-medium truncate">Across CPM / CPC</div>
+      <div class="text-[0.625rem] sm:text-[0.6875rem] text-stone-500 dark:text-stone-400 font-medium truncate">Across CPM / CPC</div>
     </div>
   </div>
 
@@ -167,7 +167,7 @@
       >
         <span>Pending Review</span>
         @if (pendingReviewCount() > 0) {
-          <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
+          <span class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-mono font-bold"
             [class.bg-stone-950]="statusFilter() === 'pending_review'"
             [class.text-amber-400]="statusFilter() === 'pending_review'"
             [class.bg-amber-500]="statusFilter() !== 'pending_review'"
@@ -253,11 +253,11 @@
           <!-- Thumbnail -->
           <div class="relative shrink-0 w-20 h-20 sm:w-26 sm:h-26 rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800">
             <img [src]="ad.image" [alt]="ad.name" class="w-full h-full object-cover" />
-            <div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-amber-400 font-bold">
+            <div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[0.5625rem] font-mono text-amber-400 font-bold">
               P:{{ ad.priority }}
             </div>
             @if (ad.adType === 'video') {
-              <div class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-rose-600 text-[9px] font-mono text-white font-bold">
+              <div class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-rose-600 text-[0.5625rem] font-mono text-white font-bold">
                 VIDEO
               </div>
             }
@@ -269,7 +269,7 @@
             <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs text-stone-500 dark:text-stone-400">
               <!-- Semantic Status Badge -->
               <span 
-                class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0"
+                class="px-2 py-0.5 rounded-full text-[0.625rem] font-bold uppercase tracking-wider shrink-0"
                 [class.bg-emerald-100]="ad.status === 'active'"
                 [class.text-emerald-800]="ad.status === 'active'"
                 [class.dark:bg-emerald-950]="ad.status === 'active'"
@@ -298,7 +298,7 @@
               <span aria-hidden="true" class="text-stone-300 dark:text-stone-700">·</span>
               <span class="font-mono text-amber-700 dark:text-amber-400 font-semibold truncate">{{ ad.campaignName }}</span>
               <span aria-hidden="true" class="text-stone-300 dark:text-stone-700">·</span>
-              <span class="font-mono uppercase text-[11px]">{{ ad.pricingModel }} (Budget: PKR {{ (ad.budget || 0).toLocaleString() }})</span>
+              <span class="font-mono uppercase text-[0.6875rem]">{{ ad.pricingModel }} (Budget: PKR {{ (ad.budget || 0).toLocaleString() }})</span>
             </div>
 
             <!-- Title -->
@@ -312,7 +312,7 @@
             </p>
 
             <!-- Destination URL Banner -->
-            <div class="text-[11px] flex items-center gap-1.5 bg-amber-500/5 dark:bg-amber-950/20 px-2.5 py-1 rounded-xl border border-amber-500/20 max-w-xl">
+            <div class="text-[0.6875rem] flex items-center gap-1.5 bg-amber-500/5 dark:bg-amber-950/20 px-2.5 py-1 rounded-xl border border-amber-500/20 max-w-xl">
               <span class="font-bold text-amber-700 dark:text-amber-400 shrink-0">🎯 Landing URL:</span>
               <a 
                 [href]="ad.destinationUrl || ad.customUrl || '/shop'" 
@@ -321,7 +321,7 @@
               >
                 {{ ad.destinationUrl || ad.customUrl || '/shop' }}
               </a>
-              <span class="text-[10px] text-stone-400 shrink-0 hidden sm:inline">({{ getTargetDescription(ad) }})</span>
+              <span class="text-[0.625rem] text-stone-400 shrink-0 hidden sm:inline">({{ getTargetDescription(ad) }})</span>
             </div>
 
             @if (ad.rejectionReason) {
@@ -333,7 +333,7 @@
             <!-- Placements badges -->
             <div class="flex flex-wrap gap-1 pt-0.5">
               @for (p of ad.placements; track p) {
-                <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 text-[10px] font-mono">
+                <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 text-[0.625rem] font-mono">
                   {{ placementLabels[p] }}
                 </span>
               }
@@ -346,25 +346,25 @@
           <!-- 4-Column Metrics strip -->
           <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center sm:text-right bg-stone-50 dark:bg-stone-850 p-2 sm:p-2.5 rounded-xl border border-stone-200/60 dark:border-stone-800">
             <div>
-              <div class="text-[9px] sm:text-[10px] font-mono text-stone-400 uppercase">Views</div>
+              <div class="text-[0.5625rem] sm:text-[0.625rem] font-mono text-stone-400 uppercase">Views</div>
               <div class="text-xs sm:text-sm font-bold font-mono text-stone-900 dark:text-stone-100 tabular-nums">
                 {{ (ad.impressions || 0).toLocaleString() }}
               </div>
             </div>
             <div>
-              <div class="text-[9px] sm:text-[10px] font-mono text-stone-400 uppercase">Clicks</div>
+              <div class="text-[0.5625rem] sm:text-[0.625rem] font-mono text-stone-400 uppercase">Clicks</div>
               <div class="text-xs sm:text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
                 {{ (ad.clicks || 0).toLocaleString() }}
               </div>
             </div>
             <div>
-              <div class="text-[9px] sm:text-[10px] font-mono text-stone-400 uppercase">CTR</div>
+              <div class="text-[0.5625rem] sm:text-[0.625rem] font-mono text-stone-400 uppercase">CTR</div>
               <div class="text-xs sm:text-sm font-bold font-mono text-amber-600 dark:text-amber-400 tabular-nums">
                 {{ (ad.impressions && ad.impressions > 0) ? (((ad.clicks || 0) / ad.impressions) * 100).toFixed(1) : 0 }}%
               </div>
             </div>
             <div>
-              <div class="text-[9px] sm:text-[10px] font-mono text-stone-400 uppercase">Spent</div>
+              <div class="text-[0.5625rem] sm:text-[0.625rem] font-mono text-stone-400 uppercase">Spent</div>
               <div class="text-xs sm:text-sm font-bold font-mono text-stone-800 dark:text-stone-200 tabular-nums truncate">
                 PKR {{ (ad.spending || 0).toLocaleString() }}
               </div>
@@ -377,7 +377,7 @@
               <button
                 type="button"
                 (click)="approveAd(ad)"
-                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs cursor-pointer min-h-[32px]"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs cursor-pointer min-h-[2rem]"
                 title="Approve ad campaign"
               >
                 ✓ Approve
@@ -385,7 +385,7 @@
               <button
                 type="button"
                 (click)="openRejectDialog(ad)"
-                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-xs cursor-pointer min-h-[32px]"
+                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-xs cursor-pointer min-h-[2rem]"
                 title="Reject with explanation"
               >
                 ⛔ Reject
@@ -396,7 +396,7 @@
               <button
                 type="button"
                 (click)="pauseAd(ad)"
-                class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold cursor-pointer min-h-[32px]"
+                class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold cursor-pointer min-h-[2rem]"
               >
                 ⏸ Pause
               </button>
@@ -406,7 +406,7 @@
               <button
                 type="button"
                 (click)="resumeAd(ad)"
-                class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold cursor-pointer min-h-[32px]"
+                class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold cursor-pointer min-h-[2rem]"
               >
                 ▶ Activate
               </button>
@@ -415,7 +415,7 @@
             <button
               type="button"
               (click)="viewDetails(ad)"
-              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold cursor-pointer min-h-[32px]"
+              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold cursor-pointer min-h-[2rem]"
               title="Campaign Stats & Target Audit"
             >
               📊 Stats
@@ -424,7 +424,7 @@
             <button
               type="button"
               (click)="openPreview(ad)"
-              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold cursor-pointer min-h-[32px]"
+              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-semibold cursor-pointer min-h-[2rem]"
               title="Preview ad"
             >
               👁️ Preview
@@ -433,7 +433,7 @@
             <button
               type="button"
               (click)="duplicateAd(ad)"
-              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer min-h-[32px]"
+              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer min-h-[2rem]"
               title="Duplicate ad"
             >
               ⧉ Copy
@@ -442,7 +442,7 @@
             <button
               type="button"
               (click)="openEditModal(ad)"
-              class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold cursor-pointer min-h-[32px]"
+              class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold cursor-pointer min-h-[2rem]"
             >
               Edit
             </button>
@@ -450,7 +450,7 @@
             <button
               type="button"
               (click)="deleteAd(ad)"
-              class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center"
+              class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer min-h-[2rem] min-w-[2rem] flex items-center justify-center"
               title="Delete ad"
             >
               🗑️
@@ -596,12 +596,12 @@
               <label class="text-xs font-bold text-stone-800 dark:text-stone-200 uppercase tracking-wider font-mono">
                 Visual Ad Asset (Desktop & Mobile) *
               </label>
-              <span class="text-[11px] text-stone-500">Supports direct URL or File upload</span>
+              <span class="text-[0.6875rem] text-stone-500">Supports direct URL or File upload</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Desktop Image URL *</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">Desktop Image URL *</label>
                 <div class="flex gap-2">
                   <input
                     type="url"
@@ -617,7 +617,7 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Mobile Image URL (Optional)</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">Mobile Image URL (Optional)</label>
                 <input
                   type="url"
                   formControlName="mobileImage"
@@ -629,7 +629,7 @@
 
             @if (adForm.get('adType')?.value === 'video') {
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">MP4 Video URL *</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">MP4 Video URL *</label>
                 <input
                   type="url"
                   formControlName="videoUrl"
@@ -647,11 +647,11 @@
                 <label class="text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider font-mono block">
                   Required Destination / Landing Page URL *
                 </label>
-                <p class="text-[11px] text-stone-600 dark:text-stone-400 font-light">
+                <p class="text-[0.6875rem] text-stone-600 dark:text-stone-400 font-light">
                   Customers are redirected to this verified URL upon clicking. Unsafe protocols (javascript:, data:) are strictly rejected.
                 </p>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[0.625rem] font-bold">
                 Security Validated
               </span>
             </div>
@@ -667,39 +667,39 @@
 
             <!-- Quick Preset Chips -->
             <div class="flex items-center gap-1.5 flex-wrap pt-1">
-              <span class="text-[10px] text-stone-500 font-semibold">Quick Presets:</span>
+              <span class="text-[0.625rem] text-stone-500 font-semibold">Quick Presets:</span>
               <button
                 type="button"
                 (click)="setDestinationPreset('/shop')"
-                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[10px] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
+                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[0.625rem] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
               >
                 /shop
               </button>
               <button
                 type="button"
                 (click)="setDestinationPreset('/category/watches')"
-                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[10px] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
+                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[0.625rem] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
               >
                 /category/watches
               </button>
               <button
                 type="button"
                 (click)="setDestinationPreset('/category/jewelry')"
-                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[10px] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
+                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[0.625rem] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
               >
                 /category/jewelry
               </button>
               <button
                 type="button"
                 (click)="setDestinationPreset('/category/fragrances')"
-                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[10px] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
+                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[0.625rem] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
               >
                 /category/fragrances
               </button>
               <button
                 type="button"
                 (click)="setDestinationPreset('/category/apparel')"
-                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[10px] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
+                class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-800 text-[0.625rem] font-mono hover:bg-amber-500 hover:text-stone-950 cursor-pointer border border-stone-200 dark:border-stone-700"
               >
                 /category/apparel
               </button>
@@ -727,7 +727,7 @@
                 formControlName="priority"
                 class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 font-mono font-bold"
               />
-              <span class="text-[10px] text-stone-400">Higher priority wins placement slot</span>
+              <span class="text-[0.625rem] text-stone-400">Higher priority wins placement slot</span>
             </div>
 
             <div>
@@ -749,12 +749,12 @@
               <label class="text-xs font-bold text-stone-800 dark:text-stone-200 uppercase tracking-wider font-mono">
                 Budget & Pricing Model *
               </label>
-              <span class="text-[11px] font-mono text-amber-600 font-semibold">Automatic pacing & billing</span>
+              <span class="text-[0.6875rem] font-mono text-amber-600 font-semibold">Automatic pacing & billing</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Pricing Model *</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">Pricing Model *</label>
                 <select
                   formControlName="pricingModel"
                   class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs font-bold text-stone-900 dark:text-stone-100 cursor-pointer"
@@ -766,7 +766,7 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Campaign Budget (PKR) *</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">Campaign Budget (PKR) *</label>
                 <input
                   type="number"
                   min="0"
@@ -776,7 +776,7 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">CPC Rate (PKR / click)</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">CPC Rate (PKR / click)</label>
                 <input
                   type="number"
                   min="0"
@@ -787,7 +787,7 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">CPM Rate (PKR / 1k imps)</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">CPM Rate (PKR / 1k imps)</label>
                 <input
                   type="number"
                   min="0"
@@ -800,7 +800,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-stone-200/60 dark:border-stone-800">
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Daily Cap (PKR)</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">Daily Cap (PKR)</label>
                 <input
                   type="number"
                   formControlName="dailyBudget"
@@ -810,7 +810,7 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">City Targeting</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">City Targeting</label>
                 <select
                   formControlName="cityTarget"
                   class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 cursor-pointer"
@@ -826,7 +826,7 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-semibold text-stone-600 dark:text-stone-400 mb-1">Payment Status *</label>
+                <label class="block text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-400 mb-1">Payment Status *</label>
                 <select
                   formControlName="paymentStatus"
                   class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs font-bold text-stone-900 dark:text-stone-100 cursor-pointer"
@@ -845,7 +845,7 @@
               <label class="text-xs font-bold text-stone-800 dark:text-stone-200 uppercase tracking-wider font-mono">
                 Storefront Placements (Where Ad Appears) *
               </label>
-              <span class="text-[11px] text-amber-700 dark:text-amber-400 font-bold font-mono">
+              <span class="text-[0.6875rem] text-amber-700 dark:text-amber-400 font-bold font-mono">
                 {{ selectedPlacements().length }} Selected
               </span>
             </div>
@@ -929,14 +929,14 @@
             <button
               type="button"
               (click)="isEditorOpen.set(false)"
-              class="px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-800 min-h-[42px]"
+              class="px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-semibold cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-800 min-h-[2.625rem]"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-98 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer min-h-[42px]"
+              class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-98 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer min-h-[2.625rem]"
             >
               {{ editingAdId() ? 'Save Changes' : 'Launch Ad Campaign' }}
             </button>
@@ -969,7 +969,7 @@
               <button
                 type="button"
                 (click)="rejectReasonInput.set(p)"
-                class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[11px] text-stone-700 dark:text-stone-300 hover:bg-amber-500 hover:text-stone-950 transition-colors text-left"
+                class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-[0.6875rem] text-stone-700 dark:text-stone-300 hover:bg-amber-500 hover:text-stone-950 transition-colors text-left"
               >
                 {{ p }}
               </button>
@@ -1034,21 +1034,21 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
           <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
-            <div class="text-[10px] text-stone-400 font-mono uppercase">Views</div>
+            <div class="text-[0.625rem] text-stone-400 font-mono uppercase">Views</div>
             <div class="text-lg sm:text-xl font-bold font-mono text-stone-900 dark:text-stone-100 tabular-nums">{{ (dAd.impressions || 0).toLocaleString() }}</div>
           </div>
           <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
-            <div class="text-[10px] text-stone-400 font-mono uppercase">Clicks</div>
+            <div class="text-[0.625rem] text-stone-400 font-mono uppercase">Clicks</div>
             <div class="text-lg sm:text-xl font-bold font-mono text-emerald-600 tabular-nums">{{ (dAd.clicks || 0).toLocaleString() }}</div>
           </div>
           <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
-            <div class="text-[10px] text-stone-400 font-mono uppercase">CTR</div>
+            <div class="text-[0.625rem] text-stone-400 font-mono uppercase">CTR</div>
             <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 tabular-nums">
               {{ (dAd.impressions && dAd.impressions > 0) ? (((dAd.clicks || 0) / dAd.impressions) * 100).toFixed(2) : 0 }}%
             </div>
           </div>
           <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
-            <div class="text-[10px] text-stone-400 font-mono uppercase">Spend / Budget</div>
+            <div class="text-[0.625rem] text-stone-400 font-mono uppercase">Spend / Budget</div>
             <div class="text-xs sm:text-sm font-bold font-mono text-stone-900 dark:text-stone-100 tabular-nums truncate">
               PKR {{ (dAd.spending || 0).toLocaleString() }} / {{ (dAd.budget || 0).toLocaleString() }}
             </div>
@@ -1097,7 +1097,7 @@
               <h3 class="text-sm font-bold font-luxury-display text-white truncate">
                 Live Storefront Ad Preview: {{ pAd.name }}
               </h3>
-              <p class="text-[11px] text-stone-400 font-mono truncate">
+              <p class="text-[0.6875rem] text-stone-400 font-mono truncate">
                 Placements: {{ pAd.placements.join(', ') }} · Priority: {{ pAd.priority }}
               </p>
             </div>
@@ -1145,24 +1145,24 @@
             [class.max-w-sm]="previewDevice() === 'mobile'"
             [class.max-w-2xl]="previewDevice() === 'desktop'"
           >
-            <div class="text-[10px] uppercase font-bold text-stone-500 font-mono mb-2 flex items-center justify-between">
+            <div class="text-[0.625rem] uppercase font-bold text-stone-500 font-mono mb-2 flex items-center justify-between">
               <span>Simulated Slot: {{ placementLabels[pAd.placements[0] || 'shop_top'] }}</span>
               <span>Target: {{ pAd.targetType }}</span>
             </div>
 
             <!-- Ad Card Mockup -->
-            <div class="relative group overflow-hidden rounded-2xl border border-amber-500/40 bg-gradient-to-r from-stone-900 via-stone-850 to-stone-950 text-white shadow-2xl p-5 sm:p-7">
+            <div class="relative group overflow-hidden rounded-2xl border border-amber-500/40 bg-linear-to-r from-stone-900 via-stone-850 to-stone-950 text-white shadow-2xl p-5 sm:p-7">
               <div class="absolute inset-0 z-0 opacity-25">
                 <img [src]="pAd.image" [alt]="pAd.title" class="w-full h-full object-cover filter blur-xs" />
               </div>
 
               <div class="relative z-10 space-y-2.5">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[10px] font-bold uppercase tracking-widest font-mono">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[0.625rem] font-bold uppercase tracking-widest font-mono">
                     {{ pAd.advertiserName || 'Featured Partner' }}
                   </span>
                   @if (pAd.badge) {
-                    <span class="px-2 py-0.5 rounded-full bg-white/10 text-stone-200 text-[10px] font-semibold">
+                    <span class="px-2 py-0.5 rounded-full bg-white/10 text-stone-200 text-[0.625rem] font-semibold">
                       {{ pAd.badge }}
                     </span>
                   }
@@ -1177,13 +1177,13 @@
                 </p>
 
                 <div class="pt-2 flex items-center justify-between gap-3">
-                  <span class="text-[11px] text-amber-400 font-mono truncate max-w-[180px] sm:max-w-xs">
+                  <span class="text-[0.6875rem] text-amber-400 font-mono truncate max-w-[11.25rem] sm:max-w-xs">
                     {{ pAd.destinationUrl || pAd.customUrl }}
                   </span>
 
                   <button
                     type="button"
-                    class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-xs sm:text-sm shadow-lg cursor-pointer shrink-0"
+                    class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-linear-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-xs sm:text-sm shadow-lg cursor-pointer shrink-0"
                   >
                     {{ pAd.ctaText }} →
                   </button>
@@ -1194,7 +1194,7 @@
         </div>
 
         <!-- Footer -->
-        <div class="px-5 py-3 border-t border-stone-800 text-[11px] text-stone-400 flex items-center justify-between bg-stone-900/60">
+        <div class="px-5 py-3 border-t border-stone-800 text-[0.6875rem] text-stone-400 flex items-center justify-between bg-stone-900/60">
           <span class="truncate">Delivers customers directly to {{ pAd.destinationUrl || pAd.customUrl }}</span>
           <button
             type="button"

@@ -42,7 +42,7 @@
           }
           <span>{{ cat.name }}</span>
           <span 
-            class="text-[10px] px-1.5 py-0.2 rounded-full font-mono shrink-0"
+            class="text-[0.625rem] px-1.5 py-0.2 rounded-full font-mono shrink-0"
             [class.bg-white/20]="isSelected"
             [class.text-white]="isSelected"
             [class.bg-stone-200/70]="!isSelected"
@@ -102,7 +102,7 @@
       <!-- Sub-Categories Row -->
       @if (store.availableSubCategories().length > 0) {
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0 flex-1">
-        <div class="flex items-center gap-1.5 shrink-0 text-stone-500 dark:text-stone-400 font-luxury-display text-[11px] uppercase tracking-wider font-semibold">
+        <div class="flex items-center gap-1.5 shrink-0 text-stone-500 dark:text-stone-400 font-luxury-display text-[0.6875rem] uppercase tracking-wider font-semibold">
           <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16" />
           </svg>
@@ -159,7 +159,7 @@
           >
             <span>{{ sub.name }}</span>
             <span 
-              class="text-[10px] px-1.5 py-0.2 rounded-full font-mono"
+              class="text-[0.625rem] px-1.5 py-0.2 rounded-full font-mono"
               [class.bg-white/25]="isSubActive"
               [class.text-white]="isSubActive"
               [class.bg-stone-100]="!isSubActive"
@@ -177,13 +177,13 @@
       <!-- Brands Filter Quick Strip -->
       @if (store.availableBrands().length > 0) {
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 pt-1 sm:pt-0 sm:border-l sm:border-stone-200/80 sm:dark:border-stone-800 sm:pl-3">
-        <span class="text-[10px] font-luxury-display uppercase tracking-wider text-stone-400 font-bold shrink-0">
+        <span class="text-[0.625rem] font-luxury-display uppercase tracking-wider text-stone-400 font-bold shrink-0">
           Brand:
         </span>
         <button
           type="button"
           (click)="store.clearBrand()"
-          class="px-2 py-0.5 rounded-md text-[11px] font-mono transition-all cursor-pointer shrink-0 border"
+          class="px-2 py-0.5 rounded-md text-[0.6875rem] font-mono transition-all cursor-pointer shrink-0 border"
           [class.bg-stone-800]="store.selectedBrand() === 'all'"
           [class.dark:bg-stone-200]="store.selectedBrand() === 'all'"
           [class.text-white]="store.selectedBrand() === 'all'"
@@ -202,7 +202,7 @@
             type="button"
             (click)="selectBrand(b.name)"
             [id]="'brand-pill-' + b.name"
-            class="px-2 py-0.5 rounded-md text-[11px] whitespace-nowrap transition-all cursor-pointer shrink-0 border"
+            class="px-2 py-0.5 rounded-md text-[0.6875rem] whitespace-nowrap transition-all cursor-pointer shrink-0 border"
             [class.bg-amber-700]="isBrandActive"
             [class.text-white]="isBrandActive"
             [class.border-amber-700]="isBrandActive"
@@ -228,7 +228,7 @@
     <!-- Active Breadcrumb Indicator (When SubCategory or Brand is chosen) -->
     @if (store.selectedSubCategory() !== 'all' || store.selectedBrand() !== 'all' || store.selectedCategory() !== 'all') {
       <div class="w-full site-container pt-2 mt-1 border-t border-stone-200/40 dark:border-stone-800/40 flex items-center justify-between text-xs flex-wrap gap-2">
-        <div class="flex items-center gap-1.5 text-stone-500 dark:text-stone-400 text-[11px] font-luxury-display uppercase tracking-wider">
+        <div class="flex items-center gap-1.5 text-stone-500 dark:text-stone-400 text-[0.6875rem] font-luxury-display uppercase tracking-wider">
           <span class="font-bold text-stone-700 dark:text-stone-300">Filtering:</span>
           <span>{{ store.selectedCategory() }}</span>
           @if (store.selectedSubCategory() !== 'all') {
@@ -248,7 +248,7 @@
         <button
           type="button"
           (click)="store.clearSubCategory(); store.clearBrand()"
-          class="text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
+          class="text-[0.6875rem] text-rose-600 dark:text-rose-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
         >
           <span>✕ Clear Sub-category & Brand filters</span>
         </button>
@@ -304,7 +304,7 @@
                       <h4 class="font-luxury-display text-sm font-bold text-stone-900 dark:text-stone-100">
                         {{ dept.name }}
                       </h4>
-                      <span class="text-[10px] uppercase font-mono text-amber-700 dark:text-amber-400 font-semibold">
+                      <span class="text-[0.625rem] uppercase font-mono text-amber-700 dark:text-amber-400 font-semibold">
                         {{ dept.count }} items available
                       </span>
                     </div>
@@ -313,7 +313,7 @@
                   <button
                     type="button"
                     (click)="selectDepartmentAndSub(dept.id)"
-                    class="text-[11px] text-amber-700 dark:text-amber-400 hover:underline font-luxury-display uppercase font-bold cursor-pointer"
+                    class="text-[0.6875rem] text-amber-700 dark:text-amber-400 hover:underline font-luxury-display uppercase font-bold cursor-pointer"
                   >
                     View All →
                   </button>
@@ -321,7 +321,7 @@
 
                 <!-- Sub-Categories in this Department -->
                 <div class="space-y-1.5 mb-3">
-                  <span class="text-[10px] font-luxury-display uppercase tracking-wider text-stone-400 font-bold block">
+                  <span class="text-[0.625rem] font-luxury-display uppercase tracking-wider text-stone-400 font-bold block">
                     Sub-Categories:
                   </span>
                   <div class="flex flex-wrap gap-1.5">
@@ -332,7 +332,7 @@
                         class="px-2.5 py-1 rounded-lg text-xs bg-stone-100 dark:bg-stone-800/80 hover:bg-amber-600 hover:text-white dark:hover:bg-amber-600 dark:hover:text-white text-stone-700 dark:text-stone-300 transition-all font-medium flex items-center gap-1 cursor-pointer border border-stone-200/60 dark:border-stone-700/60"
                       >
                         <span>{{ sub.name }}</span>
-                        <span class="text-[10px] font-mono opacity-70">({{ sub.count }})</span>
+                        <span class="text-[0.625rem] font-mono opacity-70">({{ sub.count }})</span>
                       </button>
                     }
                   </div>
@@ -341,7 +341,7 @@
                 <!-- Featured Brands in this Department -->
                 @if (dept.brands.length > 0) {
                   <div class="space-y-1.5">
-                    <span class="text-[10px] font-luxury-display uppercase tracking-wider text-stone-400 font-bold block">
+                    <span class="text-[0.625rem] font-luxury-display uppercase tracking-wider text-stone-400 font-bold block">
                       Featured Brands:
                     </span>
                     <div class="flex flex-wrap gap-1.5">
@@ -349,7 +349,7 @@
                         <button
                           type="button"
                           (click)="selectDepartmentAndSub(dept.id, 'all', b.name)"
-                          class="px-2 py-0.5 rounded-md text-[11px] bg-stone-50 dark:bg-stone-900 text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400 border border-stone-200/60 dark:border-stone-800 transition-colors cursor-pointer"
+                          class="px-2 py-0.5 rounded-md text-[0.6875rem] bg-stone-50 dark:bg-stone-900 text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400 border border-stone-200/60 dark:border-stone-800 transition-colors cursor-pointer"
                         >
                           ✦ {{ b.name }} ({{ b.count }})
                         </button>
