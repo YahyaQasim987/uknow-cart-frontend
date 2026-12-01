@@ -7,7 +7,7 @@
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between bg-white/90 dark:bg-stone-900/90 backdrop-blur-sm">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-xs">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500-10 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-xs">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
@@ -113,7 +113,7 @@
                       referrerpolicy="no-referrer"
                     />
                     
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
 
                     <!-- Glowing Play Button Overlay -->
                     <div class="absolute inset-0 flex items-center justify-center">
@@ -355,7 +355,7 @@
                   </h3>
                 </div>
 
-                <div class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[0.625rem] font-bold flex items-center gap-1.5">
+                <div class="px-2.5 py-1 rounded-full bg-rose-500-15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[0.625rem] font-bold flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
                   <span>Strictly &le; 30 Seconds</span>
                 </div>
@@ -406,7 +406,7 @@
               <!-- OPTION A: File Upload with Duration Check -->
               @if (videoMode() === 'file') {
                 <div class="border-2 border-dashed border-stone-300 dark:border-stone-700 rounded-2xl p-6 text-center space-y-3 bg-stone-50 dark:bg-stone-900/50">
-                  <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <div class="w-12 h-12 mx-auto rounded-full bg-amber-500-10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                   </div>
                   <div>
@@ -638,7 +638,7 @@
       (click)="$event.stopPropagation()"
     >
       <!-- Big Screen Video Player Side -->
-      <div class="flex-1 bg-black flex items-center justify-center min-h-[18.75rem] md:min-h-[31.25rem] relative">
+      <div class="flex-1 bg-black flex items-center justify-center min-h-75 md:min-h-125 relative">
         <video 
           [src]="activeRev.videoUrl" 
           autoplay 

@@ -12,7 +12,7 @@
           <h1 class="text-lg sm:text-2xl font-black font-luxury-display tracking-tight text-stone-900 dark:text-stone-100">
             SEO Control Center
           </h1>
-          <span class="px-2 py-0.2 rounded-full text-[0.625rem] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+          <span class="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
             PRO SUITE
           </span>
         </div>
@@ -85,7 +85,7 @@
       [class.dark:hover:bg-stone-800]="activeTab() !== 'entities'"
     >
       <span>📄</span> Page & Entity SEO
-      <span class="px-1.5 py-0.2 rounded-md text-[0.625rem] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
+      <span class="px-1.5 py-0.5 rounded-md text-[0.625rem] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
         {{ store.seoEntities().length }}
       </span>
     </button>
@@ -116,7 +116,7 @@
       [class.dark:hover:bg-stone-800]="activeTab() !== 'images'"
     >
       <span>🖼️</span> Image Alt SEO
-      <span class="px-1.5 py-0.2 rounded-md text-[0.625rem] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
+      <span class="px-1.5 py-0.5 rounded-md text-[0.625rem] bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
         {{ store.seoImageAlts().length }}
       </span>
     </button>
@@ -162,7 +162,7 @@
     >
       <span>🛡️</span> Audit & Fix Center
       @if (openAuditIssues().length > 0) {
-        <span class="px-1.5 py-0.2 rounded-md text-[0.625rem] font-black bg-rose-500 text-white animate-pulse">
+        <span class="px-1.5 py-0.5 rounded-md text-[0.625rem] font-black bg-rose-500 text-white animate-pulse">
           {{ openAuditIssues().length }}
         </span>
       }

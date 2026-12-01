@@ -35,7 +35,7 @@
           <!-- Notification Count Number Badge Visible on Upper Side (uper ki janib number nazar aaye ga) -->
           @if (store.unreadNotificationCount() > 0) {
             <span
-              class="absolute -top-2 -right-2 min-w-[1.25rem] h-[1.25rem] px-1 rounded-full bg-rose-600 text-white text-[0.625rem] font-black leading-none flex items-center justify-center border-2 border-stone-900 shadow-lg ring-2 ring-rose-500/30 animate-pulse select-none z-10"
+              class="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-rose-600 text-white text-[0.625rem] font-black leading-none flex items-center justify-center border-2 border-stone-900 shadow-lg ring-2 ring-rose-500/30 animate-pulse select-none z-10"
               title="{{ store.unreadNotificationCount() }} Unread Notifications"
             >
               {{ store.unreadNotificationCount() > 99 ? '99+' : store.unreadNotificationCount() }}
@@ -54,7 +54,7 @@
 
           <div
             id="admin-notif-modal"
-            class="fixed left-1/2 -translate-x-1/2 top-14 sm:top-18 z-50 w-[92vw] max-w-sm sm:max-w-md max-h-[80vh] lg:fixed-none lg:absolute lg:right-0 lg:top-full lg:mt-2 lg:left-auto lg:translate-x-0 lg:w-96 lg:max-w-[24.375rem] lg:max-h-[21.875rem] bg-stone-900 rounded-3xl lg:rounded-2xl shadow-2xl border border-stone-700/80 text-stone-200 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150"
+            class="fixed left-1/2 -translate-x-1/2 top-14 sm:top-18 z-50 w-[92vw] max-w-sm sm:max-w-md max-h-[80vh] lg:static lg:absolute lg:right-0 lg:top-full lg:mt-2 lg:left-auto lg:translate-x-0 lg:w-96 lg:max-w-97.5 lg:max-h-87.5 bg-stone-900 rounded-3xl lg:rounded-2xl shadow-2xl border border-stone-700/80 text-stone-200 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150"
             (click)="$event.stopPropagation()"
           >
             <!-- Header Bar -->

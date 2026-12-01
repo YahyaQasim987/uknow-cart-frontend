@@ -3,7 +3,7 @@
   <!-- Top Title & Controls Header -->
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs">
     <div>
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-400/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500-10 dark:bg-amber-400/10 text-amber-800 dark:text-amber-400 text-xs font-bold mb-2">
         <span>📊</span>
         <span>Recharts Business Intelligence Suite</span>
       </div>
@@ -100,7 +100,7 @@
       </div>
     </div>
 
-    <div class="bg-amber-500/10 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-700/50 p-5 rounded-3xl shadow-2xs">
+    <div class="bg-amber-500-10 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-700/50 p-5 rounded-3xl shadow-2xs">
       <div class="flex items-center justify-between text-amber-900 dark:text-amber-300 mb-2">
         <span class="text-xs font-bold uppercase tracking-wider">Active Blacklisted Cities</span>
         <span>🚫</span>
@@ -156,7 +156,7 @@
         <div class="border-b border-stone-100 dark:border-stone-800 pb-4">
           <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
             <span>Category-Wise Performance Metrics</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 font-mono font-bold">Category Orders</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500-10 text-amber-800 dark:text-amber-400 font-mono font-bold">Category Orders</span>
           </h3>
           <p class="text-xs text-stone-500 dark:text-stone-400">
             Comparative breakdown of revenue generated and physical units dispatched per luxury tier collection.
@@ -312,7 +312,7 @@
                       [class.bg-emerald-500/10]="city.fraudRate < 12"
                       [class.text-emerald-600]="city.fraudRate < 12"
                       [class.dark:text-emerald-400]="city.fraudRate < 12"
-                      [class.bg-amber-500/10]="city.fraudRate >= 12 && city.fraudRate < 25"
+                      [class.bg-amber-500-10]="city.fraudRate >= 12 && city.fraudRate < 25"
                       [class.text-amber-800]="city.fraudRate >= 12 && city.fraudRate < 25"
                       [class.dark:text-amber-400]="city.fraudRate >= 12 && city.fraudRate < 25"
                       [class.bg-rose-500/10]="city.fraudRate >= 25"
@@ -445,7 +445,7 @@
                       <span>🚫</span>
                       <span>{{ b.city }}</span>
                     </div>
-                    <div class="text-[0.5625rem] text-rose-600 dark:text-rose-400 leading-tight max-w-[12.5rem] truncate">
+                    <div class="text-[0.5625rem] text-rose-600 dark:text-rose-400 leading-tight max-w-50 truncate">
                       {{ b.reason }}
                     </div>
                   </div>

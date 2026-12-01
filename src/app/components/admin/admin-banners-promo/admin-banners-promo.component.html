@@ -200,7 +200,7 @@
                   type="text"
                   formControlName="title"
                   placeholder="e.g. Eternal Bands & Royal Kundan"
-                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 font-luxury-serif text-base"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-base text-stone-900 dark:text-stone-100 focus:outline-hidden focus:border-amber-500 font-luxury-serif"
                 />
               </div>
 
@@ -596,7 +596,7 @@
                   type="text"
                   formControlName="title"
                   placeholder="e.g. Beauty & Elegance"
-                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-xs text-stone-900 dark:text-stone-100 font-luxury-serif text-base"
+                  class="w-full bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded-xl px-3 py-2 text-stone-900 dark:text-stone-100 font-luxury-serif text-base"
                 />
               </div>
 
@@ -655,16 +655,16 @@
                     }
 
                     <!-- 16:9 Live Preview Box -->
-                    <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-stone-950 border border-stone-300 dark:border-stone-700 group">
+                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-stone-950 border border-stone-300 dark:border-stone-700 group">
                       <img
                         [src]="previewDesktopImage()"
                         alt="Desktop Preview"
                         class="w-full h-full object-cover"
                       />
-                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center text-white text-[0.625rem] font-bold backdrop-blur-2xs">
+                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center text-white text-[0.625rem] font-bold backdrop-blur-xs">
                         Desktop 16:9 Live Frame
                       </div>
-                      <span class="absolute bottom-1 right-1.5 text-[0.5625rem] font-mono px-1.5 py-0.5 rounded bg-black/70 text-white backdrop-blur-2xs">
+                      <span class="absolute bottom-1 right-1.5 text-[0.5625rem] font-mono px-1.5 py-0.5 rounded bg-black/70 text-white backdrop-blur-xs">
                         16:9
                       </span>
                     </div>
@@ -737,10 +737,10 @@
                         alt="Tablet Preview"
                         class="w-full h-full object-cover"
                       />
-                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center text-white text-[0.625rem] font-bold backdrop-blur-2xs">
+                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center text-white text-[0.625rem] font-bold backdrop-blur-xs">
                         Tablet 16:10 Live Frame
                       </div>
-                      <span class="absolute bottom-1 right-1.5 text-[0.5625rem] font-mono px-1.5 py-0.5 rounded bg-black/70 text-white backdrop-blur-2xs">
+                      <span class="absolute bottom-1 right-1.5 text-[0.5625rem] font-mono px-1.5 py-0.5 rounded bg-black/70 text-white backdrop-blur-xs">
                         16:10
                       </span>
                     </div>
@@ -813,10 +813,10 @@
                         alt="Mobile Preview"
                         class="w-full h-full object-cover"
                       />
-                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center text-white text-[0.5625rem] font-bold backdrop-blur-2xs">
+                      <div class="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-1 text-center text-white text-[0.5625rem] font-bold backdrop-blur-xs">
                         Mobile 4:5
                       </div>
-                      <span class="absolute bottom-1 right-1 text-[0.5rem] font-mono px-1 py-0.2 rounded bg-black/70 text-white backdrop-blur-2xs">
+                      <span class="absolute bottom-1 right-1 text-[0.5rem] font-mono px-1 py-0.5 rounded bg-black/70 text-white backdrop-blur-xs">
                         4:5
                       </span>
                     </div>
@@ -952,7 +952,7 @@
                   <span class="text-[0.625rem] font-mono uppercase text-amber-700 dark:text-amber-400 font-bold">
                     {{ banner.eyebrow }}
                   </span>
-                  <span class="text-[0.625rem] px-2 py-0.2 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+                  <span class="text-[0.625rem] px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
                     {{ banner.theme }}
                   </span>
                 </div>

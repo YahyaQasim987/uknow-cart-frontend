@@ -131,12 +131,12 @@
       </div>
 
       <!-- Product Title in Luxury Serif with balanced 2-line clamp and equalized height -->
-      <h3 class="font-luxury-serif text-[0.6875rem] sm:text-sm lg:text-[0.9375rem] 2xl:text-base font-semibold text-stone-900 dark:text-stone-100 line-clamp-2 min-h-[2rem] sm:min-h-[2.5rem] 2xl:min-h-[2.85rem] group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors leading-tight sm:leading-snug">
+      <h3 class="font-luxury-serif text-[0.6875rem] sm:text-sm lg:text-[0.9375rem] 2xl:text-base font-semibold text-stone-900 dark:text-stone-100 line-clamp-2 min-h-8 sm:min-h-10 2xl:min-h-[2.85rem] group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors leading-tight sm:leading-snug">
         {{ product.name }}
       </h3>
 
       <!-- 1-2 Line Brief Description with consistent baseline -->
-      <p class="text-[0.5625rem] sm:text-xs 2xl:text-[0.8125rem] text-stone-500 dark:text-stone-400 line-clamp-1 sm:line-clamp-2 leading-tight sm:leading-relaxed font-light min-h-[0.875rem] sm:min-h-[1rem] 2xl:min-h-[1.125rem]">
+      <p class="text-[0.5625rem] sm:text-xs 2xl:text-[0.8125rem] text-stone-500 dark:text-stone-400 line-clamp-1 sm:line-clamp-2 leading-tight sm:leading-relaxed font-light min-h-3.5 sm:min-h-4 2xl:min-h-4.5">
         {{ product.subtitle || product.description }}
       </p>
     </div>
@@ -159,7 +159,7 @@
         </div>
 
         <!-- Secondary Sub-info Line: Unit Price or SKU + Discount Savings -->
-        <div class="flex items-center justify-between text-[0.5rem] sm:text-[0.625rem] font-mono leading-none min-h-[0.75rem] sm:min-h-[0.875rem]">
+        <div class="flex items-center justify-between text-[0.5rem] sm:text-[0.625rem] font-mono leading-none min-h-3 sm:min-h-3.5">
           @if (cardQty() > 1) {
             <span class="text-amber-700 dark:text-amber-400 font-medium truncate">
               {{ cardQty() }} × {{ store.formatPrice(product.price) }}
@@ -181,7 +181,7 @@
       <!-- Quantity Selector + Add to Bag Button Row -->
       <div class="flex items-center gap-1 sm:gap-1.5">
         <!-- Increment / Decrement Selector -->
-        <div class="flex items-center justify-between border border-stone-200 dark:border-stone-700 rounded-lg sm:rounded-xl bg-stone-50 dark:bg-stone-800 px-1 sm:px-1.5 py-0.5 sm:py-1 min-w-[3.5rem] sm:min-w-[4.75rem] shrink-0">
+        <div class="flex items-center justify-between border border-stone-200 dark:border-stone-700 rounded-lg sm:rounded-xl bg-stone-50 dark:bg-stone-800 px-1 sm:px-1.5 py-0.5 sm:py-1 min-w-14 sm:min-w-19 shrink-0">
           <button
             type="button"
             (click)="decrementQty($event)"

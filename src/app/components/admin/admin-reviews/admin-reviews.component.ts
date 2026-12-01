@@ -26,7 +26,8 @@ interface AdminReview {
 @Component({
   selector: 'app-admin-reviews',
   imports: [CommonModule],
-  templateUrl: './admin-reviews.component.html'
+  templateUrl: './admin-reviews.component.html',
+  styleUrl: './admin-reviews.component.css'
 })
 export class AdminReviewsComponent {
   private api = inject(ApiService);

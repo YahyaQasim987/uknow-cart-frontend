@@ -212,10 +212,10 @@
             </div>
 
             @if (product.cityRestrictionMode === 'restricted' && product.allowedCities && product.allowedCities.length > 0) {
-              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+              <div class="p-3 rounded-xl bg-amber-500-10 border border-amber-500/30 text-xs">
                 <div class="flex items-center gap-1.5 font-bold text-amber-900 dark:text-amber-300 text-[0.6875rem]">
                   <span>🛡️ Anti-Fraud City Restriction:</span>
-                  <span class="px-1.5 py-0.2 rounded bg-amber-200 dark:bg-amber-900 text-[0.5625rem] uppercase font-bold text-amber-900 dark:text-amber-100">Verified Cities</span>
+                  <span class="px-1.5 py-0.5 rounded bg-amber-200 dark:bg-amber-900 text-[0.5625rem] uppercase font-bold text-amber-900 dark:text-amber-100">Verified Cities</span>
                 </div>
                 <p class="text-[0.625rem] text-stone-600 dark:text-stone-400 mt-1">
                   Deliverable only to: <strong class="text-stone-900 dark:text-stone-100">{{ product.allowedCities.join(', ') }}</strong>.

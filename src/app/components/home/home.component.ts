@@ -14,18 +14,8 @@ import { HomeShowcaseComponent } from '../home-showcase/home-showcase.component'
     FeaturedCarouselComponent,
     HomeShowcaseComponent
   ],
-  template: `
-    <!-- Above-The-Fold Hero Section -->
-    <app-hero></app-hero>
-
-    <!-- Curated Featured Carousel: shown when products exist or while known carousel picks are loading -->
-    @if (showFeaturedCarousel()) {
-      <app-featured-carousel></app-featured-carousel>
-    }
-
-    <!-- Curated Main Homepage Showcase -->
-    <app-home-showcase></app-home-showcase>
-  `
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.css'
 })
 export class HomeComponent {
   store = inject(StoreService);

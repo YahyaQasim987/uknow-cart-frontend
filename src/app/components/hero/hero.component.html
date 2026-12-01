@@ -25,7 +25,7 @@
 
       <!-- Interactive Stack Container (Mobile 4:5, Tablet 16:10) -->
       <div 
-        class="relative w-full max-w-105 sm:max-w-2xl mx-auto aspect-[4/5] min-h-105 sm:aspect-[16/10] sm:min-h-[28.75rem] cursor-grab active:cursor-grabbing touch-pan-y"
+        class="relative w-full max-w-105 sm:max-w-2xl mx-auto aspect-4/5 min-h-105 sm:aspect-16/10 sm:min-h-115 cursor-grab active:cursor-grabbing touch-pan-y"
         (touchstart)="onTouchStart($event)"
         (touchmove)="onTouchMove($event)"
         (touchend)="onTouchEnd()"
@@ -54,7 +54,7 @@
                   loading="lazy"
                 />
               </picture>
-              <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/75 to-stone-950/30"></div>
+              <div class="absolute inset-0 bg-linear-to-t from-stone-950 via-stone-950/75 to-stone-950/30"></div>
             </div>
 
             <!-- Top Card Badge & Offer Pill -->
@@ -132,7 +132,7 @@
                   <button
                     type="button"
                     (click)="$event.stopPropagation(); selectCategory(slide.categoryTarget)"
-                    class="w-full py-2.5 rounded-xl border border-amber-400/80 bg-amber-500/10 hover:bg-amber-500/20 text-white font-luxury-display uppercase text-xs tracking-wider font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                    class="w-full py-2.5 rounded-xl border border-amber-400/80 bg-amber-500-10 hover:bg-amber-500/20 text-white font-luxury-display uppercase text-xs tracking-wider font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
                   >
                     <span>{{ slide.buttonText }}</span>
                     <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -171,7 +171,7 @@
     </div>
 
     <!-- Master Curated Luxury Hero Frame (Desktop screens: 16:9 Aspect Ratio) -->
-    <div class="hidden lg:flex relative rounded-3xl 2xl:rounded-[2rem] overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-xl aspect-[16/9] min-h-[32.5rem] xl:min-h-[36.25rem] 2xl:min-h-[41.25rem] min-[112.5rem]:min-h-[45rem] flex-col justify-between bg-stone-950">
+    <div class="hidden lg:flex relative rounded-3xl 2xl:rounded-4xl overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-xl aspect-video min-h-130 xl:min-h-145 2xl:min-h-165 min-[112.5rem]:min-h-180 flex-col justify-between bg-stone-950">
       
       <!-- Slide Images Stack with Smooth Cross-Fade -->
       @for (slide of allSlides(); track slide.id; let idx = $index) {
@@ -390,7 +390,7 @@
           <span class="h-3.5 w-12 rounded-full bg-stone-200 dark:bg-stone-800"></span>
         </div>
 
-        <div class="relative w-full max-w-105 sm:max-w-2xl mx-auto aspect-[4/5] min-h-105 sm:aspect-[16/10] sm:min-h-[28.75rem]">
+        <div class="relative w-full max-w-105 sm:max-w-2xl mx-auto aspect-4/5 min-h-105 sm:aspect-16/10 sm:min-h-115">
           @if (heroSkeletonSlideCount() >= 3) {
             <div
               class="absolute inset-x-2 top-0 bottom-4 rounded-3xl border border-stone-200/70 dark:border-stone-800 bg-stone-300/70 dark:bg-stone-900/70"
@@ -405,7 +405,7 @@
           }
 
           <div class="absolute inset-x-2 top-0 bottom-4 z-30 rounded-3xl overflow-hidden shadow-2xl border border-stone-800/80 bg-stone-950 flex flex-col justify-between animate-pulse">
-            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/80 to-stone-800/50"></div>
+            <div class="absolute inset-0 bg-linear-to-t from-stone-950 via-stone-900/80 to-stone-800/50"></div>
 
             <div class="relative z-10 p-5 flex items-center justify-between gap-2">
               <div class="h-6 w-28 rounded-full bg-amber-500/20 border border-amber-400/25"></div>
@@ -442,7 +442,7 @@
       </div>
 
       <!-- 2. COMPUTER / DESKTOP BANNER SKELETON (lg: 16:9) -->
-      <div class="hidden lg:flex relative rounded-3xl 2xl:rounded-[2rem] overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-xl aspect-[16/9] min-h-[32.5rem] xl:min-h-[36.25rem] 2xl:min-h-[41.25rem] min-[112.5rem]:min-h-[45rem] flex-col justify-between bg-stone-950 animate-pulse">
+      <div class="hidden lg:flex relative rounded-3xl 2xl:rounded-4xl overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-xl aspect-video min-h-130 xl:min-h-145 2xl:min-h-165 min-[112.5rem]:min-h-180 flex-col justify-between bg-stone-950 animate-pulse">
         <div class="absolute inset-0 bg-linear-to-r from-stone-950 via-stone-900/90 to-stone-800/40"></div>
 
         <div class="relative z-10 p-5 sm:p-10 lg:p-14 2xl:p-20 min-[112.5rem]:p-24 max-w-2xl 2xl:max-w-3xl min-[112.5rem]:max-w-4xl flex-1 flex flex-col justify-center space-y-4 sm:space-y-5 2xl:space-y-7">
@@ -507,7 +507,7 @@
       @for (card of activePromoCards(); track card.id) {
         <div 
           (click)="onPromoCardClick(card)"
-          class="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/80 dark:border-amber-900/40 bg-[#FAF6EE] dark:bg-stone-900 text-stone-900 dark:text-stone-100 p-5 sm:p-7 md:p-8 2xl:p-10 min-[112.5rem]:p-12 cursor-pointer flex flex-col justify-between min-h-[10.625rem] sm:min-h-[12.1875rem] md:min-h-[13.75rem] 2xl:min-h-[16.875rem] min-[112.5rem]:min-h-[19.375rem] transition-all hover:shadow-lg active:scale-[0.99]"
+          class="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/80 dark:border-amber-900/40 bg-[#FAF6EE] dark:bg-stone-900 text-stone-900 dark:text-stone-100 p-5 sm:p-7 md:p-8 2xl:p-10 min-[112.5rem]:p-12 cursor-pointer flex flex-col justify-between min-h-42.5 sm:min-h-48.75 md:min-h-55 2xl:min-h-67.5 min-[112.5rem]:min-h-77.5 transition-all hover:shadow-lg active:scale-[0.99]"
         >
           <!-- Background image with subtle hover zoom and configurable overlay opacity -->
           <picture
@@ -519,7 +519,7 @@
             }
             <img [src]="card.image" [alt]="card.title" class="w-full h-full object-cover object-center">
           </picture>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] dark:from-stone-900 via-[#FAF6EE]/60 dark:via-stone-900/60 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-0 bg-linear-to-t from-[#FAF6EE] dark:from-stone-900 via-[#FAF6EE]/60 dark:via-stone-900/60 to-transparent pointer-events-none"></div>
 
           <div class="relative z-10 space-y-1 sm:space-y-1.5">
             <div class="flex items-center gap-2">
@@ -527,7 +527,7 @@
                 {{ card.tag }}
               </span>
               @if (card.badge) {
-                <span class="text-[0.5625rem] 2xl:text-[0.625rem] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold border border-amber-500/20 uppercase tracking-wider">
+                <span class="text-[0.5625rem] 2xl:text-[0.625rem] px-2 py-0.5 rounded-full bg-amber-500-10 text-amber-800 dark:text-amber-300 font-bold border border-amber-500/20 uppercase tracking-wider">
                   {{ card.badge }}
                 </span>
               }
@@ -555,7 +555,7 @@
     } @else if (promoSkeletonCards().length > 0) {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5 md:gap-6 2xl:gap-8 pt-1 sm:pt-2">
       @for (promo of promoSkeletonCards(); track promo) {
-        <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/70 dark:border-amber-900/30 bg-[#FAF6EE] dark:bg-stone-900 p-5 sm:p-7 md:p-8 2xl:p-10 min-h-[10.625rem] sm:min-h-[12.1875rem] md:min-h-[13.75rem] 2xl:min-h-[16.875rem] min-[112.5rem]:min-h-[19.375rem] flex flex-col justify-between animate-pulse">
+        <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/70 dark:border-amber-900/30 bg-[#FAF6EE] dark:bg-stone-900 p-5 sm:p-7 md:p-8 2xl:p-10 min-h-42.5 sm:min-h-48.75 md:min-h-55 2xl:min-h-67.5 min-[112.5rem]:min-h-77.5 flex flex-col justify-between animate-pulse">
           <div class="space-y-2.5">
             <div class="flex items-center gap-2">
               <span class="h-2.5 w-24 rounded-full bg-amber-300/60 dark:bg-amber-800/60"></span>

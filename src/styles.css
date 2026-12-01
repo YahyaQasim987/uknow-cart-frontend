@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *), .dark &);
 
@@ -197,18 +200,32 @@ html.dark app-admin-product-modal .border-stone-300 {
   scrollbar-width: none;
 }
 
+/* Tint utilities used through Angular [class.*] bindings
+   (a "/" cannot appear in a class-binding name, so these are real utilities instead) */
+@utility bg-emerald-500-15 {
+  background-color: color-mix(in oklab, var(--color-emerald-500) 15%, transparent);
+}
+@utility bg-amber-500-15 {
+  background-color: color-mix(in oklab, var(--color-amber-500) 15%, transparent);
+}
+@utility bg-rose-500-15 {
+  background-color: color-mix(in oklab, var(--color-rose-500) 15%, transparent);
+}
+@utility bg-amber-500-10 {
+  background-color: color-mix(in oklab, var(--color-amber-500) 10%, transparent);
+}
+
 /* Sticky Mobile/Tablet Bottom Navigation Safe-Area Padding */
-.pb-safe-bottom-nav {
+@utility pb-safe-bottom-nav {
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
 }
 
-@media (min-width: 1280px) {
-  .xl\:pb-safe-none {
-    padding-bottom: 0 !important;
-  }
-  .xl\:pb-footer {
-    padding-bottom: 3rem !important;
-  }
+@utility pb-safe-none {
+  padding-bottom: 0 !important;
+}
+
+@utility pb-footer {
+  padding-bottom: 3rem !important;
 }
 
 /* Mobile & Tablet UX Improvements (iOS/Android Smoothness) */

@@ -121,7 +121,7 @@
                 [alt]="item.product.name" 
                 class="w-10 h-10 rounded-xl object-cover shrink-0 border border-stone-200 dark:border-stone-700"
               />
-              <div class="min-w-0 max-w-[9.375rem] sm:max-w-[12.5rem]">
+              <div class="min-w-0 max-w-37.5 sm:max-w-50">
                 <div class="text-xs font-bold text-stone-900 dark:text-stone-100 truncate">
                   {{ item.product.name }}
                 </div>
@@ -168,7 +168,7 @@
         >
           <span>{{ st.label }}</span>
           <span 
-            class="px-1.5 py-0.2 rounded-full text-[0.625rem] font-mono"
+            class="px-1.5 py-0.5 rounded-full text-[0.625rem] font-mono"
             [class.bg-white/20]="selectedStatus() === st.id"
             [class.bg-stone-200]="selectedStatus() !== st.id"
             [class.dark:bg-stone-800]="selectedStatus() !== st.id"
@@ -180,7 +180,7 @@
     </div>
 
     <!-- Search within Orders -->
-    <div class="relative min-w-[15rem]">
+    <div class="relative min-w-60">
       <svg class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="8" />
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
@@ -324,7 +324,7 @@
               </span>
             </div>
           } @else if (canCancel(order).cancellable) {
-            <div class="px-3.5 sm:px-5 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-900 dark:text-amber-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="px-3.5 sm:px-5 py-2 bg-amber-500-10 border-b border-amber-500/20 text-amber-900 dark:text-amber-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-sm">⏳</span>
                 <span class="text-[0.6875rem]"><strong>Order In Preparation:</strong> You can cancel this order within 1.5 days (36 hours) of purchase.</span>
@@ -439,7 +439,7 @@
               @if (order.customerDetailsLocked) {
                 <p class="text-amber-700 dark:text-amber-300 font-light text-[0.6875rem]">Delivery details are locked until you submit advance-payment proof.</p>
               } @else {
-                <p class="text-stone-500 dark:text-stone-400 font-light text-[0.6875rem] break-words">
+                <p class="text-stone-500 dark:text-stone-400 font-light text-[0.6875rem] wrap-break-word">
                   {{ order.customer.address }} (Phone: {{ order.customer.phone }})
                 </p>
               }
@@ -515,7 +515,7 @@
                 </span>
               </summary>
               <div class="px-4 pb-4 space-y-3.5">
-                <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-950 dark:text-amber-200 space-y-1">
+                <div class="p-3 rounded-xl bg-amber-500-15 border border-amber-500/30 text-amber-950 dark:text-amber-200 space-y-1">
                   <div class="font-bold text-xs">⚠️ Manual verification required</div>
                   <p class="text-[0.6875rem] leading-relaxed">
                     Har seller apne bank account mein payment manually check karta hai. Order sirf tab confirm hoga jab
@@ -765,7 +765,7 @@
   <!-- TAX INVOICE MODAL (Printable & FBR compliant, fully viewport-bounded for Mobile & iPad) -->
   @if (selectedInvoiceOrder(); as inv) {
     <div 
-      class="fixed inset-0 z-50 w-full h-[100dvh] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-hidden"
+      class="fixed inset-0 z-50 w-full h-dvh bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-hidden"
       (click)="closeInvoice()"
     >
       <!-- Modal Dialog Window (Always centered, never cut off top/bottom) -->
@@ -852,7 +852,7 @@
           </div>
 
           <!-- Financial Breakdown -->
-          <div class="space-y-1 max-w-[16.25rem] sm:max-w-xs ml-auto text-right text-[0.625rem] sm:text-[0.6875rem]">
+          <div class="space-y-1 max-w-65 sm:max-w-xs ml-auto text-right text-[0.625rem] sm:text-[0.6875rem]">
             <div class="flex justify-between text-stone-500">
               <span>Subtotal:</span>
               <span class="font-mono text-stone-900 dark:text-stone-100">{{ store.formatPrice(inv.subtotal) }}</span>
@@ -882,7 +882,7 @@
 
         <!-- Modal Footer (Sticky Footer) -->
         <div class="px-3 py-2 sm:px-4 sm:py-2.5 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between shrink-0 bg-stone-50/80 dark:bg-stone-950/50">
-          <div class="text-[0.5625rem] sm:text-[0.625rem] text-stone-400 font-mono truncate max-w-[12.5rem] sm:max-w-none">
+          <div class="text-[0.5625rem] sm:text-[0.625rem] text-stone-400 font-mono truncate max-w-50 sm:max-w-none">
             Ref: #{{ inv.id }} • {{ inv.courierPartner || 'Vault Courier' }}
           </div>
           <button
@@ -1031,7 +1031,7 @@
   }
 
   @if (zoomedProofImage(); as proofUrl) {
-    <div class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" (click)="closeProofImage()">
+    <div class="fixed inset-0 z-70 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" (click)="closeProofImage()">
       <button type="button" (click)="closeProofImage()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold cursor-pointer">✕</button>
       <img [src]="proofUrl" alt="Payment proof enlarged" class="max-h-[90vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl" (click)="$event.stopPropagation()" />
     </div>

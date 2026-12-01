@@ -3,7 +3,7 @@
   <!-- Header Card with Search & Quick Actions -->
   <div class="bg-white dark:bg-stone-900 p-4 sm:p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
     <div class="min-w-0 flex-1 space-y-1">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-xs font-bold">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500-10 text-amber-800 dark:text-amber-400 text-xs font-bold">
         <span>🏷️</span>
         <span>Taxonomy & Visual Image Management</span>
       </div>
@@ -128,7 +128,7 @@
               [alt]="cat.name"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-linear-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
 
             <!-- Category Tag Badge + Image Action -->
             <div class="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
@@ -273,7 +273,7 @@
             </div>
 
             <div>
-              <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100 break-words">
+              <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100 wrap-break-word">
                 {{ sub.subCategoryName }}
               </h3>
               <p class="text-[0.6875rem] text-stone-500 dark:text-stone-400">
@@ -285,7 +285,7 @@
           <button
             type="button"
             (click)="openImageEditor('subcategory', sub.subCategoryName, sub.subCategoryName, sub.image, sub.categoryName)"
-            class="w-full py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500 text-amber-900 hover:text-stone-950 dark:text-amber-300 dark:hover:text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-amber-500/30 flex items-center justify-center gap-1.5"
+            class="w-full py-2 rounded-xl bg-amber-500-10 hover:bg-amber-500 text-amber-900 hover:text-stone-950 dark:text-amber-300 dark:hover:text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-amber-500/30 flex items-center justify-center gap-1.5"
           >
             <span>📷</span>
             <span>Change Sub-Category Image</span>
@@ -327,7 +327,7 @@
                   [alt]="b.name"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent"></div>
+                <div class="absolute inset-0 bg-linear-to-t from-stone-950/70 via-transparent to-transparent"></div>
                 
                 @if (b.hasDedicatedImage) {
                   <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[0.5rem] font-mono font-bold shadow-xs">
@@ -363,7 +363,7 @@
             <button
               type="button"
               (click)="openImageEditor('brand', b.name, b.name, b.image)"
-              class="w-full py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500 text-amber-900 hover:text-stone-950 dark:text-amber-300 dark:hover:text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-amber-500/30 flex items-center justify-center gap-1.5"
+              class="w-full py-2 rounded-xl bg-amber-500-10 hover:bg-amber-500 text-amber-900 hover:text-stone-950 dark:text-amber-300 dark:hover:text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-amber-500/30 flex items-center justify-center gap-1.5"
             >
               <span>📷</span>
               <span>Change Brand Image</span>
@@ -382,7 +382,7 @@
         <!-- Modal Header -->
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-stone-100 dark:border-stone-800">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500-10 text-amber-800 dark:text-amber-400 text-[0.625rem] font-bold uppercase tracking-wider mb-1">
               <span>📷</span>
               <span>Edit Dedicated {{ target.type === 'category' ? 'Category' : (target.type === 'subcategory' ? 'Sub-Category' : 'Brand') }} Image</span>
             </div>
@@ -685,7 +685,7 @@
                 class="p-1 rounded-lg border border-stone-200 dark:border-stone-800 hover:border-amber-500 bg-white dark:bg-stone-800 shrink-0 flex items-center gap-1.5 cursor-pointer"
               >
                 <img [src]="p.url" [alt]="p.title" class="w-6 h-6 rounded object-cover" />
-                <span class="text-[0.625rem] text-stone-700 dark:text-stone-300 max-w-[5rem] truncate">{{ p.title }}</span>
+                <span class="text-[0.625rem] text-stone-700 dark:text-stone-300 max-w-20 truncate">{{ p.title }}</span>
               </button>
             }
           </div>

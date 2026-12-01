@@ -88,7 +88,7 @@
           }
 
           @if (cartCityBlockedItems().length > 0) {
-            <div class="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-600 dark:border-amber-500 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2 shadow-xs">
+            <div class="mt-2 p-2.5 rounded-xl bg-amber-500-10 border border-amber-600 dark:border-amber-500 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2 shadow-xs">
               <span class="text-base shrink-0">🛡️</span>
               <div class="space-y-1">
                 <strong class="font-black text-amber-900 dark:text-amber-300 block text-[0.6875rem]">Security Notice: City Not Eligible for Item(s)</strong>
@@ -147,7 +147,7 @@
 
         <!-- Urgent Notice -->
         @if (checkoutForm.controls.deliverySpeed.value === 'urgent') {
-          <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-xl bg-amber-500-10 border border-amber-500/30 text-xs flex items-center justify-between gap-2">
             <span class="text-amber-950 dark:text-amber-300 font-bold">⚡ 24h Priority Express Delivery Active</span>
             <span class="font-mono font-bold text-xs px-2 py-0.5 rounded-lg bg-amber-500 text-stone-950">+Rs. {{ store.urgentDeliveryFee() }}</span>
           </div>

@@ -349,7 +349,7 @@ export class OrderHistoryComponent implements OnDestroy, OnInit {
         return 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30';
       case 'processing':
       case 'confirmed':
-        return 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30';
+        return 'bg-amber-500-10 text-amber-700 dark:text-amber-400 border-amber-500/30';
       case 'placed':
         return 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-500/30';
       case 'cancelled':

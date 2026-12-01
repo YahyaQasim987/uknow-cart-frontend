@@ -169,7 +169,7 @@
             >
               <span>🌐 Other Websites</span>
               <span
-                class="px-1.5 py-0.2 rounded-full text-[0.5625rem] font-extrabold uppercase"
+                class="px-1.5 py-0.5 rounded-full text-[0.5625rem] font-extrabold uppercase"
                 [class.bg-amber-500]="store.comparisonMode() === 'other_websites'"
                 [class.text-stone-950]="store.comparisonMode() === 'other_websites'"
                 [class.bg-amber-200]="store.comparisonMode() !== 'other_websites'"
@@ -451,7 +451,7 @@
                                   <span class="font-bold text-xs sm:text-sm text-stone-900 dark:text-stone-100">
                                     {{ offer.merchantName }}
                                   </span>
-                                  <span class="px-1.5 py-0.2 rounded text-[0.5625rem] font-mono bg-stone-100 dark:bg-stone-800 text-stone-500">
+                                  <span class="px-1.5 py-0.5 rounded text-[0.5625rem] font-mono bg-stone-100 dark:bg-stone-800 text-stone-500">
                                     {{ offer.merchantDomain }}
                                   </span>
                                 </div>
@@ -952,13 +952,13 @@
               
               <!-- TABLE HEADER -->
               <div class="grid grid-cols-12 bg-stone-100/90 dark:bg-stone-800/80 px-4 py-3 text-xs font-bold text-stone-700 dark:text-stone-300 border-b border-stone-200 dark:border-stone-700">
-                <div class="col-span-4 sm:col-span-3 uppercase tracking-wider text-[0.6875rem] text-stone-500 dark:text-stone-400 font-luxury-display">
+                <div class="col-span-4 sm:col-span-2 uppercase tracking-wider text-[0.6875rem] text-stone-500 dark:text-stone-400 font-luxury-display">
                   Specification
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 truncate text-stone-900 dark:text-stone-100">
+                <div class="col-span-4 sm:col-span-5 truncate text-stone-900 dark:text-stone-100">
                   {{ pA.name }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 truncate text-stone-900 dark:text-stone-100">
+                <div class="col-span-4 sm:col-span-5 truncate text-stone-900 dark:text-stone-100">
                   @if (prodB(); as pB) {
                     {{ pB.name }}
                   } @else {
@@ -975,22 +975,22 @@
 
               <!-- Row: Regular Price -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Current Price
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
+                <div class="col-span-4 sm:col-span-5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
                   {{ store.formatPrice(pA.price) }}
                   @if (prodB() && pA.price < prodB()!.price) {
-                    <span class="ml-1 text-[0.625rem] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
+                    <span class="ml-1 text-[0.625rem] px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
                       Best Price
                     </span>
                   }
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
+                <div class="col-span-4 sm:col-span-5 font-mono font-bold text-stone-900 dark:text-stone-100 text-sm">
                   @if (prodB(); as pB) {
                     {{ store.formatPrice(pB.price) }}
                     @if (pB.price < pA.price) {
-                      <span class="ml-1 text-[0.625rem] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
+                      <span class="ml-1 text-[0.625rem] px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-sans font-bold">
                         Best Price
                       </span>
                     }
@@ -1002,10 +1002,10 @@
 
               <!-- Row: Original Price & Savings -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Discount / Savings
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                <div class="col-span-4 sm:col-span-5 text-stone-700 dark:text-stone-300">
                   @if (discountPercent(pA) > 0) {
                     <span class="font-bold text-amber-700 dark:text-amber-400 font-mono">
                       {{ discountPercent(pA) }}% OFF
@@ -1019,7 +1019,7 @@
                     <span class="text-stone-400">Standard Atelier Price</span>
                   }
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                <div class="col-span-4 sm:col-span-5 text-stone-700 dark:text-stone-300">
                   @if (prodB(); as pB) {
                     @if (discountPercent(pB) > 0) {
                       <span class="font-bold text-amber-700 dark:text-amber-400 font-mono">
@@ -1047,14 +1047,14 @@
 
               <!-- Row: Star Rating -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Overall Rating
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
+                <div class="col-span-4 sm:col-span-5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
                   <span class="text-amber-500 font-bold text-sm">★ {{ pA.rating }}</span>
                   <span class="text-stone-400 text-[0.6875rem]">/ 5.0</span>
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
+                <div class="col-span-4 sm:col-span-5 flex items-center gap-1.5 font-bold text-stone-900 dark:text-stone-100">
                   @if (prodB(); as pB) {
                     <span class="text-amber-500 font-bold text-sm">★ {{ pB.rating }}</span>
                     <span class="text-stone-400 text-[0.6875rem]">/ 5.0</span>
@@ -1066,13 +1066,13 @@
 
               <!-- Row: Reviews Count -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Verified Reviews
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                <div class="col-span-4 sm:col-span-5 text-stone-700 dark:text-stone-300">
                   {{ pA.reviewCount || pA.reviewsCount || 12 }} verified client reviews
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-700 dark:text-stone-300">
+                <div class="col-span-4 sm:col-span-5 text-stone-700 dark:text-stone-300">
                   @if (prodB(); as pB) {
                     {{ pB.reviewCount || pB.reviewsCount || 12 }} verified client reviews
                   } @else {
@@ -1089,15 +1089,15 @@
 
               <!-- Row: Luxury Tier -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Luxury Tier
                 </div>
-                <div class="col-span-4 sm:col-span-4.5">
+                <div class="col-span-4 sm:col-span-5">
                   <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[0.6875rem] border border-stone-200 dark:border-stone-700 font-luxury-display">
                     {{ pA.luxuryTier || 'Premium Selection' }}
                   </span>
                 </div>
-                <div class="col-span-4 sm:col-span-4.5">
+                <div class="col-span-4 sm:col-span-5">
                   @if (prodB(); as pB) {
                     <span class="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-[0.6875rem] border border-stone-200 dark:border-stone-700 font-luxury-display">
                       {{ pB.luxuryTier || 'Premium Selection' }}
@@ -1110,13 +1110,13 @@
 
               <!-- Row: Brand / Maker -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Brand / Maison
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-bold text-stone-900 dark:text-stone-100">
+                <div class="col-span-4 sm:col-span-5 font-bold text-stone-900 dark:text-stone-100">
                   {{ pA.brand || 'Atelier Signature' }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-bold text-stone-900 dark:text-stone-100">
+                <div class="col-span-4 sm:col-span-5 font-bold text-stone-900 dark:text-stone-100">
                   @if (prodB(); as pB) {
                     {{ pB.brand || 'Atelier Signature' }}
                   } @else {
@@ -1127,13 +1127,13 @@
 
               <!-- Row: Category & Department -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Category
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 capitalize text-stone-800 dark:text-stone-200">
+                <div class="col-span-4 sm:col-span-5 capitalize text-stone-800 dark:text-stone-200">
                   {{ pA.category }} @if (pA.subCategory) { · {{ pA.subCategory }} }
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 capitalize text-stone-800 dark:text-stone-200">
+                <div class="col-span-4 sm:col-span-5 capitalize text-stone-800 dark:text-stone-200">
                   @if (prodB(); as pB) {
                     {{ pB.category }} @if (pB.subCategory) { · {{ pB.subCategory }} }
                   } @else {
@@ -1144,13 +1144,13 @@
 
               <!-- Row: SKU Reference -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Catalog SKU
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-mono text-[0.6875rem] text-stone-500 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-5 font-mono text-[0.6875rem] text-stone-500 dark:text-stone-400">
                   {{ pA.sku || ('UKN-' + pA.id.toUpperCase()) }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 font-mono text-[0.6875rem] text-stone-500 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-5 font-mono text-[0.6875rem] text-stone-500 dark:text-stone-400">
                   @if (prodB(); as pB) {
                     {{ pB.sku || ('UKN-' + pB.id.toUpperCase()) }}
                   } @else {
@@ -1161,10 +1161,10 @@
 
               <!-- Row: Stock & Vault Availability -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Vault Availability
                 </div>
-                <div class="col-span-4 sm:col-span-4.5">
+                <div class="col-span-4 sm:col-span-5">
                   @if (pA.stock <= 0) {
                     <span class="text-rose-600 dark:text-rose-400 font-bold">Sold Out</span>
                   } @else if (pA.stock <= 4) {
@@ -1173,7 +1173,7 @@
                     <span class="text-emerald-700 dark:text-emerald-400 font-semibold">In Stock ({{ pA.stock }} units)</span>
                   }
                 </div>
-                <div class="col-span-4 sm:col-span-4.5">
+                <div class="col-span-4 sm:col-span-5">
                   @if (prodB(); as pB) {
                     @if (pB.stock <= 0) {
                       <span class="text-rose-600 dark:text-rose-400 font-bold">Sold Out</span>
@@ -1190,13 +1190,13 @@
 
               <!-- Row: Delivery Timeline -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Estimated Dispatch
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-800 dark:text-stone-200">
+                <div class="col-span-4 sm:col-span-5 text-stone-800 dark:text-stone-200">
                   {{ pA.deliveryTimelineNote || ((pA.deliveryDays || 3) + '-' + ((pA.deliveryDays || 3) + 2) + ' Business Days') }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-800 dark:text-stone-200">
+                <div class="col-span-4 sm:col-span-5 text-stone-800 dark:text-stone-200">
                   @if (prodB(); as pB) {
                     {{ pB.deliveryTimelineNote || ((pB.deliveryDays || 3) + '-' + ((pB.deliveryDays || 3) + 2) + ' Business Days') }}
                   } @else {
@@ -1207,17 +1207,17 @@
 
               <!-- Row: Craftsmanship Tags & Highlights -->
               <div class="grid grid-cols-12 px-4 py-2.5 text-xs border-b border-stone-100 dark:border-stone-800/60 hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors items-center">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Hallmarks & Tags
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 flex flex-wrap gap-1">
+                <div class="col-span-4 sm:col-span-5 flex flex-wrap gap-1">
                   @for (tag of pA.tags; track tag) {
                     <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[0.625rem]">
                       {{ tag }}
                     </span>
                   }
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 flex flex-wrap gap-1">
+                <div class="col-span-4 sm:col-span-5 flex flex-wrap gap-1">
                   @if (prodB(); as pB) {
                     @for (tag of pB.tags; track tag) {
                       <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[0.625rem]">
@@ -1232,13 +1232,13 @@
 
               <!-- Row: Description -->
               <div class="grid grid-cols-12 px-4 py-3 text-xs hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-colors">
-                <div class="col-span-4 sm:col-span-3 font-semibold text-stone-600 dark:text-stone-400">
+                <div class="col-span-4 sm:col-span-2 font-semibold text-stone-600 dark:text-stone-400">
                   Curator Note
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[0.6875rem] leading-relaxed pr-2">
+                <div class="col-span-4 sm:col-span-5 text-stone-600 dark:text-stone-300 text-[0.6875rem] leading-relaxed pr-2">
                   {{ pA.description }}
                 </div>
-                <div class="col-span-4 sm:col-span-4.5 text-stone-600 dark:text-stone-300 text-[0.6875rem] leading-relaxed">
+                <div class="col-span-4 sm:col-span-5 text-stone-600 dark:text-stone-300 text-[0.6875rem] leading-relaxed">
                   @if (prodB(); as pB) {
                     {{ pB.description }}
                   } @else {

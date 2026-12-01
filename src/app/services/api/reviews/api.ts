@@ -6,10 +6,11 @@ import { ApiBase } from '../core/api-base';
 @Injectable({ providedIn: 'root' })
 export class ReviewsApi extends ApiBase {
   async getReviews(productId?: string): Promise<any> {
-    const url = productId
-      ? `${this.baseUrl}/reviews/product/${encodeURIComponent(productId)}`
-      : `${this.baseUrl}/reviews`;
-    return firstValueFrom(this.http.get<any>(url));
+    // The backend only exposes reviews per product (or /reviews/admin/all for admins).
+    if (!productId) return { success: true, reviews: [] };
+    return firstValueFrom(
+      this.http.get<any>(`${this.baseUrl}/reviews/product/${encodeURIComponent(productId)}`)
+    );
   }
 
   async getAdminReviews(status: 'all' | 'pending' | 'approved' | 'rejected' = 'pending'): Promise<any> {

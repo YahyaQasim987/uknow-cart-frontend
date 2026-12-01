@@ -1,6 +1,6 @@
 @if (store.isProductModalOpen()) {
-  <div class="fixed inset-0 z-[100] flex items-center justify-center p-0 lg:p-6 bg-stone-950/85 backdrop-blur-sm overflow-hidden">
-    <div class="bg-white dark:bg-stone-900 w-full h-[100dvh] lg:h-auto max-h-[100dvh] lg:max-h-[92vh] lg:max-w-4xl rounded-none lg:rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 flex flex-col">
+  <div class="fixed inset-0 z-100 flex items-center justify-center p-0 lg:p-6 bg-stone-950/85 backdrop-blur-sm overflow-hidden">
+    <div class="bg-white dark:bg-stone-900 w-full h-dvh lg:h-auto max-h-dvh lg:max-h-[92vh] lg:max-w-4xl rounded-none lg:rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 flex flex-col">
       
       <!-- Modal Header -->
       <div class="p-4 sm:p-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between bg-stone-50 dark:bg-stone-950 shrink-0">
@@ -56,11 +56,11 @@
 
                 <!-- Required or Optional Badge -->
                 @if (tab.required) {
-                  <span class="text-[0.5625rem] px-1.5 py-0.2 rounded-full font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50">
+                  <span class="text-[0.5625rem] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50">
                     Required
                   </span>
                 } @else {
-                  <span class="text-[0.5625rem] px-1.5 py-0.2 rounded-full font-semibold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-400">
+                  <span class="text-[0.5625rem] px-1.5 py-0.5 rounded-full font-semibold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-400">
                     Optional
                   </span>
                 }
@@ -308,7 +308,7 @@
           <!-- Category Description Box (Shows description for selected or custom category) -->
           <div 
             class="pt-2 border-t border-stone-200/70 dark:border-stone-700/60 space-y-1.5 rounded-xl transition-all"
-            [class.bg-amber-500/10]="isCustomCategory()"
+            [class.bg-amber-500-10]="isCustomCategory()"
             [class.p-2.5]="isCustomCategory()"
             [class.border-amber-500/40]="isCustomCategory()"
           >
@@ -378,7 +378,7 @@
           <!-- Sub-Category Description Box (Shows description for selected or custom subcategory) -->
           <div 
             class="pt-2 border-t border-stone-200/70 dark:border-stone-700/60 space-y-1.5 rounded-xl transition-all"
-            [class.bg-amber-500/10]="isCustomSubCategory()"
+            [class.bg-amber-500-10]="isCustomSubCategory()"
             [class.p-2.5]="isCustomSubCategory()"
             [class.border-amber-500/40]="isCustomSubCategory()"
           >
@@ -412,7 +412,7 @@
       </div>
 
       <!-- SHOW ON MAIN PAGE (HOME STOREFRONT) TOGGLE -->
-      <div class="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/40 space-y-2">
+      <div class="p-4 rounded-2xl bg-amber-500-10 dark:bg-amber-950/40 border border-amber-500/40 space-y-2">
         <div class="flex items-center justify-between gap-4">
           <div class="flex items-center gap-2.5">
             <span class="text-xl">🏠</span>
@@ -435,7 +435,7 @@
               [formControl]="productForm.controls.showOnHome"
               class="sr-only peer"
             />
-            <div class="w-11 h-6 bg-stone-300 dark:bg-stone-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0.125rem] after:left-[0.125rem] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
+            <div class="w-11 h-6 bg-stone-300 dark:bg-stone-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
           </label>
         </div>
       </div>
@@ -464,7 +464,7 @@
               [formControl]="productForm.controls.showInCarousel"
               class="sr-only peer"
             />
-            <div class="w-11 h-6 bg-stone-300 dark:bg-stone-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0.125rem] after:left-[0.125rem] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-stone-900"></div>
+            <div class="w-11 h-6 bg-stone-300 dark:bg-stone-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-stone-900"></div>
           </label>
         </div>
       </div>
@@ -843,7 +843,7 @@
             (change)="enableVariants.set(!enableVariants())"
             class="sr-only peer"
           />
-          <div class="w-11 h-6 bg-stone-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0.125rem] after:left-[0.125rem] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
+          <div class="w-11 h-6 bg-stone-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
         </label>
       </div>
 
@@ -901,7 +901,7 @@
                         {{ idx + 1 }}
                       </span>
                       <span>{{ variant.name || ('Variant ' + (idx + 1)) }}</span>
-                      <span class="px-2 py-0.2 rounded text-[0.5625rem] font-bold bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-300">
+                      <span class="px-2 py-0.5 rounded text-[0.5625rem] font-bold bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-300">
                         Short Variant
                       </span>
                     </span>
@@ -1379,7 +1379,7 @@
       <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
-            <label class="font-bold text-stone-900 dark:text-stone-100 block text-xs flex items-center gap-1.5">
+            <label class="font-bold text-stone-900 dark:text-stone-100 block text-xs items-center gap-1.5">
               <span>🚚</span>
               <span>Estimated Delivery Timeline (Custom Courier Days)</span>
               <span class="text-rose-600">*</span>
@@ -1640,7 +1640,7 @@
             <div>
               <div class="font-bold text-xs text-stone-900 dark:text-stone-100 flex items-center gap-1">
                 <span>Restrict to Specific Cities</span>
-                <span class="text-[0.5625rem] px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 font-bold">Safe</span>
+                <span class="text-[0.5625rem] px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 font-bold">Safe</span>
               </div>
               <div class="text-[0.625rem] text-stone-500 mt-0.5">
                 Delivery permitted only in pre-selected vetted destinations (e.g. Karachi, Lahore, Islamabad).
@@ -1740,7 +1740,7 @@
       <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
-            <label class="font-bold text-stone-900 dark:text-stone-100 block text-xs flex items-center gap-1.5">
+            <label class="font-bold text-stone-900 dark:text-stone-100 block text-xs items-center gap-1.5">
               <span>⏳</span>
               <span>Auto-Expiry & Timed Offer Duration (Product Auto-Removal)</span>
             </label>
@@ -1886,7 +1886,7 @@
             [formControl]="productForm.controls.showOnBanner"
             class="sr-only peer"
           />
-          <div class="w-11 h-6 bg-stone-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0.125rem] after:left-[0.125rem] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
+          <div class="w-11 h-6 bg-stone-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
         </label>
       </div>
 
@@ -1916,7 +1916,7 @@
                   <span>🖥️</span>
                   <span>Desktop Banner</span>
                 </span>
-                <span class="text-[0.625rem] font-mono font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-1.5 py-0.2 rounded">
+                <span class="text-[0.625rem] font-mono font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded">
                   16:9
                 </span>
               </div>
@@ -1924,7 +1924,7 @@
             </div>
 
             <!-- Aspect-ratio preview frame -->
-            <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-stone-900 border border-stone-700/60 shadow-inner flex items-center justify-center">
+            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-stone-900 border border-stone-700/60 shadow-inner flex items-center justify-center">
               @if (bannerDesktopImage()) {
                 <img [src]="bannerDesktopImage()!" class="w-full h-full object-cover" />
                 <button
@@ -1987,7 +1987,7 @@
                   <span>📱</span>
                   <span>Tablet Banner</span>
                 </span>
-                <span class="text-[0.625rem] font-mono font-bold bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 px-1.5 py-0.2 rounded">
+                <span class="text-[0.625rem] font-mono font-bold bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 px-1.5 py-0.5 rounded">
                   16:10
                 </span>
               </div>
@@ -1995,7 +1995,7 @@
             </div>
 
             <!-- Aspect-ratio preview frame -->
-            <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-stone-900 border border-stone-700/60 shadow-inner flex items-center justify-center">
+            <div class="relative w-full aspect-16/10 rounded-xl overflow-hidden bg-stone-900 border border-stone-700/60 shadow-inner flex items-center justify-center">
               @if (bannerTabletImage()) {
                 <img [src]="bannerTabletImage()!" class="w-full h-full object-cover" />
                 <button
@@ -2058,7 +2058,7 @@
                   <span>📲</span>
                   <span>Mobile Banner</span>
                 </span>
-                <span class="text-[0.625rem] font-mono font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded">
+                <span class="text-[0.625rem] font-mono font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 rounded">
                   4:5
                 </span>
               </div>
@@ -2066,7 +2066,7 @@
             </div>
 
             <!-- Aspect-ratio preview frame -->
-            <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-stone-900 border border-stone-700/60 shadow-inner flex items-center justify-center max-h-56 mx-auto">
+            <div class="relative w-full aspect-4/5 rounded-xl overflow-hidden bg-stone-900 border border-stone-700/60 shadow-inner flex items-center justify-center max-h-56 mx-auto">
               @if (bannerMobileImage()) {
                 <img [src]="bannerMobileImage()!" class="w-full h-full object-cover" />
                 <button
@@ -2255,7 +2255,7 @@
         <!-- Simulated Hero Banner Frame matching selected aspect ratio -->
         <div 
           class="relative rounded-2xl overflow-hidden border border-stone-800 shadow-xl bg-stone-950 flex flex-col justify-between p-5 sm:p-7 text-white group transition-all duration-300 mx-auto"
-          [class.aspect-[16/9]]="bannerPreviewViewport() === 'desktop'"
+          [class.aspect-video]="bannerPreviewViewport() === 'desktop'"
           [class.min-h-[16.25rem]]="bannerPreviewViewport() === 'desktop'"
           [class.max-w-full]="bannerPreviewViewport() === 'desktop'"
           [class.aspect-[16/10]]="bannerPreviewViewport() === 'tablet'"
@@ -2302,7 +2302,7 @@
                 <span class="font-mono text-xs text-stone-400 line-through">
                   {{ store.formatPKR(productForm.controls.originalPrice.value || 0) }}
                 </span>
-                <span class="text-[0.5625rem] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-1.5 py-0.2 rounded">
+                <span class="text-[0.5625rem] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-1.5 py-0.5 rounded">
                   Direct Offer
                 </span>
               }
