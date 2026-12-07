@@ -277,6 +277,9 @@ export interface CartItem {
   selectedSize?: string;
   selectedVariant?: ProductVariant;
   backendCartItemId?: string;
+  /** Set when this cart line is a bundle deal rather than a single product. */
+  dealId?: string;
+  isDeal?: boolean;
   unitPriceSnapshot?: number;
   costPriceSnapshot?: number;
 }
@@ -318,6 +321,7 @@ export type AdminTab =
   | 'categories' 
   | 'variants' 
   | 'discounts' 
+  | 'deals'
   | 'inventory' 
   | 'sales' 
   | 'fraud' 

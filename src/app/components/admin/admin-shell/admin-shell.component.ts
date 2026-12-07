@@ -16,7 +16,7 @@ import { AdminBannersPromoComponent } from '../admin-banners-promo/admin-banners
 import { AdminSalesComponent } from '../admin-sales/admin-sales.component';
 import { AdminFraudComponent } from '../admin-fraud/admin-fraud.component';
 import { AdminDiscountsComponent } from '../admin-discounts/admin-discounts.component';
-import { AdminCategoriesComponent } from '../admin-categories/admin-categories.component';
+import { AdminDealsComponent } from '../admin-deals/admin-deals.component';import { AdminCategoriesComponent } from '../admin-categories/admin-categories.component';
 import { AdminAnalyticsComponent } from '../admin-analytics/admin-analytics.component';
 import { AdminAdsManagerComponent } from '../admin-ads-manager/admin-ads-manager.component';
 import { AdminCustomersComponent } from '../admin-customers/admin-customers.component';
@@ -38,6 +38,7 @@ import { AdminCouriersComponent } from '../admin-couriers/admin-couriers.compone
     AdminAnalyticsComponent,
     AdminFraudComponent,
     AdminDiscountsComponent,
+    AdminDealsComponent,
     AdminCategoriesComponent,
     AdminProductsComponent,
     AdminProductModalComponent,
@@ -78,7 +79,7 @@ export class AdminShellComponent {
       if (t) {
         const validTabs: AdminTab[] = [
           'overview', 'products', 'banners_promo', 'ads_manager', 'orders', 'expense_calculator', 'categories',
-          'reviews', 'variants', 'discounts', 'inventory', 'sales', 'fraud', 'analytics', 'tax',
+          'reviews', 'variants', 'discounts', 'deals', 'inventory', 'sales', 'fraud', 'analytics', 'tax',
           'customers', 'broadcast', 'settings', 'couriers', 'payment_policies', 'seo'
         ];
         const normalized = t === 'dashboard' ? 'overview' : (t as AdminTab);
@@ -89,7 +90,7 @@ export class AdminShellComponent {
         // The Products table and Overview never trigger this full download.
         const fullCatalogTabs: AdminTab[] = [
           'banners_promo', 'ads_manager', 'categories', 'variants',
-          'discounts', 'sales', 'broadcast', 'seo'
+          'discounts', 'deals', 'sales', 'broadcast', 'seo'
         ];
         if (fullCatalogTabs.includes(normalized)) {
           void this.store.ensureAdminCatalog();

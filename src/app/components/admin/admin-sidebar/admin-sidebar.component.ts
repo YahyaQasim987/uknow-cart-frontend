@@ -14,6 +14,7 @@ export type AdminSectionId =
   | 'categories' 
   | 'variants' 
   | 'discounts' 
+  | 'deals'
   | 'inventory' 
   | 'sales' 
   | 'fraud'
@@ -223,6 +224,11 @@ export class AdminSidebarComponent {
             badgeColor: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold'
           },
           {
+            id: 'deals',
+            label: 'Bundle Deals 🎁',
+            icon: 'percent'
+          },
+          {
             id: 'seo',
             label: 'SEO Control Center 🚀',
             icon: 'search',
@@ -345,6 +351,9 @@ export class AdminSidebarComponent {
     } else if (id === 'discounts') {
       this.store.setAdminTab('discounts');
       this.store.addNotification('Discount Engine', 'Product-specific and bulk discount calculator loaded');
+    } else if (id === 'deals') {
+      this.store.setAdminTab('deals');
+      this.store.addNotification('Bundle Deals 🎁', 'Multi-product combo deals builder loaded');
     } else if (id === 'inventory') {
       this.store.setAdminTab('inventory');
     } else if (id === 'sales') {

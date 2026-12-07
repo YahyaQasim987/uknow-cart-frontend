@@ -19,6 +19,8 @@ import { InventoryApi } from './api/inventory/api';
 import { AdsApi } from './api/ads/api';
 import { BannersApi } from './api/banners/api';
 import { DiscountsApi } from './api/discounts/api';
+import { DealsApi } from './api/deals/api';
+import { Deal, DealPayload } from '../models/deal.model';
 import { SeoApi } from './api/seo/api';
 import { CustomersApi } from './api/customers/api';
 import { TaxApi } from './api/tax/api';
@@ -69,6 +71,7 @@ export class ApiService {
   private readonly adsApi = inject(AdsApi);
   private readonly bannersApi = inject(BannersApi);
   private readonly discountsApi = inject(DiscountsApi);
+  private readonly dealsApi = inject(DealsApi);
   private readonly seoApi = inject(SeoApi);
   private readonly customersApi = inject(CustomersApi);
   private readonly taxApi = inject(TaxApi);
@@ -623,6 +626,38 @@ export class ApiService {
 
   applyBulkDiscount(data: any): Promise<any> {
     return this.discountsApi.applyBulkDiscount(data);
+  }
+
+  // ==========================================
+  // BUNDLE DEALS  ->  services/api/deals/api.ts
+  // ==========================================
+
+  getDeals(): Promise<{ success: boolean; deals: Deal[] }> {
+    return this.dealsApi.getDeals();
+  }
+
+  getAdminDeals(): Promise<{ success: boolean; deals: Deal[] }> {
+    return this.dealsApi.getAdminDeals();
+  }
+
+  createDeal(payload: DealPayload): Promise<any> {
+    return this.dealsApi.createDeal(payload);
+  }
+
+  updateDeal(id: string, payload: DealPayload): Promise<any> {
+    return this.dealsApi.updateDeal(id, payload);
+  }
+
+  setDealStatus(id: string, isActive: boolean): Promise<any> {
+    return this.dealsApi.setDealStatus(id, isActive);
+  }
+
+  deleteDeal(id: string): Promise<any> {
+    return this.dealsApi.deleteDeal(id);
+  }
+
+  addDealToCart(dealId: string, quantity = 1): Promise<any> {
+    return this.dealsApi.addDealToCart(dealId, quantity);
   }
 
   removeProductDiscount(data: any): Promise<any> {

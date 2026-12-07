@@ -13,6 +13,7 @@ import { SocialAuthService } from './social-auth.service';
 import { Product, CartItem, ProductCategory, LuxuryTier, ProductVariant, ProductReview, Currency, LanguageCode, AppNotification, UserProfile, PromoCard, HeroBannerSlide, PromoLinkType, TrustIndicator, CarouselSettings, AdminTab, createProductSlug, extractIdFromProductSlug } from '../models/product.model';
 import { SeoEntity, SeoImageItem, SeoRedirectItem, SeoRobotsConfig, SeoAuditIssue, SeoKeywordItem, GoogleSearchConsoleConfig, GoogleAnalyticsConfig } from '../models/seo.model';
 import { Order, OrderStatus } from '../models/order.model';
+import { Deal, DealPayload } from '../models/deal.model';
 import { ComparisonMode } from '../models/comparison.model';
 import { buildCatalogUrl, parseCatalogUrl, toCatalogSlug } from '../utils/catalog-url.helper';
 
@@ -293,6 +294,10 @@ export class StoreService {
   private router = inject(Router);
   settingsService = inject(SettingsService);
   api = inject(ApiService);
+
+  // Bundle deals (admin-composed combo offers).
+  deals = signal<Deal[]>([]);
+  adminDeals = signal<Deal[]>([]);
   private socialAuth = inject(SocialAuthService);
 
   // SEO Control Center Signals
@@ -2601,11 +2606,134 @@ export class StoreService {
     }
   }
 
+  // ==========================================
+  // BUNDLE DEALS
+  // ==========================================
+
+  async loadDeals(): Promise<void> {
+    try {
+      const response = await this.api.getDeals();
+      this.deals.set(Array.isArray(response?.deals) ? response.deals : []);
+    } catch (error) {
+      console.error('[Deals API] Failed to load bundle deals', error);
+      this.deals.set([]);
+    }
+  }
+
+  async loadAdminDeals(): Promise<void> {
+    try {
+      const response = await this.api.getAdminDeals();
+      this.adminDeals.set(Array.isArray(response?.deals) ? response.deals : []);
+    } catch (error) {
+      console.error('[Deals API] Failed to load admin deals', error);
+      this.addNotification('Deals Unavailable', this.getProductApiError(error));
+    }
+  }
+
+  async saveDeal(payload: DealPayload, dealId?: string): Promise<boolean> {
+    try {
+      const response = dealId
+        ? await this.api.updateDeal(dealId, payload)
+        : await this.api.createDeal(payload);
+      if (response?.success === false) {
+        throw new Error(response?.message || 'The deal could not be saved.');
+      }
+      this.addNotification(dealId ? 'Deal Updated' : 'Deal Created', response?.message || 'The deal was saved.');
+      await this.loadAdminDeals();
+      await this.loadDeals();
+      return true;
+    } catch (error) {
+      console.error('[Deals API] Failed to save deal', error);
+      this.addNotification('Deal Not Saved', this.getProductApiError(error));
+      return false;
+    }
+  }
+
+  async deleteDeal(dealId: string): Promise<void> {
+    try {
+      await this.api.deleteDeal(dealId);
+      this.addNotification('Deal Deleted', 'The bundle deal was removed.');
+      await this.loadAdminDeals();
+      await this.loadDeals();
+    } catch (error) {
+      console.error('[Deals API] Failed to delete deal', error);
+      this.addNotification('Deal Not Deleted', this.getProductApiError(error));
+    }
+  }
+
+  async setDealActive(dealId: string, isActive: boolean): Promise<void> {
+    try {
+      await this.api.setDealStatus(dealId, isActive);
+      await this.loadAdminDeals();
+      await this.loadDeals();
+    } catch (error) {
+      console.error('[Deals API] Failed to change deal status', error);
+      this.addNotification('Deal Not Updated', this.getProductApiError(error));
+    }
+  }
+
+  async addDealToCart(deal: Deal, quantity: number = 1): Promise<void> {
+    if (!this.currentUser()) {
+      this.authMode.set('login');
+      this.isAuthModalOpen.set(true);
+      this.addNotification('Login Required', 'Please sign in to add deals to your shopping bag.');
+      return;
+    }
+    try {
+      const response = await this.api.addDealToCart(deal.id, quantity);
+      if (response?.success === false) {
+        throw new Error(response?.message || 'This deal could not be added.');
+      }
+      await this.loadCustomerCart();
+      this.addNotification('Deal Added to Bag', `${deal.title} bundle added to your bag.`);
+    } catch (error) {
+      console.error('[Deals API] Failed to add deal to cart', error);
+      this.addNotification('Deal Not Added', this.getProductApiError(error));
+    }
+  }
+
   private async loadCustomerCart(): Promise<void> {
     const response = await this.api.getCart();
     if (!Array.isArray(response.items)) throw new Error('The backend returned an invalid cart response.');
     const cartItems: CartItem[] = [];
     for (const raw of response.items) {
+      if (raw?.isDeal) {
+        const unitPrice = Number(raw.unitPrice) || 0;
+        const baseProduct = this.products().find(candidate => candidate.id === String(raw.productId || ''));
+        const fallbackProduct: Product = {
+          id: String(raw.productId || `deal-${raw.dealId}`),
+          name: String(raw.productName || 'Bundle deal'),
+          subtitle: '',
+          category: 'all',
+          price: unitPrice,
+          rating: 0,
+          reviewsCount: 0,
+          images: [],
+          description: '',
+          stock: 0,
+          sku: '',
+          tags: []
+        };
+        cartItems.push({
+          product: {
+            ...(baseProduct || fallbackProduct),
+            id: `deal-${String(raw.dealId)}`,
+            name: String(raw.productName || 'Bundle deal'),
+            price: unitPrice,
+            originalPrice: Number(raw.regularTotal) || undefined,
+            description: Array.isArray(raw.products)
+              ? raw.products.map((component: any) => component.name).filter(Boolean).join(' + ')
+              : '',
+            variants: []
+          },
+          quantity: Number(raw.quantity) || 1,
+          selected: true,
+          backendCartItemId: String(raw.id),
+          dealId: String(raw.dealId),
+          isDeal: true
+        });
+        continue;
+      }
       const productId = String(raw.productId || '');
       let product = this.products().find(candidate => candidate.id === productId);
       if (!product) {
@@ -3283,11 +3411,13 @@ export class StoreService {
 
     try {
       const orderPayload = {
-        items: itemsToOrder.map(item => ({
-          productId: item.product.parentProductId || item.product.id,
-          variantId: item.selectedVariant?.id,
-          quantity: item.quantity
-        })),
+        items: itemsToOrder.map(item => (item.dealId
+          ? { dealId: item.dealId, quantity: item.quantity }
+          : {
+              productId: item.product.parentProductId || item.product.id,
+              variantId: item.selectedVariant?.id,
+              quantity: item.quantity
+            })),
         customer,
         paymentMethod: input.paymentMethod || 'cod',
         deliverySpeed: input.deliverySpeed || 'standard',

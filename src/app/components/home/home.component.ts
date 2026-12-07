@@ -4,6 +4,7 @@ import { StoreService } from '../../services/store.service';
 import { HeroComponent } from '../hero/hero.component';
 import { FeaturedCarouselComponent } from '../featured-carousel/featured-carousel.component';
 import { HomeShowcaseComponent } from '../home-showcase/home-showcase.component';
+import { DealsShowcaseComponent } from '../deals-showcase/deals-showcase.component';
 
 @Component({
   selector: 'app-home',
@@ -12,7 +13,8 @@ import { HomeShowcaseComponent } from '../home-showcase/home-showcase.component'
     CommonModule,
     HeroComponent,
     FeaturedCarouselComponent,
-    HomeShowcaseComponent
+    HomeShowcaseComponent,
+    DealsShowcaseComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
