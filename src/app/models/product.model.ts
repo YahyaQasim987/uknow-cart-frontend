@@ -98,6 +98,7 @@ export interface Product {
   ownerName?: string;
   ownerPhone?: string;
   ownerWhatsapp?: string;
+  ownerEmail?: string;
   ownerBankName?: string;
   ownerBankAccountTitle?: string;
   ownerBankAccountNumber?: string;

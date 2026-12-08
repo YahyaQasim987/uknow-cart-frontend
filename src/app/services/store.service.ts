@@ -10,6 +10,10 @@ import {
   ProductListSummary
 } from './api.service';
 import { SocialAuthService } from './social-auth.service';
+import { ExpenseService } from './expense.service';
+import { TaxService } from './tax.service';
+import { AdsService } from './ads.service';
+import { HttpCacheService } from './http-cache.service';
 import { Product, CartItem, ProductCategory, LuxuryTier, ProductVariant, ProductReview, Currency, LanguageCode, AppNotification, UserProfile, PromoCard, HeroBannerSlide, PromoLinkType, TrustIndicator, CarouselSettings, AdminTab, createProductSlug, extractIdFromProductSlug } from '../models/product.model';
 import { SeoEntity, SeoImageItem, SeoRedirectItem, SeoRobotsConfig, SeoAuditIssue, SeoKeywordItem, GoogleSearchConsoleConfig, GoogleAnalyticsConfig } from '../models/seo.model';
 import { Order, OrderStatus } from '../models/order.model';
@@ -299,6 +303,13 @@ export class StoreService {
   deals = signal<Deal[]>([]);
   adminDeals = signal<Deal[]>([]);
   private socialAuth = inject(SocialAuthService);
+  private expenseService = inject(ExpenseService);
+  private taxService = inject(TaxService);
+  private adsService = inject(AdsService);
+  private httpCache = inject(HttpCacheService);
+
+  /** True while an admin page is re-fetching its API data from the header button. */
+  adminRefreshing = signal(false);
 
   // SEO Control Center Signals
   seoEntities = signal<SeoEntity[]>([]);
@@ -729,9 +740,8 @@ export class StoreService {
       address: backendUser.address
     };
     this.persistCurrentUser(user);
-    if (user.role === 'customer') {
-      void this.loadCustomerData();
-    }
+    // Every signed-in account (admins included) keeps a server-side bag.
+    void this.loadCustomerData();
     this.isAuthModalOpen.set(false);
     this.activeView.set(user.role === 'admin' ? 'admin' : 'store');
     this.addNotification(
@@ -2769,10 +2779,10 @@ export class StoreService {
     try {
       if (this.products().length === 0) await this.loadProducts();
 
-      // Admins can also buy products. They need My Orders for their own purchases,
-      // but cart/wishlist syncing stays customer-only.
+      // Admins can also buy products, so they get the same server cart and their
+      // own order history. Only the guest-cart/wishlist merging stays customer-only.
       if (user.role !== 'customer') {
-        await this.loadCustomerOrders();
+        await Promise.allSettled([this.loadCustomerCart(), this.loadCustomerOrders()]);
         return;
       }
 
@@ -3869,7 +3879,7 @@ export class StoreService {
             bankAccountNumber: response.user.bankAccountNumber
           });
           await this.loadNotifications();
-          if (response.user.role === 'customer') await this.loadCustomerData();
+          await this.loadCustomerData();
         }
       }
     } catch (error: any) {
@@ -4361,6 +4371,51 @@ export class StoreService {
 
   waitForSessionRestore(): Promise<void> {
     return this.sessionRestore;
+  }
+
+  /**
+   * Re-fetches the API data that backs the active admin tab so the screen
+   * updates in place. Nothing here reloads the browser page.
+   */
+  async refreshAdminTab(tab: AdminTab = this.adminTab()): Promise<void> {
+    if (this.adminRefreshing()) return;
+    this.adminRefreshing.set(true);
+    // Drop the short-lived GET cache first, otherwise a "refresh" could be
+    // answered from memory and show the same stale rows as before.
+    this.httpCache.clear();
+    const jobs: Array<Promise<unknown>> = [this.loadAdminData({ force: true })];
+    switch (tab) {
+      case 'deals':
+        jobs.push(this.loadProducts(), this.loadAdminDeals());
+        break;
+      case 'products':
+      case 'inventory':
+      case 'variants':
+        jobs.push(this.refreshAdminProducts());
+        break;
+      case 'orders':
+        jobs.push(this.refreshAdminOrders());
+        break;
+      case 'banners_promo':
+        jobs.push(this.loadBannerManagement());
+        break;
+      case 'expense_calculator':
+        jobs.push(this.expenseService.refreshAll());
+        break;
+      case 'tax':
+        jobs.push(this.taxService.loadSlabs());
+        break;
+      case 'ads_manager':
+        jobs.push(this.adsService.loadStorefrontAds());
+        break;
+      default:
+        break;
+    }
+    try {
+      await Promise.allSettled(jobs);
+    } finally {
+      this.adminRefreshing.set(false);
+    }
   }
 
   async loadAdminData(options: { force?: boolean } = {}): Promise<void> {

@@ -96,6 +96,10 @@ export class AdminHeaderComponent implements OnDestroy {
     this.store.clearAllNotifications();
   }
 
+  refreshCurrentPage() {
+    void this.store.refreshAdminTab();
+  }
+
   goToStorefront() {
     this.store.setActiveView('store');
     this.router.navigate(['/']);
