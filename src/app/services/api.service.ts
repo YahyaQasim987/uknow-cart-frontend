@@ -632,8 +632,8 @@ export class ApiService {
   // BUNDLE DEALS  ->  services/api/deals/api.ts
   // ==========================================
 
-  getDeals(): Promise<{ success: boolean; deals: Deal[] }> {
-    return this.dealsApi.getDeals();
+  getDeals(placement?: string): Promise<{ success: boolean; deals: Deal[] }> {
+    return this.dealsApi.getDeals(placement);
   }
 
   getAdminDeals(): Promise<{ success: boolean; deals: Deal[] }> {

@@ -6,15 +6,18 @@ import { AdsService } from '../../services/ads.service';
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ProductCardSkeletonComponent } from '../product-card/product-card-skeleton.component';
 import { InFeedAdCardComponent } from '../in-feed-ad-card/in-feed-ad-card.component';
+import { DealFeedCardComponent } from '../deal-feed-card/deal-feed-card.component';
 import { Product } from '../../models/product.model';
+import { Deal } from '../../models/deal.model';
 
 export type GridFeedItem =
   | { type: 'product'; product: Product }
-  | { type: 'ad'; adIndex: number };
+  | { type: 'ad'; adIndex: number }
+  | { type: 'deal'; deal: Deal };
 
 @Component({
   selector: 'app-product-grid',
-  imports: [CommonModule, ProductCardComponent, ProductCardSkeletonComponent, InFeedAdCardComponent],
+  imports: [CommonModule, ProductCardComponent, ProductCardSkeletonComponent, InFeedAdCardComponent, DealFeedCardComponent],
   templateUrl: './product-grid.component.html',
   styleUrl: './product-grid.component.css',
   host: {
@@ -150,14 +153,30 @@ export class ProductGridComponent {
   // The backend returns exactly one page (12 products) at a time.
   paginatedProducts = computed(() => this.store.shopProducts());
 
+  // Deals the admin published to the shop grid (ads-style placement)
+  feedDeals = computed<Deal[]>(() => this.store.deals()
+    .filter(deal => deal.isActive !== false && (deal.placements || []).includes('shop_in_feed')));
+
+  constructor() {
+    if (this.store.deals().length === 0) void this.store.loadDeals();
+  }
+
   gridFeedItems = computed<GridFeedItem[]>(() => {
     const prods = this.paginatedProducts();
     const items: GridFeedItem[] = [];
     const page = this.currentPage();
     const hasActiveAds = this.adsService.ads().some(a => a.status === 'active');
+    const deals = this.feedDeals();
 
     prods.forEach((prod, index) => {
       items.push({ type: 'product', product: prod });
+
+      // Deal cards sit between product cards, at the positions the admin picked
+      if (index === 1 && deals[0]) {
+        items.push({ type: 'deal', deal: deals[0] });
+      } else if (index === 5 && prods.length > 6 && deals[1]) {
+        items.push({ type: 'deal', deal: deals[1] });
+      }
 
       // Intersperse ad cards naturally into the feed (e.g. after card 3 and card 7), just like YouTube & modern commerce feeds
       if (hasActiveAds) {

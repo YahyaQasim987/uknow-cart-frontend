@@ -228,6 +228,31 @@ html.dark app-admin-product-modal .border-stone-300 {
   padding-bottom: 3rem !important;
 }
 
+/* Content must never spill out of its box on any screen size. */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  overflow-wrap: break-word;
+}
+
 /* Mobile & Tablet UX Improvements (iOS/Android Smoothness) */
 * {
   -webkit-tap-highlight-color: transparent;

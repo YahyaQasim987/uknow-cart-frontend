@@ -630,9 +630,11 @@
               <app-product-card-skeleton></app-product-card-skeleton>
             }
           } @else {
-            @for (item of gridFeedItems(); track item.type === 'product' ? item.product.id : ('ad-' + item.adIndex)) {
+            @for (item of gridFeedItems(); track item.type === 'product' ? item.product.id : item.type === 'deal' ? ('deal-' + item.deal.id) : ('ad-' + item.adIndex)) {
               @if (item.type === 'product') {
                 <app-product-card [product]="item.product"></app-product-card>
+              } @else if (item.type === 'deal') {
+                <app-deal-feed-card [deal]="item.deal"></app-deal-feed-card>
               } @else {
                 <app-in-feed-ad-card [index]="item.adIndex"></app-in-feed-ad-card>
               }

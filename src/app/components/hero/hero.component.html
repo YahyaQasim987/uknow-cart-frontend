@@ -1,8 +1,8 @@
 <div class="relative pt-3 pb-6">
   <div class="site-container space-y-6 2xl:space-y-8">
     @if (allSlides().length > 0) {
-    <!-- MOBILE & TABLET: Stacked Cards Deck (JazzCash / Jazz World Offer Style: 'ak ke piche ak, thora mura hua') -->
-    <div class="block lg:hidden select-none">
+    <!-- MOBILE ONLY: Stacked Cards Deck (JazzCash / Jazz World Offer Style: 'ak ke piche ak, thora mura hua') -->
+    <div class="block sm:hidden select-none">
       
       <!-- Top header bar with interactive hint & offer count -->
       <div class="flex items-center justify-between px-1 pb-3 text-xs">
@@ -170,199 +170,207 @@
 
     </div>
 
-    <!-- Master Curated Luxury Hero Frame (Desktop screens: 16:9 Aspect Ratio) -->
-    <div class="hidden lg:flex relative rounded-3xl 2xl:rounded-4xl overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-xl aspect-video min-h-130 xl:min-h-145 2xl:min-h-165 min-[112.5rem]:min-h-180 flex-col justify-between bg-stone-950">
-      
-      <!-- Slide Images Stack with Smooth Cross-Fade -->
+    <!-- TABLET & DESKTOP: Full-bleed cinematic banner (mobile keeps the stacked-card deck above) -->
+    <section
+      class="relative isolate hidden overflow-hidden rounded-3xl border border-stone-800/60 bg-stone-950 shadow-[0_30px_70px_-40px_rgba(20,10,6,0.8)] sm:block sm:h-[30rem] lg:h-[34rem] 2xl:h-[38rem]"
+      aria-roledescription="carousel"
+    >
+      <!-- Background slides -->
       @for (slide of allSlides(); track slide.id; let idx = $index) {
-        <div 
-          class="absolute inset-0 z-0 transition-opacity duration-700 ease-out"
+        <div
+          class="absolute inset-0 transition-opacity duration-700 ease-out"
           [class.opacity-100]="currentSlide() === idx"
           [class.opacity-0]="currentSlide() !== idx"
           [class.pointer-events-none]="currentSlide() !== idx"
+          [attr.aria-hidden]="currentSlide() !== idx"
         >
-          <!-- Background Luxury Photography (16:9 Desktop) with responsive picture -->
           <picture>
             <source media="(min-width: 1024px)" [srcset]="slide.desktopImage || slide.image">
             <img
-              [src]="slide.desktopImage || slide.image"
+              [src]="slide.tabletImage || slide.image"
               [alt]="slide.title"
               [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
               [attr.fetchpriority]="idx === 0 ? 'high' : 'low'"
               decoding="async"
               referrerpolicy="no-referrer"
-              class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out"
-              [class.scale-100]="currentSlide() === idx"
-              [class.scale-105]="currentSlide() !== idx"
+              class="h-full w-full object-cover object-center"
             />
           </picture>
-
-          <!-- Luxury Gradient Veil -->
-          @if (slide.theme === 'light-minimal') {
-            <div class="absolute inset-0 bg-linear-to-r from-stone-950/95 via-stone-950/80 to-stone-950/40"></div>
-          } @else {
-            <div class="absolute inset-0 bg-linear-to-r from-stone-950/95 via-stone-950/85 to-transparent"></div>
-          }
         </div>
       }
 
-      <!-- Hero Content Overlay -->
-      <div class="relative z-10 p-5 sm:p-10 lg:p-14 2xl:p-20 min-[112.5rem]:p-24 max-w-2xl 2xl:max-w-3xl min-[112.5rem]:max-w-4xl flex-1 flex flex-col justify-center space-y-3 sm:space-y-5 2xl:space-y-7">
-        
-        <!-- Eyebrow / Category Tag -->
-        <div class="flex items-center gap-2 sm:gap-3 2xl:gap-4">
-          <span class="font-luxury-display uppercase tracking-[0.2em] text-[0.625rem] sm:text-xs 2xl:text-sm font-semibold text-amber-400">
-            {{ activeSlide().eyebrow }}
-          </span>
-          <span class="h-px w-6 sm:w-10 2xl:w-14 bg-amber-400/40"></span>
-          <span class="text-[0.5625rem] sm:text-[0.625rem] 2xl:text-xs font-luxury-display uppercase tracking-widest text-stone-300 border border-stone-700/80 px-2 sm:px-2.5 2xl:px-3 py-0.5 rounded-full bg-stone-900/60 backdrop-blur-xs">
-            {{ activeSlide().badge }}
-          </span>
-          @if (activeSlide().subCategory) {
-            <span class="hidden sm:inline-block text-[0.5625rem] 2xl:text-xs font-luxury-display uppercase tracking-wider text-amber-300/90 border border-amber-500/30 px-2 2xl:px-2.5 py-0.5 rounded-md bg-stone-900/40">
-              {{ activeSlide().subCategory }}
-            </span>
-          }
-        </div>
+      <!-- Readability overlays: bottom on tablet, left on desktop -->
+      <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-stone-950 via-stone-950/80 to-stone-950/15 md:hidden"></div>
+      <div class="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-stone-950 via-stone-950/75 to-stone-950/5 md:block"></div>
+      <div class="pointer-events-none absolute inset-0 hidden bg-linear-to-t from-stone-950/70 via-transparent to-transparent md:block"></div>
 
-        <!-- Display Title - Editorial Luxury Serif -->
-        <h1 class="font-luxury-serif text-2xl sm:text-5xl lg:text-6xl 2xl:text-7xl min-[112.5rem]:text-8xl font-normal tracking-tight text-white leading-[1.08]">
-          {{ activeSlide().title }}
-        </h1>
+      <!-- Decorative oversized slide number -->
+      <span class="pointer-events-none absolute right-5 top-3 select-none font-luxury-serif text-[6rem] leading-none text-white/5 lg:right-8 lg:text-[9rem]">
+        {{ (currentSlide() + 1).toString().padStart(2, '0') }}
+      </span>
 
-        <!-- Product Banner Live Price Display -->
-        @if (activeSlide().isProductBanner && activeSlide().price) {
-          <div class="flex items-baseline gap-3 2xl:gap-4 pt-1">
-            <span class="font-mono text-2xl sm:text-3xl 2xl:text-4xl min-[112.5rem]:text-5xl font-bold text-amber-400">
-              {{ store.formatPrice(activeSlide().price!) }}
-            </span>
-            @if (activeSlide().originalPrice && activeSlide().originalPrice! > activeSlide().price!) {
-              <span class="font-mono text-sm sm:text-base 2xl:text-lg text-stone-400 line-through">
-                {{ store.formatPrice(activeSlide().originalPrice!) }}
+      <!-- Slide counter pill -->
+      @if (store.carouselSettings().showIndicators) {
+        <span class="absolute right-4 top-4 z-20 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 font-mono text-[0.625rem] font-semibold tracking-[0.16em] text-white/85 backdrop-blur-md tabular-nums sm:right-5 sm:top-5">
+          {{ (currentSlide() + 1).toString().padStart(2, '0') }}
+          <span class="text-white/40">/</span>
+          {{ allSlides().length.toString().padStart(2, '0') }}
+        </span>
+      }
+
+      <!-- Content -->
+      <div class="relative z-10 flex h-full w-full items-end md:items-center">
+        <div class="w-full min-w-0 p-5 sm:p-7 lg:p-10 2xl:p-12">
+          <div class="flex max-w-2xl min-w-0 flex-col gap-3 sm:gap-4">
+
+            <div class="flex min-w-0 flex-wrap items-center gap-2">
+              <span class="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-amber-300/30 bg-black/30 px-2.5 py-1 backdrop-blur-sm">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                <span class="truncate font-luxury-display text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-amber-200 sm:text-[0.625rem]">
+                  {{ activeSlide().eyebrow }}
+                </span>
               </span>
-              <span class="text-xs 2xl:text-sm font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-2 2xl:px-3 py-0.5 rounded">
-                Exclusive Direct Offer
-              </span>
-            }
-          </div>
-        }
+              @if (activeSlide().badge) {
+                <span class="min-w-0 max-w-56 truncate rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-luxury-display text-[0.5625rem] uppercase tracking-[0.16em] text-white/75 backdrop-blur-sm">
+                  {{ activeSlide().badge }}
+                </span>
+              }
+            </div>
 
-        <!-- Editorial Subtitle -->
-        <p class="font-luxury-body text-stone-300 text-xs sm:text-base 2xl:text-lg min-[112.5rem]:text-xl leading-relaxed max-w-lg 2xl:max-w-2xl font-light line-clamp-3 sm:line-clamp-none">
-          {{ activeSlide().subtitle }}
-        </p>
+            <h1 class="line-clamp-3 font-luxury-serif text-[1.75rem] leading-[1.08] tracking-[-0.01em] text-white sm:text-[2.1rem] lg:text-[2.7rem] 2xl:text-[3.1rem]">
+              {{ activeSlide().title }}
+            </h1>
 
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3 2xl:gap-4 pt-2 sm:pt-4 2xl:pt-6">
-          @if (activeSlide().isProductBanner && activeSlide().product) {
-            <!-- Dedicated "Order Now" instant purchase button requested by user -->
-            <button
-              type="button"
-              (click)="orderNow(activeSlide().product!)"
-              id="hero-order-now-btn"
-              class="group relative px-6 sm:px-9 2xl:px-11 py-2.5 sm:py-3.5 2xl:py-4 rounded-xl 2xl:rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-luxury-display uppercase text-xs 2xl:text-sm tracking-[0.18em] font-bold transition-all duration-300 flex items-center gap-2.5 2xl:gap-3 shadow-lg shadow-amber-500/20 active:scale-98 cursor-pointer"
-            >
-              <span>Order Now</span>
-              <svg class="w-4 h-4 2xl:w-5 2xl:h-5 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
+            <p class="line-clamp-2 max-w-xl font-luxury-body text-[0.75rem] font-light leading-relaxed text-stone-200/85 sm:text-[0.8125rem] lg:text-sm">
+              {{ activeSlide().subtitle }}
+            </p>
 
-            <!-- View Full Details -->
-            <button
-              type="button"
-              (click)="openProductDetail(activeSlide().product!)"
-              id="hero-banner-view-details-btn"
-              class="px-5 sm:px-6 2xl:px-8 py-2.5 sm:py-3.5 2xl:py-4 rounded-xl 2xl:rounded-2xl border border-stone-300/80 text-white font-luxury-display uppercase text-xs 2xl:text-sm tracking-[0.15em] hover:bg-white/10 transition-colors flex items-center gap-2 cursor-pointer"
-            >
-              <span>View Details</span>
-            </button>
-          } @else {
-            <button
-              type="button"
-              (click)="onSlideClick(activeSlide())"
-              id="hero-view-collection-btn"
-              class="group relative px-5 sm:px-8 py-2.5 sm:py-3 rounded-none border border-stone-200/90 text-white font-luxury-display uppercase text-[0.6875rem] sm:text-xs tracking-[0.18em] hover:bg-white hover:text-stone-950 transition-all duration-300 flex items-center gap-2.5 backdrop-blur-xs cursor-pointer"
-            >
-              <span>{{ activeSlide().buttonText }}</span>
-              <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
+            <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+              @if (activeSlide().isProductBanner && activeSlide().price) {
+                <span class="font-mono text-lg font-semibold text-white tabular-nums sm:text-xl lg:text-2xl">
+                  {{ store.formatPrice(activeSlide().price!) }}
+                </span>
+                @if (activeSlide().originalPrice && activeSlide().originalPrice! > activeSlide().price!) {
+                  <span class="font-mono text-[0.6875rem] text-stone-400 line-through">
+                    {{ store.formatPrice(activeSlide().originalPrice!) }}
+                  </span>
+                }
+                @if (discountPercent(activeSlide()) > 0) {
+                  <span class="inline-flex shrink-0 items-center rounded-full bg-emerald-500/20 px-2 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-emerald-300">
+                    Save {{ discountPercent(activeSlide()) }}%
+                  </span>
+                }
+              } @else if (activeSlide().accentLabel) {
+                <span class="inline-flex min-w-0 max-w-full items-center truncate rounded-full border border-amber-300/30 bg-amber-400/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-200">
+                  {{ activeSlide().accentLabel }}
+                </span>
+              }
+            </div>
 
-            <button
-              type="button"
-              (click)="openTestimonials()"
-              id="hero-client-reviews-luxury-btn"
-              class="px-3 sm:px-4 py-2 text-stone-300 hover:text-white font-luxury-display text-[0.6875rem] sm:text-xs uppercase tracking-[0.15em] flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L5 12l5.714-2.286L13 3z" />
-              </svg>
-              <span>Testimonials</span>
-            </button>
-          }
-        </div>
-      </div>
-
-      <!-- Bottom Bar: Slide Counter and Navigation Arrows in one neat line -->
-      <div class="relative z-10 px-4 sm:px-12 2xl:px-16 py-3 sm:py-4 2xl:py-5 border-t border-stone-800/80 bg-stone-950/80 backdrop-blur-md flex items-center justify-between gap-3">
-        
-        <!-- Dynamic Trust Assurances from Store Settings -->
-        <div class="flex items-center gap-4 sm:gap-6 2xl:gap-8 text-stone-400 font-luxury-display uppercase tracking-widest text-[0.5625rem] sm:text-[0.625rem] 2xl:text-xs flex-wrap">
-          @for (trust of store.trustIndicators(); track trust.id) {
-            @if (trust.active) {
-              <span class="flex items-center gap-1.5 2xl:gap-2 text-stone-300">
-                <svg class="w-3.5 h-3.5 2xl:w-4 2xl:h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-                <span>{{ trust.title }}</span>
-              </span>
-            }
-          }
-        </div>
-
-        <!-- Slide Indicators and Switcher -->
-        @if (store.carouselSettings().showIndicators || store.carouselSettings().showArrows) {
-          <div class="flex items-center gap-3 sm:gap-4 2xl:gap-5 shrink-0">
-            @if (store.carouselSettings().showIndicators) {
-              <span class="font-luxury-display tracking-widest text-[0.6875rem] sm:text-xs 2xl:text-sm text-stone-400">
-                <strong class="text-white text-xs sm:text-sm 2xl:text-base">0{{ currentSlide() + 1 }}</strong> / 0{{ allSlides().length }}
-              </span>
-            }
-
-            @if (store.carouselSettings().showArrows) {
-              <div class="flex items-center gap-1 2xl:gap-1.5">
+            <div class="flex min-w-0 flex-wrap items-center gap-2 pt-1">
+              @if (activeSlide().isProductBanner && activeSlide().product) {
                 <button
                   type="button"
-                  (click)="prevSlide()"
-                  class="p-1.5 sm:p-2 2xl:p-2.5 rounded-full border border-stone-700/80 text-stone-400 hover:text-white hover:border-stone-500 transition-colors cursor-pointer"
-                  aria-label="Previous Slide"
+                  (click)="orderNow(activeSlide().product!)"
+                  id="hero-order-now-btn"
+                  class="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-amber-400 px-4 py-2.5 font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.16em] text-stone-950 transition-all hover:bg-amber-300 active:scale-[0.98] cursor-pointer sm:px-5 sm:text-[0.6875rem]"
                 >
-                  <svg class="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  (click)="nextSlide()"
-                  class="p-1.5 sm:p-2 2xl:p-2.5 rounded-full border border-stone-700/80 text-stone-400 hover:text-white hover:border-stone-500 transition-colors cursor-pointer"
-                  aria-label="Next Slide"
-                >
-                  <svg class="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <span>Order Now</span>
+                  <svg class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
-              </div>
-            }
-          </div>
-        }
-      </div>
-    </div>
 
-    <!-- Mobile & Tablet Luxury Trust Assurances Strip -->
+                <button
+                  type="button"
+                  (click)="openProductDetail(activeSlide().product!)"
+                  id="hero-banner-view-details-btn"
+                  class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/5 px-4 py-2.5 font-luxury-display text-[0.625rem] uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white cursor-pointer sm:text-[0.6875rem]"
+                >
+                  <span>View Details</span>
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  (click)="onSlideClick(activeSlide())"
+                  id="hero-view-collection-btn"
+                  class="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2.5 font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.16em] text-stone-950 transition-all hover:bg-amber-300 active:scale-[0.98] cursor-pointer sm:px-5 sm:text-[0.6875rem]"
+                >
+                  <span>{{ activeSlide().buttonText }}</span>
+                  <svg class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  (click)="openTestimonials()"
+                  id="hero-client-reviews-luxury-btn"
+                  class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/5 px-3 py-2.5 font-luxury-display text-[0.625rem] uppercase tracking-[0.14em] text-stone-200 backdrop-blur-sm transition-colors hover:text-white cursor-pointer"
+                >
+                  <svg class="h-3 w-3 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L5 12l5.714-2.286L13 3z" />
+                  </svg>
+                  <span>Testimonials</span>
+                </button>
+              }
+            </div>
+
+            <!-- Slide controls -->
+            <div class="flex min-w-0 items-center gap-3 pt-2 sm:pt-3">
+              <div class="flex min-w-0 flex-1 items-center gap-1.5">
+                @for (slide of allSlides(); track slide.id; let idx = $index) {
+                  <button
+                    type="button"
+                    (click)="goToSlide(idx)"
+                    class="group relative h-1.5 min-w-2 flex-1 overflow-hidden rounded-full bg-white/20 transition-colors cursor-pointer"
+                    [attr.aria-label]="'Go to slide ' + (idx + 1)"
+                    [attr.aria-current]="currentSlide() === idx ? 'true' : null"
+                  >
+                    <span
+                      class="absolute inset-0 rounded-full transition-opacity"
+                      [class.bg-amber-400]="currentSlide() === idx"
+                      [class.opacity-100]="currentSlide() === idx"
+                      [class.opacity-0]="currentSlide() !== idx"
+                    ></span>
+                  </button>
+                }
+              </div>
+
+              @if (store.carouselSettings().showArrows) {
+                <div class="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    (click)="prevSlide()"
+                    class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+                    aria-label="Previous slide"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="nextSlide()"
+                    class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+                    aria-label="Next slide"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile-only Trust Assurances Strip -->
     @if (activeTrustIndicators().length > 0) {
-    <div class="block lg:hidden">
+    <div class="block sm:hidden">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 sm:p-3.5 rounded-2xl bg-white/80 dark:bg-stone-900/80 border border-stone-200/90 dark:border-stone-800 backdrop-blur-md shadow-2xs">
         @for (trust of activeTrustIndicators(); track trust.id) {
           <div class="flex items-center gap-2 text-stone-700 dark:text-stone-300 min-w-0">
@@ -378,10 +386,10 @@
     </div>
     }
     } @else if (showHeroSkeleton()) {
-      <!-- RESPONSIVE HERO BANNER LOADING SKELETON (Matches exact Mobile 4:5, Tablet 16:10, Desktop 16:9 shapes) -->
+      <!-- RESPONSIVE HERO BANNER LOADING SKELETON -->
 
-      <!-- 1. MOBILE & TABLET BANNER SKELETON (< lg) -->
-      <div class="block lg:hidden select-none">
+      <!-- 1. MOBILE BANNER SKELETON (< sm) -->
+      <div class="block sm:hidden select-none">
         <div class="flex items-center justify-between px-1 pb-3 animate-pulse">
           <div class="flex items-center gap-2">
             <span class="h-3.5 w-32 rounded-full bg-stone-200 dark:bg-stone-800"></span>
@@ -441,54 +449,37 @@
         </div>
       </div>
 
-      <!-- 2. COMPUTER / DESKTOP BANNER SKELETON (lg: 16:9) -->
-      <div class="hidden lg:flex relative rounded-3xl 2xl:rounded-4xl overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-xl aspect-video min-h-130 xl:min-h-145 2xl:min-h-165 min-[112.5rem]:min-h-180 flex-col justify-between bg-stone-950 animate-pulse">
-        <div class="absolute inset-0 bg-linear-to-r from-stone-950 via-stone-900/90 to-stone-800/40"></div>
+      <!-- 2. TABLET & DESKTOP HERO SKELETON (sm+) -->
+      <div class="hidden sm:block relative overflow-hidden rounded-3xl border border-stone-800/60 bg-stone-950 animate-pulse sm:h-[30rem] lg:h-[34rem] 2xl:h-[38rem]">
+        <div class="absolute inset-0 bg-linear-to-br from-stone-800 via-stone-900 to-stone-950"></div>
+        <div class="absolute inset-0 bg-linear-to-r from-stone-950 via-stone-950/75 to-transparent"></div>
 
-        <div class="relative z-10 p-5 sm:p-10 lg:p-14 2xl:p-20 min-[112.5rem]:p-24 max-w-2xl 2xl:max-w-3xl min-[112.5rem]:max-w-4xl flex-1 flex flex-col justify-center space-y-4 sm:space-y-5 2xl:space-y-7">
-          <div class="flex items-center gap-3">
-            <span class="h-3 w-32 rounded-full bg-amber-400/35"></span>
-            <span class="h-px w-10 bg-amber-400/25"></span>
-            <span class="h-5 w-28 rounded-full bg-stone-800 border border-stone-700/80"></span>
-          </div>
-
-          <div class="space-y-3">
-            <div class="h-12 xl:h-14 2xl:h-16 w-11/12 rounded-2xl bg-stone-800"></div>
-            <div class="h-12 xl:h-14 2xl:h-16 w-2/3 rounded-2xl bg-stone-800/75"></div>
-          </div>
-
-          <div class="space-y-2 max-w-lg 2xl:max-w-2xl">
-            <div class="h-4 w-5/6 rounded-full bg-stone-800/80"></div>
-            <div class="h-4 w-3/5 rounded-full bg-stone-800/60"></div>
-          </div>
-
-          <div class="flex items-center gap-3 2xl:gap-4 pt-2 sm:pt-4">
-            <div class="h-11 sm:h-12 2xl:h-14 w-40 rounded-xl bg-amber-500/35"></div>
-            <div class="h-11 sm:h-12 2xl:h-14 w-32 rounded-xl border border-stone-700 bg-stone-900/70"></div>
-          </div>
-        </div>
-
-        <div class="relative z-10 px-4 sm:px-12 2xl:px-16 py-3 sm:py-4 2xl:py-5 border-t border-stone-800/80 bg-stone-950/80 backdrop-blur-md flex items-center justify-between gap-3">
-          <div class="flex items-center gap-6">
-            @if (trustSkeletonItems().length > 0) {
-              @for (item of trustSkeletonItems(); track item) {
-                <span class="h-3 w-28 rounded-full bg-stone-800"></span>
-              }
-            } @else {
-              <span class="h-3 w-36 rounded-full bg-stone-800/70"></span>
-            }
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span class="h-3.5 w-14 rounded-full bg-stone-800"></span>
-            <span class="w-8 h-8 rounded-full border border-stone-700/80 bg-stone-900"></span>
-            <span class="w-8 h-8 rounded-full border border-stone-700/80 bg-stone-900"></span>
+        <div class="relative flex h-full w-full items-end md:items-center">
+          <div class="w-full p-5 sm:p-7 lg:p-10 2xl:p-12">
+            <div class="flex max-w-2xl flex-col gap-3 sm:gap-4">
+              <span class="block h-6 w-36 rounded-full border border-amber-500/25 bg-amber-500/10"></span>
+              <div class="h-8 w-11/12 rounded-lg bg-stone-800"></div>
+              <div class="h-8 w-2/3 rounded-lg bg-stone-800/70"></div>
+              <div class="h-3 w-5/6 rounded-full bg-stone-800/60"></div>
+              <div class="h-3 w-1/2 rounded-full bg-stone-800/50"></div>
+              <div class="h-6 w-32 rounded-full bg-amber-500/25"></div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="h-9 w-32 rounded-full bg-amber-500/30"></span>
+                <span class="h-9 w-28 rounded-full border border-stone-700"></span>
+              </div>
+              <div class="flex items-center gap-1.5 pt-2">
+                @for (dot of heroSkeletonDots(); track dot) {
+                  <span class="h-1.5 flex-1 rounded-full bg-stone-800"></span>
+                }
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. MOBILE & TABLET TRUST STRIP SKELETON -->
+      <!-- 3. MOBILE TRUST STRIP SKELETON -->
       @if (trustSkeletonItems().length > 0) {
-        <div class="block lg:hidden">
+        <div class="block sm:hidden">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 sm:p-3.5 rounded-2xl bg-white/80 dark:bg-stone-900/80 border border-stone-200/90 dark:border-stone-800 animate-pulse">
             @for (item of trustSkeletonItems(); track item) {
               <div class="flex items-center gap-2">

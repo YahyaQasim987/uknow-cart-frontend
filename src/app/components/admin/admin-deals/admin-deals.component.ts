@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StoreService } from '../../../services/store.service';
 import { Product } from '../../../models/product.model';
-import { Deal, DealItemPayload, DealPayload } from '../../../models/deal.model';
+import { Deal, DealItemPayload, DealPayload, DealPlacement, DEAL_PLACEMENT_LABELS } from '../../../models/deal.model';
 
 @Component({
   selector: 'app-admin-deals',
@@ -21,6 +21,10 @@ export class AdminDealsComponent {
   badge = signal('');
   endsAt = signal('');
   isActive = signal(true);
+  priority = signal(50);
+  selectedPlacements = signal<DealPlacement[]>(['home_deals', 'home_in_feed']);
+  allPlacements: DealPlacement[] = ['home_deals', 'home_in_feed', 'shop_in_feed', 'search_in_feed'];
+  placementLabels = DEAL_PLACEMENT_LABELS;
   selectedItems = signal<DealItemPayload[]>([]);
   searchQuery = signal('');
   saving = signal(false);
@@ -71,6 +75,17 @@ export class AdminDealsComponent {
     void this.store.loadAdminDeals();
   }
 
+  isPlacementSelected(placement: DealPlacement): boolean {
+    return this.selectedPlacements().includes(placement);
+  }
+
+  togglePlacement(placement: DealPlacement) {
+    const current = this.selectedPlacements();
+    this.selectedPlacements.set(
+      current.includes(placement) ? current.filter(item => item !== placement) : [...current, placement]
+    );
+  }
+
   isSelected(productId: string): boolean {
     return this.selectedItems().some(item => item.productId === productId);
   }
@@ -102,6 +117,8 @@ export class AdminDealsComponent {
     this.badge.set('');
     this.endsAt.set('');
     this.isActive.set(true);
+    this.priority.set(50);
+    this.selectedPlacements.set(['home_deals', 'home_in_feed']);
     this.selectedItems.set([]);
     this.searchQuery.set('');
   }
@@ -114,6 +131,10 @@ export class AdminDealsComponent {
     this.badge.set(deal.badge || '');
     this.endsAt.set(deal.endsAt ? String(deal.endsAt).slice(0, 10) : '');
     this.isActive.set(deal.isActive);
+    this.priority.set(deal.priority ?? 50);
+    this.selectedPlacements.set(
+      deal.placements && deal.placements.length ? [...deal.placements] : ['home_deals']
+    );
     this.selectedItems.set(deal.products.map(product => ({ productId: product.id, quantity: product.quantity })));
     this.feedback.set(null);
   }
@@ -134,6 +155,8 @@ export class AdminDealsComponent {
       description: this.description().trim() || undefined,
       dealPrice: Number(this.dealPrice()),
       badge: this.badge().trim() || undefined,
+      placements: this.selectedPlacements(),
+      priority: Number(this.priority()),
       isActive: this.isActive(),
       endsAt: this.endsAt() ? new Date(this.endsAt()).toISOString() : null,
       items: this.selectedItems()

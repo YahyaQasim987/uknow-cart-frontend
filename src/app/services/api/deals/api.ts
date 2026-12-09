@@ -6,8 +6,9 @@ import { Deal, DealPayload } from '../../../models/deal.model';
 /** Bundle deals: public storefront list plus admin management. */
 @Injectable({ providedIn: 'root' })
 export class DealsApi extends ApiBase {
-  async getDeals(): Promise<{ success: boolean; deals: Deal[] }> {
-    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/deals`));
+  async getDeals(placement?: string): Promise<{ success: boolean; deals: Deal[] }> {
+    const query = placement ? `?placement=${encodeURIComponent(placement)}` : '';
+    return firstValueFrom(this.http.get<any>(`${this.baseUrl}/deals${query}`));
   }
 
   async getAdminDeals(): Promise<{ success: boolean; deals: Deal[] }> {

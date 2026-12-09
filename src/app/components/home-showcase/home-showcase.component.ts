@@ -6,15 +6,18 @@ import { AdsService } from '../../services/ads.service';
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ProductCardSkeletonComponent } from '../product-card/product-card-skeleton.component';
 import { InFeedAdCardComponent } from '../in-feed-ad-card/in-feed-ad-card.component';
+import { DealFeedCardComponent } from '../deal-feed-card/deal-feed-card.component';
 import { Product } from '../../models/product.model';
+import { Deal } from '../../models/deal.model';
 
 export type ShowcaseFeedItem =
   | { type: 'product'; product: Product }
-  | { type: 'ad'; adIndex: number };
+  | { type: 'ad'; adIndex: number }
+  | { type: 'deal'; deal: Deal };
 
 @Component({
   selector: 'app-home-showcase',
-  imports: [CommonModule, ProductCardComponent, ProductCardSkeletonComponent, InFeedAdCardComponent],
+  imports: [CommonModule, ProductCardComponent, ProductCardSkeletonComponent, InFeedAdCardComponent, DealFeedCardComponent],
   templateUrl: './home-showcase.component.html',
   styleUrl: './home-showcase.component.css'
 })
@@ -38,13 +41,29 @@ export class HomeShowcaseComponent {
     return Array.from({ length: this.skeletonCardCount() }, (_, index) => index);
   });
 
+  // Deals the admin published to this page's product grid (ads-style placement)
+  feedDeals = computed<Deal[]>(() => this.store.deals()
+    .filter(deal => deal.isActive !== false && (deal.placements || []).includes('home_in_feed')));
+
+  constructor() {
+    if (this.store.deals().length === 0) void this.store.loadDeals();
+  }
+
   showcaseFeedItems = computed<ShowcaseFeedItem[]>(() => {
     const products = this.store.homeProducts();
     const items: ShowcaseFeedItem[] = [];
     const hasActiveAds = this.adsService.ads().some(a => a.status === 'active');
+    const deals = this.feedDeals();
 
     products.forEach((prod, index) => {
       items.push({ type: 'product', product: prod });
+
+      // Interspersed deal cards between product cards (positions set by admin placement)
+      if (index === 1 && deals[0]) {
+        items.push({ type: 'deal', deal: deals[0] });
+      } else if (index === 5 && products.length > 6 && deals[1]) {
+        items.push({ type: 'deal', deal: deals[1] });
+      }
 
       // Intersperse luxury sponsored card into the home showcase at card #3 and #7
       if (hasActiveAds) {

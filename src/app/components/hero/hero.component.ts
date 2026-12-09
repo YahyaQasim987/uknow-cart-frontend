@@ -283,6 +283,13 @@ export class HeroComponent implements OnDestroy {
     return Array.from({ length: count }, (_, idx) => idx);
   });
 
+  discountPercent(slide: LuxurySlide): number {
+    const price = slide.price;
+    const original = slide.originalPrice;
+    if (!price || !original || original <= price) return 0;
+    return Math.round(((original - price) / original) * 100);
+  }
+
   onPromoCardClick(card: PromoCard) {
     if (card.customUrl) {
       if (card.customUrl.startsWith('http://') || card.customUrl.startsWith('https://')) {

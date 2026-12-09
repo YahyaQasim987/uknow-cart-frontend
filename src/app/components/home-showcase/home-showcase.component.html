@@ -42,9 +42,11 @@
     }
   } @else if (store.homeProducts().length > 0) {
     <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 min-[120rem]:grid-cols-5 min-[137.5rem]:grid-cols-6 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5 2xl:gap-6">
-      @for (item of showcaseFeedItems(); track item.type === 'product' ? item.product.id : ('showcase-ad-' + item.adIndex)) {
+      @for (item of showcaseFeedItems(); track item.type === 'product' ? item.product.id : item.type === 'deal' ? ('showcase-deal-' + item.deal.id) : ('showcase-ad-' + item.adIndex)) {
         @if (item.type === 'product') {
           <app-product-card [product]="item.product"></app-product-card>
+        } @else if (item.type === 'deal') {
+          <app-deal-feed-card [deal]="item.deal"></app-deal-feed-card>
         } @else {
           <app-in-feed-ad-card [index]="item.adIndex"></app-in-feed-ad-card>
         }

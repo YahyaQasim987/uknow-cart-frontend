@@ -12,7 +12,8 @@ import { Deal } from '../../models/deal.model';
 export class DealsShowcaseComponent {
   store = inject(StoreService);
 
-  deals = computed<Deal[]>(() => this.store.deals().filter(deal => deal.isActive !== false));
+  deals = computed<Deal[]>(() => this.store.deals().filter(deal =>
+    deal.isActive !== false && (deal.placements || []).includes('home_deals')));
 
   constructor() {
     void this.store.loadDeals();

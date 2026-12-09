@@ -6,14 +6,17 @@ import { VoiceSearchService } from '../../services/voice-search.service';
 import { Product, ProductVariant } from '../../models/product.model';
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { InFeedAdCardComponent } from '../in-feed-ad-card/in-feed-ad-card.component';
+import { DealFeedCardComponent } from '../deal-feed-card/deal-feed-card.component';
+import { Deal } from '../../models/deal.model';
 
 export type SearchFeedItem =
   | { type: 'product'; product: Product }
-  | { type: 'ad'; adIndex: number };
+  | { type: 'ad'; adIndex: number }
+  | { type: 'deal'; deal: Deal };
 
 @Component({
   selector: 'app-search-results',
-  imports: [CommonModule, ProductCardComponent, InFeedAdCardComponent],
+  imports: [CommonModule, ProductCardComponent, InFeedAdCardComponent, DealFeedCardComponent],
   templateUrl: './search-results.component.html',
   styleUrl: './search-results.component.css'
 })
@@ -22,12 +25,17 @@ export class SearchResultsComponent {
   adsService = inject(AdsService);
   voice = inject(VoiceSearchService);
 
+  // Deals the admin published to search results (ads-style placement)
+  feedDeals = computed<Deal[]>(() => this.store.deals()
+    .filter(deal => deal.isActive !== false && (deal.placements || []).includes('search_in_feed')));
+
   constructor() {
     // Search runs on the backend for the typed query; no full catalog is needed.
     effect(() => {
       const query = this.store.searchQuery();
       void this.store.loadSearchProducts(query);
     });
+    if (this.store.deals().length === 0) void this.store.loadDeals();
   }
 
   triggerVoiceSearch() {
@@ -86,9 +94,18 @@ export class SearchResultsComponent {
     const list = this.secondaryDirectMatches();
     const items: SearchFeedItem[] = [];
     const hasActiveAds = this.adsService.ads().some(a => a.status === 'active');
+    const deals = this.feedDeals();
 
     list.forEach((prod, index) => {
       items.push({ type: 'product', product: prod });
+
+      // Deal cards between product cards, following the admin placement
+      if (index === 1 && deals[0]) {
+        items.push({ type: 'deal', deal: deals[0] });
+      } else if (index === 5 && list.length > 6 && deals[1]) {
+        items.push({ type: 'deal', deal: deals[1] });
+      }
+
       if (hasActiveAds && (index === 2 || (index === 6 && list.length > 7))) {
         items.push({ type: 'ad', adIndex: index === 2 ? 0 : 1 });
       }
