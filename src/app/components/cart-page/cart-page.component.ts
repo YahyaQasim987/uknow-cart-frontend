@@ -16,14 +16,22 @@ export class CartPageComponent {
 
   tax = computed(() => 0);
 
-  // Delivery is never free: highest custom product fee, else the live standard fee.
+  // Delivery is never free: highest custom product fee, else the city rate
+  // (Karachi Rs. 200, all other cities the standard fee).
   shipping = computed(() => {
     const items = this.store.selectedCartItems();
     if (items.length === 0) return 0;
     const customFees = items
       .map(item => Number(item.product.deliveryCharges))
       .filter(fee => Number.isFinite(fee) && fee > 0);
-    return customFees.length ? Math.max(...customFees) : this.store.standardDeliveryFee();
+    if (customFees.length) return Math.max(...customFees);
+    const city = this.store.deliveryCity() || this.store.currentUser()?.city || '';
+    return this.store.standardDeliveryFeeForCity(city);
+  });
+
+  deliveryCityLabel = computed(() => {
+    const city = this.store.deliveryCity() || this.store.currentUser()?.city || '';
+    return city ? `${city} delivery rate` : 'Nationwide delivery';
   });
 
   selectedGrandTotal = computed(() => {
@@ -75,6 +83,7 @@ export class CartPageComponent {
       this.store.addNotification('Login Required', 'Please sign in to proceed to checkout.');
       return;
     }
+    this.store.buyNowItem.set(null);
     if (this.store.selectedCartItems().length === 0) {
       this.store.addNotification('No Items Selected', 'Please select at least one item to proceed to checkout.');
       return;

@@ -51,7 +51,7 @@ export function buildCatalogUrl(
 
   const queryParams: Params = {};
 
-  if (c) {
+  if (c || s) {
     const pvid = `pvid-${Math.random().toString(36).substring(2, 10)}`;
     const catName = state.category;
     const catId = c;
@@ -59,15 +59,20 @@ export function buildCatalogUrl(
     const subId = s;
 
     queryParams['from'] = 'hp_categories';
-    queryParams['categoryName'] = catName;
-    queryParams['categoryId'] = catId;
+    if (c) {
+      queryParams['categoryName'] = catName;
+      queryParams['categoryId'] = catId;
+    }
+    // A sub-category filter must survive the URL even when no parent category is selected.
     if (subName && subId) {
       queryParams['subCategoryName'] = subName;
       queryParams['subCategoryId'] = subId;
     }
     queryParams['pvid'] = pvid;
-    queryParams['spm'] = `a2a0e.tm80335142.categoriesPC.d_${catId}`;
-    queryParams['scm'] = `1007.17253.379344.0`;
+    if (catId) {
+      queryParams['spm'] = `a2a0e.tm80335142.categoriesPC.d_${catId}`;
+      queryParams['scm'] = `1007.17253.379344.0`;
+    }
     queryParams['params'] = JSON.stringify({
       catIdLv1: catId,
       categoryName: catName,
@@ -111,7 +116,8 @@ export function parseCatalogUrl(
   queryParams: Params,
   products: Product[],
   knownCategories: { id: string; name: string }[],
-  catalogMaxPrice: number = 500000
+  catalogMaxPrice: number = 500000,
+  knownSubCategories: string[] = []
 ): CatalogFilterState {
   let matchedCat: ProductCategory = 'all';
   let matchedSub: string = 'all';
@@ -149,16 +155,24 @@ export function parseCatalogUrl(
     }
   }
 
-  // 3. Resolve SubCategory (from path segment or Daraz query params: subCategoryName, subCategoryId, subCategory)
-  const rawSub = (pathSegments.subCategory || queryParams['subCategoryName'] || queryParams['subCategoryId'] || queryParams['subCategory'] || '').toLowerCase().trim();
+  // 3. Resolve SubCategory. The real name (subCategoryName) is authoritative so the
+  // API receives "Women's Perfumes", never the URL slug "womens-perfumes".
+  const rawSubName = String(queryParams['subCategoryName'] || '').trim();
+  const rawSub = (rawSubName || pathSegments.subCategory || queryParams['subCategoryId'] || queryParams['subCategory'] || '').toLowerCase().trim();
   if (rawSub && rawSub !== 'all') {
+    const slugTarget = toCatalogSlug(rawSubName || rawSub);
     const foundS = products.find(
-      p => p.subCategory && (toCatalogSlug(p.subCategory) === rawSub || p.subCategory.toLowerCase() === rawSub)
+      p => p.subCategory && (toCatalogSlug(p.subCategory) === slugTarget || p.subCategory.toLowerCase() === rawSub)
     );
+    const knownS = !foundS
+      ? knownSubCategories.find(name => toCatalogSlug(name) === slugTarget || name.toLowerCase() === rawSub)
+      : undefined;
     if (foundS && foundS.subCategory) {
       matchedSub = foundS.subCategory;
+    } else if (knownS) {
+      matchedSub = knownS;
     } else {
-      matchedSub = pathSegments.subCategory || queryParams['subCategoryName'] || rawSub;
+      matchedSub = rawSubName || pathSegments.subCategory || rawSub;
     }
   }
 

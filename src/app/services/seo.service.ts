@@ -118,7 +118,7 @@ export class SeoService {
       if (activeView === 'checkout') {
         this.applySeo({
           title: 'Secure Checkout & Delivery Verification | U-KNOW CART',
-          description: 'Finalize your acquisition with secure advance deposit, FBR compliant invoicing, and insured delivery via TCS and Leopard Couriers.',
+          description: 'Finalize your acquisition with secure advance deposit, official invoicing, and insured delivery via TCS and Leopard Couriers.',
           ogType: 'website'
         });
         return;

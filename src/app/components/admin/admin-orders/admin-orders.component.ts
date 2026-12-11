@@ -697,10 +697,57 @@ export class AdminOrdersComponent implements OnDestroy {
     return 'The request could not be completed.';
   }
 
-  printProductSlips(order: Order) {
+  // ---------- Invoice / order slip printing -------------------------------
+
+  slipSelectionMode = signal<boolean>(false);
+  selectedSlipOrderIds = signal<Set<string>>(new Set());
+
+  toggleSlipSelectionMode(): void {
+    const next = !this.slipSelectionMode();
+    this.slipSelectionMode.set(next);
+    if (!next) this.selectedSlipOrderIds.set(new Set());
+  }
+
+  isSlipSelected(orderId: string): boolean {
+    return this.selectedSlipOrderIds().has(orderId);
+  }
+
+  toggleSlipSelection(orderId: string, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.selectedSlipOrderIds.update(current => {
+      const next = new Set(current);
+      if (checked) next.add(orderId);
+      else next.delete(orderId);
+      return next;
+    });
+  }
+
+  selectAllSlips(): void {
+    this.selectedSlipOrderIds.set(new Set(this.filteredOrders().map(order => order.id)));
+  }
+
+  clearSlipSelection(): void {
+    this.selectedSlipOrderIds.set(new Set());
+  }
+
+  printSelectedSlips(): void {
+    const selected = this.filteredOrders().filter(order => this.selectedSlipOrderIds().has(order.id));
+    if (selected.length === 0) {
+      this.store.addNotification('No Orders Selected', 'Tick at least one order before printing the slips.');
+      return;
+    }
+    this.openInvoicePrintWindow(selected);
+  }
+
+  printProductSlips(order: Order): void {
+    this.openInvoicePrintWindow([order]);
+  }
+
+  /** Opens one print window with compact invoice slips, two per A4 sheet. */
+  private openInvoicePrintWindow(orders: Order[]): void {
     const printWindow = window.open('', '_blank');
     if (!printWindow) {
-      this.store.addNotification('Print Window Blocked', 'Allow pop-ups to print or save the product slips as a PDF.');
+      this.store.addNotification('Print Window Blocked', 'Allow pop-ups to print or save the invoice slips as a PDF.');
       return;
     }
 
@@ -710,59 +757,105 @@ export class AdminOrdersComponent implements OnDestroy {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+    const money = (value: number) => `Rs. ${Number(value || 0).toLocaleString()}`;
     const storeSettings = this.settings.settings();
     const storeName = escapeHtml(storeSettings.storeName || 'U-KNOW CART');
-    const logo = storeSettings.storeLogoUrl
-      ? `<img src="${escapeHtml(storeSettings.storeLogoUrl)}" alt="${storeName}" style="max-width:90px;max-height:42px;object-fit:contain">`
+    const logoUrl = storeSettings.storeLogoLightUrl || storeSettings.storeLogoUrl || '';
+    const logo = logoUrl
+      ? `<img src="${escapeHtml(logoUrl)}" alt="${storeName}" style="width:34px;height:34px;object-fit:contain">`
       : '';
-    const slips = order.items.map(item => {
-      const product = item.product;
-      const unitPrice = item.unitPriceSnapshot ?? item.selectedVariant?.price ?? product.price;
+
+    const slips = orders.map(order => {
+      const rows = order.items.map(item => {
+        const unitPrice = item.unitPriceSnapshot ?? item.selectedVariant?.price ?? item.product.price;
+        return `<tr>
+          <td>${escapeHtml(item.product.name)}${item.selectedVariant?.name ? `<br><span class="muted">${escapeHtml(item.selectedVariant.name)}</span>` : ''}</td>
+          <td class="c">${escapeHtml(item.selectedVariant?.sku || item.product.sku || 'N/A')}</td>
+          <td class="c">${escapeHtml(item.quantity)}</td>
+          <td class="r">${escapeHtml(money(unitPrice))}</td>
+          <td class="r">${escapeHtml(money(unitPrice * item.quantity))}</td>
+        </tr>`;
+      }).join('');
+
       return `
         <section class="slip">
-          <header><div>${logo}<span>${storeName}</span></div><strong>PRODUCT PACKING SLIP</strong></header>
-          <h1>${escapeHtml(product.name)}</h1>
-          <div class="grid">
-            <p><b>Order:</b> ${escapeHtml(order.id)}</p>
-            <p><b>Order date:</b> ${escapeHtml(new Date(order.createdAt).toLocaleString())}</p>
-            <p><b>Seller:</b> ${escapeHtml(product.ownerName || product.adminId || 'Marketplace Seller')}</p>
-            <p><b>Seller phone:</b> ${escapeHtml(product.ownerPhone || product.ownerWhatsapp || 'Not provided')}</p>
-            <p><b>Customer:</b> ${escapeHtml(order.customer.name)}</p>
-            <p><b>Customer phone:</b> ${escapeHtml(order.customer.phone)}</p>
-            <p><b>Delivery city:</b> ${escapeHtml(order.customer.city)}</p>
-            <p><b>Courier:</b> ${escapeHtml(order.courierPartner || 'Not assigned')}</p>
-            <p><b>Tracking:</b> ${escapeHtml(order.trackingNumber || 'Not assigned')}</p>
-            <p><b>Variant:</b> ${escapeHtml(item.selectedVariant?.name || 'Standard')}</p>
-            <p><b>SKU:</b> ${escapeHtml(item.selectedVariant?.sku || product.sku || 'N/A')}</p>
-            <p><b>Quantity:</b> ${escapeHtml(item.quantity)}</p>
-            <p><b>Unit price:</b> Rs. ${escapeHtml(unitPrice.toLocaleString())}</p>
+          <header>
+            <div class="brand">${logo}<span>${storeName}</span></div>
+            <div class="title">ORDER INVOICE / DISPATCH SLIP</div>
+            <div class="no">#${escapeHtml(order.id)}<br><span class="muted">${escapeHtml(new Date(order.createdAt).toLocaleDateString())}</span></div>
+          </header>
+          <table class="info">
+            <tr>
+              <td>
+                <div class="head">Consignee Information</div>
+                <div><b>Name:</b> ${escapeHtml(order.customer.name)}</div>
+                <div><b>Phone:</b> ${escapeHtml(order.customer.phone)}</div>
+                <div><b>Address:</b> ${escapeHtml(order.customer.address)}${order.customer.postalCode ? ' - ' + escapeHtml(order.customer.postalCode) : ''}</div>
+                <div><b>Destination:</b> ${escapeHtml((order.customer.city || '').toUpperCase())}</div>
+              </td>
+              <td>
+                <div class="head">Shipper Information</div>
+                <div><b>${storeName}</b></div>
+                <div><b>Phone:</b> ${escapeHtml(storeSettings.supportPhone || '')}</div>
+                <div><b>Warehouse:</b> ${escapeHtml(storeSettings.warehouseAddress || storeSettings.storeAddress || '')}</div>
+                <div><b>City:</b> ${escapeHtml((storeSettings.warehouseCity || storeSettings.city || '').toUpperCase())}</div>
+              </td>
+              <td>
+                <div class="head">Parcel Information</div>
+                <div><b>Order ID:</b> ${escapeHtml(order.id)}</div>
+                <div><b>Courier:</b> ${escapeHtml(order.courierPartner || 'To be assigned')}</div>
+                <div><b>Tracking:</b> ${escapeHtml(order.trackingNumber || 'Pending')}</div>
+                <div><b>Pieces:</b> ${escapeHtml(order.items.reduce((sum, item) => sum + item.quantity, 0))} &nbsp; <b>Payment:</b> ${escapeHtml((order.paymentMethod || 'cod').toUpperCase())}</div>
+              </td>
+            </tr>
+          </table>
+          <table class="items">
+            <thead><tr><th>Item / Variant</th><th class="c">SKU</th><th class="c">Qty</th><th class="r">Price</th><th class="r">Total</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="totals">
+            <div><span>Subtotal:</span><b>${escapeHtml(money(order.subtotal))}</b></div>
+            <div><span>Delivery:</span><b>${escapeHtml(money(order.shipping || 0))}</b></div>
+            ${order.advancePaymentDue ? `<div><span>Advance Paid/Due:</span><b>${escapeHtml(money(order.advancePaymentDue))}</b></div>` : ''}
+            ${order.codRemainingDue ? `<div><span>COD on Delivery:</span><b>${escapeHtml(money(order.codRemainingDue))}</b></div>` : ''}
+            <div class="grand"><span>Total Amount:</span><b>${escapeHtml(money(order.total))}</b></div>
           </div>
-          <p class="address"><b>Delivery address:</b> ${escapeHtml(order.customer.address)}</p>
-          <p class="total"><b>Order total:</b> Rs. ${escapeHtml(order.total.toLocaleString())}</p>
-          <footer>Pack this product securely. This merchant slip is not a carrier-issued shipping label.</footer>
+          <footer>
+            <span><b>Status:</b> ${escapeHtml((order.orderStatus || '').toUpperCase())}</span>
+            <span><b>Remark:</b> ${escapeHtml(order.notes || (order.courierStatusNote || 'Must call before delivery'))}</span>
+            <span class="ref">Ref #${escapeHtml(order.id)} • Merchant invoice slip</span>
+          </footer>
         </section>`;
     }).join('');
 
     printWindow.document.open();
     printWindow.document.write(`<!doctype html>
-      <html><head><title>Order ${escapeHtml(order.id)} product slips</title>
+      <html><head><title>Order invoice slips</title>
       <style>
-        @page { size: A4; margin: 14mm; }
+        @page { size: A4; margin: 6mm; }
         * { box-sizing: border-box; }
-        body { margin: 0; color: #1c1917; font: 14px Arial, sans-serif; }
-        .slip { min-height: 260mm; padding: 8mm 4mm; page-break-after: always; }
-        .slip:last-child { page-break-after: auto; }
-        header { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:3px solid #b7791f; font-weight:700; }
-        header div { display:flex; align-items:center; gap:12px; }
-        header span { font-size:20px; letter-spacing:.04em; }
-        header strong { color:#7c2d12; font-size:12px; }
-        h1 { margin:26px 0 18px; font-size:26px; }
-        .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
-        p { line-height:1.55; margin:8px 0; }
-        .address { margin-top:16px; padding:14px; background:#f5f5f4; }
-        .total { text-align:right; font-size:18px; margin-top:22px; }
-        footer { margin-top:50px; border-top:1px solid #d6d3d1; padding-top:12px; color:#57534e; font-size:11px; }
-        @media print { .slip { break-after:page; } .slip:last-child { break-after:auto; } }
+        body { margin: 0; color: #111827; font: 11px Arial, sans-serif; }
+        .slip { height: 139mm; border: 1.5px solid #111827; margin: 0 0 2mm; padding: 3mm; display: flex; flex-direction: column; page-break-inside: avoid; break-inside: avoid; overflow: hidden; }
+        .slip:nth-child(2n) { margin-bottom: 0; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px solid #b45309; padding-bottom: 2mm; }
+        .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+        .title { font-size: 10px; letter-spacing: .08em; font-weight: 700; color: #7c2d12; }
+        .no { text-align: right; font-weight: 700; font-size: 11px; }
+        .muted { color: #57534e; font-weight: 400; font-size: 9px; }
+        table { width: 100%; border-collapse: collapse; }
+        .info { margin-top: 2mm; }
+        .info td { width: 33.33%; border: 1px solid #44403c; padding: 1.5mm 2mm; vertical-align: top; font-size: 9.5px; line-height: 1.35; }
+        .info .head { font-weight: 700; text-align: center; border-bottom: 1px solid #a8a29e; margin-bottom: 1mm; padding-bottom: .6mm; text-transform: uppercase; font-size: 9px; }
+        .items { margin-top: 2mm; }
+        .items th, .items td { border: 1px solid #44403c; padding: 1.2mm 1.6mm; font-size: 9.5px; }
+        .items th { background: #f5f5f4; text-transform: uppercase; font-size: 8.5px; }
+        .c { text-align: center; } .r { text-align: right; }
+        .totals { margin-top: 1.5mm; margin-left: auto; width: 62mm; font-size: 10px; }
+        .totals div { display: flex; justify-content: space-between; padding: .4mm 0; }
+        .totals .grand { border-top: 1px solid #111827; margin-top: .8mm; padding-top: .8mm; font-size: 12px; }
+        footer { margin-top: auto; border-top: 1px solid #a8a29e; padding-top: 1mm; display: flex; flex-wrap: wrap; gap: 2mm 5mm; font-size: 8.5px; color: #44403c; }
+        footer .ref { margin-left: auto; }
+        @media print { .slip { break-inside: avoid; } }
       </style></head><body>${slips}</body></html>`);
     printWindow.document.close();
     printWindow.focus();
@@ -862,7 +955,7 @@ export class AdminOrdersComponent implements OnDestroy {
 
     try {
       const result = await this.whatsapp.shareOrderWithImages(order, {
-        message: this.whatsapp.generateStatusWhatsAppMessage(order),
+        message: this.whatsapp.generateInvoiceWhatsAppMessage(order),
         includePaymentProof: this.includeProofForShare(order)
       });
 

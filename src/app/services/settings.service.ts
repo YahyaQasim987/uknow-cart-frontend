@@ -8,6 +8,8 @@ export interface StoreSettings {
   legalBusinessName: string;
   taxRegistrationNumber: string; // NTN / STRN
   storeLogoUrl: string;
+  storeLogoLightUrl?: string;
+  storeLogoDarkUrl?: string;
   brandAccentColor: string;
 
   // 2. Contact Information (رابطہ کی معلومات)
@@ -108,6 +110,8 @@ const DEFAULT_SETTINGS: StoreSettings = {
   legalBusinessName: 'U-KNOW CART Pvt. Ltd.',
   taxRegistrationNumber: 'STRN-7492841-9 / NTN: 948201-1',
   storeLogoUrl: '',
+  storeLogoLightUrl: '',
+  storeLogoDarkUrl: '',
   brandAccentColor: '#d97706',
 
   // 2. Contact Information

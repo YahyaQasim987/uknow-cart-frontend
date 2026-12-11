@@ -74,7 +74,10 @@ export class ShopPageComponent implements OnInit {
         queryParams,
         this.store.products(),
         this.store.categories(),
-        this.store.catalogMaxPrice()
+        this.store.catalogMaxPrice(),
+        this.store.catalogCategories().flatMap(category =>
+          (category.subCategories || []).map(sub => sub.name)
+        )
       );
 
       // Rehydrate store catalog signals from URL as source of truth

@@ -1,5 +1,5 @@
 <div class="relative pt-3 pb-6">
-  <div class="site-container space-y-6 2xl:space-y-8">
+  <div class="site-container space-y-5 lg:space-y-6 2xl:space-y-8">
     @if (allSlides().length > 0) {
     <!-- MOBILE ONLY: Stacked Cards Deck (JazzCash / Jazz World Offer Style: 'ak ke piche ak, thora mura hua') -->
     <div class="block sm:hidden select-none">
@@ -170,22 +170,31 @@
 
     </div>
 
-    <!-- TABLET & DESKTOP: Full-bleed cinematic banner (mobile keeps the stacked-card deck above) -->
+    <!-- ========================================================================= -->
+    <!-- iPAD & TABLET (640px – 1023px): Editorial Gallery Plinth                  -->
+    <!-- Unobstructed 16:10 centered artwork stage + sculpted luxury plinth below  -->
+    <!-- ========================================================================= -->
     <section
-      class="relative isolate hidden overflow-hidden rounded-3xl border border-stone-800/60 bg-stone-950 shadow-[0_30px_70px_-40px_rgba(20,10,6,0.8)] sm:block sm:h-[30rem] lg:h-[34rem] 2xl:h-[38rem]"
+      class="hidden sm:block lg:hidden relative overflow-hidden rounded-3xl border border-[#DFCFB2]/85 dark:border-amber-500/20 bg-linear-to-b from-[#FFFDF9] to-[#F5EFE3] dark:from-[#14110E] dark:to-[#0C0A09] shadow-[0_24px_65px_-28px_rgba(32,22,10,0.22)] dark:shadow-[0_28px_75px_-26px_rgba(0,0,0,0.88)] select-none"
+      [style.--slide-duration.ms]="store.carouselSettings().slideDuration || 6500"
+      (touchstart)="onTabletTouchStart($event)"
+      (touchend)="onTabletTouchEnd($event)"
       aria-roledescription="carousel"
+      aria-label="Featured Luxury Offers"
     >
-      <!-- Background slides -->
-      @for (slide of allSlides(); track slide.id; let idx = $index) {
-        <div
-          class="absolute inset-0 transition-opacity duration-700 ease-out"
-          [class.opacity-100]="currentSlide() === idx"
-          [class.opacity-0]="currentSlide() !== idx"
-          [class.pointer-events-none]="currentSlide() !== idx"
-          [attr.aria-hidden]="currentSlide() !== idx"
-        >
-          <picture>
-            <source media="(min-width: 1024px)" [srcset]="slide.desktopImage || slide.image">
+      <!-- Upper 16:10 Unobstructed Visual Stage -->
+      <div class="relative aspect-[16/10] w-full overflow-hidden bg-stone-950">
+        @for (slide of allSlides(); track slide.id; let idx = $index) {
+          <div
+            (click)="onSlideClick(slide)"
+            class="absolute inset-0 cursor-pointer transition-all duration-700 ease-out"
+            [class.opacity-100]="currentSlide() === idx"
+            [class.scale-100]="currentSlide() === idx"
+            [class.opacity-0]="currentSlide() !== idx"
+            [class.scale-[1.03]]="currentSlide() !== idx"
+            [class.pointer-events-none]="currentSlide() !== idx"
+            [attr.aria-hidden]="currentSlide() !== idx"
+          >
             <img
               [src]="slide.tabletImage || slide.image"
               [alt]="slide.title"
@@ -195,97 +204,147 @@
               referrerpolicy="no-referrer"
               class="h-full w-full object-cover object-center"
             />
-          </picture>
-        </div>
-      }
+          </div>
+        }
 
-      <!-- Readability overlays: bottom on tablet, left on desktop -->
-      <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-stone-950 via-stone-950/80 to-stone-950/15 md:hidden"></div>
-      <div class="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-stone-950 via-stone-950/75 to-stone-950/5 md:block"></div>
-      <div class="pointer-events-none absolute inset-0 hidden bg-linear-to-t from-stone-950/70 via-transparent to-transparent md:block"></div>
+        <!-- Minimal top scrim only so corner badges remain crisp without obscuring centered artwork -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-black/45 via-black/15 to-transparent"></div>
 
-      <!-- Decorative oversized slide number -->
-      <span class="pointer-events-none absolute right-5 top-3 select-none font-luxury-serif text-[6rem] leading-none text-white/5 lg:right-8 lg:text-[9rem]">
-        {{ (currentSlide() + 1).toString().padStart(2, '0') }}
-      </span>
-
-      <!-- Slide counter pill -->
-      @if (store.carouselSettings().showIndicators) {
-        <span class="absolute right-4 top-4 z-20 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 font-mono text-[0.625rem] font-semibold tracking-[0.16em] text-white/85 backdrop-blur-md tabular-nums sm:right-5 sm:top-5">
-          {{ (currentSlide() + 1).toString().padStart(2, '0') }}
-          <span class="text-white/40">/</span>
-          {{ allSlides().length.toString().padStart(2, '0') }}
-        </span>
-      }
-
-      <!-- Content -->
-      <div class="relative z-10 flex h-full w-full items-end md:items-center">
-        <div class="w-full min-w-0 p-5 sm:p-7 lg:p-10 2xl:p-12">
-          <div class="flex max-w-2xl min-w-0 flex-col gap-3 sm:gap-4">
-
-            <div class="flex min-w-0 flex-wrap items-center gap-2">
-              <span class="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-amber-300/30 bg-black/30 px-2.5 py-1 backdrop-blur-sm">
+        <!-- Top Floating Luxury Chrome -->
+        <div class="relative z-10 flex items-center justify-between gap-2 p-4">
+          <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+            @if (activeSlide().eyebrow) {
+              <span class="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-white/20 bg-stone-950/55 px-3 py-1 backdrop-blur-md shadow-xs">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-                <span class="truncate font-luxury-display text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-amber-200 sm:text-[0.625rem]">
+                <span class="truncate font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.18em] text-amber-200">
                   {{ activeSlide().eyebrow }}
                 </span>
               </span>
-              @if (activeSlide().badge) {
-                <span class="min-w-0 max-w-56 truncate rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-luxury-display text-[0.5625rem] uppercase tracking-[0.16em] text-white/75 backdrop-blur-sm">
-                  {{ activeSlide().badge }}
+            }
+            @if (activeSlide().badge) {
+              <span class="truncate rounded-full border border-amber-300/35 bg-amber-400/20 px-2.5 py-1 font-luxury-display text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                {{ activeSlide().badge }}
+              </span>
+            }
+          </div>
+
+          @if (store.carouselSettings().showIndicators) {
+            <div class="flex shrink-0 items-center gap-1.5">
+              @if (allSlides().length > 1 && store.carouselSettings().autoPlay) {
+                <button
+                  type="button"
+                  (click)="$event.stopPropagation(); toggleAutoPlay()"
+                  class="grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-stone-950/55 text-white/90 backdrop-blur-md transition-colors hover:border-amber-300/60 hover:text-amber-300 cursor-pointer"
+                  [attr.aria-label]="isAutoPlay() ? 'Pause slideshow' : 'Play slideshow'"
+                >
+                  @if (isAutoPlay()) {
+                    <svg class="h-2.5 w-2.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                    </svg>
+                  } @else {
+                    <svg class="h-2.5 w-2.5 translate-x-px" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  }
+                </button>
+              }
+              <span class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-stone-950/55 px-3 py-1 font-mono text-[0.625rem] font-semibold tracking-[0.16em] text-white/95 backdrop-blur-md tabular-nums">
+                <span class="text-amber-300">{{ formattedIndex(currentSlide()) }}</span>
+                <span class="text-white/40">/</span>
+                <span>{{ formattedIndex(allSlides().length - 1) }}</span>
+              </span>
+            </div>
+          }
+        </div>
+
+        <!-- Edge-tucked Frosted Arrows -->
+        @if (allSlides().length > 1 && store.carouselSettings().showArrows) {
+          <button
+            type="button"
+            (click)="$event.stopPropagation(); prevSlide()"
+            class="absolute left-3 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-stone-950/50 text-white backdrop-blur-md transition-all hover:border-amber-300 hover:bg-amber-400 hover:text-stone-950 active:scale-95 cursor-pointer shadow-lg"
+            aria-label="Previous slide"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            (click)="$event.stopPropagation(); nextSlide(true)"
+            class="absolute right-3 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-stone-950/50 text-white backdrop-blur-md transition-all hover:border-amber-300 hover:bg-amber-400 hover:text-stone-950 active:scale-95 cursor-pointer shadow-lg"
+            aria-label="Next slide"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        }
+      </div>
+
+      <!-- Lower Sculpted Editorial Plinth -->
+      <div class="relative border-t border-[#DFCFB2]/80 dark:border-amber-500/15 p-5 md:p-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <!-- Editorial Copy -->
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.22em] text-amber-800 dark:text-amber-400">
+                <span class="h-px w-4 bg-amber-700/60 dark:bg-amber-400/60"></span>
+                <span>{{ slideTagLabel(activeSlide()) }}</span>
+              </span>
+              @if (activeSlide().isProductBanner && discountPercent(activeSlide()) > 0) {
+                <span class="inline-flex items-center rounded-full border border-emerald-600/25 bg-emerald-500/12 px-2 py-0.5 text-[0.5625rem] font-bold uppercase tracking-[0.12em] text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300">
+                  Save {{ discountPercent(activeSlide()) }}%
                 </span>
               }
             </div>
 
-            <h1 class="line-clamp-3 font-luxury-serif text-[1.75rem] leading-[1.08] tracking-[-0.01em] text-white sm:text-[2.1rem] lg:text-[2.7rem] 2xl:text-[3.1rem]">
+            <h2 class="line-clamp-2 font-luxury-serif text-[1.6rem] font-medium leading-[1.1] tracking-[-0.015em] text-stone-950 dark:text-stone-50 md:text-[1.85rem]">
               {{ activeSlide().title }}
-            </h1>
+            </h2>
 
-            <p class="line-clamp-2 max-w-xl font-luxury-body text-[0.75rem] font-light leading-relaxed text-stone-200/85 sm:text-[0.8125rem] lg:text-sm">
+            <p class="line-clamp-2 max-w-xl font-luxury-body text-xs font-light leading-relaxed text-stone-600 dark:text-stone-300/85 md:text-[0.8125rem]">
               {{ activeSlide().subtitle }}
             </p>
+          </div>
 
-            <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-              @if (activeSlide().isProductBanner && activeSlide().price) {
-                <span class="font-mono text-lg font-semibold text-white tabular-nums sm:text-xl lg:text-2xl">
+          <!-- Price & Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 md:flex-col md:items-end md:shrink-0">
+            @if (activeSlide().isProductBanner && activeSlide().price) {
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-xl font-bold tracking-tight text-stone-950 dark:text-amber-300 tabular-nums">
                   {{ store.formatPrice(activeSlide().price!) }}
                 </span>
                 @if (activeSlide().originalPrice && activeSlide().originalPrice! > activeSlide().price!) {
-                  <span class="font-mono text-[0.6875rem] text-stone-400 line-through">
+                  <span class="font-mono text-xs text-stone-400 dark:text-stone-500 line-through tabular-nums">
                     {{ store.formatPrice(activeSlide().originalPrice!) }}
                   </span>
                 }
-                @if (discountPercent(activeSlide()) > 0) {
-                  <span class="inline-flex shrink-0 items-center rounded-full bg-emerald-500/20 px-2 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-emerald-300">
-                    Save {{ discountPercent(activeSlide()) }}%
-                  </span>
-                }
-              } @else if (activeSlide().accentLabel) {
-                <span class="inline-flex min-w-0 max-w-full items-center truncate rounded-full border border-amber-300/30 bg-amber-400/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-200">
-                  {{ activeSlide().accentLabel }}
-                </span>
-              }
-            </div>
+              </div>
+            } @else if (activeSlide().accentLabel) {
+              <span class="inline-flex items-center rounded-full border border-amber-700/25 bg-amber-500/10 px-3 py-1 font-mono text-xs font-semibold text-amber-900 dark:border-amber-400/30 dark:text-amber-200">
+                {{ activeSlide().accentLabel }}
+              </span>
+            }
 
-            <div class="flex min-w-0 flex-wrap items-center gap-2 pt-1">
+            <div class="flex items-center gap-2">
               @if (activeSlide().isProductBanner && activeSlide().product) {
                 <button
                   type="button"
                   (click)="orderNow(activeSlide().product!)"
-                  id="hero-order-now-btn"
-                  class="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-amber-400 px-4 py-2.5 font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.16em] text-stone-950 transition-all hover:bg-amber-300 active:scale-[0.98] cursor-pointer sm:px-5 sm:text-[0.6875rem]"
+                  id="tablet-hero-order-now-btn"
+                  class="luxury-cta-sheen group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-stone-950 px-5 py-2.5 font-luxury-display text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-amber-200 shadow-md transition-all hover:bg-stone-800 active:scale-[0.98] dark:bg-linear-to-r dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 dark:text-stone-950 cursor-pointer"
                 >
                   <span>Order Now</span>
-                  <svg class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
-
                 <button
                   type="button"
                   (click)="openProductDetail(activeSlide().product!)"
-                  id="hero-banner-view-details-btn"
-                  class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/5 px-4 py-2.5 font-luxury-display text-[0.625rem] uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white cursor-pointer sm:text-[0.6875rem]"
+                  id="tablet-hero-view-details-btn"
+                  class="inline-flex items-center whitespace-nowrap rounded-full border border-stone-300/90 bg-white/70 px-4 py-2.5 font-luxury-display text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-stone-900 transition-colors hover:border-amber-700/60 dark:border-white/20 dark:bg-white/5 dark:text-stone-100 dark:hover:border-amber-400/50 cursor-pointer"
                 >
                   <span>View Details</span>
                 </button>
@@ -293,79 +352,399 @@
                 <button
                   type="button"
                   (click)="onSlideClick(activeSlide())"
-                  id="hero-view-collection-btn"
-                  class="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2.5 font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.16em] text-stone-950 transition-all hover:bg-amber-300 active:scale-[0.98] cursor-pointer sm:px-5 sm:text-[0.6875rem]"
+                  id="tablet-hero-view-collection-btn"
+                  class="luxury-cta-sheen group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-stone-950 px-5 py-2.5 font-luxury-display text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-amber-200 shadow-md transition-all hover:bg-stone-800 active:scale-[0.98] dark:bg-linear-to-r dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 dark:text-stone-950 cursor-pointer"
                 >
                   <span>{{ activeSlide().buttonText }}</span>
-                  <svg class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </button>
-
                 <button
                   type="button"
                   (click)="openTestimonials()"
-                  id="hero-client-reviews-luxury-btn"
-                  class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/5 px-3 py-2.5 font-luxury-display text-[0.625rem] uppercase tracking-[0.14em] text-stone-200 backdrop-blur-sm transition-colors hover:text-white cursor-pointer"
+                  id="tablet-hero-client-reviews-btn"
+                  class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300/90 bg-white/70 px-3.5 py-2.5 font-luxury-display text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-stone-800 transition-colors hover:border-amber-700/60 dark:border-white/20 dark:bg-white/5 dark:text-stone-200 cursor-pointer"
                 >
-                  <svg class="h-3 w-3 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L5 12l5.714-2.286L13 3z" />
-                  </svg>
                   <span>Testimonials</span>
                 </button>
               }
             </div>
+          </div>
+        </div>
 
-            <!-- Slide controls -->
-            <div class="flex min-w-0 items-center gap-3 pt-2 sm:pt-3">
-              <div class="flex min-w-0 flex-1 items-center gap-1.5">
-                @for (slide of allSlides(); track slide.id; let idx = $index) {
-                  <button
-                    type="button"
-                    (click)="goToSlide(idx)"
-                    class="group relative h-1.5 min-w-2 flex-1 overflow-hidden rounded-full bg-white/20 transition-colors cursor-pointer"
-                    [attr.aria-label]="'Go to slide ' + (idx + 1)"
-                    [attr.aria-current]="currentSlide() === idx ? 'true' : null"
-                  >
-                    <span
-                      class="absolute inset-0 rounded-full transition-opacity"
-                      [class.bg-amber-400]="currentSlide() === idx"
-                      [class.opacity-100]="currentSlide() === idx"
-                      [class.opacity-0]="currentSlide() !== idx"
-                    ></span>
-                  </button>
+        <!-- Tablet Interactive Lookbook Thumbnail Strip -->
+        @if (allSlides().length > 1 && store.carouselSettings().showIndicators) {
+          <div
+            #tabletRail
+            class="mt-4 flex items-center gap-2 overflow-x-auto border-t border-stone-200/80 pt-3.5 no-scrollbar dark:border-stone-800/80"
+          >
+            @for (slide of allSlides(); track slide.id; let idx = $index) {
+              @let isCurrent = currentSlide() === idx;
+              <button
+                type="button"
+                (click)="goToSlide(idx)"
+                class="relative flex shrink-0 items-center gap-2.5 overflow-hidden rounded-xl border px-2.5 py-1.5 text-left transition-all cursor-pointer"
+                [class.min-w-44]="true"
+                [class.max-w-52]="true"
+                [class.border-amber-600/50]="isCurrent"
+                [class.bg-amber-500/10]="isCurrent"
+                [class.dark:border-amber-400/50]="isCurrent"
+                [class.dark:bg-amber-400/10]="isCurrent"
+                [class.border-stone-200/80]="!isCurrent"
+                [class.bg-white/60]="!isCurrent"
+                [class.hover:border-stone-300]="!isCurrent"
+                [class.dark:border-stone-800]="!isCurrent"
+                [class.dark:bg-stone-900/60]="!isCurrent"
+                [attr.aria-current]="isCurrent ? 'true' : null"
+              >
+                @if (isCurrent && store.carouselSettings().autoPlay) {
+                  <span
+                    class="hero-progress-fill pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-amber-600 via-amber-400 to-amber-500"
+                    [class.is-paused]="!isAutoPlayRunning()"
+                  ></span>
                 }
-              </div>
-
-              @if (store.carouselSettings().showArrows) {
-                <div class="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    (click)="prevSlide()"
-                    class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white cursor-pointer"
-                    aria-label="Previous slide"
+                <img
+                  [src]="slide.tabletImage || slide.image"
+                  [alt]="slide.title"
+                  referrerpolicy="no-referrer"
+                  class="h-8 w-8 shrink-0 rounded-lg border border-stone-200/80 object-cover dark:border-white/10"
+                  loading="lazy"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1 text-[0.5625rem] font-mono font-bold uppercase tracking-wider"
+                    [class.text-amber-800]="isCurrent"
+                    [class.dark:text-amber-300]="isCurrent"
+                    [class.text-stone-400]="!isCurrent"
+                    [class.dark:text-stone-500]="!isCurrent"
                   >
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="nextSlide()"
-                    class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/25 text-white/80 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white cursor-pointer"
-                    aria-label="Next slide"
-                  >
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </button>
+                    <span>{{ formattedIndex(idx) }}</span>
+                    <span>·</span>
+                    <span class="truncate font-luxury-display">{{ slideTagLabel(slide) }}</span>
+                  </div>
+                  <div class="truncate text-[0.6875rem] font-semibold text-stone-900 dark:text-stone-100">
+                    {{ slide.title }}
+                  </div>
                 </div>
-              }
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- COMPUTER & DESKTOP (>= 1024px): Architectural Atelier Split-Stage         -->
+    <!-- Editorial Atelier Column (Left) + Pure 16:9 Cinema Frame (Right) + Rail   -->
+    <!-- ========================================================================= -->
+    <section
+      class="hidden lg:block relative overflow-hidden rounded-[1.85rem] xl:rounded-[2.25rem] border border-[#DFCFB2]/85 dark:border-amber-500/20 bg-linear-to-br from-[#FFFDF9] via-[#FAF5EB] to-[#EFE5D4] dark:from-[#0C0A09] dark:via-[#14110E] dark:to-[#1B150E] shadow-[0_32px_90px_-34px_rgba(32,22,10,0.22),0_6px_24px_-8px_rgba(180,130,45,0.08)] dark:shadow-[0_36px_100px_-30px_rgba(0,0,0,0.9)] select-none"
+      [style.--slide-duration.ms]="store.carouselSettings().slideDuration || 6500"
+      (mouseenter)="onBannerMouseEnter()"
+      (mouseleave)="onBannerMouseLeave()"
+      aria-roledescription="carousel"
+      aria-label="Featured Maison Showcase"
+    >
+      <!-- Subtle Ambient Glow Behind Editorial Atelier -->
+      <div class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-amber-400/15 blur-3xl dark:bg-amber-500/10"></div>
+      <div class="pointer-events-none absolute bottom-10 left-1/4 h-56 w-56 rounded-full bg-amber-300/10 blur-3xl dark:bg-amber-400/5"></div>
+
+      <!-- Main Architectural 2-Zone Stage -->
+      <div class="relative z-10 grid grid-cols-[minmax(360px,40%)_1fr] xl:grid-cols-[minmax(420px,39%)_1fr] items-stretch">
+
+        <!-- LEFT ZONE: Editorial Atelier Typography, Pricing & Luxury CTAs -->
+        <div class="relative flex flex-col justify-between gap-4 p-7 xl:p-10 2xl:p-12">
+
+          <!-- Top Eyebrow & Tier Pill -->
+          <div class="flex min-w-0 flex-wrap items-center gap-2">
+            @if (activeSlide().eyebrow) {
+              <span class="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-amber-700/25 bg-white/80 px-3 py-1 backdrop-blur-sm shadow-2xs dark:border-amber-400/25 dark:bg-white/5">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-400"></span>
+                <span class="truncate font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.2em] text-amber-900 dark:text-amber-300">
+                  {{ activeSlide().eyebrow }}
+                </span>
+              </span>
+            }
+            @if (activeSlide().badge) {
+              <span class="min-w-0 max-w-52 truncate rounded-full border border-stone-300/80 bg-stone-900/5 px-2.5 py-1 font-luxury-display text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-stone-700 dark:border-white/15 dark:bg-white/5 dark:text-stone-300">
+                {{ activeSlide().badge }}
+              </span>
+            }
+          </div>
+
+          <!-- Center Editorial Headline & Price Plinth -->
+          <div class="my-auto space-y-3.5 xl:space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="h-px w-7 bg-amber-700/60 dark:bg-amber-400/60"></span>
+              <span class="truncate font-luxury-display text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400">
+                {{ slideTagLabel(activeSlide()) }}
+              </span>
             </div>
 
+            <h1 class="line-clamp-3 font-luxury-serif text-[2rem] font-medium leading-[1.06] tracking-[-0.02em] text-stone-950 dark:text-stone-50 xl:text-[2.45rem] 2xl:text-[2.95rem]">
+              {{ activeSlide().title }}
+            </h1>
+
+            <p class="line-clamp-2 max-w-md font-luxury-body text-xs font-light leading-relaxed text-stone-600 dark:text-stone-300/85 xl:text-sm">
+              {{ activeSlide().subtitle }}
+            </p>
+
+            <!-- Price / Editorial Accent Plinth -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1">
+              @if (activeSlide().isProductBanner && activeSlide().price) {
+                <span class="font-mono text-xl font-bold tracking-tight text-stone-950 dark:text-amber-300 tabular-nums xl:text-2xl">
+                  {{ store.formatPrice(activeSlide().price!) }}
+                </span>
+                @if (activeSlide().originalPrice && activeSlide().originalPrice! > activeSlide().price!) {
+                  <span class="font-mono text-xs text-stone-400 dark:text-stone-500 line-through tabular-nums xl:text-sm">
+                    {{ store.formatPrice(activeSlide().originalPrice!) }}
+                  </span>
+                }
+                @if (discountPercent(activeSlide()) > 0) {
+                  <span class="inline-flex shrink-0 items-center rounded-full border border-emerald-600/25 bg-emerald-500/12 px-2.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300">
+                    Save {{ discountPercent(activeSlide()) }}%
+                  </span>
+                }
+              } @else if (activeSlide().accentLabel) {
+                <span class="inline-flex min-w-0 max-w-full items-center truncate rounded-full border border-amber-700/25 bg-amber-500/10 px-3 py-1 font-mono text-xs font-semibold text-amber-900 dark:border-amber-400/30 dark:text-amber-200">
+                  {{ activeSlide().accentLabel }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- Bottom Primary & Secondary Luxury CTAs -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            @if (activeSlide().isProductBanner && activeSlide().product) {
+              <button
+                type="button"
+                (click)="orderNow(activeSlide().product!)"
+                id="hero-order-now-btn"
+                class="luxury-cta-sheen group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-stone-950 px-5 py-3 font-luxury-display text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-amber-200 shadow-[0_14px_30px_-14px_rgba(20,16,10,0.65)] transition-all hover:bg-stone-800 active:scale-[0.98] dark:bg-linear-to-r dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 dark:text-stone-950 dark:shadow-[0_14px_32px_-12px_rgba(245,158,11,0.45)] cursor-pointer xl:px-6"
+              >
+                <span>Order Now</span>
+                <svg class="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                (click)="openProductDetail(activeSlide().product!)"
+                id="hero-banner-view-details-btn"
+                class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-stone-300/90 bg-white/75 px-5 py-3 font-luxury-display text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-stone-900 backdrop-blur-sm transition-all hover:border-amber-700/60 hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-stone-100 dark:hover:border-amber-400/60 dark:hover:bg-white/10 cursor-pointer"
+              >
+                <span>View Details</span>
+              </button>
+            } @else {
+              <button
+                type="button"
+                (click)="onSlideClick(activeSlide())"
+                id="hero-view-collection-btn"
+                class="luxury-cta-sheen group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-stone-950 px-5 py-3 font-luxury-display text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-amber-200 shadow-[0_14px_30px_-14px_rgba(20,16,10,0.65)] transition-all hover:bg-stone-800 active:scale-[0.98] dark:bg-linear-to-r dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 dark:text-stone-950 dark:shadow-[0_14px_32px_-12px_rgba(245,158,11,0.45)] cursor-pointer xl:px-6"
+              >
+                <span>{{ activeSlide().buttonText }}</span>
+                <svg class="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                (click)="openTestimonials()"
+                id="hero-client-reviews-luxury-btn"
+                class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300/90 bg-white/75 px-4 py-3 font-luxury-display text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-stone-800 backdrop-blur-sm transition-all hover:border-amber-700/60 hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-stone-200 dark:hover:border-amber-400/60 cursor-pointer"
+              >
+                <svg class="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L5 12l5.714-2.286L13 3z" />
+                </svg>
+                <span>Testimonials</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- RIGHT ZONE: Unobstructed 16:9 Cinema Showcase Frame -->
+        <div class="relative flex p-3 pl-0 xl:p-4 xl:pl-0">
+          <div class="group/cinema relative min-h-[24rem] w-full overflow-hidden rounded-[1.35rem] bg-stone-950 ring-1 ring-stone-900/10 shadow-[0_20px_48px_-22px_rgba(16,12,8,0.5)] xl:min-h-[27.5rem] xl:rounded-[1.65rem] 2xl:min-h-[32rem] dark:ring-amber-200/15">
+            @for (slide of allSlides(); track slide.id; let idx = $index) {
+              <div
+                (click)="onSlideClick(slide)"
+                class="absolute inset-0 cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                [class.opacity-100]="currentSlide() === idx"
+                [class.scale-100]="currentSlide() === idx"
+                [class.opacity-0]="currentSlide() !== idx"
+                [class.scale-[1.035]]="currentSlide() !== idx"
+                [class.pointer-events-none]="currentSlide() !== idx"
+                [attr.aria-hidden]="currentSlide() !== idx"
+              >
+                <img
+                  [src]="slide.desktopImage || slide.image"
+                  [alt]="slide.title"
+                  [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
+                  [attr.fetchpriority]="idx === 0 ? 'high' : 'low'"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover/cinema:scale-[1.02]"
+                />
+              </div>
+            }
+
+            <!-- Minimal bottom edge scrim ONLY so floating bottom signature pill stays crisp -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/55 via-black/15 to-transparent"></div>
+
+            <!-- Top-Right Frosted Index & Autoplay Pill -->
+            @if (store.carouselSettings().showIndicators) {
+              <div class="absolute right-3.5 top-3.5 z-20 flex items-center gap-1.5">
+                @if (allSlides().length > 1 && store.carouselSettings().autoPlay) {
+                  <button
+                    type="button"
+                    (click)="$event.stopPropagation(); toggleAutoPlay()"
+                    class="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-stone-950/50 text-white/90 backdrop-blur-md transition-colors hover:border-amber-300/60 hover:text-amber-300 cursor-pointer"
+                    [attr.aria-label]="isAutoPlay() ? 'Pause slideshow' : 'Play slideshow'"
+                    [title]="isAutoPlay() ? 'Pause rotation' : 'Resume rotation'"
+                  >
+                    @if (isAutoPlay()) {
+                      <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                      </svg>
+                    } @else {
+                      <svg class="h-3 w-3 translate-x-px" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    }
+                  </button>
+                }
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-stone-950/50 px-3 py-1.5 font-mono text-[0.6875rem] font-semibold tracking-[0.16em] text-white backdrop-blur-md tabular-nums">
+                  <span class="h-1.5 w-1.5 rounded-full bg-amber-400" [class.animate-pulse]="isAutoPlayRunning()"></span>
+                  <span class="text-amber-300">{{ formattedIndex(currentSlide()) }}</span>
+                  <span class="text-white/40">/</span>
+                  <span>{{ formattedIndex(allSlides().length - 1) }}</span>
+                </span>
+              </div>
+            }
+
+            <!-- Bottom-Left Frosted Signature Pill -->
+            <button
+              type="button"
+              (click)="onSlideClick(activeSlide())"
+              class="absolute bottom-3.5 left-3.5 z-20 inline-flex max-w-[65%] items-center gap-2 rounded-full border border-white/20 bg-stone-950/55 px-3.5 py-1.5 text-left text-white backdrop-blur-md transition-all hover:border-amber-300/60 hover:bg-stone-950/75 cursor-pointer"
+            >
+              <span class="text-[0.625rem] leading-none text-amber-300">✦</span>
+              <span class="truncate font-luxury-display text-[0.625rem] leading-none uppercase tracking-[0.18em] text-white/95">
+                {{ slideTagLabel(activeSlide()) }}
+              </span>
+              <span class="leading-none text-white/40">·</span>
+              <span class="shrink-0 font-luxury-body text-[0.6875rem] font-medium leading-none text-amber-200">
+                Inspect →
+              </span>
+            </button>
+
+            <!-- Bottom-Right Sculpted Circular Prev / Next Controls -->
+            @if (allSlides().length > 1 && store.carouselSettings().showArrows) {
+              <div class="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="$event.stopPropagation(); prevSlide()"
+                  class="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-stone-950/50 text-white backdrop-blur-md transition-all hover:border-amber-300 hover:bg-amber-400 hover:text-stone-950 active:scale-95 cursor-pointer shadow-lg"
+                  aria-label="Previous slide"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  (click)="$event.stopPropagation(); nextSlide(true)"
+                  class="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-stone-950/50 text-white backdrop-blur-md transition-all hover:border-amber-300 hover:bg-amber-400 hover:text-stone-950 active:scale-95 cursor-pointer shadow-lg"
+                  aria-label="Next slide"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            }
           </div>
         </div>
       </div>
+
+      <!-- Integrated Bottom Lookbook Selector Rail -->
+      @if (allSlides().length > 1 && store.carouselSettings().showIndicators) {
+        <div class="relative z-10 border-t border-[#DFCFB2]/70 bg-white/60 px-3 py-2.5 backdrop-blur-md dark:border-amber-500/15 dark:bg-black/45 xl:px-4">
+          <div
+            #desktopRail
+            class="flex items-stretch gap-1.5 overflow-x-auto no-scrollbar"
+          >
+            @for (slide of allSlides(); track slide.id; let idx = $index) {
+              @let isCurrent = currentSlide() === idx;
+              <button
+                type="button"
+                (click)="goToSlide(idx)"
+                class="group/tab relative flex min-w-36 flex-1 items-center gap-2 overflow-hidden rounded-xl border px-2 py-1.5 text-left transition-all cursor-pointer"
+                [class.xl:min-w-0]="allSlides().length <= 8"
+                [class.border-amber-700/45]="isCurrent"
+                [class.bg-white]="isCurrent"
+                [class.shadow-xs]="isCurrent"
+                [class.dark:border-amber-400/50]="isCurrent"
+                [class.dark:bg-stone-900]="isCurrent"
+                [class.border-transparent]="!isCurrent"
+                [class.bg-stone-950/[0.03]]="!isCurrent"
+                [class.hover:bg-white/80]="!isCurrent"
+                [class.hover:border-stone-300/70]="!isCurrent"
+                [class.dark:bg-white/[0.03]]="!isCurrent"
+                [class.dark:hover:bg-white/[0.07]]="!isCurrent"
+                [attr.aria-label]="'Go to slide ' + (idx + 1) + ': ' + slide.title"
+                [attr.aria-current]="isCurrent ? 'true' : null"
+              >
+                <!-- Animated Top Gold Progress Line on Active Slide -->
+                @if (isCurrent && store.carouselSettings().autoPlay) {
+                  <span
+                    class="hero-progress-fill pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-amber-600 via-amber-400 to-amber-500"
+                    [class.is-paused]="!isAutoPlayRunning()"
+                  ></span>
+                }
+
+                <img
+                  [src]="slide.desktopImage || slide.image"
+                  [alt]="slide.title"
+                  referrerpolicy="no-referrer"
+                  class="h-8 w-8 shrink-0 rounded-lg border object-cover transition-transform duration-300 group-hover/tab:scale-105"
+                  [class.border-amber-600/40]="isCurrent"
+                  [class.border-stone-300/70]="!isCurrent"
+                  [class.dark:border-amber-400/40]="isCurrent"
+                  [class.dark:border-white/10]="!isCurrent"
+                  loading="lazy"
+                />
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1 text-[0.5625rem] font-mono font-bold uppercase tracking-wider"
+                    [class.text-amber-800]="isCurrent"
+                    [class.dark:text-amber-300]="isCurrent"
+                    [class.text-stone-400]="!isCurrent"
+                    [class.dark:text-stone-500]="!isCurrent"
+                  >
+                    <span>{{ formattedIndex(idx) }}</span>
+                    <span>·</span>
+                    <span class="truncate font-luxury-display">{{ slideTagLabel(slide) }}</span>
+                  </div>
+                  <div
+                    class="truncate text-[0.6875rem] font-semibold transition-colors"
+                    [class.text-stone-950]="isCurrent"
+                    [class.dark:text-stone-50]="isCurrent"
+                    [class.text-stone-600]="!isCurrent"
+                    [class.group-hover/tab:text-stone-950]="!isCurrent"
+                    [class.dark:text-stone-300]="!isCurrent"
+                    [class.dark:group-hover/tab:text-white]="!isCurrent"
+                  >
+                    {{ slide.title }}
+                  </div>
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      }
     </section>
 
     <!-- Mobile-only Trust Assurances Strip -->
@@ -383,6 +762,54 @@
           </div>
         }
       </div>
+    </div>
+
+    <!-- Tablet & Desktop Luxury Maison Assurances Strip -->
+    <div class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-[#DFCFB2]/75 bg-white/75 px-4 py-3 backdrop-blur-md shadow-2xs dark:border-stone-800/90 dark:bg-stone-900/75">
+      @for (trust of activeTrustIndicators(); track trust.id) {
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-amber-600/20 bg-amber-500/10 text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300">
+            @switch (trust.icon) {
+              @case ('clock') {
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                </svg>
+              }
+              @case ('gem') {
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12l4 6-10 10L2 10l4-6z" />
+                </svg>
+              }
+              @case ('truck') {
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7v-6zM7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                </svg>
+              }
+              @case ('headset') {
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 0116 0v4a2 2 0 01-2 2h-1v-6h3M4 13v4a2 2 0 002 2h1v-6H4" />
+                </svg>
+              }
+              @default {
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              }
+            }
+          </div>
+          <div class="min-w-0">
+            <div class="truncate font-luxury-display text-[0.625rem] font-bold uppercase tracking-[0.14em] text-stone-900 dark:text-stone-100">
+              {{ trust.title }}
+            </div>
+            @if (trust.subtitle) {
+              <div class="truncate text-[0.6875rem] font-light text-stone-500 dark:text-stone-400">
+                {{ trust.subtitle }}
+              </div>
+            }
+          </div>
+        </div>
+      }
     </div>
     }
     } @else if (showHeroSkeleton()) {
@@ -449,35 +876,57 @@
         </div>
       </div>
 
-      <!-- 2. TABLET & DESKTOP HERO SKELETON (sm+) -->
-      <div class="hidden sm:block relative overflow-hidden rounded-3xl border border-stone-800/60 bg-stone-950 animate-pulse sm:h-[30rem] lg:h-[34rem] 2xl:h-[38rem]">
-        <div class="absolute inset-0 bg-linear-to-br from-stone-800 via-stone-900 to-stone-950"></div>
-        <div class="absolute inset-0 bg-linear-to-r from-stone-950 via-stone-950/75 to-transparent"></div>
-
-        <div class="relative flex h-full w-full items-end md:items-center">
-          <div class="w-full p-5 sm:p-7 lg:p-10 2xl:p-12">
-            <div class="flex max-w-2xl flex-col gap-3 sm:gap-4">
-              <span class="block h-6 w-36 rounded-full border border-amber-500/25 bg-amber-500/10"></span>
-              <div class="h-8 w-11/12 rounded-lg bg-stone-800"></div>
-              <div class="h-8 w-2/3 rounded-lg bg-stone-800/70"></div>
-              <div class="h-3 w-5/6 rounded-full bg-stone-800/60"></div>
-              <div class="h-3 w-1/2 rounded-full bg-stone-800/50"></div>
-              <div class="h-6 w-32 rounded-full bg-amber-500/25"></div>
-              <div class="flex flex-wrap items-center gap-2 pt-1">
-                <span class="h-9 w-32 rounded-full bg-amber-500/30"></span>
-                <span class="h-9 w-28 rounded-full border border-stone-700"></span>
-              </div>
-              <div class="flex items-center gap-1.5 pt-2">
-                @for (dot of heroSkeletonDots(); track dot) {
-                  <span class="h-1.5 flex-1 rounded-full bg-stone-800"></span>
-                }
-              </div>
+      <!-- 2. TABLET HERO SKELETON (sm to < lg) -->
+      <div class="hidden sm:block lg:hidden overflow-hidden rounded-3xl border border-[#DFCFB2]/70 dark:border-stone-800 bg-[#FAF5EB] dark:bg-stone-900 animate-pulse">
+        <div class="aspect-[16/10] w-full bg-stone-300/70 dark:bg-stone-800/80 p-4 flex justify-between items-start">
+          <span class="h-6 w-32 rounded-full bg-stone-400/40 dark:bg-stone-700"></span>
+          <span class="h-6 w-16 rounded-full bg-stone-400/40 dark:bg-stone-700"></span>
+        </div>
+        <div class="p-5 md:p-6 space-y-3 border-t border-stone-200 dark:border-stone-800">
+          <div class="h-3 w-28 rounded-full bg-amber-400/35"></div>
+          <div class="h-7 w-3/4 rounded-lg bg-stone-300/80 dark:bg-stone-800"></div>
+          <div class="h-3 w-5/6 rounded-full bg-stone-200 dark:bg-stone-800/70"></div>
+          <div class="flex items-center justify-between pt-2">
+            <span class="h-6 w-28 rounded-lg bg-stone-300/80 dark:bg-stone-800"></span>
+            <div class="flex gap-2">
+              <span class="h-9 w-28 rounded-full bg-stone-300/90 dark:bg-amber-500/30"></span>
+              <span class="h-9 w-24 rounded-full bg-stone-200 dark:bg-stone-800"></span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. MOBILE TRUST STRIP SKELETON -->
+      <!-- 3. DESKTOP HERO SKELETON (lg+) -->
+      <div class="hidden lg:block overflow-hidden rounded-[1.85rem] xl:rounded-[2.25rem] border border-[#DFCFB2]/75 dark:border-stone-800 bg-[#FAF5EB] dark:bg-stone-950 animate-pulse">
+        <div class="grid grid-cols-[minmax(360px,40%)_1fr] xl:grid-cols-[minmax(420px,39%)_1fr]">
+          <div class="flex flex-col justify-between p-7 xl:p-10 2xl:p-12 space-y-5">
+            <span class="h-6 w-36 rounded-full bg-amber-400/25"></span>
+            <div class="space-y-3">
+              <span class="block h-3 w-28 rounded-full bg-stone-300/80 dark:bg-stone-800"></span>
+              <div class="h-9 w-11/12 rounded-lg bg-stone-300/90 dark:bg-stone-800"></div>
+              <div class="h-9 w-2/3 rounded-lg bg-stone-300/70 dark:bg-stone-800/70"></div>
+              <div class="h-3.5 w-5/6 rounded-full bg-stone-200 dark:bg-stone-800/60"></div>
+              <div class="h-6 w-32 rounded-lg bg-amber-400/30 pt-1"></div>
+            </div>
+            <div class="flex gap-2.5">
+              <span class="h-10 w-36 rounded-full bg-stone-300/90 dark:bg-amber-500/30"></span>
+              <span class="h-10 w-28 rounded-full bg-stone-200 dark:bg-stone-800"></span>
+            </div>
+          </div>
+          <div class="p-3 xl:p-4 pl-0">
+            <div class="min-h-[24rem] xl:min-h-[27.5rem] 2xl:min-h-[32rem] w-full rounded-[1.35rem] xl:rounded-[1.65rem] bg-stone-300/70 dark:bg-stone-900"></div>
+          </div>
+        </div>
+        @if (heroSkeletonSlideCount() > 1) {
+          <div class="flex items-center gap-2 border-t border-stone-200/80 dark:border-stone-800 px-4 py-2.5">
+            @for (dot of heroSkeletonDots(); track dot) {
+              <div class="h-12 flex-1 rounded-xl bg-stone-200/80 dark:bg-stone-900"></div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- 4. MOBILE TRUST STRIP SKELETON -->
       @if (trustSkeletonItems().length > 0) {
         <div class="block sm:hidden">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 sm:p-3.5 rounded-2xl bg-white/80 dark:bg-stone-900/80 border border-stone-200/90 dark:border-stone-800 animate-pulse">

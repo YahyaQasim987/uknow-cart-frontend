@@ -638,6 +638,7 @@ export class StoreService {
   persistCurrentUser(user: AuthUser | null) {
     this.currentUser.set(user);
     if (user) {
+      if (!this.deliveryCity() && user.city) this.setDeliveryCity(user.city);
       void this.loadNotifications().catch(error => {
         console.error('[Notifications API] Could not initialize notification center', error);
       });
@@ -893,6 +894,35 @@ export class StoreService {
 
   // Live delivery fees from store settings (standard is never below Rs. 350)
   standardDeliveryFee = signal<number>(350);
+
+  // Delivery city used for the Karachi rate (Rs. 200) across cart and checkout.
+  deliveryCity = signal<string>(this.readStoredDeliveryCity());
+
+  private readStoredDeliveryCity(): string {
+    if (typeof window === 'undefined') return '';
+    try {
+      return (window.localStorage.getItem('uknow_delivery_city') || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  setDeliveryCity(city: string): void {
+    const clean = (city || '').trim();
+    this.deliveryCity.set(clean);
+    if (typeof window !== 'undefined') {
+      try {
+        if (clean) window.localStorage.setItem('uknow_delivery_city', clean);
+        else window.localStorage.removeItem('uknow_delivery_city');
+      } catch (e) {}
+    }
+  }
+
+  /** Karachi orders pay Rs. 200; every other city pays the standard fee. */
+  standardDeliveryFeeForCity(city?: string): number {
+    const target = (city || '').trim().toLowerCase();
+    return target === 'karachi' ? 200 : this.standardDeliveryFee();
+  }
 
   // Admin-wise advance-payment policies (global + city scoped)
   paymentPolicies = signal<{ globalPolicy: AdvancePaymentPolicy | null; cityPolicies: CityAdvancePaymentPolicy[] }>({
@@ -2100,6 +2130,16 @@ export class StoreService {
   
   selectedCartItems = computed(() => this.cart().filter(item => item.selected));
   selectedCartCount = computed(() => this.selectedCartItems().reduce((sum, item) => sum + item.quantity, 0));
+
+  // "Order Now" from a product page buys only that product; the cart is not touched.
+  buyNowItem = signal<CartItem | null>(null);
+  checkoutItems = computed<CartItem[]>(() => {
+    const direct = this.buyNowItem();
+    return direct ? [direct] : this.selectedCartItems();
+  });
+  checkoutSubtotal = computed(() =>
+    this.checkoutItems().reduce((sum, item) => sum + (item.selectedVariant?.price ?? item.product.price) * item.quantity, 0)
+  );
 
   // Overall cart subtotal
   cartSubtotal = computed(() => {
@@ -3403,8 +3443,9 @@ export class StoreService {
     }
     this.isPlacingOrder = true;
 
-    const fromCart = !input.items;
-    const itemsToOrder = input.items || (this.selectedCartItems().length > 0 ? this.selectedCartItems() : this.cart());
+    const directBuy = this.buyNowItem();
+    const fromCart = !input.items && !directBuy;
+    const itemsToOrder = input.items || (directBuy ? [directBuy] : (this.selectedCartItems().length > 0 ? this.selectedCartItems() : this.cart()));
     const customer = input.customer || {
       name: input.name || '',
       phone: input.phone || '',
@@ -3489,6 +3530,9 @@ export class StoreService {
           console.error('[Orders API] Could not retain guest order access', error);
           this.addNotification('Order Tracking Warning', 'The order was placed, but this browser could not save its secure guest tracking token.');
         }
+      }
+      if (directBuy && !input.items) {
+        this.buyNowItem.set(null);
       }
       if (fromCart) {
         await Promise.all(itemsToOrder.map(item =>

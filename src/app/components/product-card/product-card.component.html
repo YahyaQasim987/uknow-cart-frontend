@@ -225,25 +225,31 @@
         <button
           type="button"
           (click)="handleAddToCart($event)"
-          [disabled]="isOutOfStock"
+          [disabled]="isOutOfStock || isInCart"
           [id]="'add-to-cart-' + product.id"
           class="flex-1 flex items-center justify-center gap-1 py-1.5 sm:py-2 2xl:py-2.5 px-2 sm:px-3 2xl:px-4 rounded-lg sm:rounded-xl 2xl:rounded-2xl font-luxury-display text-[0.5625rem] sm:text-xs 2xl:text-sm font-bold uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer"
-          [class.bg-stone-200]="isOutOfStock"
-          [class.dark:bg-stone-800]="isOutOfStock"
+          [class.bg-stone-200]="isOutOfStock || (isInCart && !isAdded())"
+          [class.dark:bg-stone-800]="isOutOfStock || (isInCart && !isAdded())"
           [class.text-stone-400]="isOutOfStock"
           [class.dark:text-stone-500]="isOutOfStock"
-          [class.cursor-not-allowed]="isOutOfStock"
+          [class.text-stone-600]="isInCart && !isOutOfStock"
+          [class.dark:text-stone-300]="isInCart && !isOutOfStock"
+          [class.cursor-not-allowed]="isOutOfStock || isInCart"
           [class.bg-emerald-600]="isAdded() && !isOutOfStock"
-          [class.text-white]="!isOutOfStock"
-          [class.bg-amber-600]="!isAdded() && !isOutOfStock"
-          [class.hover:bg-amber-700]="!isAdded() && !isOutOfStock"
-          [class.shadow-xs]="!isOutOfStock"
+          [class.text-white]="isAdded() && !isOutOfStock"
+          [class.bg-amber-600]="!isAdded() && !isOutOfStock && !isInCart"
+          [class.text-white]="!isOutOfStock && !isInCart"
+          [class.hover:bg-amber-700]="!isAdded() && !isOutOfStock && !isInCart"
+          [class.shadow-xs]="!isOutOfStock && !isInCart"
         >
           @if (isAdded()) {
             <span>✓</span>
             <span>ADDED</span>
           } @else if (isOutOfStock) {
             <span>SOLD OUT</span>
+          } @else if (isInCart) {
+            <span>✓</span>
+            <span>IN CART</span>
           } @else {
             <span class="text-[0.6875rem]">🛍️</span>
             <span>ADD</span>

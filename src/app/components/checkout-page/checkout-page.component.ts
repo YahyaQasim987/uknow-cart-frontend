@@ -74,11 +74,12 @@ export class CheckoutPageComponent {
     this.checkCityRestrictions(this.checkoutForm.controls.city.value || 'Karachi');
 
     this.checkoutForm.controls.city.valueChanges.subscribe(val => {
+      this.store.setDeliveryCity(val || '');
       this.checkCityRestrictions(val || '');
     });
     this.checkoutForm.valueChanges.subscribe(() => void this.refreshCheckoutPricing());
     effect(() => {
-      this.store.selectedCartItems();
+      this.store.checkoutItems();
       this.store.activeCoupon();
       void this.refreshCheckoutPricing();
     });
@@ -113,7 +114,7 @@ export class CheckoutPageComponent {
 
   private async refreshCheckoutPricing(): Promise<void> {
       const requestId = ++this.pricingRequestId;
-      const items = this.store.selectedCartItems();
+      const items = this.store.checkoutItems();
       if (!items.length) {
         this.checkoutPricing.set(null);
         this.pricingError.set(null);
@@ -144,7 +145,7 @@ export class CheckoutPageComponent {
   requiresAdvancePayment(): boolean {
     const serverDue = Number(this.checkoutPricing()?.advancePaymentDue);
     if (Number.isFinite(serverDue)) return serverDue > 0;
-    return this.store.selectedCartItems().some(item => {
+    return this.store.checkoutItems().some(item => {
       const p = item.selectedVariant || item.product;
       if (!p.advancePaymentRequired) return false;
       const advType = p.advancePaymentType || 'percentage';
@@ -158,7 +159,7 @@ export class CheckoutPageComponent {
   getAdvancePaymentDue(): number {
     const serverDue = Number(this.checkoutPricing()?.advancePaymentDue);
     if (Number.isFinite(serverDue)) return serverDue;
-    return this.store.selectedCartItems().reduce((sum, item) => {
+    return this.store.checkoutItems().reduce((sum, item) => {
       const p = item.selectedVariant || item.product;
       if (!p.advancePaymentRequired) return sum;
       const unitPrice = item.selectedVariant?.price ?? item.product.price;
@@ -183,7 +184,7 @@ export class CheckoutPageComponent {
     }
 
   private checkoutItems() {
-    const selected = this.store.selectedCartItems();
+    const selected = this.store.checkoutItems();
     return selected.length ? selected : this.store.cart();
   }
 
@@ -211,7 +212,9 @@ export class CheckoutPageComponent {
     const value = Number(p.deliveryAdvanceValue);
     if (!Number.isFinite(value) || value <= 0) return 0;
     const customFee = Number(p.deliveryCharges);
-    const shipping = Number.isFinite(customFee) && customFee > 0 ? customFee : this.store.standardDeliveryFee();
+    const shipping = Number.isFinite(customFee) && customFee > 0
+      ? customFee
+      : this.store.standardDeliveryFeeForCity(this.checkoutForm.controls.city.value || '');
     const amount = p.deliveryAdvanceType === 'fixed'
       ? Math.min(value, shipping)
       : shipping * (Math.min(value, 100) / 100);
@@ -422,9 +425,10 @@ export class CheckoutPageComponent {
   }
 
   getBaseDeliveryFee(): number {
-    const items = this.store.selectedCartItems();
+    const items = this.store.checkoutItems();
     if (items.length === 0) return this.store.standardDeliveryFee();
-    let customFound = false;
+    let     customFound = false;
+    const cityFee = this.store.standardDeliveryFeeForCity(this.checkoutForm.controls.city.value || '');
     const baseFee = items.reduce((max, it) => {
       const fee = Number(it.product.deliveryCharges);
       if (Number.isFinite(fee) && fee > 0) {
@@ -433,7 +437,7 @@ export class CheckoutPageComponent {
       }
       return max;
     }, 0);
-    return customFound ? baseFee : this.store.standardDeliveryFee();
+    return customFound ? baseFee : cityFee;
   }
 
   getProductAdvanceDue(): number {
@@ -449,7 +453,7 @@ export class CheckoutPageComponent {
   deliveryChargeSourceLabel(): string {
     const source = this.checkoutPricing()?.deliveryChargeSource;
     if (source === 'custom') return 'Custom product delivery rate applied';
-    return `Standard store rate Rs. ${this.store.standardDeliveryFee()}`;
+    return `Standard store rate Rs. ${this.getDeliveryFee()}`;
   }
 
   getUrgentDeliveryFee(): number {
@@ -468,7 +472,7 @@ export class CheckoutPageComponent {
   getTotalPayable(): number {
     const serverTotal = Number(this.checkoutPricing()?.total);
     if (Number.isFinite(serverTotal)) return serverTotal;
-    const subtotal = this.store.selectedCartSubtotal();
+    const subtotal = this.store.checkoutSubtotal();
     return subtotal + this.getDeliveryFee();
   }
 

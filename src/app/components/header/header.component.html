@@ -16,18 +16,36 @@
           class="flex items-center gap-2.5 sm:gap-3 text-center md:text-left group focus:outline-hidden cursor-pointer min-w-0 mx-auto md:mx-0 select-none transition-transform duration-200 active:scale-[0.98] no-underline"
           title="U-KNOW CART — Main Website Home Page"
         >
-          <!-- Luxury Medallion Emblem -->
-          <div class="relative w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-xl bg-linear-to-b from-stone-900 via-stone-950 to-black text-white flex items-center justify-center border border-amber-500/40 shadow-sm group-hover:border-amber-400 group-hover:shadow-[0_4px_16px_rgba(245,158,11,0.22)] transition-all duration-300 shrink-0 ring-1 ring-amber-400/20 ring-offset-1 ring-offset-white dark:ring-offset-stone-900 overflow-hidden">
-            <!-- Subtle diagonal metallic shimmer reflection -->
-            <div class="absolute inset-0 bg-linear-to-tr from-transparent via-amber-400/10 to-transparent pointer-events-none group-hover:opacity-100 opacity-60 transition-opacity"></div>
-            <!-- Medallion Monogram with Crown Star -->
-            <div class="flex flex-col items-center justify-center leading-none relative z-10">
-              <span class="text-[0.4375rem] text-amber-400/90 tracking-widest leading-none mb-0.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">✦</span>
-              <span class="font-luxury-display font-black text-xs lg:text-[0.8125rem] tracking-[0.16em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
-                UK
-              </span>
+          <!-- Store Logo (light logo on light theme, dark logo on dark theme) -->
+          @if (settings.settings().storeLogoLightUrl || settings.settings().storeLogoDarkUrl || settings.settings().storeLogoUrl) {
+            <div class="relative w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-xl overflow-hidden border border-amber-500/40 shadow-sm shrink-0 ring-1 ring-amber-400/20 bg-white dark:bg-stone-950">
+              <img
+                [src]="settings.settings().storeLogoLightUrl || settings.settings().storeLogoUrl"
+                [alt]="settings.settings().storeName + ' logo'"
+                class="w-full h-full object-contain dark:hidden"
+                loading="eager"
+                decoding="async"
+              />
+              <img
+                [src]="settings.settings().storeLogoDarkUrl || settings.settings().storeLogoLightUrl || settings.settings().storeLogoUrl"
+                [alt]="settings.settings().storeName + ' logo'"
+                class="w-full h-full object-contain hidden dark:block"
+                loading="eager"
+                decoding="async"
+              />
             </div>
-          </div>
+          } @else {
+            <!-- Luxury Medallion Emblem (fallback until a logo is uploaded) -->
+            <div class="relative w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-xl bg-linear-to-b from-stone-900 via-stone-950 to-black text-white flex items-center justify-center border border-amber-500/40 shadow-sm group-hover:border-amber-400 group-hover:shadow-[0_4px_16px_rgba(245,158,11,0.22)] transition-all duration-300 shrink-0 ring-1 ring-amber-400/20 ring-offset-1 ring-offset-white dark:ring-offset-stone-900 overflow-hidden">
+              <div class="absolute inset-0 bg-linear-to-tr from-transparent via-amber-400/10 to-transparent pointer-events-none group-hover:opacity-100 opacity-60 transition-opacity"></div>
+              <div class="flex flex-col items-center justify-center leading-none relative z-10">
+                <span class="text-[0.4375rem] text-amber-400/90 tracking-widest leading-none mb-0.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">✦</span>
+                <span class="font-luxury-display font-black text-xs lg:text-[0.8125rem] tracking-[0.16em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+                  UK
+                </span>
+              </div>
+            </div>
+          }
 
           <!-- Brand Typography (Pure & Refined Luxury Boutique Style) -->
           <div class="shrink-0 flex items-center">

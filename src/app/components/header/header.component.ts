@@ -2,6 +2,7 @@ import { Component, ElementRef, inject, signal, computed, effect, OnDestroy } fr
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { StoreService } from '../../services/store.service';
+import { SettingsService } from '../../services/settings.service';
 import { VoiceSearchService } from '../../services/voice-search.service';
 import { AppNotification, createProductSlug, Currency, LanguageCode, Product } from '../../models/product.model';
 
@@ -30,6 +31,7 @@ interface CurrencyOption {
 })
 export class HeaderComponent implements OnDestroy {
   store = inject(StoreService);
+  settings = inject(SettingsService);
   voice = inject(VoiceSearchService);
   router = inject(Router);
   private elementRef = inject(ElementRef);

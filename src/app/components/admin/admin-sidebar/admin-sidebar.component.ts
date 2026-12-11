@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input, output, signal } from '@ang
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { StoreService } from '../../../services/store.service';
+import { SettingsService } from '../../../services/settings.service';
 import { AdsService } from '../../../services/ads.service';
 
 export type AdminSectionId = 
@@ -54,6 +55,7 @@ export interface AdminNavGroup {
 })
 export class AdminSidebarComponent {
   store = inject(StoreService);
+  settings = inject(SettingsService);
   router = inject(Router);
   adsService = inject(AdsService);
 

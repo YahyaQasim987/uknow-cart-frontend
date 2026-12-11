@@ -109,6 +109,44 @@ Feel free to contact us if you have any questions.
 Thank you for shopping with U-KNOW CART! ✨`;
   }
 
+  /** Status update + full invoice breakdown (replaces the old Full Invoice button). */
+  generateInvoiceWhatsAppMessage(order: Order): string {
+    const statusText = this.getStatusLabel(order.orderStatus);
+    const courierInfo = order.courierPartner ? `\n🚚 *Courier:* ${order.courierPartner}` : '';
+    const trackingInfo = order.trackingNumber ? `\n🔎 *Tracking number:* ${order.trackingNumber}` : '';
+    const itemsList = order.items.map((item, index) => {
+      const variant = item.selectedVariant?.name ? ` (${item.selectedVariant.name})` : '';
+      const unit = item.unitPriceSnapshot ?? item.selectedVariant?.price ?? item.product.price;
+      return `${index + 1}. *${item.product.name}*${variant}\n   SKU: ${this.itemSku(item)} | Qty: ${item.quantity} x Rs. ${unit.toLocaleString()} = Rs. ${(unit * item.quantity).toLocaleString()}`;
+    }).join('\n');
+    const advanceLine = order.advancePaymentDue
+      ? `\n💳 *Advance:* Rs. ${order.advancePaymentDue.toLocaleString()} | 💵 *COD on delivery:* Rs. ${(order.codRemainingDue || 0).toLocaleString()}`
+      : `\n✅ *Payment:* Cash on Delivery`;
+
+    return `🏛️ *U-KNOW CART ORDER INVOICE*
+━━━━━━━━━━━━━━━━━━━━━━━━
+Dear *${order.customer.name}*,
+
+📋 *Order ID:* #${order.id}
+📊 *Status:* ${statusText}${courierInfo}${trackingInfo}
+📅 *Date:* ${new Date(order.createdAt).toLocaleDateString()}
+
+📍 *Delivery address:*
+${order.customer.address}
+${order.customer.city}${order.customer.postalCode ? ' - ' + order.customer.postalCode : ''}
+📞 ${order.customer.phone}
+
+🛍️ *Order items:*
+${itemsList || 'Order details are unavailable.'}
+
+💰 *PAYMENT SUMMARY:*
+• Subtotal: Rs. ${order.subtotal.toLocaleString()}
+• Delivery: Rs. ${(order.shipping || 0).toLocaleString()}${advanceLine}
+• *Total Invoice Amount: Rs. ${order.total.toLocaleString()}*
+
+Thank you for shopping with U-KNOW CART! ✨`;
+  }
+
   normalizeWhatsAppPhone(phone: string): string {
 const digits = phone.replace(/\D/g, '');
 if (digits.startsWith('00')) return digits.slice(2);

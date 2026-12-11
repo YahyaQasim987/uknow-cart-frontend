@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnDestroy, computed } from '@angular/core';
+import { Component, inject, signal, OnDestroy, computed, effect, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { StoreService } from '../../services/store.service';
@@ -46,15 +46,26 @@ export class HeroComponent implements OnDestroy {
   store = inject(StoreService);
   private router = inject(Router);
 
+  @ViewChild('desktopRail') desktopRailRef?: ElementRef<HTMLElement>;
+  @ViewChild('tabletRail') tabletRailRef?: ElementRef<HTMLElement>;
+
   currentSlide = signal<number>(0);
   isAutoPlay = signal<boolean>(true);
-  private autoPlayTimer: ReturnType<typeof setInterval> | null = null;
+  isBannerHovered = signal<boolean>(false);
 
-  // Stacked Card Swipe / Touch Handling for Mobile & Tablet (JazzCash / Jazz World card style)
+  private autoPlayTimer: ReturnType<typeof setTimeout> | null = null;
+  private slideStartTs = 0;
+  private remainingDurationMs = 0;
+
+  // Stacked Card Swipe / Touch Handling for Mobile (< sm)
   touchStartX = 0;
   touchStartY = 0;
   touchDeltaX = signal<number>(0);
   isDragging = signal<boolean>(false);
+
+  // Dedicated Touch Swipe Handling for Tablet (sm - lg)
+  private tabletTouchStartX = 0;
+  private tabletTouchStartY = 0;
 
   onTouchStart(e: TouchEvent) {
     this.touchStartX = e.touches[0].clientX;
@@ -69,7 +80,7 @@ export class HeroComponent implements OnDestroy {
     const currentY = e.touches[0].clientY;
     const diffX = currentX - this.touchStartX;
     const diffY = currentY - this.touchStartY;
-    
+
     // Check if horizontal intent is primary
     if (Math.abs(diffX) > Math.abs(diffY)) {
       this.touchDeltaX.set(diffX);
@@ -89,6 +100,25 @@ export class HeroComponent implements OnDestroy {
     } else if (delta > swipeThreshold) {
       // Swiped right -> previous offer card
       this.prevSlide();
+    }
+  }
+
+  onTabletTouchStart(e: TouchEvent) {
+    if (!e.touches.length) return;
+    this.tabletTouchStartX = e.touches[0].clientX;
+    this.tabletTouchStartY = e.touches[0].clientY;
+  }
+
+  onTabletTouchEnd(e: TouchEvent) {
+    if (!e.changedTouches.length || this.allSlides().length <= 1) return;
+    const dx = e.changedTouches[0].clientX - this.tabletTouchStartX;
+    const dy = e.changedTouches[0].clientY - this.tabletTouchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        this.nextSlide(true);
+      } else {
+        this.prevSlide();
+      }
     }
   }
 
@@ -185,7 +215,7 @@ export class HeroComponent implements OnDestroy {
         id: b.id,
         theme: b.theme || 'dark',
         eyebrow: b.eyebrow || (linkedProd ? `${linkedProd.category.toUpperCase()} • ${linkedProd.brand || 'EXCLUSIVE'}` : ''),
-        categoryLabel: b.categoryLabel,
+        categoryLabel: b.categoryLabel || linkedProd?.brand || linkedProd?.category,
         title: b.title || linkedProd?.name || '',
         subtitle: b.subtitle || linkedProd?.subtitle || linkedProd?.description || '',
         categoryTarget: b.targetCategory || linkedProd?.category || 'all',
@@ -219,6 +249,7 @@ export class HeroComponent implements OnDestroy {
           id: `product-${product.id}`,
           theme: 'dark' as const,
           eyebrow: product.bannerEyebrow || `${product.category.toUpperCase()} • ${product.brand || 'EXCLUSIVE'}`,
+          categoryLabel: product.brand || product.category,
           title: product.bannerTitle || product.name,
           subtitle: product.bannerSubtitle || product.subtitle || product.description,
           categoryTarget: product.category,
@@ -283,11 +314,23 @@ export class HeroComponent implements OnDestroy {
     return Array.from({ length: count }, (_, idx) => idx);
   });
 
+  isAutoPlayRunning = computed(() => {
+    return this.store.carouselSettings().autoPlay && this.isAutoPlay() && !this.isBannerHovered() && this.allSlides().length > 1;
+  });
+
   discountPercent(slide: LuxurySlide): number {
     const price = slide.price;
     const original = slide.originalPrice;
     if (!price || !original || original <= price) return 0;
     return Math.round(((original - price) / original) * 100);
+  }
+
+  formattedIndex(idx: number): string {
+    return (idx + 1).toString().padStart(2, '0');
+  }
+
+  slideTagLabel(slide: LuxurySlide): string {
+    return slide.categoryLabel || slide.product?.brand || slide.subCategory || slide.categoryTarget || 'Atelier';
   }
 
   onPromoCardClick(card: PromoCard) {
@@ -374,46 +417,117 @@ export class HeroComponent implements OnDestroy {
   });
 
   constructor() {
-    this.startAutoPlay();
+    effect(() => {
+      const settings = this.store.carouselSettings();
+      const autoPlay = this.isAutoPlay();
+      const slideCount = this.allSlides().length;
+      if (slideCount > 0 && this.currentSlide() >= slideCount) {
+        this.currentSlide.set(0);
+      }
+      if (!settings.autoPlay || !autoPlay || slideCount <= 1) {
+        this.stopAutoPlay();
+        return;
+      }
+      if (!this.isBannerHovered()) {
+        this.startAutoPlay();
+      }
+    });
+
+    effect(() => {
+      const idx = this.currentSlide();
+      this.scrollRailToIndex(this.desktopRailRef?.nativeElement, idx);
+      this.scrollRailToIndex(this.tabletRailRef?.nativeElement, idx);
+    });
+  }
+
+  private scrollRailToIndex(rail: HTMLElement | undefined, idx: number) {
+    if (!rail) return;
+    const item = rail.children.item(idx) as HTMLElement | null;
+    if (!item) return;
+    const targetLeft = item.offsetLeft - (rail.clientWidth - item.offsetWidth) / 2;
+    rail.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth'
+    });
+  }
+
+  private scheduleNextTick(durationMs?: number) {
+    this.stopAutoPlay();
+    const settings = this.store.carouselSettings();
+    if (!settings.autoPlay || !this.isAutoPlay() || this.isBannerHovered() || this.allSlides().length <= 1) {
+      return;
+    }
+    const ms = Math.max(400, durationMs ?? settings.slideDuration ?? 6500);
+    this.remainingDurationMs = ms;
+    this.slideStartTs = Date.now();
+    this.autoPlayTimer = setTimeout(() => {
+      this.nextSlide(false);
+    }, ms);
   }
 
   startAutoPlay() {
-    this.stopAutoPlay();
-    const settings = this.store.carouselSettings();
-    if (!settings.autoPlay || !this.isAutoPlay()) return;
-    const duration = settings.slideDuration || 6500;
-    this.autoPlayTimer = setInterval(() => {
-      this.nextSlide(false);
-    }, duration);
+    this.remainingDurationMs = 0;
+    this.scheduleNextTick();
   }
-
 
   stopAutoPlay() {
     if (this.autoPlayTimer) {
-      clearInterval(this.autoPlayTimer);
+      clearTimeout(this.autoPlayTimer);
       this.autoPlayTimer = null;
     }
   }
 
-  nextSlide(manual: boolean = true) {
-    if (manual) {
-      this.startAutoPlay();
+  onBannerMouseEnter() {
+    if (this.isBannerHovered()) return;
+    this.isBannerHovered.set(true);
+    if (this.autoPlayTimer) {
+      clearTimeout(this.autoPlayTimer);
+      this.autoPlayTimer = null;
+      const elapsed = Date.now() - this.slideStartTs;
+      const fallback = this.store.carouselSettings().slideDuration || 6500;
+      this.remainingDurationMs = Math.max(400, (this.remainingDurationMs || fallback) - elapsed);
     }
+  }
+
+  onBannerMouseLeave() {
+    if (!this.isBannerHovered()) return;
+    this.isBannerHovered.set(false);
+    if (this.store.carouselSettings().autoPlay && this.isAutoPlay()) {
+      this.scheduleNextTick(this.remainingDurationMs || undefined);
+    }
+  }
+
+  toggleAutoPlay() {
+    const next = !this.isAutoPlay();
+    this.isAutoPlay.set(next);
+    if (next) {
+      this.startAutoPlay();
+    } else {
+      this.stopAutoPlay();
+    }
+  }
+
+  nextSlide(manual: boolean = true) {
     const len = this.allSlides().length;
     if (len === 0) return;
     this.currentSlide.update(prev => (prev + 1) % len);
+    if (manual) {
+      this.startAutoPlay();
+    } else {
+      this.scheduleNextTick();
+    }
   }
 
   prevSlide() {
-    this.startAutoPlay();
     const len = this.allSlides().length;
     if (len === 0) return;
     this.currentSlide.update(prev => (prev - 1 + len) % len);
+    this.startAutoPlay();
   }
 
   goToSlide(index: number) {
-    this.startAutoPlay();
     this.currentSlide.set(index);
+    this.startAutoPlay();
   }
 
   selectCategory(category: ProductCategory) {

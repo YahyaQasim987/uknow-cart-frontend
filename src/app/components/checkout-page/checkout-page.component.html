@@ -331,7 +331,7 @@
             </h3>
 
             <div class="space-y-3 max-h-72 overflow-y-auto pr-1 no-scrollbar">
-              @for (item of store.selectedCartItems(); track item.product.id + (item.selectedVariant?.id || '')) {
+              @for (item of store.checkoutItems(); track item.product.id + (item.selectedVariant?.id || '')) {
                 <div class="flex items-center gap-3 text-xs border-b border-stone-100 dark:border-stone-800 pb-2">
                   <img [src]="item.product.images[0]" [alt]="item.product.name" loading="lazy" decoding="async" class="w-12 h-12 rounded-lg object-cover bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shrink-0" />
                   <div class="flex-1 min-w-0">

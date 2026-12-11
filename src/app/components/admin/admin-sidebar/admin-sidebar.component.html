@@ -19,15 +19,30 @@
   <!-- Sidebar Header / Brand -->
   <div class="h-16 px-4 flex items-center justify-between border-b border-stone-200 dark:border-stone-800 shrink-0 bg-white dark:bg-stone-900">
     <div class="flex items-center gap-3 overflow-hidden">
-      <div class="relative w-8 h-8 rounded-xl bg-linear-to-b from-stone-900 via-stone-950 to-black text-white flex items-center justify-center border border-amber-500/40 shadow-xs shrink-0 ring-1 ring-amber-400/20 overflow-hidden">
-        <div class="absolute inset-0 bg-linear-to-tr from-transparent via-amber-400/10 to-transparent pointer-events-none opacity-60"></div>
-        <div class="flex flex-col items-center justify-center leading-none relative z-10">
-          <span class="text-[0.375rem] text-amber-400/90 leading-none mb-0.5">✦</span>
-          <span class="font-luxury-display font-black text-[0.6875rem] tracking-[0.14em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent">
-            UK
-          </span>
+      @if (settings.settings().storeLogoLightUrl || settings.settings().storeLogoDarkUrl || settings.settings().storeLogoUrl) {
+        <div class="relative w-9 h-9 rounded-xl overflow-hidden border border-amber-500/40 shadow-xs shrink-0 ring-1 ring-amber-400/20 bg-white dark:bg-stone-950">
+          <img
+            [src]="settings.settings().storeLogoLightUrl || settings.settings().storeLogoUrl"
+            [alt]="settings.settings().storeName + ' logo'"
+            class="w-full h-full object-contain dark:hidden"
+          />
+          <img
+            [src]="settings.settings().storeLogoDarkUrl || settings.settings().storeLogoLightUrl || settings.settings().storeLogoUrl"
+            [alt]="settings.settings().storeName + ' logo'"
+            class="w-full h-full object-contain hidden dark:block"
+          />
         </div>
-      </div>
+      } @else {
+        <div class="relative w-8 h-8 rounded-xl bg-linear-to-b from-stone-900 via-stone-950 to-black text-white flex items-center justify-center border border-amber-500/40 shadow-xs shrink-0 ring-1 ring-amber-400/20 overflow-hidden">
+          <div class="absolute inset-0 bg-linear-to-tr from-transparent via-amber-400/10 to-transparent pointer-events-none opacity-60"></div>
+          <div class="flex flex-col items-center justify-center leading-none relative z-10">
+            <span class="text-[0.375rem] text-amber-400/90 leading-none mb-0.5">✦</span>
+            <span class="font-luxury-display font-black text-[0.6875rem] tracking-[0.14em] bg-linear-to-b from-amber-100 via-amber-200 to-amber-500 bg-clip-text text-transparent">
+              UK
+            </span>
+          </div>
+        </div>
+      }
       @if (!isCollapsed()) {
         <div class="truncate">
           <h1 class="text-xs uppercase tracking-[0.16em] font-luxury-display font-black text-stone-900 dark:text-stone-100 truncate">

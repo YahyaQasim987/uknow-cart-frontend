@@ -63,6 +63,11 @@ export class ProductCardComponent {
     return this.product.stock <= 0;
   }
 
+  /** True when this product is already in the bag, so the card button is locked. */
+  get isInCart(): boolean {
+    return this.store.cart().some(item => item.product.id === this.product.id);
+  }
+
   get isLowStock(): boolean {
     return this.product.stock > 0 && this.product.stock <= 4;
   }
@@ -102,7 +107,7 @@ export class ProductCardComponent {
 
   handleAddToCart(e: Event) {
     e.stopPropagation();
-    if (this.isOutOfStock) return;
+    if (this.isOutOfStock || this.isInCart) return;
     this.store.addToCart(this.product, this.cardQty());
     this.isAdded.set(true);
     setTimeout(() => this.isAdded.set(false), 1600);

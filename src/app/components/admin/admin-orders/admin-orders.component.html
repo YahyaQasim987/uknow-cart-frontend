@@ -134,6 +134,45 @@
         </select>
       </div>
 
+      <!-- Order slip selection toggle and bulk actions -->
+      <div class="md:col-span-12 flex flex-wrap items-center gap-2 pt-1">
+        <button
+          type="button"
+          (click)="toggleSlipSelectionMode()"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 border"
+          [class.bg-amber-600]="slipSelectionMode()"
+          [class.text-white]="slipSelectionMode()"
+          [class.border-amber-600]="slipSelectionMode()"
+          [class.bg-stone-100]="!slipSelectionMode()"
+          [class.dark:bg-stone-800]="!slipSelectionMode()"
+          [class.text-stone-700]="!slipSelectionMode()"
+          [class.dark:text-stone-300]="!slipSelectionMode()"
+          [class.border-stone-200]="!slipSelectionMode()"
+          [class.dark:border-stone-700]="!slipSelectionMode()"
+          title="Select orders and print all their invoice slips on one sheet"
+        >
+          <span>🧾</span>
+          <span>{{ slipSelectionMode() ? 'Close Slip Selection' : 'Select Order Slip' }}</span>
+        </button>
+
+        @if (slipSelectionMode()) {
+          <span class="text-[0.6875rem] font-bold text-amber-700 dark:text-amber-400">
+            {{ selectedSlipOrderIds().size }} selected
+          </span>
+          <button type="button" (click)="selectAllSlips()" class="px-3 py-1.5 rounded-lg text-[0.6875rem] font-bold border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:border-amber-400 cursor-pointer">Select All</button>
+          <button type="button" (click)="clearSlipSelection()" class="px-3 py-1.5 rounded-lg text-[0.6875rem] font-bold border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:border-rose-400 cursor-pointer">Clear</button>
+          <button
+            type="button"
+            (click)="printSelectedSlips()"
+            [disabled]="selectedSlipOrderIds().size === 0"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-950 dark:bg-stone-100 text-white dark:text-stone-950 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
+          >
+            <span>🖨️</span>
+            <span>Print Selected Slips</span>
+          </button>
+        }
+      </div>
+
     </div>
 
     <!-- Quick City Filter Chips Strip -->
@@ -517,6 +556,17 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100 dark:border-stone-800">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
+              @if (slipSelectionMode()) {
+                <label class="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 cursor-pointer select-none" title="Select this order for slip printing">
+                  <input
+                    type="checkbox"
+                    class="w-4 h-4 accent-amber-600 cursor-pointer"
+                    [checked]="isSlipSelected(order.id)"
+                    (change)="toggleSlipSelection(order.id, $event)"
+                  />
+                  <span class="text-[0.625rem] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Slip</span>
+                </label>
+              }
               <span class="text-sm font-black font-mono text-stone-950 dark:text-stone-100">#{{ order.id }}</span>
               
               @if (store.adminSelectedOrderId() === order.id) {
@@ -1004,62 +1054,29 @@
               type="button"
               (click)="printProductSlips(order)"
               class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              title="Print one branded packing slip for each product, or save as PDF"
+              title="Print this order's invoice slip (2 slips per A4 page), or save as PDF"
             >
               <span>🖨️</span>
-              <span class="whitespace-nowrap">Product Slips / PDF</span>
+              <span class="whitespace-nowrap">Invoice Slip / PDF</span>
             </button>
-            
-            <!-- WhatsApp Status Update Alert Link -->
-            @if (hasCustomerWhatsApp(order)) {
-              <a
-                [href]="getWhatsAppStatusLink(order)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full xl:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-center"
-                title="Send status and order details to the customer on WhatsApp"
-              >
-                <span>💬</span>
-                <span class="whitespace-nowrap">WhatsApp Update</span>
-              </a>
-            } @else {
-              <span class="w-full xl:w-auto px-4 py-2.5 rounded-xl bg-stone-200 dark:bg-stone-800 text-stone-500 dark:text-stone-400 text-xs font-bold flex items-center justify-center gap-1.5 text-center" title="No valid customer phone number is available">
-                <span>💬</span>
-                <span class="whitespace-nowrap">WhatsApp Unavailable</span>
-              </span>
-            }
 
-            <!-- Full Breakdown WhatsApp Alert -->
-            @if (hasCustomerWhatsApp(order)) {
-              <a
-                [href]="getWhatsAppFullOrderLink(order)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
-                title="Send full invoice order breakdown on WhatsApp"
-              >
-                <span>📋</span>
-                <span class="whitespace-nowrap">Full Invoice</span>
-              </a>
-            } @else {
-              <span class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 text-xs font-bold flex items-center justify-center gap-1.5 text-center" title="No valid customer phone number is available">
-                <span>📋</span>
-                <span class="whitespace-nowrap">Invoice Unavailable</span>
-              </span>
-            }
-
-            <!-- Share the WhatsApp update together with product image(s) -->
+            <!-- WhatsApp Update: status + full invoice text together with product image(s) -->
             @if (hasCustomerWhatsApp(order)) {
               <button
                 type="button"
                 (click)="shareOrderWithImages(order)"
                 [disabled]="imageShareBusy()[order.id]"
-                class="w-full xl:w-auto px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-900 dark:text-emerald-300 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-center disabled:opacity-60 disabled:cursor-wait"
-                title="Share the WhatsApp update together with product images. Uses the device share sheet when supported, otherwise downloads the images and opens wa.me with the text."
+                class="w-full xl:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs text-center disabled:opacity-60 disabled:cursor-wait"
+                title="Send the full invoice text plus product images to the customer on WhatsApp"
               >
-                <span>🖼️</span>
-                <span class="whitespace-nowrap">{{ imageShareBusy()[order.id] ? 'Preparing…' : 'Share + Images' }}</span>
+                <span>💬</span>
+                <span class="whitespace-nowrap">{{ imageShareBusy()[order.id] ? 'Preparing…' : 'WhatsApp Update' }}</span>
               </button>
+            } @else {
+              <span class="w-full xl:w-auto px-4 py-2.5 rounded-xl bg-stone-200 dark:bg-stone-800 text-stone-500 dark:text-stone-400 text-xs font-bold flex items-center justify-center gap-1.5 text-center" title="No valid customer phone number is available">
+                <span>💬</span>
+                <span class="whitespace-nowrap">WhatsApp Unavailable</span>
+              </span>
             }
 
             @if (hasCustomerWhatsApp(order) && paymentProofForShare(order)) {

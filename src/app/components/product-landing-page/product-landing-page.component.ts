@@ -628,14 +628,13 @@ export class ProductLandingPageComponent {
       this.store.addNotification('Login Required', 'Please sign in to place an order.');
       return;
     }
-    this.store.addToCart(p, this.quantity(), this.selectedVariant() || undefined);
-    const vId = this.selectedVariant()?.id;
-    this.store.cart.set(
-      this.store.cart().map(item => {
-        const match = item.product.id === p.id && (!vId || item.selectedVariant?.id === vId);
-        return match ? { ...item, selected: true } : item;
-      })
-    );
+    // Direct checkout: only this product goes to checkout, not the saved cart.
+    this.store.buyNowItem.set({
+      product: p,
+      quantity: this.quantity(),
+      selected: true,
+      selectedVariant: this.selectedVariant() || undefined
+    });
     this.store.navigateTo('checkout');
   }
 
