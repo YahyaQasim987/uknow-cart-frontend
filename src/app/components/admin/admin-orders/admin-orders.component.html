@@ -726,7 +726,7 @@
                 </div>
                 <a
                   [href]="'tel:' + order.customer.phone"
-                  class="px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold text-[0.625rem] transition-colors"
+                  class="px-2 py-0.5 rounded-lg bg-amber-500-15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold text-[0.625rem] transition-colors"
                 >
                   Call Customer
                 </a>
@@ -745,7 +745,7 @@
             </div>
 
             @if (order.deliverySpeed === 'urgent') {
-              <div class="py-1 px-2.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-300 font-bold text-[0.625rem] flex items-center justify-between">
+              <div class="py-1 px-2.5 rounded-lg bg-amber-500-15 border border-amber-500/30 text-amber-900 dark:text-amber-300 font-bold text-[0.625rem] flex items-center justify-between">
                 <span>⚡ Urgent Delivery (24H Priority)</span>
                 <span class="font-mono">+Rs. {{ order.urgentDeliveryFee || store.urgentDeliveryFee() }}</span>
               </div>
@@ -811,7 +811,7 @@
                     <button
                       type="button"
                       (click)="editProductInCatalog(it.product)"
-                      class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 text-[0.625rem] font-bold transition-colors cursor-pointer flex items-center gap-1 border border-amber-500/30 shadow-2xs"
+                      class="px-2 py-1 rounded-lg bg-amber-500-15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 text-[0.625rem] font-bold transition-colors cursor-pointer flex items-center gap-1 border border-amber-500/30 shadow-2xs"
                       title="Edit this product in admin catalog"
                     >
                       <span>✏️</span>
