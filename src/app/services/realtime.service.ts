@@ -79,6 +79,7 @@ export class RealtimeService implements OnDestroy {
     socket.on('connect', () => {
       // Reconnected after a network drop: prefer fresh reads over the old cache.
       this.httpCache.clear();
+      this.store.invalidateStoreCaches('all');
       this.joinedRooms.clear();
       this.pendingRooms.clear();
       const role = this.store.currentUser()?.role;
@@ -109,20 +110,20 @@ export class RealtimeService implements OnDestroy {
     });
 
     socket.on('orders:new', () => {
-      this.httpCache.clear();
+      this.httpCache.invalidateResourceNames(['orders', 'analytics', 'inventory']);
       if (this.store.currentUser()?.role === 'admin') {
         this.scheduleAdminRefresh();
       }
     });
     socket.on('notifications:new', () => {
-      this.httpCache.clear();
+      this.httpCache.invalidateForResource('notifications');
       void this.store.loadNotifications().catch(error => {
         console.error('[Notifications realtime] Failed to refresh notifications', error);
       });
     });
     // These must stay at socket level - registering them inside the
     // notifications handler above meant they only existed after a notification.
-    socket.on('inventory:stock_changed', () => this.scheduleStorefrontRefresh('products'));
+    socket.on('inventory:stock_changed', () => this.scheduleStorefrontRefresh('inventory'));
     socket.on('storefront:data_changed', (event: AdminDataChangedEvent) => {
       this.scheduleStorefrontRefresh(event?.resource || 'products');
     });
@@ -144,7 +145,8 @@ export class RealtimeService implements OnDestroy {
   }
 
   private scheduleStorefrontRefresh(resource: string): void {
-    this.httpCache.clear();
+    this.httpCache.invalidateForResource(resource);
+    this.store.invalidateStoreCaches(resource);
     if (this.storefrontRefreshTimer) clearTimeout(this.storefrontRefreshTimer);
     this.storefrontRefreshTimer = setTimeout(() => {
       this.storefrontRefreshTimer = null;
@@ -154,7 +156,7 @@ export class RealtimeService implements OnDestroy {
 
   private async refreshStorefrontData(resource: string): Promise<void> {
     const tasks: Promise<unknown>[] = [];
-    if (['products', 'categories', 'brands', 'discounts', 'reviews'].includes(resource)) {
+    if (['products', 'categories', 'brands', 'discounts', 'reviews', 'inventory'].includes(resource)) {
       tasks.push(this.store.refreshStorefrontCatalog());
     }
     if (['categories', 'brands'].includes(resource)) {
@@ -164,6 +166,7 @@ export class RealtimeService implements OnDestroy {
     if (resource === 'settings') tasks.push(this.settings.loadLiveSettings());
     if (resource === 'tax') tasks.push(this.tax.loadSlabs());
     if (resource === 'ads') tasks.push(this.ads.loadLiveAds());
+    if (resource === 'deals') tasks.push(this.store.loadDeals());
     const results = await Promise.allSettled(tasks);
     results.forEach(result => {
       if (result.status === 'rejected') {
@@ -256,7 +259,7 @@ export class RealtimeService implements OnDestroy {
   }
 
   private handleStatusChange(event: OrderStatusEvent): void {
-    this.httpCache.clear();
+    this.httpCache.invalidateResourceNames(['orders', 'analytics', 'inventory']);
     const user = this.store.currentUser();
     if (!event?.orderId) return;
     if (event.deleted) {

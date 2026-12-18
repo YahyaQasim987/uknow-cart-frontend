@@ -271,6 +271,8 @@ export interface AuthUser {
 
 const INITIAL_PRODUCTS: Product[] = [];
 const INITIAL_ORDERS: Order[] = [];
+const GUEST_CART_STORAGE_KEY = 'uknow_guest_cart_v1';
+const GUEST_WISHLIST_STORAGE_KEY = 'uknow_guest_wishlist_v1';
 
 export interface BlacklistedCity {
   city: string;
@@ -820,12 +822,84 @@ export class StoreService {
     }
   }
 
+  private hasStoredAuthToken(): boolean {
+    if (typeof window === 'undefined') return false;
+    try {
+      return Boolean(window.localStorage.getItem('uknow_jwt_token') || window.localStorage.getItem('uknow_auth_token'));
+    } catch {
+      return false;
+    }
+  }
+
+  private loadGuestCart(): CartItem[] {
+    if (typeof window === 'undefined' || this.hasStoredAuthToken()) return [];
+    try {
+      const raw = window.localStorage.getItem(GUEST_CART_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(item =>
+        item && item.product && typeof item.product.id === 'string' && typeof item.quantity === 'number'
+      ) as CartItem[];
+    } catch {
+      return [];
+    }
+  }
+
+  private loadGuestWishlist(): string[] {
+    if (typeof window === 'undefined' || this.hasStoredAuthToken()) return [];
+    try {
+      const raw = window.localStorage.getItem(GUEST_WISHLIST_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((id): id is string => typeof id === 'string' && id.length > 0);
+    } catch {
+      return [];
+    }
+  }
+
+  private persistGuestCart(): void {
+    if (typeof window === 'undefined') return;
+    try {
+      if (this.currentUser()) {
+        window.localStorage.removeItem(GUEST_CART_STORAGE_KEY);
+        return;
+      }
+      const items = this.cart();
+      if (items.length === 0) window.localStorage.removeItem(GUEST_CART_STORAGE_KEY);
+      else window.localStorage.setItem(GUEST_CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {}
+  }
+
+  private persistGuestWishlist(): void {
+    if (typeof window === 'undefined') return;
+    try {
+      if (this.currentUser()) {
+        window.localStorage.removeItem(GUEST_WISHLIST_STORAGE_KEY);
+        return;
+      }
+      const items = this.wishlist();
+      if (items.length === 0) window.localStorage.removeItem(GUEST_WISHLIST_STORAGE_KEY);
+      else window.localStorage.setItem(GUEST_WISHLIST_STORAGE_KEY, JSON.stringify(items));
+    } catch {}
+  }
+
+  private clearGuestStorage(): void {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.removeItem(GUEST_CART_STORAGE_KEY);
+      window.localStorage.removeItem(GUEST_WISHLIST_STORAGE_KEY);
+    } catch {}
+  }
+
   logout() {
     this.api.setToken(null);
     this.persistCurrentUser(null);
     this.orders.set([]);
     this.cart.set([]);
     this.wishlist.set([]);
+    this.clearGuestStorage();
     if (this.activeView() === 'admin' || this.router.url.includes('admin')) {
       this.activeView.set('store');
       this.router.navigate(['/']);
@@ -880,6 +954,11 @@ export class StoreService {
   homeProducts = signal<Product[]>([]);
   carouselProducts = signal<Product[]>([]);
   private shopLoadGeneration = 0;
+  private shopPageCache = new Map<string, { products: Product[]; total: number; cachedAt: number }>();
+  private productCatalogMap = new Map<string, Product>();
+  private reviewsLoadedAt = new Map<string, number>();
+  private searchCache = new Map<string, { products: Product[]; cachedAt: number }>();
+  private dealsLoadPromise: Promise<void> | null = null;
 
   // Search results fetched from the backend on demand
   searchProducts = signal<Product[]>([]);
@@ -938,8 +1017,8 @@ export class StoreService {
     pages: number;
     statusCounts: Record<string, number>;
   }>({ total: 0, page: 1, limit: 25, pages: 0, statusCounts: {} });
-  cart = signal<CartItem[]>([]);
-  wishlist = signal<string[]>([]);
+  cart = signal<CartItem[]>(this.loadGuestCart());
+  wishlist = signal<string[]>(this.loadGuestWishlist());
   activeCategory = signal<ProductCategory>('all');
   selectedCategory = this.activeCategory;
   selectedSubCategory = signal<string>('all');
@@ -1947,6 +2026,7 @@ export class StoreService {
   /** Load approved reviews for a product from the backend, merge into backendReviewsMap */
   async loadProductReviews(productId: string): Promise<void> {
     if (!productId) return;
+    if (this.reviewsLoadedAt.has(productId)) return;
     try {
       const response = await this.api.getReviews(productId);
       if (response?.success && Array.isArray(response.reviews)) {
@@ -1969,6 +2049,7 @@ export class StoreService {
           updated.set(productId, mapped);
           return updated;
         });
+        this.reviewsLoadedAt.set(productId, Date.now());
       }
     } catch (err) {
       console.error('[Reviews] Failed to load reviews for product', productId, err);
@@ -2021,6 +2102,7 @@ export class StoreService {
 
       if (response?.success) {
         // Refresh backend reviews for this product
+        this.reviewsLoadedAt.delete(payload.productId);
         await this.loadProductReviews(payload.productId);
         this.addNotification(
           'Review Submitted ✅',
@@ -2489,12 +2571,6 @@ export class StoreService {
 
   // Cart Methods (Daraz style)
   addToCart(product: Product, quantity: number = 1, variant?: ProductVariant) {
-    if (!this.currentUser()) {
-      this.authMode.set('login');
-      this.isAuthModalOpen.set(true);
-      this.addNotification('Login Required', 'Please sign in to add items to your shopping bag.');
-      return;
-    }
     const current = this.cart();
     const activePrice = variant ? variant.price : product.price;
     const existingIndex = current.findIndex(i => 
@@ -2514,6 +2590,7 @@ export class StoreService {
         selectedVariant: variant
       }]);
     }
+    this.persistGuestCart();
     this.addNotification('Added to Bag', `${product.name} (x${quantity}) has been added.`);
     if (this.currentUser()?.role === 'customer') {
       void this.persistCartItem(product, quantity, variant);
@@ -2527,12 +2604,14 @@ export class StoreService {
         return match ? { ...item, selected: !item.selected } : item;
       })
     );
+    this.persistGuestCart();
   }
 
   selectAllCartItems(select: boolean = true) {
     this.cart.set(
       this.cart().map(item => ({ ...item, selected: select }))
     );
+    this.persistGuestCart();
   }
 
   deselectAllCartItems() {
@@ -2550,6 +2629,7 @@ export class StoreService {
         return match ? { ...item, quantity } : item;
       })
     );
+    this.persistGuestCart();
     if (this.currentUser()?.role === 'customer') {
       const item = this.cart().find(cartItem =>
         cartItem.product.id === productId && cartItem.selectedVariant?.id === variantId
@@ -2568,6 +2648,7 @@ export class StoreService {
         return !match;
       })
     );
+    this.persistGuestCart();
     if (item?.backendCartItemId && this.currentUser()?.role === 'customer') {
       void this.api.removeCartItem(item.backendCartItemId).catch(error => {
         console.error('[Cart API] Failed to remove item', error);
@@ -2581,6 +2662,7 @@ export class StoreService {
 
   clearCart() {
     this.cart.set([]);
+    this.persistGuestCart();
     if (this.currentUser()?.role === 'customer') {
       void this.api.clearCustomerCart().catch(error => {
         console.error('[Cart API] Failed to clear cart', error);
@@ -2616,6 +2698,7 @@ export class StoreService {
         });
       }
     }
+    this.persistGuestWishlist();
   }
 
   private async persistCartItem(product: Product, quantity: number, variant?: ProductVariant): Promise<void> {
@@ -2661,13 +2744,19 @@ export class StoreService {
   // ==========================================
 
   async loadDeals(): Promise<void> {
-    try {
-      const response = await this.api.getDeals();
-      this.deals.set(Array.isArray(response?.deals) ? response.deals : []);
-    } catch (error) {
-      console.error('[Deals API] Failed to load bundle deals', error);
-      this.deals.set([]);
-    }
+    if (this.dealsLoadPromise) return this.dealsLoadPromise;
+    this.dealsLoadPromise = (async () => {
+      try {
+        const response = await this.api.getDeals();
+        this.deals.set(Array.isArray(response?.deals) ? response.deals : []);
+      } catch (error) {
+        console.error('[Deals API] Failed to load bundle deals', error);
+        this.deals.set([]);
+      } finally {
+        this.dealsLoadPromise = null;
+      }
+    })();
+    return this.dealsLoadPromise;
   }
 
   async loadAdminDeals(): Promise<void> {
@@ -2785,10 +2874,11 @@ export class StoreService {
         continue;
       }
       const productId = String(raw.productId || '');
-      let product = this.products().find(candidate => candidate.id === productId);
+      let product = this.getCachedProduct(productId) || this.products().find(candidate => candidate.id === productId);
       if (!product) {
         const detail = await this.api.getProductById(productId);
         product = detail.product;
+        this.cacheProduct(product);
       }
       if (!product) throw new Error(`Cart product "${productId}" is missing from the catalog.`);
       const variant = raw.variantId
@@ -2823,6 +2913,7 @@ export class StoreService {
       // own order history. Only the guest-cart/wishlist merging stays customer-only.
       if (user.role !== 'customer') {
         await Promise.allSettled([this.loadCustomerCart(), this.loadCustomerOrders()]);
+        this.clearGuestStorage();
         return;
       }
 
@@ -2853,6 +2944,7 @@ export class StoreService {
       await Promise.all([this.loadCustomerCart(), this.loadCustomerOrders()]);
       const finalWishlist = await this.api.getWishlist();
       this.wishlist.set(finalWishlist.productIds || []);
+      this.clearGuestStorage();
     } catch (error) {
       console.error('[Customer API] Failed to load account data', error);
       this.addNotification('Account Data Unavailable', this.getProductApiError(error));
@@ -4030,6 +4122,7 @@ export class StoreService {
         page++;
       }
 
+      this.registerProducts(loadedProducts);
       this.products.set(loadedProducts);
       return true;
     } catch (error) {
@@ -4139,6 +4232,7 @@ export class StoreService {
         if (!firstPage.success) {
           throw new Error('The product catalog could not be loaded from the backend.');
         }
+        this.registerProducts(firstPage.products);
         this.products.set(firstPage.products);
         this.shopProducts.set(firstPage.products);
         const total = Number(firstPage.total) || firstPage.products.length;
@@ -4150,6 +4244,7 @@ export class StoreService {
 
       const homePagePromise = this.api.getProducts({ showOnHome: true, limit: 24 }).then(homePage => {
         const home = (homePage.products || []).filter(product => !this.isProductExpired(product));
+        this.registerProducts(home);
         this.homeProducts.set(home);
         this.updateLayoutCounts({ homeCount: home.length });
         return homePage;
@@ -4161,6 +4256,7 @@ export class StoreService {
         const carousel = (carouselPage.products || []).filter(product => !this.isProductExpired(product));
         // Only admin-curated products appear in the carousel; no automatic fallback.
         const limited = carousel.slice(0, 9);
+        this.registerProducts(limited);
         this.carouselProducts.set(limited);
         this.updateLayoutCounts({ carouselCount: limited.length });
         return carouselPage;
@@ -4185,6 +4281,56 @@ export class StoreService {
     }
   }
 
+  private registerProducts(products: Product[]): void {
+    for (const product of products || []) {
+      if (product?.id) this.productCatalogMap.set(product.id, product);
+    }
+  }
+
+  private cacheShopPage(key: string, products: Product[], total: number): void {
+    this.shopPageCache.set(key, { products, total, cachedAt: Date.now() });
+    while (this.shopPageCache.size > 30) {
+      const oldest = this.shopPageCache.keys().next().value;
+      if (oldest === undefined) break;
+      this.shopPageCache.delete(oldest);
+    }
+  }
+
+  /** Adds a product fetched anywhere (e.g. landing page) to the shared catalog map. */
+  cacheProduct(product: Product): void {
+    if (!product?.id) return;
+    this.productCatalogMap.set(product.id, product);
+    const exists = this.products().some(item => item.id === product.id);
+    if (!exists) this.products.set([product, ...this.products()]);
+  }
+
+  /** Looks up a previously loaded product by id, slug or extracted route id. */
+  getCachedProduct(identifier: string): Product | null {
+    const clean = (identifier || '').trim();
+    if (!clean) return null;
+    const extracted = extractIdFromProductSlug(clean) || clean;
+    const direct = this.productCatalogMap.get(clean) || this.productCatalogMap.get(extracted);
+    if (direct) return direct;
+    for (const product of this.productCatalogMap.values()) {
+      if (product.urlSlug === clean || createProductSlug(product) === clean) return product;
+    }
+    return null;
+  }
+
+  /** Drops StoreService-level catalog caches so the next visit reads fresh data. */
+  invalidateStoreCaches(resource: string = 'all'): void {
+    const scope = (resource || 'all').toLowerCase();
+    const touchesProducts = ['all', 'products', 'inventory', 'categories', 'brands', 'orders', 'discounts', 'reviews'].includes(scope);
+    if (touchesProducts) {
+      this.shopPageCache.clear();
+      this.searchCache.clear();
+      this.productCatalogMap.clear();
+    }
+    if (scope === 'all' || scope === 'reviews' || scope === 'products') {
+      this.reviewsLoadedAt.clear();
+    }
+  }
+
   /** Loads an additional shop page (12 products) using every active filter. */
   async loadShopPage(page: number = this.shopPage()): Promise<boolean> {
     const generation = ++this.shopLoadGeneration;
@@ -4201,13 +4347,27 @@ export class StoreService {
     if (this.maxPrice() > 0 && this.maxPrice() < catalogMax) query.maxPrice = this.maxPrice();
     if (this.sortBy() !== 'relevance') query.sortBy = this.sortBy();
 
+    const cacheKey = JSON.stringify(query);
+    const cached = this.shopPageCache.get(cacheKey);
+    if (cached) {
+      this.shopProducts.set(cached.products);
+      this.shopTotal.set(cached.total);
+      this.shopPage.set(page);
+      this.shopLoading.set(false);
+      return true;
+    }
+
     try {
       const response = await this.api.getProducts(query);
       if (generation !== this.shopLoadGeneration) return false;
       if (!response.success) throw new Error('The shop page could not be loaded from the backend.');
-      this.shopProducts.set(response.products || []);
-      this.shopTotal.set(Number(response.total) || 0);
+      const products = response.products || [];
+      const total = Number(response.total) || 0;
+      this.registerProducts(products);
+      this.shopProducts.set(products);
+      this.shopTotal.set(total);
       this.shopPage.set(page);
+      this.cacheShopPage(cacheKey, products, total);
       return true;
     } catch (error) {
       if (generation === this.shopLoadGeneration) {
@@ -4223,6 +4383,7 @@ export class StoreService {
     try {
       const response = await this.api.getProducts({ showOnHome: true, limit: 24 });
       const home = (response.products || []).filter(product => !this.isProductExpired(product));
+      this.registerProducts(home);
       this.homeProducts.set(home);
       this.updateLayoutCounts({ homeCount: home.length });
     } catch (error) {
@@ -4235,6 +4396,7 @@ export class StoreService {
       const response = await this.api.getProducts({ carousel: true, limit: 9 });
       const carousel = (response.products || []).filter(product => !this.isProductExpired(product));
       const limited = carousel.slice(0, 9);
+      this.registerProducts(limited);
       this.carouselProducts.set(limited);
       this.updateLayoutCounts({ carouselCount: limited.length });
     } catch (error) {
@@ -4270,6 +4432,7 @@ export class StoreService {
 
   /** Refreshes the visible storefront data after an admin change or order. */
   async refreshStorefrontCatalog(): Promise<void> {
+    this.invalidateStoreCaches('all');
     await Promise.all([
       this.loadShopPage(this.shopPage()),
       this.loadHomeContent(),
@@ -4286,10 +4449,24 @@ export class StoreService {
       this.searchProductsLoading.set(false);
       return;
     }
+    const normalizedKey = query.toLowerCase().replace(/\s+/g, ' ');
+    const cached = this.searchCache.get(normalizedKey);
+    if (cached) {
+      this.searchProducts.set(cached.products);
+      this.searchProductsLoading.set(false);
+      return;
+    }
     this.searchProductsLoading.set(true);
     try {
       const response = await this.api.getProducts({ search: query, limit: 48 });
-      this.searchProducts.set((response.products || []).filter(product => !this.isProductExpired(product)));
+      const results = (response.products || []).filter(product => !this.isProductExpired(product));
+      this.registerProducts(results);
+      this.searchProducts.set(results);
+      this.searchCache.set(normalizedKey, { products: results, cachedAt: Date.now() });
+      if (this.searchCache.size > 30) {
+        const oldest = this.searchCache.keys().next().value;
+        if (oldest !== undefined) this.searchCache.delete(oldest);
+      }
     } catch (error) {
       console.error('[Catalog API] Search request failed', error);
       this.searchProducts.set([]);
@@ -4400,6 +4577,7 @@ export class StoreService {
   }
 
   private replaceProduct(product: Product): void {
+    if (product?.id) this.productCatalogMap.set(product.id, product);
     const upsert = (products: Product[]): Product[] => {
       const exists = products.some(item => item.id === product.id);
       return exists

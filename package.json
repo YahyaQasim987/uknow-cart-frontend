@@ -20,6 +20,7 @@
     "@angular/forms": "^22.1.6",
     "@angular/platform-browser": "^22.1.6",
     "@angular/router": "^22.1.6",
+    "@angular/service-worker": "^22.1.6",
     "@google/genai": "^2.4.0",
     "canvas-confetti": "^1.9.4",
     "motion": "^12.23.24",

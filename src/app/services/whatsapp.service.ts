@@ -276,17 +276,39 @@ return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
     }
   }
 
+  private imageBlobCache = new Map<string, Blob>();
+  private static readonly MAX_IMAGE_BLOBS = 20;
+
   /** Same-origin/proxied URLs are preferred; remote URLs may be blocked by CORS and are skipped. */
   private async fetchImageBlob(url: string): Promise<Blob | null> {
+    const normalized = normalizeMediaUrl(url);
+    const cached = this.imageBlobCache.get(normalized);
+    if (cached) {
+      // Refresh LRU order on hit.
+      this.imageBlobCache.delete(normalized);
+      this.imageBlobCache.set(normalized, cached);
+      return cached;
+    }
     try {
-      const response = await fetch(normalizeMediaUrl(url), { credentials: 'same-origin' });
+      const response = await fetch(normalized, { credentials: 'same-origin' });
       if (!response.ok) return null;
       const blob = await response.blob();
       if (!blob || blob.size === 0) return null;
       if (blob.type && !blob.type.startsWith('image/')) return null;
+      this.cacheImageBlob(normalized, blob);
       return blob;
     } catch {
       return null;
+    }
+  }
+
+  private cacheImageBlob(url: string, blob: Blob): void {
+    this.imageBlobCache.delete(url);
+    this.imageBlobCache.set(url, blob);
+    while (this.imageBlobCache.size > WhatsappService.MAX_IMAGE_BLOBS) {
+      const oldest = this.imageBlobCache.keys().next().value as string | undefined;
+      if (oldest === undefined) break;
+      this.imageBlobCache.delete(oldest);
     }
   }
 

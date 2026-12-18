@@ -16,7 +16,7 @@ export class DealsShowcaseComponent {
     deal.isActive !== false && (deal.placements || []).includes('home_deals')));
 
   constructor() {
-    void this.store.loadDeals();
+    if (this.store.deals().length === 0) void this.store.loadDeals();
   }
 
   addDeal(deal: Deal) {

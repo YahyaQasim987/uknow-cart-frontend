@@ -96,7 +96,7 @@ export class ProductLandingPageComponent {
             p.id === extractedId ||
             p.id === identifier ||
             createProductSlug(p) === identifier
-        );
+        ) || this.store.getCachedProduct(extractedId) || this.store.getCachedProduct(identifier);
 
         if (match) {
           this.lastProductLookup = '';
@@ -153,21 +153,20 @@ export class ProductLandingPageComponent {
   private async resolveProduct(productId: string, routeIdentifier: string): Promise<void> {
     this.productPageError.set(null);
     try {
-      let product: Product;
-      try {
-        product = await this.store.api.getProductById(productId).then(response => response.product);
-      } catch (error) {
-        const status = (error as { status?: number })?.status;
-        if (status !== 404 || productId.toLowerCase().startsWith('prod-')) throw error;
-        product = await this.store.api.getProductById(`prod-${productId}`).then(response => response.product);
+      let product: Product | null = this.store.getCachedProduct(productId) || this.store.getCachedProduct(routeIdentifier);
+      if (!product) {
+        try {
+          product = await this.store.api.getProductById(productId).then(response => response.product);
+        } catch (error) {
+          const status = (error as { status?: number })?.status;
+          if (status !== 404 || productId.toLowerCase().startsWith('prod-')) throw error;
+          product = await this.store.api.getProductById(`prod-${productId}`).then(response => response.product);
+        }
       }
       const currentIdentifier = this.slug() || this.id();
       if (currentIdentifier !== routeIdentifier) return;
       if (!product) throw new Error('This product is no longer available.');
-      this.store.products.update(products => [
-        product,
-        ...products.filter(item => item.id !== product.id)
-      ]);
+      this.store.cacheProduct(product);
       this.store.selectedProduct.set(product);
     } catch (error) {
       console.error('[Product API] Failed to load product landing page', error);

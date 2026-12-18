@@ -3,14 +3,14 @@ import { inject } from '@angular/core';
 import { Observable, finalize, of, shareReplay, tap } from 'rxjs';
 import { HttpCacheService } from '../services/http-cache.service';
 
-const NEVER_CACHE = /(\/ads\/[^/]+\/(impression|click)|\/orders\/pricing\/calculate|\/payment-proof|\/private-uploads\/)/i;
-const NEVER_INVALIDATE = /(\/ads\/[^/]+\/(impression|click)|\/orders\/pricing\/calculate)/i;
+const NEVER_CACHE = /(\/ads\/[^/]+\/(impression|click)|\/orders\/pricing\/calculate|\/payment-proof|\/private-uploads\/|\/orders\/[^/]+\/(postex\/tracking|courier\/track)|\/auth\/me(\?|$))/i;
+const NEVER_INVALIDATE = /(\/ads\/[^/]+\/(impression|click)|\/orders\/pricing\/calculate|\/tax\/calculate)/i;
 
 /**
- * Serves repeated GETs from memory, returns stale data immediately while
- * refreshing it in the background, and de-duplicates concurrent identical
- * requests. This is what makes returning to a previously opened screen
- * instant instead of replaying the same API calls and loaders.
+ * Serves repeated GETs from memory/session storage, returns stale catalog data
+ * immediately while refreshing it in the background, and de-duplicates
+ * concurrent identical requests. Writes invalidate only the matching resource
+ * families instead of flushing the whole cache.
  */
 export const httpCacheInterceptor: HttpInterceptorFn = (req, next) => {
   const cache = inject(HttpCacheService);
@@ -19,7 +19,7 @@ export const httpCacheInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req).pipe(
       tap(event => {
         if (event instanceof HttpResponse && !NEVER_INVALIDATE.test(req.url)) {
-          cache.clear();
+          cache.invalidateForMutation(req.url);
         }
       })
     );
